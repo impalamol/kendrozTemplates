@@ -2,7 +2,7 @@
 // PAGE LAYOUTS — whole-page arrangements (admin-selectable, optional config keys)
 //   Product list   .shopPage1-4        products.listLayout
 //   Product page   .productPage1-4     products.detailLayout
-//   Cart           .cartPageLayout1-4  cart.pageLayout
+//   Cart           .cartPageLayout1-4  cart.pageLayout (classic, summary first, split, focused)
 //   My orders      .orderGrid1-4       account.account
 // Section designs (cards, toolbar, gallery…) keep their own numbers inside these.
 // ============================================================================
@@ -599,98 +599,74 @@
 // ============================================================================
 // CART
 // ============================================================================
+// Every arrangement keeps the order summary as a vertical panel, so all six summary designs (cart.orderSummary)
+// render exactly as designed. Phones/tablets always stack: items, then summary.
 
-// 2 — Summary on top: the order panel becomes a horizontal band above the items.
-.cartPageLayout2 .cartPage {
+// Base (layout 1 — Classic): items on the left, sticky summary on the right.
+.cartGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+
   @include up(lg) {
-    .row > .col-lg-4 {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+    gap: var(--space-8);
+  }
+}
+
+.cartGridItems,
+.cartGridSummary {
+  min-width: 0;
+}
+
+// 2 — Summary first: the sticky summary on the left, items on the right.
+.cartPageLayout2 .cartGrid {
+  @include up(lg) {
+    grid-template-columns: 24rem minmax(0, 1fr);
+
+    .cartGridSummary {
       order: -1;
-      flex: 0 0 100%;
-      max-width: 100%;
+    }
+  }
+}
+
+// 3 — Split checkout: items on a plain canvas, the summary in a tinted side column (full height of the grid).
+.cartPageLayout3 .cartGrid {
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    align-items: stretch;
+    gap: 0;
+
+    .cartGridItems {
+      padding-right: var(--space-8);
     }
 
-    .row > .col-lg-8 {
-      flex: 0 0 100%;
-      max-width: 100%;
+    .cartGridSummary {
+      padding: var(--space-6);
+      border-left: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: color-mix(in srgb, var(--primary) 5%, var(--surface-alt));
     }
+
+    .orderPanel:not(:has(.summary5)) {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+  }
+}
+
+// 4 — Focused: one centred column, items then the summary beneath them.
+.cartPageLayout4 .cartGrid {
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 52rem;
+    margin-inline: auto;
 
     .orderPanel {
       position: static;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: start;
-      gap: var(--space-6);
-
-      > .orderPanelTitle {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .cartList {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-}
-
-// 3 — Summary left: panel on the left, items on the right.
-.cartPageLayout3 {
-  @include up(lg) {
-    .cartPage .row,
-    .checkout .row {
-      flex-direction: row-reverse;
-    }
-
-    .orderPanel {
-      background: var(--surface-alt);
-      border-color: transparent;
-    }
-  }
-}
-
-// 4 — Item gallery: items as a full-width card grid, summary as a floating bar.
-.cartPageLayout4 .cartPage {
-  @include up(lg) {
-    .row > .col-lg-8,
-    .row > .col-lg-4 {
-      flex: 0 0 100%;
-      max-width: 100%;
-    }
-
-    .cartList {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-4);
-
-      .cartLine {
-        grid-template-columns: 1fr;
-
-        .cartLineMedia {
-          aspect-ratio: 4 / 3;
-        }
-
-        .cartLineControls {
-          grid-column: auto;
-          flex-direction: row;
-          align-items: center;
-          justify-content: space-between;
-        }
-      }
-    }
-
-    .orderPanel {
-      position: sticky;
-      bottom: var(--space-4);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: center;
-      gap: var(--space-5);
-      box-shadow: var(--shadow-xl);
-
-      > .orderPanelTitle,
-      > .orderPanelSecure {
-        display: none;
-      }
     }
   }
 }

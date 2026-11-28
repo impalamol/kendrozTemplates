@@ -17,8 +17,8 @@
             <span class="tag">{{ filteredRows.length }}</span>
           </header>
 
-          <div class="row g-4">
-            <div class="col-lg-8">
+          <div class="cartGrid">
+            <div class="cartGridItems">
               <div class="cartList">
                 @for (item of filteredRows; track item.id) {
                   <app-cart-item [variant]="variantStore.cartItem() ?? 1" [item]="item"
@@ -34,7 +34,7 @@
               </div>
             </div>
 
-            <div class="col-lg-4">
+            <div class="cartGridSummary">
               <aside class="orderPanel">
                 <h2 class="orderPanelTitle">{{ 'cart.page.orderSummary' | translate }}</h2>
 
@@ -103,8 +103,8 @@
             <h1 class="pageHeaderTitle">{{ 'cart.checkout.title' | translate }}</h1>
           </header>
 
-          <div class="row g-4">
-            <div class="col-lg-8">
+          <div class="cartGrid">
+            <div class="cartGridItems">
               @if (variantStore.checkoutStepper(); as v) {
                 <app-checkout-stepper [variant]="v" [currentStep]="currentStep"></app-checkout-stepper>
               }
@@ -224,7 +224,7 @@
               }
             </div>
 
-            <div class="col-lg-4">
+            <div class="cartGridSummary">
               <aside class="orderPanel">
                 <h2 class="orderPanelTitle">{{ 'cart.page.orderSummary' | translate }}</h2>
                 <app-order-summary [variant]="variantStore.orderSummary() ?? 1"

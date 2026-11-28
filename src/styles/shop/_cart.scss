@@ -1124,7 +1124,9 @@
 
   .summaryRow dt,
   .orderPanelSecure,
-  .checkBar small {
+  .checkBar small,
+  .summaryNote,
+  .summaryNote span {
     color: var(--on-ink-muted);
   }
 
