@@ -255,25 +255,13 @@
     border-radius: var(--radius-md);
   }
 
+  // Always visible (no hover-only reveal): a full-width button under the details.
   .productCardActions {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    aspect-ratio: 1;
-    align-items: flex-end;
-    padding: var(--space-3);
-    margin: 0;
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity var(--duration) var(--ease),
-      transform var(--duration) var(--ease);
-    pointer-events: none;
+    padding-top: var(--space-2);
+  }
 
-    > * {
-      pointer-events: auto;
-    }
+  .productCardCart {
+    flex: 1;
   }
 
   .productCardView {
@@ -282,21 +270,6 @@
 
   @include hover {
     box-shadow: none;
-
-    .productCardActions {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (hover: none) {
-    .productCardActions {
-      position: static;
-      aspect-ratio: auto;
-      opacity: 1;
-      transform: none;
-      padding: var(--space-2) 0 0;
-    }
   }
 }
 
@@ -349,13 +322,8 @@
 
   .productCardCart {
     flex: 0 0 auto;
-    width: 2.25rem;
-    padding: 0;
+    padding: 0 var(--space-3);
     border-radius: var(--radius-sm);
-  }
-
-  .productCardCartLabel {
-    @include visually-hidden;
   }
 
   .productCardActions {
@@ -528,38 +496,24 @@
   }
 
   .productCardCart {
-    flex: 0 0 auto;
-    width: 2.75rem;
-    height: 2.75rem;
-    min-height: 0;
-    padding: 0;
-    border-radius: 50%;
-    box-shadow: var(--shadow-lg);
-    pointer-events: auto;
-    transition:
-      width var(--motion-base, 200ms) var(--ease-out, ease),
-      border-radius var(--motion-base, 200ms) var(--ease);
-  }
+    --button-bg: var(--surface);
+    --button-text: var(--heading);
+    --button-border: var(--surface);
+    --button-hover-bg: var(--primary);
+    --button-hover-text: var(--on-primary);
 
-  .productCardCartLabel {
-    display: none;
+    flex: 0 0 auto;
+    height: 2.5rem;
+    min-height: 0;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-lg);
+    font-weight: var(--fw-semibold);
+    pointer-events: auto;
   }
 
   .productCardView {
     display: none;
-  }
-
-  // Desktop hover: the button grows into a labelled pill.
-  @media (hover: hover) {
-    &:hover .productCardCart {
-      width: auto;
-      padding: 0 var(--space-4);
-      border-radius: var(--radius-pill);
-
-      .productCardCartLabel {
-        display: inline;
-      }
-    }
   }
 
   @include hover {
@@ -739,4 +693,40 @@ html[data-mode='dark'] .productCardImage img {
     -webkit-line-clamp: 2;
     line-clamp: 2;
   }
+}
+
+// Every design shows the "Add to cart" text - an icon alone (or a hover-only label) is unclear on touch screens.
+.productCard .productCardCartLabel {
+  display: inline;
+  white-space: nowrap;
+}
+
+// Whole card opens the product: the title link stretches over the card, and the card's own controls (wishlist,
+// remove, add to cart) sit above that layer so they keep working.
+:where(.productCard, .wishCard) {
+  position: relative;
+}
+
+.productCardTitle a::after,
+.wishCardName a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+:where(.productCardWishlist, .productCardActions, .wishCardRemove, .wishCardCart) {
+  position: relative;
+}
+
+.productCardWishlist,
+.productCardActions,
+.wishCardRemove,
+.wishCardCart {
+  z-index: 2;
+}
+
+.productCard,
+.wishCard {
+  cursor: pointer;
 }

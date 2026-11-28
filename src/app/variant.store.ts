@@ -112,8 +112,9 @@ export const VariantStore = signalStore(
         writePreviewVariants(saved);
       },
       /** Re-applies this tab's switcher picks on top of the freshly loaded template (called at start-up). */
-      restorePreviewVariants(): void {
+      restorePreviewVariants(only?: (path: string) => boolean): void {
         for (const [path, value] of Object.entries(readPreviewVariants())) {
+          if (only && !only(path)) continue;
           const [group, key] = path.split('.');
           if (group && key) apply(group, key, value);
         }

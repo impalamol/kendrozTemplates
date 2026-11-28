@@ -18,7 +18,7 @@ type V<N extends number> = N | null | '';
 export interface VariantConfig {
   common: {
     /** Not read by any page yet. */
-    theme: V<1 | 2 | 3 | 4 | 5 | 6>;
+    theme: V<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11>;
     /** Read by NavbarComponent (shown on every page). */
     navbar: V<1 | 2 | 3 | 4 | 5 | 6>;
     /** Read by FooterComponent (shown on every page). */
@@ -112,7 +112,7 @@ export interface VariantConfig {
   testimonialsPage: { testimonialList: V<1 | 2 | 3 | 4 | 5 | 6> };
 }
 
-export const THEME_NAMES = ['default', 'ocean', 'sunset', 'forest', 'berry', 'amber'] as const;
+export const THEME_NAMES = ['default', 'ocean', 'sunset', 'forest', 'berry', 'amber', 'royal', 'teal', 'rose', 'graphite', 'plum'] as const;
 
 /** common.look 1..4 -> html[data-look] (styles/base/_looks.scss). */
 export const LOOK_NAMES = ['modern', 'glossy', 'genz', 'luxe'] as const;

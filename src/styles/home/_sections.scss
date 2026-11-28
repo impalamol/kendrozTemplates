@@ -480,7 +480,10 @@
 }
 
 .reviews4 {
-  background: var(--ink);
+  // Gradient (not flat ink) so it still reads as its own band next to another dark block.
+  background:
+    radial-gradient(50rem 24rem at 85% 0%, rgba(var(--primary-rgb), 0.28), transparent 60%),
+    var(--gradient-ink);
 
   .sectionTitle {
     color: #fff;

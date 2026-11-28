@@ -322,6 +322,11 @@
     background: var(--ink);
     color: var(--on-ink);
     font-size: var(--fs-sm);
+
+    html[data-mode='dark'] & {
+      background: var(--heading);
+      color: var(--surface);
+    }
     font-weight: var(--fw-bold);
     transition: transform var(--duration) var(--ease);
 

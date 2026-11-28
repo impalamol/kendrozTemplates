@@ -43,76 +43,32 @@ app-navbar {
   transform: translateX(-50%);
 }
 
-// ---- home page: every section gets its own tone ------------------------------------
-// Tones rotate: plain surface → tinted → brand wash → plain → deep (own designs) …
-@mixin tone-alt {
-  background: var(--surface-alt);
-}
-
-@mixin tone-wash {
+// ---- section backgrounds: odd / even alternation ---------------------------------------
+// Neighbouring sections always differ: odd = the plain page surface, even = a brand-tinted wash. Only sections that
+// actually render are counted (a section set to "No design" doesn't break the rhythm). Written with :where() so a
+// section design with its own background (dark blocks, banners) still wins.
+@mixin tone-even {
   background:
-    radial-gradient(60rem 24rem at 100% 0%, rgba(var(--primary-rgb), 0.1), transparent 60%),
-    radial-gradient(40rem 20rem at 0% 100%, rgba(var(--secondary-rgb), 0.1), transparent 60%),
-    var(--surface);
+    radial-gradient(60rem 22rem at 100% 0%, rgba(var(--primary-rgb), 0.07), transparent 60%),
+    color-mix(in srgb, var(--primary) 4%, var(--surface-alt));
 }
 
-@mixin tone-warm {
-  background:
-    radial-gradient(50rem 22rem at 0% 0%, rgba(var(--accent-rgb), 0.12), transparent 60%),
-    var(--surface-alt);
-}
-
-:where(.home > app-home-collection) > .section {
-  @include tone-wash;
-}
-
-:where(.home > app-deal-rail) > .section {
-  @include tone-alt;
-}
-
-:where(.home > app-grid-showcase) > .section {
+// Home: each section lives in its own component host.
+:where(.home > :nth-child(odd of :has(> .section))) > .section:where(:not(.sectionDark)) {
   background: var(--surface);
 }
 
-:where(.home > app-new-arrivals) > .section {
-  @include tone-warm;
+:where(.home > :nth-child(even of :has(> .section))) > .section:where(:not(.sectionDark)) {
+  @include tone-even;
 }
 
-:where(.home > app-promo-banner) > .section {
+// Every other page: the page's own top-level sections.
+:where(main.page > .section:nth-child(odd of .section):not(.sectionDark)) {
   background: var(--surface);
 }
 
-:where(.home > app-home-brands) > .section {
-  @include tone-wash;
-}
-
-:where(.home > app-feature-spotlight) > .section {
-  @include tone-alt;
-}
-
-:where(.home > app-home-collections) > .section {
-  background: var(--surface);
-}
-
-:where(.home > app-home-about) > .section {
-  @include tone-warm;
-}
-
-:where(.home > app-testimonials-section) > .section {
-  @include tone-wash;
-}
-
-:where(.home > app-blogs-section) > .section {
-  @include tone-alt;
-}
-
-:where(.home > app-clients-section) > .section {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
-:where(.home > app-newsletter-section) > .section {
-  @include tone-alt;
+:where(main.page > .section:nth-child(even of .section):not(.sectionDark)) {
+  @include tone-even;
 }
 
 // Consecutive plain sections are separated by a hairline instead of a big gap.
@@ -123,7 +79,7 @@ app-navbar {
 // The trust strip hugs the hero.
 .home .trustStrip {
   padding: var(--space-5) 0;
-  background: var(--surface);
+  @include tone-even;
 }
 
 // ============================================================================

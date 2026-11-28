@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, HostListener, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ApplicationRef, Component, DOCUMENT, HostListener, afterNextRender, computed, inject, signal } from '@angular/core';
 import { VariantStore } from '../../variant.store';
 import { VariantConfig, THEME_NAMES } from '../../variant-config.service';
 import { ColorModeService } from '../../core/color-mode.service';
@@ -46,17 +46,28 @@ export class LayoutSwitcherComponent {
   readonly open = signal(false);
 
   constructor() {
-    // Once hydration has fully finished (lazy route components included - the server rendered the published
-    // template): re-apply this tab's picks, so a reload - e.g. after switching the language - keeps the previewed
-    // layout. Applying them earlier lets a still-dehydrated component keep the server's old variant class.
     const appRef = inject(ApplicationRef);
+    const root = inject(DOCUMENT).documentElement;
+    // index.html marks a tab that has picks (html.previewBoot): the app then renders fresh instead of hydrating
+    // (main.ts), so the picks are applied before the first render and the page is revealed once drawn.
+    const previewBoot = root.classList.contains('previewBoot');
+    if (previewBoot) this.restorePicks();
     afterNextRender(async () => {
+      if (previewBoot) {
+        root.classList.remove('previewBoot');
+        return;
+      }
+      // No picks at load: nothing to restore early. (Waiting for hydration keeps variant classes consistent.)
       await appRef.whenStable();
-      this.variantStore.restorePreviewVariants();
-      // A ?overall=3 link previews design 3 in every section (kept for the tab like any other pick).
-      const overall = Number(new URLSearchParams(window.location.search).get('overall'));
-      if (overall > 0) this.applyAll(overall);
+      this.restorePicks();
     });
+  }
+
+  /** This tab's saved picks, then a ?overall=3 link (design 3 in every section, kept for the tab). */
+  private restorePicks(): void {
+    this.variantStore.restorePreviewVariants();
+    const overall = Number(new URLSearchParams(window.location.search).get('overall'));
+    if (overall > 0) this.applyAll(overall);
   }
 
   readonly groups: SwitchGroup[] = [
@@ -64,7 +75,7 @@ export class LayoutSwitcherComponent {
       group: 'common',
       label: 'Global',
       fields: [
-        field('theme', 'Colour theme'),
+        field('theme', 'Colour theme', THEME_NAMES.map((_, i) => i + 1)),
         field('navbar', 'Navbar'),
         field('footer', 'Footer'),
         field('productCard', 'Product card', [0, 1, 2, 3, 4, 5, 6, 7, 8]),
@@ -152,10 +163,10 @@ export class LayoutSwitcherComponent {
   }
 
   /** Highest design number any section offers (the "overall layout" dropdown goes up to it). */
-  readonly overallOptions = Array.from(
-    { length: Math.max(...this.groups.flatMap((g) => g.fields.flatMap((f) => f.options))) },
-    (_, i) => i + 1,
-  );
+  /**
+   * Overall layouts 1-6: the designs every page has. (The product card alone has more - pick those in its own row.)
+   */
+  readonly overallOptions = [1, 2, 3, 4, 5, 6];
 
   /** The design every section currently shows (0 = mixed), so the dropdown reflects the live layout. */
   readonly overall = computed(() => {

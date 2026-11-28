@@ -6,6 +6,8 @@ Guidance for Claude Code working in this repository.
 
 ## Commands
 
+- GitHub Pages: `npm run build:pages` (browser-only `build-pages` target, base href `/kendrozTemplates/`, adds `404.html` + `.nojekyll` in `dist/pages/browser`), then push that folder to the `gh-pages` branch. Asset paths must stay base-relative (`images/...`, not `/images/...`); fetched files use `shared/base-href.ts`.
+
 - `npm start` — `ng serve` on :4200 (client only). `npm run dev:ssr` — dev server with SSR.
 - `npm run build` — production build. `npm run build:ssr` then `npm run serve:ssr` (port 4000 or `PORT`).
 - `npm run test:run` — Vitest single pass (all 493 tests should pass). `npm test` watches.
@@ -29,7 +31,7 @@ Guidance for Claude Code working in this repository.
 
 ## Theming layers (all combine)
 
-1. **Colour theme** — `body[data-theme]`, admin `common.theme` 1–6 (`THEME_NAMES`). Light palettes and per-theme **dark palettes** are in `theme.scss`.
+1. **Colour theme** — `html[data-theme]`, admin `common.theme` 1–11 (`THEME_NAMES`: default, ocean, sunset, forest, berry, amber, royal, teal, rose, graphite, plum; keep the copy in `index.html`'s pre-paint script in sync). Light palettes and per-theme **dark palettes** are in `theme.scss`.
 2. **Light/dark mode** — `html[data-mode]` + `data-bs-theme`, `core/color-mode.service.ts` (localStorage, OS default; `index.html` applies it before first paint). Toggle in the header.
 3. **Look** — `html[data-look]`: `modern | glossy | genz | luxe` (`core/look.service.ts`, `styles/base/_looks.scss`). From optional `common.look` 1–4 in the web template; previewable with `?look=glossy` or the layout switcher. Looks re-tune tokens first, then add signature details on the `$cards` list and shared primitives. When adding a new card-like component, add it to `$cards`. Looks only repaint *light* things: a design with a dark or brand fill and light text must be listed in `$lightBars` (excluded navbars), `$darkSections` or `$darkCards` at the top of `_looks.scss`, otherwise Glossy/Gen Z paint it light and its white text disappears. Text on `--accent` uses `--on-accent` (dark), never white.
 
@@ -40,12 +42,14 @@ Guidance for Claude Code working in this repository.
 - Alerts: all `MessageService.add()` toasts render through the custom template in `app.html` (icon, title, progress). Inline messages use `.notice` (+ `noticeSuccess|Warning|Danger`). Dialogs use `styleClass="customModal"`; result pop-ups use the `.statusDialog` markup.
 - Respect `prefers-reduced-motion`; animations live in `styles/base/_motion.scss`.
 - Hydration/stability: the app must become stable or hydration never finishes (NG0506). Start forever-running timers outside the zone (`NgZone.runOutsideAngular`), e.g. the deal-rail countdown. Swiper (`swiper-container`, registered in `main.ts`) is created with `init="false"` and `initialize()`d outside the zone once its slides are rendered; its host components use `ngSkipHydration`.
+- Cards: the whole card is the link (title `a::after` stretched over the card); controls inside (wishlist, cart, remove) sit above it with `z-index: 2`. Product cards always show the "Add to cart" text on a solid button (no icon-only or hover-only actions). Stacked `.buttonBlock`s get spacing automatically.
+- Lists: the `ul[role=list]` reset is wrapped in `:where()` so component classes always win (it used to strip their padding).
 - Routing: the `**` route (`pages/custom/not-found`, sends HTTP 404 via `RESPONSE_INIT`) must stay last in `app.routes.ts`.
 - Preview mode (admin "Preview" link, `?design=`): `body.previewMode` hides every `[data-preview-action]` element. Redirects must keep query params.
 
 ## Layout switcher (temporary)
 
-`components/layout-switcher` (floating button, bottom-right) previews every variant, the overall layout (design N for all sections), the look and light/dark. Picks are kept per tab in sessionStorage (`VariantStore.setVariant` / `restorePreviewVariants`) so a language reload keeps them; nothing reaches the API. Picks are re-applied only after `ApplicationRef.whenStable()` (hydration fully done); applying them earlier leaves the server-rendered variant class on still-dehydrated lazy components (e.g. `shopPage1 shopPage4`). `?overall=N` previews design N everywhere. Remove `<app-layout-switcher>` from `app.html` before go-live.
+`components/layout-switcher` (floating button, bottom-right) previews every variant, the overall layout (design N for all sections), the look and light/dark. Picks are kept per tab in sessionStorage (`VariantStore.setVariant` / `restorePreviewVariants`) so a language reload keeps them; nothing reaches the API. A tab with picks is flagged `html.previewBoot` by the pre-paint script in `index.html` (page hidden, theme/look painted at once); `main.ts` then boots *without hydration* (`appConfigWithoutHydration`) and `site-template.initializer.ts` applies the picks before the first render, so the published layout never flashes. Without picks the app hydrates normally. `?overall=N` previews design N everywhere. Remove `<app-layout-switcher>` from `app.html` before go-live.
 
 **Page layouts** (optional keys, admin editor not updated yet): `products.listLayout` → `.shopPage1-4` (1 = Pexels-style filter bar: "Filters" toggle + category chips, sidebar only when toggled), `products.detailLayout` → `.productPage1-4`, `cart.pageLayout` → `.cartPageLayout1-4`, `account.account` → `.orderGrid1-4` (`styles/pages/_page-layouts.scss`). Section designs (card, gallery, toolbar…) keep their own numbers inside these.
 

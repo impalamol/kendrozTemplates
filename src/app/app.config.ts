@@ -29,6 +29,13 @@ export function HttpLoaderFactory(handler: HttpBackend) {
   return new FallbackTranslateLoader();
 }
 
+const clientHydration = provideClientHydration(
+  withEventReplay(),
+  withHttpTransferCacheOptions({ includePostRequests: true }),
+  withI18nSupport(),
+  withIncrementalHydration(),
+);
+
 export const appConfig: ApplicationConfig = {
   providers: [
     // SSR: enables client-side hydration so the browser picks up
@@ -36,12 +43,7 @@ export const appConfig: ApplicationConfig = {
     // withHttpTransferCacheOptions caches HTTP responses from server → client,
     // so API calls made during SSR are NOT repeated in the browser.
     // includePostRequests is needed because this project's API uses POST endpoints.
-    provideClientHydration(
-      withEventReplay(),
-      withHttpTransferCacheOptions({ includePostRequests: true }),
-      withI18nSupport(),
-      withIncrementalHydration(),
-    ),
+    clientHydration,
 
     // Zone.js change detection with event coalescing for better performance.
     provideZoneChangeDetection({ eventCoalescing: true }),
@@ -102,4 +104,12 @@ export const appConfig: ApplicationConfig = {
       }
     ),
   ],
+};
+
+/**
+ * Layout switcher preview tabs (index.html sets html.previewBoot): the server rendered the *published* layout, so
+ * instead of hydrating that markup the browser renders the page itself, with the tab's picks applied from the start.
+ */
+export const appConfigWithoutHydration: ApplicationConfig = {
+  providers: appConfig.providers.filter((provider) => provider !== clientHydration),
 };

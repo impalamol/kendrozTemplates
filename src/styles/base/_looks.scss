@@ -33,7 +33,7 @@ html[data-look='glossy'] {
   --glass-shadow: 0 10px 40px -16px rgba(var(--primary-rgb), 0.35);
 
   &[data-mode='dark'] {
-    --glass-bg: rgba(18, 24, 40, 0.55);
+    --glass-bg: color-mix(in srgb, var(--surface-alt) 72%, transparent);
     --glass-line: rgba(255, 255, 255, 0.09);
     --glass-shadow: 0 10px 40px -16px rgba(0, 0, 0, 0.7);
   }
@@ -60,6 +60,13 @@ html[data-look='glossy'] {
   .productNav,
   .footer:not(.footer2, .footer6) {
     background: transparent !important;
+  }
+
+  // Odd / even rhythm on the glass: even sections get a frosted band over the mesh.
+  .home > :nth-child(even of :has(> .section)) > .section:not(.sectionDark, #{$darkSections}),
+  main.page > .section:nth-child(even of .section):not(.sectionDark, #{$darkSections}) {
+    background: color-mix(in srgb, var(--surface) 55%, transparent) !important;
+    backdrop-filter: blur(12px);
   }
 
   :is(#{$cards}):not(#{$darkCards}) {
@@ -104,10 +111,15 @@ html[data-look='glossy'] {
     }
   }
 
+  // Dark mode: the bright theme colours (the dark-mode brand gradient is too deep for the dark button text).
+  &[data-mode='dark'] .buttonPrimary {
+    --gloss-fill: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  }
+
   .buttonPrimary {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 52%),
-      var(--gradient-brand);
+      var(--gloss-fill, var(--gradient-brand));
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.5) inset,
       0 12px 28px -12px rgba(var(--primary-rgb), 0.9);
@@ -271,23 +283,10 @@ html[data-look='genz'] {
     box-shadow: var(--shadow-xs);
   }
 
-  // Vivid pastel blocks for page sections.
-  :where(.home > app-home-collection) > .section:not(#{$darkSections}),
-  :where(.home > app-home-brands) > .section:not(#{$darkSections}),
-  :where(.home > app-testimonials-section) > .section:not(#{$darkSections}) {
+  // Odd / even rhythm: even sections become vivid pastel blocks with a hard outline.
+  .home > :nth-child(even of :has(> .section)) > .section:not(#{$darkSections}),
+  main.page > .section:nth-child(even of .section):not(.sectionDark, #{$darkSections}) {
     background: var(--primary-100);
-    border-block: 2px solid var(--gz-line);
-  }
-
-  :where(.home > app-new-arrivals) > .section:not(#{$darkSections}),
-  :where(.home > app-home-about) > .section:not(#{$darkSections}) {
-    background: var(--accent-100);
-    border-block: 2px solid var(--gz-line);
-  }
-
-  :where(.home > app-deal-rail) > .section:not(#{$darkSections}),
-  :where(.home > app-blogs-section) > .section:not(#{$darkSections}) {
-    background: var(--secondary-100);
     border-block: 2px solid var(--gz-line);
   }
 

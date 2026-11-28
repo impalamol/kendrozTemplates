@@ -1165,3 +1165,17 @@
 #productFaqs {
   scroll-margin-top: 9rem;
 }
+
+// The results toolbar (count, search, sort, grid/list) stays pinned under the header while scrolling, in every
+// list layout. It keeps a solid fill so the products scroll cleanly underneath.
+app-shop-toolbar {
+  position: sticky;
+  top: calc(var(--navbar-offset, 5rem) + var(--space-2));
+  z-index: calc(var(--z-sticky) - 1);
+  display: block;
+
+  .toolbar {
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+}

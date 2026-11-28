@@ -17,6 +17,9 @@ export function loadSiteTemplate(): Promise<void> {
   return firstValueFrom(config.getAll())
     .then(() => {
       variantStore.load();
+      // Layout switcher preview tab (index.html sets html.previewBoot; main.ts then skips hydration): apply the
+      // tab's picks now, so even the first render uses them.
+      if (document.documentElement.classList.contains('previewBoot')) variantStore.restorePreviewVariants();
       const favicon = config.faviconUrl();
       if (favicon) {
         const link = document.querySelector<HTMLLinkElement>('link[rel~="icon"]') ?? document.head.appendChild(document.createElement('link'));

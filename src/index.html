@@ -18,8 +18,24 @@
         document.documentElement.setAttribute('data-mode', mode);
         document.documentElement.setAttribute('data-bs-theme', mode);
       } catch (e) { }
+      // Layout switcher preview (this tab): colour theme and look, so a reload never flashes the published ones.
+      // Theme names must match THEME_NAMES in variant-config.service.ts.
+      try {
+        var themes = ['default', 'ocean', 'sunset', 'forest', 'berry', 'amber', 'royal', 'teal', 'rose', 'graphite', 'plum'];
+        var picks = JSON.parse(sessionStorage.getItem('previewVariants') || '{}') || {};
+        var theme = themes[(Number(picks['common.theme']) || 0) - 1];
+        if (theme) document.documentElement.setAttribute('data-theme', theme);
+        var look = sessionStorage.getItem('previewLook');
+        if (look) document.documentElement.setAttribute('data-look', look);
+        // Picked layouts: the server sent the published ones, so hide the page until the app has re-drawn it.
+        if (Object.keys(picks).length || /[?&]overall=/.test(location.search)) {
+          document.documentElement.classList.add('previewBoot');
+          setTimeout(function () { document.documentElement.classList.remove('previewBoot'); }, 5000);
+        }
+      } catch (e) { }
     })();
   </script>
+  <style>html.previewBoot app-root { visibility: hidden; }</style>
   <script src="https://apis.google.com/js/platform.js" async defer></script>
 </head>
 <body>

@@ -2,7 +2,7 @@
 // THEME — colour palettes and design tokens
 // ----------------------------------------------------------------------------
 // Emits CSS custom properties only. Every stylesheet reads colours through
-// var(--token), so switching <body data-theme="..."> re-skins the whole site.
+// var(--token), so switching <html data-theme="..."> re-skins the whole site.
 //
 // Palette keys match THEME_NAMES in variant-config.service.ts
 // (common.theme 1..6 → default, ocean, sunset, forest, berry, amber).
@@ -119,6 +119,66 @@ $themes: (
     surface-alt: #fff8ef,
     border: #f0e2cc,
   ),
+  // 7 — Royal: confident indigo with a sky accent (tech, electronics, premium).
+  royal: (
+    primary: #4338ca,
+    secondary: #0ea5e9,
+    accent: #f59e0b,
+    ink: #1e1b4b,
+    text: #3f3d56,
+    muted: #6e6b85,
+    surface: #ffffff,
+    surface-alt: #f3f3fd,
+    border: #e0e0f5,
+  ),
+  // 8 — Teal: calm teal with indigo and a warm orange accent (wellness, home, organic).
+  teal: (
+    primary: #0f766e,
+    secondary: #6366f1,
+    accent: #f97316,
+    ink: #10302c,
+    text: #334845,
+    muted: #6b7f7c,
+    surface: #ffffff,
+    surface-alt: #effaf8,
+    border: #d5ece8,
+  ),
+  // 9 — Rose: deep rose and violet (fashion, beauty, gifting).
+  rose: (
+    primary: #be123c,
+    secondary: #7c3aed,
+    accent: #f59e0b,
+    ink: #2a0f1a,
+    text: #4b3540,
+    muted: #85707a,
+    surface: #ffffff,
+    surface-alt: #fff1f4,
+    border: #f4dbe1,
+  ),
+  // 10 — Graphite: luxury monochrome with gold (jewellery, watches, high-end).
+  graphite: (
+    primary: #27272a,
+    secondary: #a16207,
+    accent: #dc2626,
+    ink: #09090b,
+    text: #3f3f46,
+    muted: #71717a,
+    surface: #ffffff,
+    surface-alt: #f4f4f5,
+    border: #e4e4e7,
+  ),
+  // 11 — Plum: rich plum and pink (lifestyle, cosmetics, kids).
+  plum: (
+    primary: #7e22ce,
+    secondary: #db2777,
+    accent: #facc15,
+    ink: #2b0f3f,
+    text: #46345a,
+    muted: #7e6f8c,
+    surface: #ffffff,
+    surface-alt: #f8f1fd,
+    border: #eadcf5,
+  ),
 );
 
 // Status colours are shared by every theme so their meaning never changes.
@@ -206,7 +266,7 @@ $status: (
 
 @each $name, $palette in $themes {
   @if $name != default {
-    [data-theme='#{$name}'] {
+    html[data-theme='#{$name}'] {
       @include theme-vars($palette);
     }
   }
@@ -254,6 +314,31 @@ $dark-themes: (
     surface: #14100b, surface-alt: #1d1810, border: #2e261a, border-strong: #463a29,
     text: #e2d6c6, muted: #aa9c89, heading: #fcf8f2, ink: #0a0805,
   ),
+  royal: (
+    primary: #818cf8, secondary: #38bdf8, accent: #fbbf24, on-primary: #0b0a24,
+    surface: #0d0d1a, surface-alt: #141427, border: #24243d, border-strong: #36365a,
+    text: #d0d0e6, muted: #9696b4, heading: #f5f5ff, ink: #07070f,
+  ),
+  teal: (
+    primary: #2dd4bf, secondary: #a5b4fc, accent: #fb923c, on-primary: #031512,
+    surface: #08120f, surface-alt: #0f1c18, border: #1b2f2a, border-strong: #2a4640,
+    text: #c7dbd6, muted: #8ea6a0, heading: #f0faf8, ink: #040a08,
+  ),
+  rose: (
+    primary: #fb7185, secondary: #c4b5fd, accent: #fbbf24, on-primary: #2a0710,
+    surface: #140a0d, surface-alt: #1e1015, border: #321c23, border-strong: #4b2c36,
+    text: #e5d0d6, muted: #ad939b, heading: #fff4f6, ink: #0a0507,
+  ),
+  graphite: (
+    primary: #d6a54a, secondary: #e4e4e7, accent: #f87171, on-primary: #1a1405,
+    surface: #0c0c0e, surface-alt: #151518, border: #26262b, border-strong: #3a3a41,
+    text: #d4d4d8, muted: #a1a1aa, heading: #fafafa, ink: #050506,
+  ),
+  plum: (
+    primary: #c084fc, secondary: #f472b6, accent: #fde047, on-primary: #1c0630,
+    surface: #110a17, surface-alt: #1a1022, border: #2e2038, border-strong: #463252,
+    text: #ddd0e8, muted: #a596b2, heading: #fbf5ff, ink: #08050b,
+  ),
 );
 
 @mixin soft-tints($name) {
@@ -262,11 +347,18 @@ $dark-themes: (
   --#{$name}-200: rgba(var(--#{$name}-rgb), 0.32);
 }
 
+/// Dark mode "ink" (dark sections, dark cards, dark buttons): a raised panel tinted with the brand colour, so it
+/// sits above the page instead of reading as a black hole darker than the page.
+@function dark-ink($d) {
+  @return color.mix(map.get($d, primary), color.mix(#fff, map.get($d, surface-alt), 4%), 14%);
+}
+
 @mixin dark-vars($d) {
+  $ink: dark-ink($d);
   @include color-scale(primary, map.get($d, primary));
   @include color-scale(secondary, map.get($d, secondary));
   @include color-scale(accent, map.get($d, accent));
-  @include color-scale(ink, map.get($d, ink));
+  @include color-scale(ink, $ink);
   @include soft-tints(primary);
   @include soft-tints(secondary);
   @include soft-tints(accent);
@@ -285,7 +377,7 @@ $dark-themes: (
   --border-strong: #{map.get($d, border-strong)};
 
   --gradient-brand: linear-gradient(135deg, #{shade(map.get($d, primary), 35%)} 0%, #{shade(map.get($d, secondary), 45%)} 100%);
-  --gradient-ink: linear-gradient(160deg, #{map.get($d, ink)} 0%, #{shade(map.get($d, primary), 72%)} 100%);
+  --gradient-ink: linear-gradient(160deg, #{$ink} 0%, #{color.mix(map.get($d, primary), map.get($d, surface), 22%)} 100%);
   --gradient-soft: linear-gradient(180deg, #{map.get($d, surface)} 0%, #{map.get($d, surface-alt)} 100%);
 }
 
@@ -306,16 +398,13 @@ html[data-mode='dark'] {
   --shadow-xl: 0 28px 56px -16px rgba(0, 0, 0, 0.7);
 }
 
-// The light palette is re-applied on every [data-theme] element (body and <app-root>), so the dark rules must
-// target those elements too, with higher specificity.
-html[data-mode='dark'],
-html[data-mode='dark'] body,
-html[data-mode='dark'] [data-theme] {
+// Theme and mode both live on <html>, so the dark palette for the active theme is a single compound selector.
+html[data-mode='dark'] {
   @include dark-vars(map.get($dark-themes, default));
 }
 
 @each $name, $palette in $dark-themes {
-  html[data-mode='dark'] [data-theme='#{$name}'] {
+  html[data-mode='dark'][data-theme='#{$name}'] {
     @include dark-vars($palette);
   }
 }

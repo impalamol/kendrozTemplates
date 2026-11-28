@@ -283,50 +283,92 @@
   }
 }
 
-// 6 — numbered index.
+// 6 — Magazine: the newest post as a large split feature, the rest as image-led cards. The whole card is the link.
 .blogList6 {
-  grid-template-columns: 1fr !important;
-  gap: 0;
-  border-top: 1px solid var(--border);
+  gap: var(--space-6);
 
   .blogPost {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-5);
-    padding: var(--space-5) 0;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    background: transparent;
-
-    @include hover {
-      box-shadow: none;
-      transform: none;
+    // Whole card opens the article (the title link stretches over it).
+    .blogPostTitle a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
   }
 
-  .blogPostNumber {
-    display: block;
-    order: -1;
-    font-family: var(--font-heading);
-    font-size: var(--fs-h2);
-    font-weight: var(--fw-black);
-    color: var(--border-strong);
-  }
-
   .blogPostMedia {
-    flex: 0 0 7rem;
-    aspect-ratio: 1;
-    border-radius: var(--radius-md);
+    aspect-ratio: 4 / 3;
   }
 
-  .blogPostDate,
-  .blogPostExcerpt {
-    display: none;
+  .blogPostDate {
+    top: var(--space-3);
+    bottom: auto;
   }
 
   .blogPostBody {
-    padding: 0;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6) var(--space-6);
+  }
+
+  .blogPostTitle {
+    font-size: var(--fs-h5);
+    line-height: 1.3;
+  }
+
+  .blogPostExcerpt {
+    @include line-clamp(2);
+  }
+
+  .blogPostMore {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: var(--fw-semibold);
+  }
+
+  // Feature: first post spans the row, picture left / story right on desktop.
+  .blogPost:first-child {
+    grid-column: 1 / -1;
+
+    @include up(lg) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+
+      .blogPostMedia {
+        aspect-ratio: auto;
+        min-height: 24rem;
+        height: 100%;
+      }
+
+      .blogPostBody {
+        justify-content: center;
+        gap: var(--space-4);
+        padding: clamp(2rem, 4vw, 3.5rem);
+      }
+
+      .blogPostTitle {
+        font-size: var(--fs-h2);
+        line-height: 1.15;
+
+        a {
+          @include line-clamp(3);
+        }
+      }
+
+      .blogPostExcerpt {
+        @include line-clamp(4);
+        font-size: var(--fs-md);
+      }
+
+      .blogPostMore {
+        margin-top: var(--space-2);
+        padding: var(--space-3) var(--space-5);
+        border-radius: var(--radius-pill);
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+    }
   }
 }
 
@@ -335,10 +377,11 @@
 // ============================================================================
 .articleHero {
   padding: var(--space-8) 0 0;
+}
 
-  &Inner {
-    max-width: 52rem;
-  }
+// The header uses the full container (lined up with the cover picture); only the title's line length is capped.
+.articleTitle {
+  max-width: 60rem;
 }
 
 .articleCategory {
@@ -523,6 +566,10 @@
 .article5 .articleHeroInner {
   margin: 0 auto;
   text-align: center;
+
+  .articleTitle {
+    margin-inline: auto;
+  }
 
   .breadcrumbList,
   .articleMeta {
@@ -1310,4 +1357,16 @@
 
 .gridPage .pageHeader {
   margin-bottom: var(--space-8);
+}
+
+// Every blog list design: the whole card opens the article (the title link stretches over the card).
+.blogPostTitle a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.blogPost {
+  cursor: pointer;
 }

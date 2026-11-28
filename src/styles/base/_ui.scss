@@ -85,6 +85,15 @@
     --button-border: var(--ink);
     --button-hover-bg: var(--ink-700);
     --button-hover-text: var(--on-ink);
+
+    // Dark mode: an ink button would vanish into the page - invert it.
+    html[data-mode='dark'] & {
+      --button-bg: var(--heading);
+      --button-text: var(--surface);
+      --button-border: var(--heading);
+      --button-hover-bg: var(--primary);
+      --button-hover-text: var(--on-primary);
+    }
   }
 
   &Outline {
@@ -652,4 +661,9 @@
 // ---- admin design preview is view-only: hide every user action ----------------
 body.previewMode [data-preview-action] {
   display: none !important;
+}
+
+// Full-width buttons stacked one under another always get breathing room.
+.buttonBlock + .buttonBlock {
+  margin-top: var(--space-3);
 }

@@ -8,7 +8,7 @@
  * 4. Updates page <title> and <meta> tags for SEO on every navigation.
  * 5. Conditionally shows the navbar, footer, and enquiry form (hidden on login page).
  */
-import { Component, DestroyRef, effect, HostBinding, inject, PLATFORM_ID, untracked, ViewChild } from '@angular/core';
+import { Component, DestroyRef, effect, inject, PLATFORM_ID, untracked, ViewChild } from '@angular/core';
 import { NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
@@ -76,13 +76,11 @@ export class App {
     return this.router.url.split('?')[0].split('#')[0];
   }
 
-  /** Brand color palette (public/config/variant-config.json common.theme), applied via [data-theme] in theme.scss. */
-  @HostBinding('attr.data-theme')
-  get dataTheme(): string {
+  /** Brand colour palette (common.theme) on <html data-theme>, styled in theme.scss; set on the server too. */
+  private readonly themeEffect = effect(() => {
     const themeName = THEME_NAMES[(this.variantStore.theme() ?? 1) - 1] ?? 'default';
-    this.document.body.setAttribute('data-theme', themeName);
-    return themeName;
-  }
+    this.document.documentElement.setAttribute('data-theme', themeName);
+  });
 
   constructor(
     private translate: TranslateService,
