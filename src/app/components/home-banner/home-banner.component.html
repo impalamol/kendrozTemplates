@@ -1,0 +1,120 @@
+@if (slides.length) {
+  <section class="hero hero{{ variant }}" aria-roledescription="carousel">
+    <div class="heroShell">
+      <div class="heroStage">
+        @if (pagination === 'fraction') {
+          <swiper-container init="false" class="heroSlider" rewind="true" speed="800" autoplay-delay="6000"
+            autoplay-disable-on-interaction="false" effect="fade" fade-effect-cross-fade="true" pagination="true"
+            pagination-type="fraction" pagination-el=".heroPagination" navigation="true"
+            navigation-next-el=".heroNext" navigation-prev-el=".heroPrev" (swiperslidechange)="onSlideChange($event)">
+            <ng-container *ngTemplateOutlet="slideList"></ng-container>
+          </swiper-container>
+        } @else {
+          <swiper-container init="false" class="heroSlider" rewind="true" speed="800" autoplay-delay="6000"
+            autoplay-disable-on-interaction="false" effect="fade" fade-effect-cross-fade="true" pagination="true"
+            pagination-clickable="true" pagination-el=".heroPagination" navigation="true"
+            navigation-next-el=".heroNext" navigation-prev-el=".heroPrev" (swiperslidechange)="onSlideChange($event)">
+            <ng-container *ngTemplateOutlet="slideList"></ng-container>
+          </swiper-container>
+        }
+
+        <div class="heroControls">
+          <div class="heroPagination"></div>
+          <div class="heroArrows">
+            <button type="button" class="heroArrow heroPrev" aria-label="Previous slide">
+              <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="heroArrow heroNext" aria-label="Next slide">
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1: bento side tiles -->
+      @if (sideTiles.length) {
+        <div class="heroSide">
+          @for (tile of sideTiles; track $index) {
+            <a class="heroTile" [routerLink]="tile.buttons?.[0]?.external ? null : tile.buttons?.[0]?.link || '/product'">
+              <img [src]="tile.image | showImg" [alt]="tile.titleLine1 || ''" loading="lazy" />
+              <span class="heroTileBody">
+                @if (tile.eyebrow) {
+                  <small>{{ tile.eyebrow }}</small>
+                }
+                <strong>{{ tile.titleLine1 }}</strong>
+                <span class="heroTileCta">{{ 'home.shopNow' | translate }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i></span>
+              </span>
+            </a>
+          }
+        </div>
+      }
+
+      <!-- 4 & 6: chapter tabs -->
+      @if (hasTabs && slides.length > 1) {
+        <div class="heroTabs" role="tablist" aria-label="Slides">
+          @for (slide of slides; track $index; let i = $index) {
+            <button type="button" class="heroTab" role="tab" [class.isActive]="active() === i"
+              [attr.aria-selected]="active() === i" (click)="goTo(i)">
+              <span class="heroTabThumb"><img [src]="slide.image | showImg" alt="" loading="lazy" /></span>
+              <span class="heroTabText">
+                <small>{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</small>
+                <strong>{{ slide.eyebrow || slide.titleLine1 }}</strong>
+              </span>
+              <span class="heroTabProgress" aria-hidden="true"></span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<ng-template #slideList>
+  @for (slide of slides; track $index) {
+    <swiper-slide>
+      <div class="heroSlide">
+        <div class="heroMedia">
+          <img [src]="slide.image | showImg" [alt]="slide.titleLine1 || ''" [attr.loading]="$first ? 'eager' : 'lazy'" />
+        </div>
+        <div class="heroContent">
+          @if (slide.eyebrow) {
+            <p class="heroEyebrow"><span class="heroEyebrowDot" aria-hidden="true"></span>{{ slide.eyebrow }}</p>
+          }
+          <h1 class="heroTitle">
+            {{ slide.titleLine1 }}
+            @if (slide.titleLine2) {
+              <br />{{ slide.titleLine2 }}
+            }
+          </h1>
+          @if (slide.description) {
+            <p class="heroText">{{ slide.description | slice: 0 : 160 }}</p>
+          }
+          @if (slide.buttons?.length) {
+            <div class="heroActions">
+              @for (btn of slide.buttons; track $index) {
+                <ng-container *ngTemplateOutlet="button; context: { $implicit: btn, primary: $first }"></ng-container>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </swiper-slide>
+  }
+</ng-template>
+
+<!-- A banner button: a router link, or a plain href in a new tab for an http(s) URL. -->
+<ng-template #button let-btn let-primary="primary">
+  @if (btn.external) {
+    <a class="button buttonLg" [class.buttonPrimary]="primary" [class.heroSecondary]="!primary" [href]="btn.link"
+      target="_blank" rel="noopener">
+      {{ btn.translate ? (btn.text | translate) : btn.text }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+    </a>
+  } @else {
+    <a class="button buttonLg" [class.buttonPrimary]="primary" [class.heroSecondary]="!primary" [routerLink]="btn.link">
+      {{ btn.translate ? (btn.text | translate) : btn.text }}
+      @if (primary) {
+        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+      }
+    </a>
+  }
+</ng-template>

@@ -1,0 +1,28 @@
+<p-carousel class="videoCarousel" [value]="videos" [numVisible]="3" [numScroll]="1" [circular]="true"
+  [showNavigators]="videos.length > 1" [responsiveOptions]="[
+    { breakpoint: '1200px', numVisible: 2, numScroll: 1 },
+    { breakpoint: '768px', numVisible: 1, numScroll: 1 }
+  ]">
+  <ng-template #item let-video let-i="index">
+    <div class="videoCard">
+      @if (playingIndex !== i) {
+        @let thumbnail = getVideoThumbnail(video.videoLink);
+        @if (thumbnail) {
+          <img class="videoCardThumb" [src]="thumbnail"
+            [alt]="video.name || ('products.view.videoCard.thumbnailAlt' | translate)" loading="lazy" />
+        } @else {
+          <span class="videoCardThumb videoCardThumbEmpty"><i class="ri-video-line" aria-hidden="true"></i></span>
+        }
+        <button type="button" class="videoCardPlay" [attr.aria-label]="'products.view.videoCard.playVideo' | translate"
+          (click)="playVideo(i)">
+          <i class="ri-play-fill" aria-hidden="true"></i>
+        </button>
+      } @else if (isYouTube(video.videoLink)) {
+        <iframe class="videoCardFrame" [src]="getYouTubeEmbed(video.videoLink)" allow="autoplay; encrypted-media"
+          allowfullscreen [title]="'products.view.videoCard.videoPlayer' | translate"></iframe>
+      } @else {
+        <video class="videoCardFrame" [src]="video.videoLink" controls autoplay></video>
+      }
+    </div>
+  </ng-template>
+</p-carousel>

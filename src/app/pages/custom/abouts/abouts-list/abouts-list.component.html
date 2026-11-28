@@ -1,0 +1,85 @@
+@if (store.item.loading()) {
+  <app-loader></app-loader>
+} @else if (aboutRecord(); as about) {
+  <main class="page aboutPage aboutPage{{ variantStore.about() ?? 1 }}" libScrollIntoView="top">
+    <section class="pageBanner aboutPageBanner">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumbList breadcrumbListLight">
+            @for (crumb of breadcrumbs; track crumb.label; let last = $last) {
+              <li [attr.aria-current]="last ? 'page' : null">
+                @if (crumb.link && !last) {
+                  <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+                } @else {
+                  <span class="isCurrent">{{ crumb.label | translate }}</span>
+                }
+              </li>
+            }
+          </ol>
+        </nav>
+        <header class="pageHeader">
+          <h1 class="pageHeaderTitle">{{ about.name }}</h1>
+          @if (about.subTitle) {
+            <p class="pageHeaderText">{{ about.subTitle }}</p>
+          }
+        </header>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container aboutStory">
+        <figure class="aboutStoryMedia">
+          @if (about.image | showImg: 0; as imgUrl) {
+            <img [src]="imgUrl" [alt]="about.name || ''" loading="lazy" />
+          } @else {
+            <span class="aboutStoryFallback"><i class="ri-building-4-line" aria-hidden="true"></i></span>
+          }
+          @if (about.foundedYear) {
+            <figcaption class="aboutStoryBadge">
+              <strong>{{ about.foundedYear }}</strong>
+              <span>{{ 'about.hero.establishedLabel' | translate }}</span>
+            </figcaption>
+          }
+        </figure>
+        <div class="aboutStoryBody">
+          @if (about.description) {
+            <div class="richText" [innerHTML]="about.description"></div>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if (about.address || about.mobile) {
+      <section class="section sectionTight sectionAlt">
+        <div class="container">
+          <div class="aboutContact">
+            @if (about.address) {
+              <div class="aboutContactItem">
+                <span class="aboutContactIcon"><i class="ri-map-pin-2-line" aria-hidden="true"></i></span>
+                <span>
+                  {{ about.address }}
+                  @if (about.locationUrl) {
+                    <a [href]="about.locationUrl" target="_blank" rel="noopener" class="textLink">
+                      {{ 'about.hero.viewOnMap' | translate }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                  }
+                </span>
+              </div>
+            }
+            @if (about.mobile) {
+              <a class="aboutContactItem" [href]="'tel:' + about.mobile">
+                <span class="aboutContactIcon"><i class="ri-phone-line" aria-hidden="true"></i></span>
+                <span>{{ about.mobile }}</span>
+              </a>
+            }
+            <a class="button buttonPrimary" routerLink="/contacts">
+              {{ 'navbar.contact' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    }
+
+    <app-brand-features></app-brand-features>
+  </main>
+}

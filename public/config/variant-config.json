@@ -1,0 +1,80 @@
+{
+  "common": {
+    "theme": 3,
+    "navbar": 1,
+    "footer": 1,
+    "productCard": 1
+  },
+  "home": {
+    "hero": 2,
+    "gridShowcase": 1,
+    "brands": 1,
+    "collections": 1,
+    "collectionCard": 1,
+    "promoBanner": 2,
+    "aboutSection": 1,
+    "testimonials": 1,
+    "clients": 1,
+    "strengthsSection": 1,
+    "newsletter": 1
+  },
+  "products": {
+    "productGallery": 5,
+    "productReviews": 1,
+    "productInfo": 1,
+    "shopToolbar": 1,
+    "filterChips": 1,
+    "filterOptionGroup": 1,
+    "listPager": 1,
+    "emptyState": 1,
+    "otherProductsCard": 1
+  },
+  "cart": {
+    "cartItem": 1,
+    "orderSummary": 1,
+    "cartEmpty": 1,
+    "voucherForm": 1,
+    "deliveryCheck": 1,
+    "checkoutStepper": 1,
+    "addressList": 1,
+    "paymentOptions": 1
+  },
+  "wishlist": {
+    "wishlistCard": 2,
+    "wishlistEmpty": 1
+  },
+  "account": {
+    "account": 1
+  },
+  "about": {
+    "about": 1
+  },
+  "contact": {
+    "contact": 1
+  },
+  "faq": {
+    "faq": 1
+  },
+  "blog": {
+    "blogList": 1,
+    "blogView": 2
+  },
+  "privacyPolicy": {
+    "privacyPolicy": 1
+  },
+  "termCondition": {
+    "termCondition": 1
+  },
+  "brands": {
+    "brandList": 1
+  },
+  "collections": {
+    "collectionList": 1
+  },
+  "categoryPage": {
+    "categoryList": 1
+  },
+  "testimonialsPage": {
+    "testimonialList": 1
+  }
+}

@@ -1,0 +1,430 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'products.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit Product
+          } @else {
+          <i class="ri-add-circle-line"></i> Add Product
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'products.columns.fields.name' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='name' name='name' #name='ngModel' required [minlength]='2' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'products.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="slug">{{ 'products.columns.fields.slug' | translate }}</label>
+            </div>
+            <input id='slug' name='slug' #slug='ngModel' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.slug' [placeholder]="'products.columns.fields.slug'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.slug'|translate" [control]="slug"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="sku">{{ 'products.columns.fields.sku' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='sku' name='sku' #sku='ngModel' required [minlength]='2' [maxlength]='200' class="formControl" type='text' pInputText [(ngModel)]='model.sku' [placeholder]="'products.columns.fields.sku'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.sku'|translate" [control]="sku"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="image">{{ 'products.columns.fields.image' | translate }}</label>
+            </div>
+            <textarea id='image' name='image' #image='ngModel' [minlength]='2' [maxlength]='3000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.image' [placeholder]="'products.columns.fields.image'|translate"></textarea>
+            <app-validator [controlHeader]="'products.columns.fields.image'|translate" [control]="image"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="videos">{{ 'products.columns.fields.videos' | translate }}</label>
+            </div>
+            <textarea id='videos' name='videos' #videos='ngModel' [minlength]='2' [maxlength]='3000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.videos' [placeholder]="'products.columns.fields.videos'|translate"></textarea>
+            <app-validator [controlHeader]="'products.columns.fields.videos'|translate" [control]="videos"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="size">{{ 'products.columns.fields.size' | translate }}</label>
+            </div>
+            <input id='size' name='size' #size='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.size' [placeholder]="'products.columns.fields.size'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.size'|translate" [control]="size"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="specifications">{{ 'products.columns.fields.specifications' | translate }}</label>
+            </div>
+            <textarea id='specifications' name='specifications' #specifications='ngModel' [maxlength]='10000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.specifications' [placeholder]="'products.columns.fields.specifications'|translate"></textarea>
+            <app-validator [controlHeader]="'products.columns.fields.specifications'|translate" [control]="specifications"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="shippingAmount">{{ 'products.columns.fields.shippingAmount' | translate }}</label>
+            </div>
+            <input id='shippingAmount' name='shippingAmount' #shippingAmount='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.shippingAmount' [placeholder]="'products.columns.fields.shippingAmount'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.shippingAmount'|translate" [control]="shippingAmount"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="regularPrice">{{ 'products.columns.fields.regularPrice' | translate }}</label>
+            </div>
+            <input id='regularPrice' name='regularPrice' #regularPrice='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.regularPrice' [placeholder]="'products.columns.fields.regularPrice'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.regularPrice'|translate" [control]="regularPrice"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="salePrice">{{ 'products.columns.fields.salePrice' | translate }}</label>
+            </div>
+            <input id='salePrice' name='salePrice' #salePrice='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.salePrice' [placeholder]="'products.columns.fields.salePrice'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.salePrice'|translate" [control]="salePrice"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="sgst">{{ 'products.columns.fields.sgst' | translate }}</label>
+            </div>
+            <input id='sgst' name='sgst' #sgst='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.sgst' [placeholder]="'products.columns.fields.sgst'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.sgst'|translate" [control]="sgst"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="igst">{{ 'products.columns.fields.igst' | translate }}</label>
+            </div>
+            <input id='igst' name='igst' #igst='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.igst' [placeholder]="'products.columns.fields.igst'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.igst'|translate" [control]="igst"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="cgst">{{ 'products.columns.fields.cgst' | translate }}</label>
+            </div>
+            <input id='cgst' name='cgst' #cgst='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.cgst' [placeholder]="'products.columns.fields.cgst'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.cgst'|translate" [control]="cgst"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="popularity">{{ 'products.columns.fields.popularity' | translate }}</label>
+            </div>
+            <input id='popularity' name='popularity' #popularity='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.popularity' [placeholder]="'products.columns.fields.popularity'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.popularity'|translate" [control]="popularity"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="rating">{{ 'products.columns.fields.rating' | translate }}</label>
+            </div>
+            <input id='rating' name='rating' #rating='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.rating' [placeholder]="'products.columns.fields.rating'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.rating'|translate" [control]="rating"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="categoryId">{{ 'products.columns.fields.categoryId' | translate }}</label>
+            </div>
+            <p-select id='categoryId' name='categoryId' #categoryId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listCategory' [(ngModel)]='selectedCategory' (onChange)="selectDropdown($event, 'categoryId')" [filter]='true' [placeholder]="'products.columns.fields.categoryId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'products.columns.fields.categoryId'|translate" [control]="categoryId"></app-validator>
+          </div>
+
+        <div class="formGroup">
+          <div class="formLabel">
+            <label for="productStatus">{{ 'products.columns.fields.productStatus' | translate }}<span class="requiredMark">*</span> <i class='ri-information-line' [pTooltip]="'products.columns.fields.productStatus'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <p-select id='productStatus' name='productStatus' #productStatus='ngModel' required [minlength]='2' [maxlength]='200' [emptyFilterMessage]="'globals.noResults' | translate" [options]='listProductStatus' class="common-input-style" [(ngModel)]='selectedProductStatus' (onChange)="selectDropdownEnum($event, 'productStatus')" [filter]='true' [placeholder]="'products.columns.fields.productStatus'|translate" optionLabel='name' appendTo='body'></p-select>
+          <app-validator [controlHeader]="'products.columns.fields.productStatus'|translate" [control]="productStatus"></app-validator>
+        </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="importDataId">{{ 'products.columns.fields.importDataId' | translate }}</label>
+            </div>
+            <textarea id='importDataId' name='importDataId' #importDataId='ngModel'  class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.importDataId' [placeholder]="'products.columns.fields.importDataId'|translate"></textarea>
+            <app-validator [controlHeader]="'products.columns.fields.importDataId'|translate" [control]="importDataId"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="relatedProduct">{{ 'products.columns.fields.relatedProduct' | translate }}</label>
+            </div>
+            <textarea id='relatedProduct' name='relatedProduct' #relatedProduct='ngModel' [maxlength]='3000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.relatedProduct' [placeholder]="'products.columns.fields.relatedProduct'|translate"></textarea>
+            <app-validator [controlHeader]="'products.columns.fields.relatedProduct'|translate" [control]="relatedProduct"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="minQty">{{ 'products.columns.fields.minQty' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='minQty' name='minQty' #minQty='ngModel' required class="formControl" type='text' pInputText [(ngModel)]='model.minQty' [placeholder]="'products.columns.fields.minQty'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.minQty'|translate" [control]="minQty"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="productFaqId">{{ 'products.columns.fields.productFaqId' | translate }}</label>
+            </div>
+            <p-multiSelect id='productFaqId' name='productFaqId' #productFaqId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listProductFaq' [(ngModel)]='selectedProductFaq' (onChange)="selectMultiData($event, 'productFaqId')" [filter]='true' [placeholder]="'products.columns.fields.productFaqId'|translate" optionLabel='name' appendTo='body'></p-multiSelect>
+            <app-validator [controlHeader]="'products.columns.fields.productFaqId'|translate" [control]="productFaqId"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardInline">
+            <div class="formLabel">
+              <label for="isActive">{{ 'products.columns.fields.isActive' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <div class="checkboxWrap">
+              <p-checkbox id='isActive' name='isActive' #isActive='ngModel' required [binary]="true" [(ngModel)]='model.isActive'></p-checkbox>
+            </div>
+            <app-validator [controlHeader]="'products.columns.fields.isActive'|translate" [control]="isActive"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="deliveredData">{{ 'products.columns.fields.deliveredData' | translate }}</label>
+            </div>
+            <input id='deliveredData' name='deliveredData' #deliveredData='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.deliveredData' [placeholder]="'products.columns.fields.deliveredData'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.deliveredData'|translate" [control]="deliveredData"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="totalDeliverProduct">{{ 'products.columns.fields.totalDeliverProduct' | translate }}</label>
+            </div>
+            <input id='totalDeliverProduct' name='totalDeliverProduct' #totalDeliverProduct='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.totalDeliverProduct' [placeholder]="'products.columns.fields.totalDeliverProduct'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.totalDeliverProduct'|translate" [control]="totalDeliverProduct"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardInline">
+            <div class="formLabel">
+              <label for="isParent">{{ 'products.columns.fields.isParent' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <div class="checkboxWrap">
+              <p-checkbox id='isParent' name='isParent' #isParent='ngModel' required [binary]="true" [(ngModel)]='model.isParent'></p-checkbox>
+            </div>
+            <app-validator [controlHeader]="'products.columns.fields.isParent'|translate" [control]="isParent"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="variableLabel">{{ 'products.columns.fields.variableLabel' | translate }}</label>
+            </div>
+            <input id='variableLabel' name='variableLabel' #variableLabel='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.variableLabel' [placeholder]="'products.columns.fields.variableLabel'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.variableLabel'|translate" [control]="variableLabel"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="variableValue">{{ 'products.columns.fields.variableValue' | translate }}</label>
+            </div>
+            <input id='variableValue' name='variableValue' #variableValue='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.variableValue' [placeholder]="'products.columns.fields.variableValue'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.variableValue'|translate" [control]="variableValue"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="parentSku">{{ 'products.columns.fields.parentSku' | translate }}</label>
+            </div>
+            <input id='parentSku' name='parentSku' #parentSku='ngModel' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.parentSku' [placeholder]="'products.columns.fields.parentSku'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.parentSku'|translate" [control]="parentSku"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="comment">{{ 'products.columns.fields.comment' | translate }}</label>
+            </div>
+            <textarea id='comment' name='comment' #comment='ngModel' [maxlength]='10000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.comment' [placeholder]="'products.columns.fields.comment'|translate"></textarea>
+            <app-validator [controlHeader]="'products.columns.fields.comment'|translate" [control]="comment"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardInline">
+            <div class="formLabel">
+              <label for="isLimitedSale">{{ 'products.columns.fields.isLimitedSale' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <div class="checkboxWrap">
+              <p-checkbox id='isLimitedSale' name='isLimitedSale' #isLimitedSale='ngModel' required [binary]="true" [(ngModel)]='model.isLimitedSale'></p-checkbox>
+            </div>
+            <app-validator [controlHeader]="'products.columns.fields.isLimitedSale'|translate" [control]="isLimitedSale"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="endDate">{{ 'products.columns.fields.endDate' | translate }}</label>
+            </div>
+            <p-datepicker id='endDate' name='endDate' #endDate='ngModel'  [(ngModel)]='calendarEndDate' dateFormat='dd/mm/yy' showButtonBar='true' [showIcon]='true' [readonlyInput]='true' appendTo="body" yearRange="1920:2040" (onSelect)="onSelectDate($event,'endDate')" (onClearClick)="onClearDate($event,'endDate')" [placeholder]="'products.columns.fields.endDate'|translate"></p-datepicker>
+            <app-validator [controlHeader]="'products.columns.fields.endDate'|translate" [control]="endDate" customName='endDateCalender'></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="brandId">{{ 'products.columns.fields.brandId' | translate }}</label>
+            </div>
+            <p-select id='brandId' name='brandId' #brandId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listBrand' [(ngModel)]='selectedBrand' (onChange)="selectDropdown($event, 'brandId')" [filter]='true' [placeholder]="'products.columns.fields.brandId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'products.columns.fields.brandId'|translate" [control]="brandId"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardInline">
+            <div class="formLabel">
+              <label for="isShowHome">{{ 'products.columns.fields.isShowHome' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <div class="checkboxWrap">
+              <p-checkbox id='isShowHome' name='isShowHome' #isShowHome='ngModel' required [binary]="true" [(ngModel)]='model.isShowHome'></p-checkbox>
+            </div>
+            <app-validator [controlHeader]="'products.columns.fields.isShowHome'|translate" [control]="isShowHome"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="collectionId">{{ 'products.columns.fields.collectionId' | translate }}</label>
+            </div>
+            <p-select id='collectionId' name='collectionId' #collectionId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listCollection' [(ngModel)]='selectedCollection' (onChange)="selectDropdown($event, 'collectionId')" [filter]='true' [placeholder]="'products.columns.fields.collectionId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'products.columns.fields.collectionId'|translate" [control]="collectionId"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'products.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'products.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'products.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="delegate_AppUser_Id">{{ 'products.columns.fields.delegate_AppUser_Id' | translate }}</label>
+            </div>
+            <p-select id='delegate_AppUser_Id' name='delegate_AppUser_Id' #delegate_AppUser_Id='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listDelegate_AppUser_' [(ngModel)]='selectedDelegate_AppUser_' (onChange)="selectDropdown($event, 'delegate_AppUser_Id')" [filter]='true' [placeholder]="'products.columns.fields.delegate_AppUser_Id'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'products.columns.fields.delegate_AppUser_Id'|translate" [control]="delegate_AppUser_Id"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="approver_VendorId">{{ 'products.columns.fields.approver_VendorId' | translate }}</label>
+            </div>
+            <p-select id='approver_VendorId' name='approver_VendorId' #approver_VendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listApprover_Vendor' [(ngModel)]='selectedApprover_Vendor' (onChange)="selectDropdown($event, 'approver_VendorId')" [filter]='true' [placeholder]="'products.columns.fields.approver_VendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'products.columns.fields.approver_VendorId'|translate" [control]="approver_VendorId"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="approver_SystemId">{{ 'products.columns.fields.approver_SystemId' | translate }}</label>
+            </div>
+            <input id='approver_SystemId' name='approver_SystemId' #approver_SystemId='ngModel' [maxlength]='200' class="formControl" type='text' pInputText [(ngModel)]='model.approver_SystemId' [placeholder]="'products.columns.fields.approver_SystemId'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.approver_SystemId'|translate" [control]="approver_SystemId"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardInline">
+            <div class="formLabel">
+              <label for="trackStock">{{ 'products.columns.fields.trackStock' | translate }}</label>
+            </div>
+            <div class="checkboxWrap">
+              <p-checkbox id='trackStock' name='trackStock' #trackStock='ngModel'  [binary]="true" [(ngModel)]='model.trackStock'></p-checkbox>
+            </div>
+            <app-validator [controlHeader]="'products.columns.fields.trackStock'|translate" [control]="trackStock"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="stockQty">{{ 'products.columns.fields.stockQty' | translate }}</label>
+            </div>
+            <input id='stockQty' name='stockQty' #stockQty='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.stockQty' [placeholder]="'products.columns.fields.stockQty'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.stockQty'|translate" [control]="stockQty"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="lowStockThreshold">{{ 'products.columns.fields.lowStockThreshold' | translate }}</label>
+            </div>
+            <input id='lowStockThreshold' name='lowStockThreshold' #lowStockThreshold='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.lowStockThreshold' [placeholder]="'products.columns.fields.lowStockThreshold'|translate">
+            <app-validator [controlHeader]="'products.columns.fields.lowStockThreshold'|translate" [control]="lowStockThreshold"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

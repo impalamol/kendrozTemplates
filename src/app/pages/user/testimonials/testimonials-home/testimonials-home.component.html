@@ -1,0 +1,190 @@
+@if(store.item.loading()){
+  <app-loader></app-loader>
+}@else{
+<section class="homeSection">
+
+  @if (testimonialsData.length) {
+  <div class="statsSection">
+    <div class="row g-3 statsGrid">
+      <div class="col-sm-6 col-lg-3">
+        <div class="statCard statCardPrimary">
+          <div class="statCardBody">
+            <span class="statLabel">{{ 'globals.total' | translate }}</span>
+            <div class="statValue">{{ testimonialsData.length }}</div>
+          </div>
+          <div class="statIcon">
+            <i class="ri-shopping-cart-line"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="statCard statCardTertiary">
+          <div class="statCardBody">
+            <span class="statLabel">{{ 'globals.average' | translate }}</span>
+            <div class="statValue">{{ testimonialsData.length }}</div>
+          </div>
+          <div class="statIcon">
+            <i class="ri-map-pin-line"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="statCard statCardInfo">
+          <div class="statCardBody">
+            <span class="statLabel">{{ 'globals.maxNo' | translate }}</span>
+            <div class="statValue">{{ testimonialsData.length }}</div>
+          </div>
+          <div class="statIcon">
+            <i class="ri-inbox-line"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="statCard statCardSuccess">
+          <div class="statCardBody">
+            <span class="statLabel">{{ 'globals.minNo' | translate }}</span>
+            <div class="statValue">{{ testimonialsData.length }}</div>
+          </div>
+          <div class="statIcon">
+            <i class="ri-chat-1-line"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="viewAllSection">
+    <button type="button" (click)="navigate('testimonials')" class="btn btn-primary">
+      {{ 'globals.viewAll' | translate }}
+    </button>
+  </div>
+
+  @if (testimonialsData && testimonialsData.length) {
+  <div class="achieversSection">
+    <div class="container">
+      <p-carousel [value]="testimonialsData.slice(0,9)" [numVisible]="3" [numScroll]="3" [circular]="false"
+        [responsiveOptions]="[
+          { breakpoint: '1024px', numVisible: 2, numScroll: 2 },
+          { breakpoint: '768px', numVisible: 1, numScroll: 1 }
+        ]" styleClass="homeCarousel">
+        <ng-template pTemplate="header">
+          <h5 class="sectionTitle">Achievers</h5>
+        </ng-template>
+        <ng-template let-item pTemplate="item">
+          <div class="achieverSlide">
+            <div class="achieverCard">
+              <figure class="achieverImage">
+                <img src="images/team-banner.png" [alt]="item.name" />
+              </figure>
+              <div class="achieverContent">
+                <h4 class="clamp2">{{ item.name }}</h4>
+                <p class="clamp1">{{ item.description }}</p>
+                <div class="cardActions">
+                  <button type="button" class="iconBtn iconBtnPrimary" (click)="openItem(item, 'view')"
+                    [title]="'globals.view' | translate">
+                    <i class="ri-eye-line"></i>
+                  </button>
+                  <button type="button" class="iconBtn iconBtnOutline" (click)="openItem(item, 'edit')"
+                    [title]="'globals.edit' | translate">
+                    <i class="ri-file-edit-line"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-carousel>
+    </div>
+  </div>
+  }
+
+  @if (testimonialsData && testimonialsData.length) {
+  <div class="topUsersSection">
+    <div class="container">
+      <h5 class="sectionTitle">{{ 'globals.topUsers' | translate:{ length: 5 } }}</h5>
+      <div class="topUsersCarouselWrap">
+        <p-carousel [value]="testimonialsData.slice(0,6)" [numVisible]="2" [numScroll]="1" [circular]="true"
+          [responsiveOptions]="[
+            { breakpoint: '1024px', numVisible: 2, numScroll: 1 },
+            { breakpoint: '768px', numVisible: 1, numScroll: 1 },
+            { breakpoint: '480px', numVisible: 1, numScroll: 1 }
+          ]" styleClass="homeCarousel">
+          <ng-template let-item pTemplate="item">
+            <div class="testimonialSlide">
+              <div class="testimonialCard">
+                <div class="testimonialImage">
+                  <img src="images/product-placeholder.jpg" [alt]="item.name" />
+                </div>
+                <div class="testimonialContent">
+                  <p class="name clamp1">{{ item.name }}</p>
+                  <div class="cardActions">
+                    <button type="button" class="btn btn-primary" (click)="openItem(item, 'edit')">
+                      <i class="ri-file-edit-line"></i> {{ 'globals.edit' | translate }}
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" (click)="openItem(item, 'view')">
+                      <i class="ri-eye-line"></i> {{ 'globals.view' | translate }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </p-carousel>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="createdByMeSection">
+    <div class="container">
+      <h2 class="sectionTitle">{{ 'globals.createdByMe' | translate }}</h2>
+      <div class="scrollRow">
+        @for (item of testimonialsData.slice(0,6); track item) {
+        <div class="scrollItem" (click)="openItem(item, 'view')" (keyup.enter)="openItem(item, 'view')" tabindex="0" role="button">
+          <div class="scrollItemCard">
+            <div class="scrollItemAvatar">
+              <img src="images/avatar.svg" [alt]="item.name" />
+            </div>
+            <h3 class="clamp2">{{ item.name }}</h3>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (testimonialsData.length) {
+  <div class="recentGridSection">
+    <div class="container">
+      <div class="row g-3 recentGrid">
+        @for (item of testimonialsData.slice(0,6); track item) {
+        <div class="col-sm-6 col-lg-4">
+          <div class="recentCard">
+            <img src="images/avatar.svg" alt="Image" class="recentAvatar" />
+            <h3 class="clamp2">{{ item.name }}</h3>
+            <p>
+              Nunc mi ipsum faucibus vitae aliquet nec. Lacus sed viverra
+              tellus in hac habitasse platea dictumst.
+            </p>
+            <button type="button" class="btn btn-primary roundedBtn" (click)="openItem(item, 'view')">
+              {{ 'globals.view' | translate }}
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="pageFooter">
+    @if (listHtmlData?.length && dataLoadComplete) {
+    <div class="footerHtml">
+      <div [innerHtml]="listHtmlData | htmlContent : 'Footer' : htmlHeaderData | safe : 'html'"></div>
+    </div>
+    }
+  </div>
+
+</section>
+}

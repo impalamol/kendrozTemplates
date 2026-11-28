@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <!-- Background circle -->
+  <circle cx="200" cy="155" r="120" fill="#FFF0F3"/>
+
+  <!-- Heart outline (empty/broken) -->
+  <path d="M200 230
+    C200 230 110 175 110 120
+    C110 95 130 75 155 75
+    C170 75 183 83 191 95
+    C193 98 196 100 200 100
+    C204 100 207 98 209 95
+    C217 83 230 75 245 75
+    C270 75 290 95 290 120
+    C290 175 200 230 200 230Z"
+    fill="#FECDD3" stroke="#F43F5E" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Broken line across heart -->
+  <path d="M185 108 L196 125 L188 138 L204 155 L196 168 L210 185"
+    stroke="#F43F5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Small decorative dots -->
+  <circle cx="130" cy="85" r="5" fill="#FECDD3"/>
+  <circle cx="270" cy="85" r="5" fill="#FECDD3"/>
+  <circle cx="115" cy="110" r="3.5" fill="#F43F5E" opacity="0.4"/>
+  <circle cx="285" cy="110" r="3.5" fill="#F43F5E" opacity="0.4"/>
+
+  <!-- Dotted lines floating away -->
+  <line x1="155" y1="62" x2="155" y2="48" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.5"/>
+  <line x1="200" y1="55" x2="200" y2="38" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.5"/>
+  <line x1="245" y1="62" x2="245" y2="48" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.5"/>
+
+  <!-- Small hearts floating -->
+  <path d="M138 42 C138 42 132 37 132 33 C132 30 135 28 138 31 C141 28 144 30 144 33 C144 37 138 42 138 42Z"
+    fill="#F43F5E" opacity="0.25"/>
+  <path d="M265 42 C265 42 259 37 259 33 C259 30 262 28 265 31 C268 28 271 30 271 33 C271 37 265 42 265 42Z"
+    fill="#F43F5E" opacity="0.25"/>
+
+  <!-- Bottom label text placeholder bar -->
+  <rect x="140" y="258" width="120" height="12" rx="6" fill="#FECDD3" opacity="0.6"/>
+  <rect x="160" y="278" width="80" height="10" rx="5" fill="#FECDD3" opacity="0.4"/>
+</svg>

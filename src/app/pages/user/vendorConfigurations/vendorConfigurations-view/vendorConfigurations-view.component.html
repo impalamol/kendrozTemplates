@@ -1,0 +1,183 @@
+<section class="detailSection" libScrollIntoView="top">
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'vendorConfigurations.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        @if (item) {
+        <div class="pageTopBarActions">
+          <button class="pageActionBtn pageActionBtnEdit" (click)="edit()">
+            <i class="ri-pencil-line"></i>
+            {{ 'globals.edit' | translate }}
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (item) {
+  <!-- Hero -->
+  <div class="pageHero">
+    <div class="container">
+      <div class="pageHeroInner">
+        <div class="pageHeroLeft">
+          <div class="initialAvatar">
+            <span>{{ item.name ? (item.name | titlecase | slice:0:1) : 'VendorConfiguration'[0] }}</span>
+          </div>
+        </div>
+        <div class="pageHeroRight">
+          <div class="pageHeroMeta">
+            @if (item.vendorName) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.vendorName }}
+            </span>
+            }
+            @if (item.statusLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.statusLabel }}
+            </span>
+            }
+          </div>
+          <h1 class="pageHeroTitle">{{ item.name | titlecase }}</h1>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail body -->
+  <div class="detailBody">
+    <div class="container">
+      <div class="row g-3">
+        @switch (stepNo) {
+        @case (1) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.name' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.name || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.tempDetail' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.tempDetail || '—' }}</p>
+          </div>
+        </div>
+
+        @if (item.logoImage) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-image-line"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.logoImage' | translate }}</h3>
+            </div>
+            <app-file-upload-view [service]='service' [showImage]="true" [fileJson]='item.logoImage'></app-file-upload-view>
+          </div>
+        </div>
+        }
+
+        @if (item.faviconImage) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-image-line"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.faviconImage' | translate }}</h3>
+            </div>
+            <app-file-upload-view [service]='service' [showImage]="true" [fileJson]='item.faviconImage'></app-file-upload-view>
+          </div>
+        </div>
+        }
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.vendorId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.vendorName || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.status' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.statusLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.sellerState' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.sellerState || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.allowCodPayment' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.allowCodPayment || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'vendorConfigurations.columns.fields.paymentDetail' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.paymentDetail || '—' }}</p>
+          </div>
+        </div>
+
+        }
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Step navigation (only rendered for multi-step views) -->
+  @if (itemsStep.length > 1) {
+  <div class="formNavigation">
+    <div class="container">
+      <div class="formNavigationBtns">
+        <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="stepNo = stepNo - 1">
+          {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="stepNo = stepNo + 1">
+          {{ 'globals.next' | translate }}
+        </button>
+        }
+        @if (stepNo == itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="edit()">
+          {{ 'globals.edit' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+</section>

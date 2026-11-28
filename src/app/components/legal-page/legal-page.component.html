@@ -1,0 +1,50 @@
+<section class="section legalPage legalPage{{ variant }}" libScrollIntoView="top">
+  <div class="container">
+    <header class="pageHeader">
+      @if (eyebrow) {
+        <span class="pageHeaderEyebrow">{{ eyebrow }}</span>
+      }
+      <h1 class="pageHeaderTitle">{{ title }}</h1>
+      @if (updated) {
+        <p class="pageHeaderText"><i class="ri-time-line" aria-hidden="true"></i> {{ updated }}</p>
+      }
+    </header>
+
+    <div class="legalPageLayout">
+      @if (sections.length > 1) {
+        <nav class="legalPageToc" aria-label="Contents">
+          <ol>
+            @for (section of sections; track $index; let i = $index) {
+              <li><a [href]="'#legal-' + i" (click)="scrollTo(i, $event)">{{ section.heading | translate }}</a></li>
+            }
+          </ol>
+        </nav>
+      }
+
+      <article class="legalPageContent richText">
+        @for (section of sections; track $index; let i = $index) {
+          <section class="legalPageSection" [id]="'legal-' + i">
+            <h2><span class="legalPageNum">{{ i + 1 }}</span>{{ section.heading | translate }}</h2>
+            @for (block of section.content; track $index) {
+              @switch (block.type) {
+                @case ('p') {
+                  <p [innerHTML]="block.text | translate"></p>
+                }
+                @case ('subHeading') {
+                  <h3>{{ block.text | translate }}</h3>
+                }
+                @case ('list') {
+                  <ul>
+                    @for (item of block.items; track $index) {
+                      <li [innerHTML]="item | translate"></li>
+                    }
+                  </ul>
+                }
+              }
+            }
+          </section>
+        }
+      </article>
+    </div>
+  </div>
+</section>

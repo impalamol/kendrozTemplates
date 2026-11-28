@@ -1,0 +1,30 @@
+<div class="pinCheck">
+  <div class="pinCheckHead">
+    <span class="pinCheckIcon"><i class="ri-truck-line" aria-hidden="true"></i></span>
+    <span class="pinCheckTitle">{{ 'deliveryCostCheck.title' | translate }}</span>
+  </div>
+  <div class="inlineForm">
+    <input type="text" class="input" inputmode="numeric" maxlength="6"
+      [placeholder]="'deliveryCostCheck.placeholder' | translate" [(ngModel)]="pinCode" (keyup.enter)="check()"
+      [attr.aria-label]="'deliveryCostCheck.placeholder' | translate" />
+    <button type="button" class="button buttonPrimary buttonSquare" [disabled]="loading()" (click)="check()">
+      {{ (loading() ? 'deliveryCostCheck.checking' : 'deliveryCostCheck.checkButton') | translate }}
+    </button>
+  </div>
+  @if (formatError()) {
+    <p class="pinCheckNote isError">
+      <i class="ri-error-warning-line" aria-hidden="true"></i>{{ 'deliveryCostCheck.invalidPinCode' | translate }}
+    </p>
+  } @else if (checked()) {
+    @if (amount() != null) {
+      <p class="pinCheckNote isOk">
+        <i class="ri-checkbox-circle-line" aria-hidden="true"></i>
+        <span>{{ 'deliveryCostCheck.resultAvailable' | translate: { amount: (amount() | number: '1.2-2') } }}</span>
+      </p>
+    } @else if (unavailable()) {
+      <p class="pinCheckNote isError">
+        <i class="ri-error-warning-line" aria-hidden="true"></i>{{ 'deliveryCostCheck.unavailable' | translate }}
+      </p>
+    }
+  }
+</div>

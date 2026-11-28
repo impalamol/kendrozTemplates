@@ -1,0 +1,103 @@
+@if (!hasNoReviews) {
+  <section class="section productReviews productReviews{{ layout }}" aria-labelledby="productReviewsTitle">
+    <div class="container">
+      <header class="sectionHead">
+        <h2 class="sectionTitle" id="productReviewsTitle">{{ 'products.view.reviews.title' | translate }}</h2>
+      </header>
+
+      @if (summary && summary.totalCount > 0) {
+        <div class="productReviewsLayout">
+          <aside class="ratingSummary">
+            <div class="ratingSummaryAverage">
+              <span class="ratingSummaryValue">{{ summary.averageRating | number: '1.1-1' }}</span>
+              <span class="stars" [attr.aria-label]="ratedAriaLabel(summary.averageRating)">
+                @for (star of starIcons(summary.averageRating); track $index) {
+                  <i [class]="star" aria-hidden="true"></i>
+                }
+              </span>
+              <span class="ratingSummaryCount">
+                {{ 'products.view.reviews.basedOn' | translate }}{{ summary.totalCount }}
+                {{ (summary.totalCount === 1 ? 'products.view.reviews.review' : 'products.view.reviews.reviewsPlural') | translate }}
+              </span>
+            </div>
+            <ul class="ratingSummaryBars" role="list">
+              @for (star of [5, 4, 3, 2, 1]; track star) {
+                <li [attr.aria-label]="starBreakdownAriaLabel(star)">
+                  <span class="ratingSummaryStar">{{ star }} <i class="ri-star-fill" aria-hidden="true"></i></span>
+                  <span class="ratingSummaryBar" aria-hidden="true">
+                    <span class="ratingSummaryFill" [style.width.%]="percentFor(star)"></span>
+                  </span>
+                  <span class="ratingSummaryNum">{{ countFor(star) }}</span>
+                </li>
+              }
+            </ul>
+          </aside>
+
+          <div class="productReviewsList">
+            <ul class="reviewList" role="list">
+              @for (review of reviews; track review.id) {
+                <li class="reviewItem">
+                  <span class="reviewItemAvatar" aria-hidden="true">
+                    {{ (review.reviewerName || '?').charAt(0) | uppercase }}
+                  </span>
+                  <div class="reviewItemBody">
+                    <div class="reviewItemHead">
+                      <span class="stars" [attr.aria-label]="ratedAriaLabel(review.rating)">
+                        @for (star of starIcons(review.rating); track $index) {
+                          <i [class]="star" aria-hidden="true"></i>
+                        }
+                      </span>
+                      @if (review.title) {
+                        <h5 class="reviewItemTitle">{{ review.title }}</h5>
+                      }
+                    </div>
+                    @if (review.comment) {
+                      <p class="reviewItemComment">{{ review.comment }}</p>
+                    }
+                    @if (mediaOf(review).length) {
+                      <div class="reviewItemMedia">
+                        @for (file of mediaOf(review); track file.filePath) {
+                          <a class="reviewItemFile" [href]="mediaUrl(file)" target="_blank" rel="noopener"
+                            [attr.aria-label]="openMediaAriaLabel(file)">
+                            @if (isVideo(file)) {
+                              <video [src]="mediaUrl(file)" muted preload="metadata"></video>
+                              <i class="ri-play-circle-fill" aria-hidden="true"></i>
+                            } @else {
+                              <img [src]="mediaUrl(file)" [alt]="file.fileName" loading="lazy" />
+                            }
+                          </a>
+                        }
+                      </div>
+                    }
+                    <div class="reviewItemFoot">
+                      <span class="reviewItemAuthor">{{ review.reviewerName }}</span>
+                      @if (review.verifiedPurchase) {
+                        <span class="reviewItemVerified">
+                          <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+                          {{ 'products.view.reviews.verifiedPurchase' | translate }}
+                        </span>
+                      }
+                      @if (review.createDate) {
+                        <span>{{ review.createDate | date: 'dd MMM, yyyy' }}</span>
+                      }
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+            @if (hasMore) {
+              <button type="button" class="button buttonOutline productReviewsMore" [disabled]="loading"
+                (click)="loadMore()">
+                {{ (loading ? 'products.view.reviews.loadingReviews' : 'products.view.reviews.showMoreReviews') | translate }}
+              </button>
+            }
+          </div>
+        </div>
+      } @else if (loadError) {
+        <p class="productReviewsStatus">{{ 'products.view.reviews.couldNotLoad' | translate }}</p>
+      } @else {
+        <p class="productReviewsStatus">{{ 'products.view.reviews.loadingReviewsText' | translate }}</p>
+      }
+    </div>
+  </section>
+}

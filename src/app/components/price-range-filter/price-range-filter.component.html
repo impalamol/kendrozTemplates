@@ -1,0 +1,23 @@
+<div class="filterGroup filterGroup{{ variant }}" [class.isCollapsed]="collapsed">
+  <div class="filterGroupHead">
+    <button type="button" class="filterGroupTitle" (click)="collapsed = !collapsed" [attr.aria-expanded]="!collapsed">
+      <span>{{ title | translate }}</span>
+      <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+    </button>
+    @if (active) {
+      <button type="button" class="filterGroupReset" (click)="reset.emit()">{{ 'products.reset' | translate }}</button>
+    }
+  </div>
+  <div class="filterGroupBody">
+    <div class="priceRange">
+      <div class="priceRangeTrack" aria-hidden="true">
+        <span class="priceRangeFill" [style.left.%]="fillLeft" [style.right.%]="fillRight"></span>
+      </div>
+      <input type="range" min="0" [max]="ceiling" [step]="step" [value]="from"
+        (input)="fromChange.emit($any($event.target).value)" aria-label="Minimum price" />
+      <input type="range" min="0" [max]="ceiling" [step]="step" [value]="to"
+        (input)="toChange.emit($any($event.target).value)" aria-label="Maximum price" />
+    </div>
+    <p class="priceRangeLabel">₹{{ from | number: '1.0-0' }} – ₹{{ to | number: '1.0-0' }}</p>
+  </div>
+</div>

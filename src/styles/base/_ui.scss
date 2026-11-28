@@ -1,0 +1,655 @@
+// ============================================================================
+// UI PRIMITIVES — reused by every page and component
+//   .button      buttons (+ --primary / --outline / --ghost / --light / --danger, --sm / --lg / --block / --icon)
+//   .section     page section with heading (.sectionHead, __eyebrow, __title, __subtitle, __link)
+//   .tag         small label / badge
+//   .price       price block (__now / __old / __off)
+//   .stars       star rating
+//   .field       form field (__label, __hint, __error) + .input / .select / .textarea
+//   .check       checkbox / radio with label
+//   .card        plain surface card
+//   .slider-*    Swiper arrows & pagination
+//   .skeleton    loading placeholder
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ---- buttons ------------------------------------------------------------------
+.button {
+  --button-bg: var(--surface);
+  --button-text: var(--heading);
+  --button-border: var(--border-strong);
+  --button-hover-bg: var(--surface-alt);
+  --button-hover-text: var(--heading);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.875rem;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-pill);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  @include hover {
+    background: var(--button-hover-bg);
+    color: var(--button-hover-text);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &.isDisabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  i {
+    font-size: 1.125em;
+  }
+
+  &Primary {
+    --button-bg: var(--primary);
+    --button-text: var(--on-primary);
+    --button-border: var(--primary);
+    --button-hover-bg: var(--primary-700);
+    --button-hover-text: var(--on-primary);
+
+    @include hover {
+      box-shadow: 0 8px 20px -8px rgba(var(--primary-rgb), 0.6);
+    }
+  }
+
+  &Dark {
+    --button-bg: var(--ink);
+    --button-text: var(--on-ink);
+    --button-border: var(--ink);
+    --button-hover-bg: var(--ink-700);
+    --button-hover-text: var(--on-ink);
+  }
+
+  &Outline {
+    --button-bg: transparent;
+    --button-text: var(--primary);
+    --button-border: var(--primary);
+    --button-hover-bg: var(--primary);
+    --button-hover-text: var(--on-primary);
+  }
+
+  &Ghost {
+    --button-bg: transparent;
+    --button-border: transparent;
+    --button-hover-bg: var(--surface-alt);
+  }
+
+  &Light {
+    --button-bg: #fff;
+    --button-text: #0f172a;
+    --button-border: #fff;
+    --button-hover-bg: #eef2f7;
+    --button-hover-text: #0f172a;
+  }
+
+  &Glass {
+    --button-bg: rgba(255, 255, 255, 0.12);
+    --button-text: #fff;
+    --button-border: rgba(255, 255, 255, 0.4);
+    --button-hover-bg: #fff;
+    --button-hover-text: #0f172a;
+
+    backdrop-filter: blur(6px);
+  }
+
+  &Danger {
+    --button-bg: var(--danger);
+    --button-text: #fff;
+    --button-border: var(--danger);
+    --button-hover-bg: var(--danger-700);
+    --button-hover-text: #fff;
+  }
+
+  &Sm {
+    min-height: 2.25rem;
+    padding: 0 var(--space-4);
+    font-size: var(--fs-xs);
+  }
+
+  &Lg {
+    min-height: 3.25rem;
+    padding: 0 var(--space-8);
+    font-size: var(--fs-md);
+  }
+
+  &Block {
+    width: 100%;
+  }
+
+  &Icon {
+    width: 2.875rem;
+    padding: 0;
+
+    &.buttonSm {
+      width: 2.25rem;
+    }
+  }
+
+  &Square {
+    border-radius: var(--radius-sm);
+  }
+}
+
+.iconButton {
+  @include icon-button;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+
+  @include hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+.textLink {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--primary);
+
+  @include hover {
+    color: var(--primary-700);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  &Danger {
+    color: var(--danger);
+  }
+}
+
+// ---- section ------------------------------------------------------------------
+.section {
+  padding: var(--section-y) 0;
+
+  &Alt {
+    background: var(--surface-alt);
+  }
+
+  &Dark {
+    background: var(--ink);
+    color: var(--on-ink-muted);
+
+    .sectionTitle {
+      color: var(--on-ink);
+    }
+  }
+
+  &Tight {
+    padding: calc(var(--section-y) * 0.6) 0;
+  }
+
+  &Head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    margin-bottom: var(--space-10);
+
+    &Center {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .sectionSubtitle {
+        margin-inline: auto;
+      }
+    }
+  }
+
+  &Eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h2);
+  }
+
+  &Subtitle {
+    max-width: 40rem;
+    margin: var(--space-3) 0 0;
+    color: var(--muted);
+  }
+
+  &Link {
+    @extend .textLink;
+    flex-shrink: 0;
+  }
+}
+
+// ---- tags / badges ------------------------------------------------------------
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  line-height: 1.5;
+  white-space: nowrap;
+
+  &Accent {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  &Success {
+    background: var(--success-50);
+    color: var(--success-700);
+  }
+
+  &Warning {
+    background: var(--warning-50);
+    color: var(--warning-700);
+  }
+
+  &Danger {
+    background: var(--danger-50);
+    color: var(--danger-700);
+  }
+
+  &Info {
+    background: var(--info-50);
+    color: var(--info-700);
+  }
+
+  &Muted {
+    background: var(--surface-alt);
+    color: var(--muted);
+  }
+
+  &Dark {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+
+// ---- price & rating -----------------------------------------------------------
+.price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+
+  &Now {
+    font-family: var(--font-heading);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+
+  &Old {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  &Off {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--success);
+  }
+
+  &Lg .priceNow {
+    font-size: var(--fs-h3);
+  }
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: #f5a524;
+  font-size: 0.95rem;
+  line-height: 1;
+
+  .isEmpty,
+  .ri-star-line {
+    color: var(--border-strong);
+  }
+
+  &Count {
+    margin-left: var(--space-1);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+}
+
+// ---- forms --------------------------------------------------------------------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+
+  &Label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--heading);
+
+    .required,
+    .requiredMark {
+      color: var(--danger);
+    }
+  }
+
+  &Hint {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  &Error {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--danger);
+  }
+
+  &Control {
+    position: relative;
+
+    > i {
+      position: absolute;
+      top: 50%;
+      left: var(--space-4);
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    > i ~ .input {
+      padding-left: 2.75rem;
+    }
+  }
+
+  &Toggle {
+    @include reset-button;
+    position: absolute;
+    top: 50%;
+    right: var(--space-3);
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+}
+
+.input,
+.select,
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.625rem var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--heading);
+  font-size: var(--fs-sm);
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  &::placeholder {
+    color: var(--muted);
+  }
+
+  &:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background: var(--surface-alt);
+    color: var(--muted);
+  }
+
+  &.isInvalid,
+  &.ng-invalid.ng-touched {
+    border-color: var(--danger);
+  }
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18'%3E%3Cpath fill='%2394a3b8' d='M12 15l-5-5h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  cursor: pointer;
+
+  input {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+}
+
+.inlineForm {
+  display: flex;
+  gap: var(--space-2);
+
+  .input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// ---- cards & misc -------------------------------------------------------------
+.cardBox {
+  @include surface;
+  padding: var(--space-6);
+
+  &Title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-h5);
+  }
+}
+
+.divider {
+  height: 1px;
+  margin: var(--space-4) 0;
+  background: var(--border);
+}
+
+.mediaFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+
+  img,
+  video {
+    @include cover;
+  }
+}
+
+.placeholderInitial {
+  @extend %flex-center;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-50);
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-black);
+  text-transform: uppercase;
+}
+
+.richText {
+  color: var(--text);
+  line-height: 1.8;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-top: var(--space-8);
+  }
+
+  img {
+    border-radius: var(--radius-md);
+    margin: var(--space-6) 0;
+  }
+
+  ul,
+  ol {
+    padding-left: var(--space-6);
+  }
+
+  li {
+    margin-bottom: var(--space-2);
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  table {
+    margin: var(--space-6) 0;
+
+    td,
+    th {
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--border);
+    }
+  }
+
+  blockquote {
+    margin: var(--space-6) 0;
+    padding: var(--space-4) var(--space-6);
+    border-left: 4px solid var(--primary);
+    background: var(--surface-alt);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+}
+
+// ---- sliders (Swiper) ---------------------------------------------------------
+.sliderArrow {
+  @include icon-button(2.75rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  box-shadow: var(--shadow-sm);
+
+  @include hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  &.swiper-button-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+.sliderArrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.swiper-pagination-bullet {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  opacity: 1;
+  cursor: pointer;
+  display: inline-block;
+  transition:
+    width var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.swiper-pagination-bullet-active {
+  width: 1.5rem;
+  background: var(--primary);
+}
+
+.sliderPagination {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
+.spin {
+  display: inline-block;
+  animation: spin 0.9s linear infinite;
+}
+
+// ---- skeleton -----------------------------------------------------------------
+.skeletonBlock {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface-alt) 25%, var(--border) 50%, var(--surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+// ---- admin design preview is view-only: hide every user action ----------------
+body.previewMode [data-preview-action] {
+  display: none !important;
+}

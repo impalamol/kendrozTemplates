@@ -1,0 +1,46 @@
+<div class="pinCheck pinCheck{{ variant }}">
+  <div class="pinCheckHead">
+    <span class="pinCheckIcon"><i class="ri-map-pin-line" aria-hidden="true"></i></span>
+    <label class="pinCheckTitle" for="cartPinCode">{{ 'cart.delivery.checkLabel' | translate }}</label>
+  </div>
+  <div class="inlineForm">
+    <input id="cartPinCode" type="text" class="input" inputmode="numeric" maxlength="6"
+      [placeholder]="'cart.delivery.placeholderPincode' | translate" [ngModel]="pinCodeInput"
+      (ngModelChange)="pinCodeInputChange.emit($event)" (keyup.enter)="check.emit()" />
+    <button type="button" class="button buttonPrimary buttonSquare" [disabled]="deliveryLoading"
+      (click)="check.emit()">
+      {{ (deliveryLoading ? 'cart.delivery.checking' : 'cart.delivery.check') | translate }}
+    </button>
+  </div>
+
+  @if (pinCodeError) {
+    <p class="pinCheckNote isError"><i class="ri-error-warning-line" aria-hidden="true"></i>{{ pinCodeError }}</p>
+  } @else if (delivery && !deliveryLoading) {
+    @if (deliveryBlocked) {
+      <div class="pinCheckNote isError">
+        <i class="ri-error-warning-line" aria-hidden="true"></i>
+        <div>
+          @if (!delivery.deliverable) {
+            {{ delivery.message }}
+          } @else {
+            @for (i of delivery.items; track i.productId) {
+              @if (!i.deliverable) {
+                <span class="d-block">{{ i.message }}</span>
+              }
+            }
+          }
+        </div>
+      </div>
+    } @else {
+      <p class="pinCheckNote isOk">
+        <i class="ri-truck-line" aria-hidden="true"></i>
+        <span>
+          {{ deliveryNote }}
+          @if (supplyTypeNote) {
+            <span class="d-block">{{ supplyTypeNote }}</span>
+          }
+        </span>
+      </p>
+    }
+  }
+</div>

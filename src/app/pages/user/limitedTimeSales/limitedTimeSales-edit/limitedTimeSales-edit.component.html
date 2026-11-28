@@ -1,0 +1,172 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'limitedTimeSales.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit LimitedTimeSale
+          } @else {
+          <i class="ri-add-circle-line"></i> Add LimitedTimeSale
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'limitedTimeSales.columns.fields.name' | translate }}</label>
+            </div>
+            <input id='name' name='name' #name='ngModel' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'limitedTimeSales.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="startDate">{{ 'limitedTimeSales.columns.fields.startDate' | translate }}</label>
+            </div>
+            <p-datepicker id='startDate' name='startDate' #startDate='ngModel'  [(ngModel)]='calendarStartDate' dateFormat='dd/mm/yy' showButtonBar='true' [showIcon]='true' [readonlyInput]='true' appendTo="body" yearRange="1920:2040" (onSelect)="onSelectDate($event,'startDate')" (onClearClick)="onClearDate($event,'startDate')" [placeholder]="'limitedTimeSales.columns.fields.startDate'|translate"></p-datepicker>
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.startDate'|translate" [control]="startDate" customName='startDateCalender'></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="endDate">{{ 'limitedTimeSales.columns.fields.endDate' | translate }}</label>
+            </div>
+            <p-datepicker id='endDate' name='endDate' #endDate='ngModel'  [(ngModel)]='calendarEndDate' dateFormat='dd/mm/yy' showButtonBar='true' [showIcon]='true' [readonlyInput]='true' appendTo="body" yearRange="1920:2040" (onSelect)="onSelectDate($event,'endDate')" (onClearClick)="onClearDate($event,'endDate')" [placeholder]="'limitedTimeSales.columns.fields.endDate'|translate"></p-datepicker>
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.endDate'|translate" [control]="endDate" customName='endDateCalender'></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="sku">{{ 'limitedTimeSales.columns.fields.sku' | translate }}</label>
+            </div>
+            <input id='sku' name='sku' #sku='ngModel' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.sku' [placeholder]="'limitedTimeSales.columns.fields.sku'|translate">
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.sku'|translate" [control]="sku"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="regularPrice">{{ 'limitedTimeSales.columns.fields.regularPrice' | translate }}</label>
+            </div>
+            <input id='regularPrice' name='regularPrice' #regularPrice='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.regularPrice' [placeholder]="'limitedTimeSales.columns.fields.regularPrice'|translate">
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.regularPrice'|translate" [control]="regularPrice"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="salePrice">{{ 'limitedTimeSales.columns.fields.salePrice' | translate }}</label>
+            </div>
+            <input id='salePrice' name='salePrice' #salePrice='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.salePrice' [placeholder]="'limitedTimeSales.columns.fields.salePrice'|translate">
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.salePrice'|translate" [control]="salePrice"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="upToDiscount">{{ 'limitedTimeSales.columns.fields.upToDiscount' | translate }}</label>
+            </div>
+            <input id='upToDiscount' name='upToDiscount' #upToDiscount='ngModel'  class="formControl" type='text' pInputText [(ngModel)]='model.upToDiscount' [placeholder]="'limitedTimeSales.columns.fields.upToDiscount'|translate">
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.upToDiscount'|translate" [control]="upToDiscount"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="minQty">{{ 'limitedTimeSales.columns.fields.minQty' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='minQty' name='minQty' #minQty='ngModel' required class="formControl" type='text' pInputText [(ngModel)]='model.minQty' [placeholder]="'limitedTimeSales.columns.fields.minQty'|translate">
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.minQty'|translate" [control]="minQty"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="importDataId">{{ 'limitedTimeSales.columns.fields.importDataId' | translate }}</label>
+            </div>
+            <textarea id='importDataId' name='importDataId' #importDataId='ngModel'  class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.importDataId' [placeholder]="'limitedTimeSales.columns.fields.importDataId'|translate"></textarea>
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.importDataId'|translate" [control]="importDataId"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'limitedTimeSales.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'limitedTimeSales.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'limitedTimeSales.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

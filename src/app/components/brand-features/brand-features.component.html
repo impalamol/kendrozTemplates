@@ -1,0 +1,22 @@
+@if (features().length) {
+  <section class="section sectionDark features">
+    <div class="container">
+      <header class="sectionHead sectionHeadCenter">
+        <span class="sectionEyebrow">{{ 'home.brandFeatures.eyebrow' | translate }}</span>
+        <h2 class="sectionTitle">{{ 'home.brandFeatures.heading' | translate }}</h2>
+        <p class="sectionSubtitle">{{ 'home.brandFeatures.paragraph' | translate }}</p>
+      </header>
+      <div class="featuresGrid">
+        @for (feature of features(); track feature.id) {
+          <article class="featureCard">
+            <span class="featureCardIcon"><i [class]="iconClass(feature.icon)" aria-hidden="true"></i></span>
+            <h3 class="featureCardTitle">{{ feature.name }}</h3>
+            @if (feature.description) {
+              <p class="featureCardText">{{ feature.description }}</p>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}

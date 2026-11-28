@@ -1,0 +1,35 @@
+<div class="validator" [class.isVisible]="control?.dirty || control?.touched">
+  @if (control?.errors?.required) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name} }}</p>
+  }
+  @if (control?.errors?.email) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name} }}</p>
+  }
+  @if (control?.errors?.min) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name, value: control?.errors?.min?.min} }}</p>
+  }
+  @if (control?.errors?.max) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name, value: control?.errors?.max?.max} }}</p>
+  }
+  @if (control?.errors?.minlength) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name, length: control?.errors?.minlength?.requiredLength} }}</p>
+  }
+  @if (control?.errors?.maxlength) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name, length: control?.errors?.maxlength?.requiredLength} }}</p>
+  }
+  @if (control?.errors?.pattern) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name} }}</p>
+  }
+  @if (control?.errors?.sum100 && !control?.errors?.max) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name} }}</p>
+  }
+  @if (control?.errors?.compare && !control?.errors?.required) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name} }}</p>
+  }
+  @if (control?.errors?.uniqueNameExists) {
+    <p class="validatorMessage"><i class="ri-error-warning-line" aria-hidden="true"></i> {{ message(control?.errors) | translate: {field: name} }}</p>
+  }
+  @if (control?.pending) {
+    <p class="validatorMessage validatorPending"><i class="ri-loader-4-line spin" aria-hidden="true"></i>Process request...</p>
+  }
+</div>

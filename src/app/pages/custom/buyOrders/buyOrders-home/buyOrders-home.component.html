@@ -1,0 +1,231 @@
+@if(store.item.loading()){
+  <app-loader></app-loader>
+  }@else{
+  <div class="table-title flex py-4 text-center">
+    @if (listHtmlData && listHtmlData.length && dataLoadComplete) {
+<div [innerHtml]="
+      listHtmlData | htmlContent : 'Header' : htmlHeaderData | safe : 'html'
+    " ></div>
+    }
+  </div>
+
+  @if (this.listHomeCommonData?.summaryData?.length) {
+    <section>
+      <div>
+        <div class="mx-auto px-5">
+          <div
+            class="surface-card border border-gray-200 transition-transform">
+            <div class="flex mb-4">
+              <div>
+                <span class="mb-2">{{ 'globals.total' | translate }}</span>
+                <div>
+                  {{ this.listHomeCommonData?.summaryData[0].total }}
+                </div>
+              </div>
+              <div class="flex">
+                <i class="ri-shopping-cart-line text-blue-600"></i>
+              </div>
+            </div>
+          </div>
+          <div
+            class="surface-card border border-gray-200 transition-transform">
+            <div class="flex mb-4">
+              <div>
+                <span class="mb-2">{{ 'globals.average' | translate }}</span>
+                <div>
+                  {{ this.listHomeCommonData?.summaryData[0].avgNo }}
+                </div>
+              </div>
+              <div class="flex">
+                <i class="ri-map-pin-line text-orange-600"></i>
+              </div>
+            </div>
+          </div>
+          <div
+            class="surface-card border border-gray-200 transition-transform">
+            <div class="flex mb-4">
+              <div>
+                <span class="mb-2">{{ 'globals.maxNo' | translate }}</span>
+                <div>
+                  {{ this.listHomeCommonData?.summaryData[0].maxNo }}
+                </div>
+              </div>
+              <div class="flex">
+                <i class="ri-inbox-line text-cyan-600"></i>
+              </div>
+            </div>
+          </div>
+          <div
+            class="surface-card border border-gray-200 transition-transform">
+            <div class="flex mb-4">
+              <div>
+                <span class="mb-2">{{ 'globals.minNo' | translate }}</span>
+                <div>
+                  {{ this.listHomeCommonData?.summaryData[0].minNo }}
+                </div>
+              </div>
+              <div class="flex">
+                <i class="ri-chat-1-line text-purple-600"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="flex mt- mb-4">
+    <button type="button" (click)="navigate('buyOrders')" class="btn btn-primary py-3">
+      {{ 'globals.viewAll' | translate }}
+    </button>
+  </section>
+
+
+
+  @if (listHomeCommonData?.topData) {
+    <section>
+      <div class="container mx-auto px-4">
+        <p-carousel [value]="listHomeCommonData?.topData" [numVisible]="3" [numScroll]="3" [circular]="false"
+      [responsiveOptions]="[
+        { breakpoint: '1024px', numVisible: 2, numScroll: 2 },
+        { breakpoint: '768px', numVisible: 1, numScroll: 1 }
+      ]" styleClass="custom-carousel">
+          <ng-template pTemplate="header">
+            <h5 class="text-center">Achievers</h5>
+          </ng-template>
+          <ng-template let-item pTemplate="item">
+            <div class="flex">
+              <div
+                class="transition-shadow overflow-hidden">
+                <div class="p-4">
+                  <div class="mb-4">
+                    <img src="images/team-banner.png" [alt]="item.name"
+                      class="transition-transform" />
+                  </div>
+                  <div class="text-center">
+                    <h4>{{ item.name }}</h4>
+                    <p class="mb-4">{{ item.emailId }}</p>
+                    <div class="flex gap-3">
+                      <button type="button" class="flex btn btn-primary"
+                        (click)="openItem(item, 'view')" [title]="'globals.view' | translate">
+                        <i class="ri-eye-line"></i>
+                      </button>
+                      <button type="button" class="flex btn btn-primary-outline"
+                        (click)="openItem(item, 'edit')" [title]="'globals.edit' | translate">
+                        <i class="ri-file-edit-line"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </p-carousel>
+      </div>
+    </section>
+  }
+
+  @if (this.listHomeCommonData?.topData) {
+    <section class="mt-4">
+      <div class="container mx-auto px-4">
+        <h5 class="text-center">
+          {{ 'globals.topUsers' | translate:{ length: 5 } }}
+        </h5>
+        <div class="mx-auto">
+          <p-carousel [value]="this.listHomeCommonData?.topData" [numVisible]="2" [numScroll]="1" [circular]="true"
+        [responsiveOptions]="[
+          { breakpoint: '1024px', numVisible: 2, numScroll: 1 },
+          { breakpoint: '768px', numVisible: 1, numScroll: 1 },
+          { breakpoint: '480px', numVisible: 1, numScroll: 1 }
+        ]">
+            <ng-template let-item pTemplate="item">
+              <div class="flex flex-col overflow-hidden mx-auto">
+                <div class="flex p-4">
+                  <img src="images/product-placeholder.jpg" [alt]="item.name"
+                     />
+                </div>
+                <div class="p-4 flex flex-col">
+                  <p class="text-center">
+                    {{ item.feedback }}
+                  </p>
+                  <p class="mt-2 text-center">
+                    {{ item.name }}
+                  </p>
+                  <div class="flex gap-4 mt-4">
+                    <button (click)="openItem(item, 'edit')" class="btn btn-primary flex gap-2">
+                      <i class="ri-file-edit-line"></i> {{ 'globals.edit' | translate }}
+                    </button>
+                    <button (click)="openItem(item, 'view')" class="btn btn-primary-outline flex gap-2">
+                      <i class="ri-eye-line"></i> {{ 'globals.view' | translate }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </p-carousel>
+        </div>
+      </div>
+    </section>
+  }
+
+
+
+  <section class="flex">
+    <div class="container mx-auto">
+      <h2 class="text-center">
+        {{ 'globals.createdByMe' | translate }}
+      </h2>
+      <div class="overflow-hidden">
+        <div class="flex overflow-x-auto scrollbar-hide px-2 py-4">
+          @for (item of listHomeUserData?.topData; track item) {
+            <div
+              class="flex-none transition-transform cursor-pointer"
+              (click)="openItem(item, 'view')">
+              <div class="p-4 flex flex-col">
+                <div class="overflow-hidden">
+                  <img src="images/avatar.svg" [alt]="item.name"  />
+                </div>
+                <h3 class="mt-3 text-md text-center">
+                  {{ item.name }}
+                </h3>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (listHomeCommonData?.lastData?.length) {
+    <section class="p-5">
+      <div class="container mx-auto">
+        <div>
+          @for (item of listHomeCommonData?.lastData; track item) {
+            <div>
+              <div class="border text-center">
+                <img src="images/avatar.svg" alt="Image"
+                  class="border-2 border-gray-300 mx-auto mb-4" />
+                <h3>{{ item.name }}</h3>
+                <p class="mt-2">
+                  Nunc mi ipsum faucibus vitae aliquet nec. Lacus sed viverra
+                  tellus in hac habitasse platea dictumst.
+                </p>
+                <button class="btn btn-primary mt-4 py-2 px-5" (click)="openItem(item, 'view')">
+                  {{ 'globals.view' | translate }}
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <div class="table-title">
+    @if (listHtmlData?.length && dataLoadComplete) {
+      <div class="p-4">
+        <div [innerHtml]="listHtmlData | htmlContent : 'Footer' : htmlHeaderData | safe : 'html'"></div>
+      </div>
+    }
+  </div>
+}

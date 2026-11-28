@@ -1,0 +1,742 @@
+// ============================================================================
+// PRODUCT CARD — app-products-card (common.productCard)
+//   .productCard     base / design 0: bordered card, add-to-cart + view buttons
+//   .productCard1    clean: soft image well, full-width outline button
+//   .productCard2    dark card
+//   .productCard3    minimal centred; add button slides up over the image
+//   .productCard4    horizontal: thumb left, details right
+//   .productCard5    boxed retail: category chip, icon-only cart
+//   .productCard6    overlay: details over a gradient on the image
+//   .productCard7    soft tinted card, primary pill button
+//   .productCard8    editorial: tall image, uppercase name, no chrome
+// Also: .productGrid (responsive card grid) and .wishlistToggle.
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  @include up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  @include up(xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &List {
+    grid-template-columns: 1fr !important;
+  }
+
+  @include down(sm) {
+    gap: var(--space-3);
+  }
+}
+
+.productCard {
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+  --card-radius: var(--radius-lg);
+  --card-media-bg: var(--surface-alt);
+  --card-title: var(--heading);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  transition:
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+
+  @include hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+
+    .productCardImage img {
+      transform: scale(1.05);
+    }
+  }
+
+  &.isSoldOut .productCardImage img {
+    filter: grayscale(0.6);
+    opacity: 0.75;
+  }
+
+  // ---- media ---------------------------------------------------------------
+  &Media {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--card-media-bg);
+  }
+
+  &Image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    img {
+      @include cover;
+      transition: transform 500ms var(--ease);
+    }
+  }
+
+  &Badges {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    pointer-events: none;
+  }
+
+  &Wishlist {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+
+  // ---- body ----------------------------------------------------------------
+  &Body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  &Category {
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &Title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-snug);
+    letter-spacing: 0;
+
+    a {
+      @include line-clamp(2);
+      color: var(--card-title);
+
+      @include hover {
+        color: var(--primary);
+      }
+    }
+  }
+
+  &Rating {
+    font-size: 0.8rem;
+  }
+
+  &Price .priceNow {
+    color: var(--card-title);
+  }
+
+  &Actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  &Cart {
+    flex: 1;
+
+    --button-bg: var(--primary);
+    --button-text: var(--on-primary);
+    --button-border: var(--primary);
+    --button-hover-bg: var(--primary-700);
+    --button-hover-text: var(--on-primary);
+  }
+
+  &View {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1rem;
+  }
+
+  @include down(sm) {
+    &Body {
+      padding: var(--space-3);
+    }
+
+    &CartLabel {
+      @include visually-hidden;
+    }
+
+    &View {
+      display: none;
+    }
+  }
+}
+
+// ============================================================================
+// Designs
+// ============================================================================
+
+// 1 — clean.
+.productCard1 {
+  --card-border: transparent;
+
+  .productCardMedia {
+    border-radius: var(--radius-lg);
+  }
+
+  .productCardBody {
+    padding-inline: var(--space-1);
+  }
+
+  .productCardCart {
+    --button-bg: transparent;
+    --button-text: var(--heading);
+    --button-border: var(--border-strong);
+    --button-hover-bg: var(--ink);
+    --button-hover-text: #fff;
+  }
+
+  .productCardView {
+    display: none;
+  }
+
+  @include hover {
+    box-shadow: none;
+  }
+}
+
+// 2 — dark.
+.productCard2 {
+  --card-bg: var(--ink);
+  --card-border: var(--ink);
+  --card-media-bg: var(--ink-700);
+  --card-title: #fff;
+
+  .productCardCategory,
+  .priceOld,
+  .starsCount {
+    color: var(--on-ink-muted);
+  }
+
+  .productCardView {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+}
+
+// 3 — minimal centred, button over the image on hover.
+.productCard3 {
+  --card-border: transparent;
+
+  text-align: center;
+
+  .productCardBody {
+    align-items: center;
+  }
+
+  .productCardMedia {
+    border-radius: var(--radius-md);
+  }
+
+  .productCardActions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    aspect-ratio: 1;
+    align-items: flex-end;
+    padding: var(--space-3);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity var(--duration) var(--ease),
+      transform var(--duration) var(--ease);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  .productCardView {
+    display: none;
+  }
+
+  @include hover {
+    box-shadow: none;
+
+    .productCardActions {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (hover: none) {
+    .productCardActions {
+      position: static;
+      aspect-ratio: auto;
+      opacity: 1;
+      transform: none;
+      padding: var(--space-2) 0 0;
+    }
+  }
+}
+
+// 4 — horizontal.
+.productCard4 {
+  flex-direction: row;
+
+  .productCardMedia {
+    flex: 0 0 38%;
+    aspect-ratio: auto;
+    min-height: 9rem;
+  }
+
+  .productCardBadges .tag {
+    font-size: 0.625rem;
+  }
+
+  .productCardWishlist {
+    top: var(--space-2);
+    right: auto;
+    left: var(--space-2);
+    bottom: auto;
+  }
+
+  .productCardBadges {
+    top: auto;
+    bottom: var(--space-2);
+    left: var(--space-2);
+  }
+}
+
+// 5 — boxed retail.
+.productCard5 {
+  --card-radius: var(--radius-sm);
+
+  .productCardCategory {
+    align-self: flex-start;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary-50);
+    color: var(--primary-700);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .productCardPrice .priceNow {
+    font-size: var(--fs-lg);
+    color: var(--primary);
+  }
+
+  .productCardCart {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .productCardCartLabel {
+    @include visually-hidden;
+  }
+
+  .productCardActions {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  .productCardView {
+    border-radius: var(--radius-sm);
+  }
+}
+
+// 6 — overlay.
+.productCard6 {
+  --card-border: transparent;
+  --card-title: #fff;
+
+  .productCardMedia {
+    aspect-ratio: 3 / 4;
+  }
+
+  .productCardBody {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-10) var(--space-4) var(--space-4);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+    color: #fff;
+  }
+
+  .productCardCategory,
+  .priceOld,
+  .starsCount {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .productCardCart {
+    --button-bg: #fff;
+    --button-text: #0f172a;
+    --button-border: #fff;
+    --button-hover-bg: var(--primary);
+    --button-hover-text: #fff;
+  }
+
+  .productCardView {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+  }
+}
+
+// 7 — soft tinted.
+.productCard7 {
+  --card-bg: var(--surface-alt);
+  --card-border: transparent;
+  --card-media-bg: var(--surface);
+  --card-radius: var(--radius-xl);
+
+  padding: var(--space-2);
+
+  .productCardMedia {
+    border-radius: calc(var(--radius-xl) - var(--space-2));
+  }
+
+  .productCardView {
+    display: none;
+  }
+}
+
+// 8 — editorial.
+.productCard8 {
+  --card-border: transparent;
+  --card-radius: 0;
+
+  .productCardMedia {
+    aspect-ratio: 3 / 4;
+  }
+
+  .productCardBody {
+    padding-inline: 0;
+  }
+
+  .productCardTitle {
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+  }
+
+  .productCardCart {
+    flex: 0 0 auto;
+    --button-bg: transparent;
+    --button-text: var(--heading);
+    --button-border: transparent;
+    --button-hover-bg: transparent;
+    --button-hover-text: var(--primary);
+
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .productCardView {
+    display: none;
+  }
+
+  @include hover {
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+// ============================================================================
+// Wishlist heart (app-wishlist-button)
+// ============================================================================
+.wishlistToggle {
+  @include icon-button(2.25rem);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--heading);
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(4px);
+
+  @include hover {
+    color: var(--danger);
+  }
+
+  &.isActive {
+    color: var(--danger);
+  }
+}
+
+// ============================================================================
+// Fresh default look (designs 0 and 1): inset image well, floating quick-add
+// ============================================================================
+.productCard0,
+.productCard1 {
+  --card-border: transparent;
+  --card-bg: transparent;
+
+  overflow: visible;
+
+  .productCardMedia {
+    border-radius: var(--radius-xl);
+    background: var(--surface-alt);
+  }
+
+  .productCardImage img {
+    object-fit: contain;
+    padding: 8%;
+    mix-blend-mode: multiply;
+  }
+
+  .productCardBody {
+    padding: var(--space-3) var(--space-1) 0;
+  }
+
+  // The add button floats on the image's bottom-right corner.
+  .productCardActions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    aspect-ratio: 1;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin: 0;
+    padding: var(--space-3);
+    pointer-events: none;
+  }
+
+  .productCardCart {
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+    transition:
+      width var(--motion-base, 200ms) var(--ease-out, ease),
+      border-radius var(--motion-base, 200ms) var(--ease);
+  }
+
+  .productCardCartLabel {
+    display: none;
+  }
+
+  .productCardView {
+    display: none;
+  }
+
+  // Desktop hover: the button grows into a labelled pill.
+  @media (hover: hover) {
+    &:hover .productCardCart {
+      width: auto;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+
+      .productCardCartLabel {
+        display: inline;
+      }
+    }
+  }
+
+  @include hover {
+    box-shadow: none;
+    transform: none;
+
+    .productCardMedia {
+      box-shadow: var(--shadow-md);
+    }
+  }
+}
+
+// Dark mode: multiply would darken product shots on a dark well.
+html[data-mode='dark'] .productCardImage img {
+  mix-blend-mode: normal;
+}
+
+.productCard1 .productCardMedia {
+  background: linear-gradient(160deg, var(--surface-alt), var(--primary-50));
+}
+
+// Design 4 (horizontal) everywhere: text column may shrink, labels truncate instead of clipping.
+.productCard4 {
+  .productCardBody {
+    min-width: 0;
+  }
+
+  .productCardCart {
+    min-width: 0;
+  }
+
+  .productCardCartLabel {
+    @include truncate;
+  }
+}
+
+// ============================================================================
+// Design 4 — Floating info card: tall image on top, a rounded info panel that
+// overlaps the picture's bottom edge, price pill and full-width add button.
+// (The product list's "list view" keeps a horizontal row, see .productGridList.)
+// ============================================================================
+.productCard4 {
+  --card-border: transparent;
+  --card-bg: transparent;
+
+  flex-direction: column;
+  overflow: visible;
+
+  .productCardMedia {
+    flex: none;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(170deg, var(--surface-alt), var(--primary-50));
+  }
+
+  .productCardImage img {
+    object-fit: contain;
+    padding: 10% 8% 22%;
+    transition: transform 500ms var(--ease);
+  }
+
+  .productCardBadges {
+    top: var(--space-3);
+    bottom: auto;
+    left: var(--space-3);
+  }
+
+  .productCardWishlist {
+    top: var(--space-3);
+    right: var(--space-3);
+    left: auto;
+  }
+
+  // The info panel floats over the image's lower edge.
+  .productCardBody {
+    position: relative;
+    z-index: 1;
+    margin: -3.25rem var(--space-3) 0;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    transition:
+      transform var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+  }
+
+  .productCardCategory {
+    font-size: var(--fs-2xs);
+  }
+
+  .productCardTitle a {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+
+  .productCardPrice {
+    align-self: flex-start;
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary-50);
+
+    .priceNow {
+      color: var(--primary-700);
+    }
+  }
+
+  .productCardActions {
+    padding-top: var(--space-3);
+  }
+
+  .productCardCart {
+    flex: 1;
+    min-height: 2.75rem;
+  }
+
+  .productCardCartLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    overflow: visible;
+    white-space: nowrap;
+  }
+
+  .productCardView {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  @include hover {
+    box-shadow: none;
+    transform: none;
+
+    .productCardImage img {
+      transform: scale(1.06) translateY(-4px);
+    }
+
+    .productCardBody {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+  }
+}
+
+// List view (/product, "list" toggle): a horizontal row reads better there.
+.productGridList .productCard4 {
+  flex-direction: row;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+
+  .productCardMedia {
+    flex: 0 0 34%;
+    aspect-ratio: auto;
+    min-height: 12rem;
+    border-radius: 0;
+  }
+
+  .productCardImage img {
+    padding: 8%;
+  }
+
+  .productCardBody {
+    flex: 1;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .productCardTitle a {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}

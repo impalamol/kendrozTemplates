@@ -1,0 +1,260 @@
+<div class="formEdit dataList download" data-testid="vendors-import-page">
+  <header class="formHeader">
+    <a class="backBtn" (click)="goto('vendors')" (keyup.enter)="goto('vendors')" tabindex="0">
+      <i class="ri-arrow-left-line"></i>
+      {{ 'globals.backto' | translate}}
+      {{'vendors.form_detail.fields.modelname'|translate}}
+    </a>
+  </header>
+  <div class="container-fluid mt-2">
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body py-3 px-3">
+            @if (model) {
+            <form autocomplete="off" #itemForm="ngForm"> <label for="importFile" class="form-label fw-semibold">
+                {{ 'globals.importFile' | translate }} <span class="text-danger">*</span>
+              </label>
+              <div class="row mt-1 g-1">
+                <div class="col-md-9">
+                  <div class="file-upload-wrapper">
+                    <app-file-upload id="importFile" name="importFile" accept=".xlsx" #importFile="ngModel" required
+                      [service]="service" [editMode]="true" [maxFileNumber]="1" [(ngModel)]="model.importFile">
+                    </app-file-upload>
+                  </div>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-center">
+                  <button type="button" class="btn btn-primary" [disabled]="!itemForm.valid"
+                    (click)="getImporData()">
+                    {{ 'globals.preview' | translate }}
+                  </button>
+                </div>
+              </div>
+              <app-validator class="text-danger small mt-2" [controlHeader]="'Import File'" [control]="importFile">
+              </app-validator>
+            </form>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body d-flex justify-content-between">
+            <div>
+              <h2 class="h6 fw-semibold mb-3">{{ 'globals.downloadFile' | translate }}</h2>
+              <div class="row g-3">
+                <div class="col-md-6"> <button type="button" class="btn btn-success"
+                    (click)="downloadImportTemplateFile('')"> <i class="ri-file-download-fill me-2"></i> {{
+                    'globals.emptyTemplate' | translate }} </button> </div>
+                <div class="col-md-6"> <button type="button" class="btn btn-primary"
+                    (click)="downloadImportTemplateFile(true)"> <i class="ri-file-download-fill me-2"></i> {{
+                    'globals.sampleTemplate' | translate }} </button> </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (importAllow && (loadingValidate || importValidateComplete)) {
+    <div class="tableSection py-4">
+      <div class="container-fluid">
+        <div id="print-section" class="tableContainer">
+          <div class="table-responsive importTable">
+            <p-table #dataTable breakpoint="400px" styleClass="p-datatable-customers" [value]="importDataList"
+              [columns]="cols" dataKey="id" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+              [rowsPerPageOptions]="[10,25,50]" [rowHover]="true">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="importAction" class="colMin">
+                    {{'vendors.form_detail.fields.importAction' | translate}}
+                    <p-sortIcon field="importAction"></p-sortIcon>
+                  </th>
+                  <th pSortableColumn="importRemark" class="colMin">
+                    {{'vendors.form_detail.fields.importRemark' | translate}}
+                    <p-sortIcon field="importRemark"></p-sortIcon>
+                  </th>
+                  <th [pSortableColumn]="'name'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.name' | translate }}<p-sortIcon [field]="'name'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'vendorCode'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.vendorCode' | translate }}<p-sortIcon [field]="'vendorCode'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'businessType'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.businessType' | translate }}<p-sortIcon [field]="'businessType'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'slug'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.slug' | translate }}<p-sortIcon [field]="'slug'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'domain'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.domain' | translate }}<p-sortIcon [field]="'domain'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'email'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.email' | translate }}<p-sortIcon [field]="'email'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'mobile'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.mobile' | translate }}<p-sortIcon [field]="'mobile'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'addressLine'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.addressLine' | translate }}<p-sortIcon [field]="'addressLine'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'city'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.city' | translate }}<p-sortIcon [field]="'city'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'state'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.state' | translate }}<p-sortIcon [field]="'state'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'country'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.country' | translate }}<p-sortIcon [field]="'country'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'pincode'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.pincode' | translate }}<p-sortIcon [field]="'pincode'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'gstNumber'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.gstNumber' | translate }}<p-sortIcon [field]="'gstNumber'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'commissionPercent'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.commissionPercent' | translate }}<p-sortIcon [field]="'commissionPercent'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'subscriptionPlan'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.subscriptionPlan' | translate }}<p-sortIcon [field]="'subscriptionPlan'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'subscriptionExpiryDate'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.subscriptionExpiryDate' | translate }}<p-sortIcon [field]="'subscriptionExpiryDate'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'isApproved'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.isApproved' | translate }}<p-sortIcon [field]="'isApproved'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'isActive'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.isActive' | translate }}<p-sortIcon [field]="'isActive'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'importDataId'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.importDataId' | translate }}<p-sortIcon [field]="'importDataId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'password'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.password' | translate }}<p-sortIcon [field]="'password'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'photo'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.photo' | translate }}<p-sortIcon [field]="'photo'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'roleName'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.roleName' | translate }}<p-sortIcon [field]="'roleName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'createDate'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.createDate' | translate }}<p-sortIcon [field]="'createDate'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'createById'" pResizableColumn style="min-width: 120px;">{{ 'vendors.columns.fields.createById' | translate }}<p-sortIcon [field]="'createById'"></p-sortIcon></th>
+                </tr>
+                <tr class="filter-row">
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importAction')"
+                      [(ngModel)]="searchRowFilter.importAction" class="form-control form-control-sm" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importRemark')"
+                      [(ngModel)]="searchRowFilter.importRemark" class="form-control form-control-sm" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'name')" [(ngModel)]="searchRowFilter.name" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'vendorCode')" [(ngModel)]="searchRowFilter.vendorCode" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'businessType')" [(ngModel)]="searchRowFilter.businessType" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'slug')" [(ngModel)]="searchRowFilter.slug" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'domain')" [(ngModel)]="searchRowFilter.domain" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'email')" [(ngModel)]="searchRowFilter.email" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'mobile')" [(ngModel)]="searchRowFilter.mobile" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'addressLine')" [(ngModel)]="searchRowFilter.addressLine" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'city')" [(ngModel)]="searchRowFilter.city" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'state')" [(ngModel)]="searchRowFilter.state" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'country')" [(ngModel)]="searchRowFilter.country" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'pincode')" [(ngModel)]="searchRowFilter.pincode" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'gstNumber')" [(ngModel)]="searchRowFilter.gstNumber" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'commissionPercent')" [(ngModel)]="searchRowFilter.commissionPercent" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'subscriptionPlan')" [(ngModel)]="searchRowFilter.subscriptionPlan" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'subscriptionExpiryDate')" [(ngModel)]="searchRowFilter.subscriptionExpiryDate" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'isApproved')" [(ngModel)]="searchRowFilter.isApproved" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'isActive')" [(ngModel)]="searchRowFilter.isActive" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importDataId')" [(ngModel)]="searchRowFilter.importDataId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'password')" [(ngModel)]="searchRowFilter.password" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'photo')" [(ngModel)]="searchRowFilter.photo" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'roleName')" [(ngModel)]="searchRowFilter.roleName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'createDate')" [(ngModel)]="searchRowFilter.createDate" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'createById')" [(ngModel)]="searchRowFilter.createById" /></th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td>
+                    <p>{{ item.importAction }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.importRemark }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.name }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.vendorCode }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.businessType }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.slug }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.domain }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.email }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.mobile }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.addressLine }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.city }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.state }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.country }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.pincode }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.gstNumber }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.commissionPercent }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.subscriptionPlan }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.subscriptionExpiryDate | utcDate }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.isApproved }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.isActive }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.importDataId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.password }}</p>
+                  </td>
+                  <td>
+                    <app-file-upload-view [service]='service' [fileJson]='item.photo'></app-file-upload-view>
+                  </td>
+                  <td>
+                    <p>{{ item.roleName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.createDate | utcDate }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.createById }}</p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    @if (importAllow && importValidateComplete) {
+    <div class="row">
+      <div class="col-md-12 col-lg-4">
+        <button class="btn btn-primary mt-3" [disabled]="!validFile" (click)="syncImporData()">
+          {{'globals.syncData' | translate}}
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<p-dialog [(visible)]="importSyncComplete" [closeOnEscape]="false" [modal]="true" [breakpoints]="{'960px': '75vw'}"
+  [baseZIndex]="10000" styleClass="customModal noHeader" showHeader="false">
+
+  <button (click)="importSyncComplete = false" class="closeBtn">
+    <i class="ri-close-line"></i>
+  </button>
+
+  <div class="popup rounded text-center px-4 py-3 position-relative">
+    <div class="imgContainer d-flex justify-content-center mb-4">
+      <img src="images/success.gif" alt="Onboarding form success" class="rounded-circle"
+        style="width: 7rem; height: 7rem;">
+    </div>
+    <div class="textContainer">
+      @if (importSyncComplete) {
+      <h2>
+        {{'globals.importDialogMsg' | translate}}
+      </h2>
+      }
+      @if (loadingSync) {
+      <h2>
+        {{'globals.importDialogProcessMsg' | translate}}
+      </h2>
+      }
+    </div>
+  </div>
+</p-dialog>

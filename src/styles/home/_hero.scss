@@ -1,0 +1,709 @@
+// ============================================================================
+// HERO — app-home-banner (home.hero)
+//   .hero1  Bento — rounded slider + two highlight tiles
+//   .hero2  Studio split — copy left, framed image right on a soft canvas
+//   .hero3  Centre stage — big headline on a brand gradient, image card below
+//   .hero4  Tabbed showcase — rounded slider with chapter tabs underneath
+//   .hero5  Magazine — solid ink copy panel + arched image, fraction counter
+//   .hero6  Cinematic — full-bleed image with chapter tabs on the side
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero {
+  --hero-height: clamp(26rem, 58vh, 38rem);
+  --hero-radius: var(--radius-xl);
+
+  padding: var(--space-6) 0 var(--space-4);
+
+  &Shell {
+    display: grid;
+    gap: var(--space-4);
+    width: min(100% - 2 * var(--gutter), 1296px);
+    margin: 0 auto;
+  }
+
+  &Stage {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--hero-radius);
+    background: var(--ink);
+    isolation: isolate;
+  }
+
+  &Slider {
+    display: block;
+  }
+
+  // ---- one slide: overlay layout by default -----------------------------------
+  &Slide {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: var(--hero-height);
+    overflow: hidden;
+    color: #fff;
+  }
+
+  &Media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    img {
+      @include cover;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(15deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+    }
+  }
+
+  .swiper-slide-active &Media img {
+    animation: hero-zoom 6s var(--ease) both;
+  }
+
+  &Content {
+    position: relative;
+    max-width: 36rem;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    padding-bottom: calc(clamp(1.5rem, 4vw, 3.5rem) + 2.5rem);
+  }
+
+  .swiper-slide-active &Content > * {
+    animation: fade-up 650ms var(--ease-out, ease) both;
+  }
+
+  .swiper-slide-active &Content > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .swiper-slide-active &Content > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .swiper-slide-active &Content > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  &Eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    padding: 0.35rem 0.9rem 0.35rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+
+    &Dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  &Title {
+    margin-bottom: var(--space-4);
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+    font-weight: var(--fw-black);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: inherit;
+  }
+
+  &Text {
+    max-width: 30rem;
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-md);
+    opacity: 0.85;
+  }
+
+  &Actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  &Secondary {
+    --button-bg: rgba(255, 255, 255, 0.12);
+    --button-text: #fff;
+    --button-border: rgba(255, 255, 255, 0.4);
+    --button-hover-bg: #fff;
+    --button-hover-text: #0f172a;
+
+    backdrop-filter: blur(8px);
+  }
+
+  // ---- controls ---------------------------------------------------------------
+  &Controls {
+    position: absolute;
+    left: clamp(1.5rem, 4vw, 3.5rem);
+    right: var(--space-5);
+    bottom: var(--space-5);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  &Pagination {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: var(--fw-bold);
+
+    .swiper-pagination-bullet {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #fff;
+    }
+  }
+
+  &Arrows {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  &Arrow {
+    @include icon-button(2.75rem);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    backdrop-filter: blur(8px);
+
+    @include hover {
+      background: #fff;
+      color: #0f172a;
+    }
+  }
+
+  // ---- bento side tiles -------------------------------------------------------------
+  &Side {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  &Tile {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 11rem;
+    overflow: hidden;
+    border-radius: var(--hero-radius);
+    color: #fff;
+    isolation: isolate;
+
+    img {
+      @include overlay;
+      @include cover;
+      z-index: -2;
+      transition: transform 600ms var(--ease);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent 70%);
+    }
+
+    @include hover {
+      color: #fff;
+
+      img {
+        transform: scale(1.06);
+      }
+
+      .heroTileCta i {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &Body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-5);
+
+      small {
+        font-size: var(--fs-2xs);
+        font-weight: var(--fw-bold);
+        letter-spacing: var(--ls-wide);
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      strong {
+        @include line-clamp(2);
+        font-family: var(--font-heading);
+        font-size: var(--fs-h5);
+        line-height: 1.2;
+      }
+    }
+
+    &Cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      margin-top: var(--space-1);
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-bold);
+
+      i {
+        transition: transform var(--duration) var(--ease);
+      }
+    }
+  }
+
+  // ---- chapter tabs ---------------------------------------------------------------------
+  &Tabs {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &Tab {
+    @include reset-button;
+    position: relative;
+    display: flex;
+    flex: 1 0 13rem;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-align: left;
+    transition:
+      border-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+
+    &Thumb {
+      flex-shrink: 0;
+      width: 3rem;
+      height: 3rem;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+
+      img {
+        @include cover;
+      }
+    }
+
+    &Text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+
+      small {
+        font-family: var(--font-heading);
+        font-size: var(--fs-2xs);
+        font-weight: var(--fw-black);
+        color: var(--primary);
+      }
+
+      strong {
+        @include truncate;
+        font-size: var(--fs-sm);
+        color: var(--heading);
+      }
+    }
+
+    &Progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    &.isActive {
+      border-color: var(--primary-200);
+      box-shadow: var(--shadow-md);
+
+      .heroTabProgress {
+        animation: tab-progress 6s linear forwards;
+      }
+    }
+  }
+
+  @include down(md) {
+    padding-top: var(--space-3);
+
+    --hero-height: 30rem;
+
+    &Arrows {
+      display: none;
+    }
+
+    &Side {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    &Tile {
+      min-height: 9rem;
+
+      &Body {
+        padding: var(--space-3);
+
+        strong {
+          font-size: var(--fs-sm);
+        }
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Designs
+// ============================================================================
+
+// 1 — Bento.
+.hero1 .heroShell {
+  @include up(lg) {
+    grid-template-columns: 2.1fr 1fr;
+
+    .heroSide {
+      grid-template-rows: 1fr 1fr;
+    }
+  }
+}
+
+// 2 — Studio split.
+.hero2 {
+  padding: 0;
+  background: var(--gradient-soft);
+
+  .heroShell {
+    padding: var(--space-6) 0;
+  }
+
+  .heroStage {
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .heroSlide {
+    display: grid;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--heading);
+
+    @include up(lg) {
+      grid-template-columns: 1fr 1.05fr;
+      gap: var(--space-12);
+    }
+  }
+
+  .heroMedia {
+    position: relative;
+    z-index: 0;
+    order: 2;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: 2.5rem 2.5rem 2.5rem 0.75rem;
+    box-shadow: var(--shadow-xl);
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .heroContent {
+    padding: var(--space-6) 0 var(--space-12);
+  }
+
+  .heroEyebrow {
+    background: var(--primary-50);
+    color: var(--primary-700);
+  }
+
+  .heroText {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .heroSecondary {
+    --button-bg: transparent;
+    --button-text: var(--heading);
+    --button-border: var(--border-strong);
+    --button-hover-bg: var(--ink);
+    --button-hover-text: #fff;
+  }
+
+  .heroControls {
+    left: 0;
+    right: auto;
+    bottom: 0;
+  }
+
+  .heroPagination {
+    .swiper-pagination-bullet {
+      background: var(--border-strong);
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--primary);
+    }
+  }
+
+  .heroArrow {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--heading);
+  }
+}
+
+// 3 — Centre stage.
+.hero3 {
+  padding: 0;
+  background: var(--gradient-brand);
+
+  .heroShell {
+    padding: clamp(2rem, 6vw, 4.5rem) 0 var(--space-8);
+  }
+
+  .heroStage {
+    background: transparent;
+    overflow: visible;
+  }
+
+  .heroSlide {
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    text-align: center;
+  }
+
+  .heroContent {
+    order: -1;
+    max-width: 50rem;
+    padding: 0 0 var(--space-8);
+  }
+
+  .heroText {
+    margin-inline: auto;
+  }
+
+  .heroActions {
+    justify-content: center;
+  }
+
+  .heroMedia {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 21 / 8;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+
+    &::after {
+      display: none;
+    }
+
+    @include down(md) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .heroControls {
+    position: static;
+    justify-content: center;
+    margin-top: var(--space-5);
+  }
+
+  .heroArrows {
+    display: none;
+  }
+}
+
+// 4 — Tabbed showcase.
+.hero4 {
+  .heroContent {
+    max-width: 40rem;
+  }
+
+  .heroMedia::after {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%);
+  }
+
+  .heroSlide {
+    align-items: center;
+  }
+
+  .heroPagination {
+    display: none;
+  }
+}
+
+// 5 — Magazine.
+.hero5 {
+  .heroStage {
+    background: var(--ink);
+  }
+
+  .heroSlide {
+    display: grid;
+    align-items: stretch;
+
+    @include up(lg) {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+
+  .heroMedia {
+    position: relative;
+    z-index: 0;
+    order: 2;
+    min-height: 18rem;
+    margin: var(--space-4);
+    overflow: hidden;
+    border-radius: 999px 999px var(--radius-xl) var(--radius-xl);
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .heroContent {
+    align-self: center;
+  }
+
+  .heroTitle {
+    font-family: var(--font-heading);
+    font-style: italic;
+  }
+
+  .heroControls {
+    left: clamp(1.5rem, 4vw, 3.5rem);
+    right: auto;
+    gap: var(--space-5);
+  }
+
+  .heroPagination {
+    font-size: var(--fs-h5);
+
+    .swiper-pagination-current {
+      font-size: var(--fs-h2);
+      color: var(--accent);
+    }
+  }
+}
+
+// 6 — Cinematic with side chapters.
+.hero6 {
+  --hero-height: clamp(30rem, 78vh, 46rem);
+
+  padding: 0;
+
+  .heroShell {
+    position: relative;
+    width: 100%;
+    gap: 0;
+  }
+
+  .heroStage {
+    border-radius: 0;
+  }
+
+  .heroContent {
+    max-width: 44rem;
+    margin-left: max(var(--gutter), calc((100vw - 1296px) / 2));
+  }
+
+  .heroTitle {
+    font-size: clamp(2.25rem, 1.4rem + 4vw, 4.75rem);
+    text-transform: uppercase;
+  }
+
+  .heroPagination {
+    display: none;
+  }
+
+  .heroControls {
+    left: auto;
+    right: max(var(--gutter), calc((100vw - 1296px) / 2));
+  }
+
+  .heroTabs {
+    @include up(xl) {
+      position: absolute;
+      top: 50%;
+      right: max(var(--gutter), calc((100vw - 1296px) / 2));
+      z-index: 3;
+      flex-direction: column;
+      width: 17rem;
+      transform: translateY(-50%);
+      overflow: visible;
+    }
+
+    @include down(xl) {
+      padding: var(--space-3) var(--gutter);
+    }
+  }
+
+  .heroTab {
+    @include up(xl) {
+      flex-basis: auto;
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(10, 10, 20, 0.45);
+      backdrop-filter: blur(10px);
+
+      .heroTabText strong {
+        color: #fff;
+      }
+
+      .heroTabText small {
+        color: var(--accent);
+      }
+    }
+  }
+}

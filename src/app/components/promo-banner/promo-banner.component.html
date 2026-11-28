@@ -1,0 +1,38 @@
+@if (cards.length) {
+  <section class="section sectionTight promo promo{{ variant }}">
+    <div class="container promoGrid">
+      @for (card of cards; track $index) {
+        <a class="promoCard" [class.promoCardBlue]="card.theme === 'blue'" [routerLink]="card.link">
+          <div class="promoContent">
+            @if (card.eyebrow) {
+              <span class="promoEyebrow">{{ card.eyebrow }}</span>
+            }
+            <h3 class="promoTitle">{{ card.title }}</h3>
+            @if (card.text) {
+              <p class="promoText">{{ card.text }}</p>
+            }
+            <div class="promoOffer">
+              @if (card.offerName) {
+                <span class="promoOfferName">{{ card.offerName }}</span>
+              }
+              <span class="price">
+                @if (card.priceNow != null) {
+                  <span class="priceNow">₹{{ card.priceNow | number: '1.0-2' }}</span>
+                }
+                @if (card.priceOld != null) {
+                  <span class="priceOld">₹{{ card.priceOld | number: '1.0-2' }}</span>
+                }
+              </span>
+            </div>
+            <span class="promoCta">
+              {{ 'home.shopNow' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
+          </div>
+          <div class="promoMedia">
+            <img [src]="card.image | showImg" [alt]="card.imageAlt || ''" loading="lazy" />
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+}

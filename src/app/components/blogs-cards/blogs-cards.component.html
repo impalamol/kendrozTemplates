@@ -1,0 +1,18 @@
+<article class="blogCard" (click)="openBlog(blog)" (keyup.enter)="openBlog(blog)" tabindex="0" role="link"
+  [attr.aria-label]="blog?.name">
+  <figure class="blogCardMedia">
+    <img [src]="blog?.image | showImg: 0" [alt]="blog?.name || ''" loading="lazy" />
+    <span class="blogCardArrow" aria-hidden="true"><i class="ri-arrow-right-up-line"></i></span>
+  </figure>
+  <div class="blogCardBody">
+    @if (blog?.tags?.length) {
+      <div class="blogCardTags">
+        @for (tag of blog.tags; track tag) {
+          <span class="blogCardTag">{{ tag }}</span>
+        }
+      </div>
+    }
+    <h3 class="blogCardTitle">{{ blog?.name }}</h3>
+    <div class="blogCardExcerpt" [innerHTML]="blog?.shortDescription"></div>
+  </div>
+</article>

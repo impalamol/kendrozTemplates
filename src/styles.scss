@@ -1,0 +1,60 @@
+// ============================================================================
+// KENDROZ storefront — global stylesheet entry
+// ----------------------------------------------------------------------------
+// Conventions (see CLAUDE.md):
+//   • One partial per component/page under src/styles/<area>/_<name>.scss.
+//   • Custom classes are camelCase: block (.productCard), element (.productCardMedia),
+//     modifier/state (.buttonPrimary, .isActive). Bootstrap 5 classes (row, col-md-6,
+//     d-none, dropdown-menu…) are used as-is for grid, utilities and JS widgets.
+//   • Admin-selectable designs are a numbered class next to the block:
+//       <header class="navbar nav3">   <section class="hero hero2">
+//     The base block holds the shared layout; the numbered class only re-arranges/re-skins it.
+//   • Colours, spacing, radii and type always come from tokens (var(--primary), var(--space-4)…),
+//     so every theme works in light and dark mode.
+// ============================================================================
+
+@use 'assets/styles/default' as *;
+@use 'assets/styles/flex' as *;
+@use 'assets/styles/font-sizes' as *;
+@use 'assets/styles/theme' as *;
+
+// Base & third-party skins
+@use 'styles/base/vendor';
+@use 'styles/base/ui';
+@use 'styles/base/motion';
+@use 'styles/base/alerts';
+
+// Layout
+@use 'styles/layout/rhythm';
+@use 'styles/layout/navbar';
+@use 'styles/layout/footer';
+
+// Home page
+@use 'styles/home/hero';
+@use 'styles/home/tiles';
+@use 'styles/home/showcase';
+@use 'styles/home/sections';
+@use 'styles/home/content';
+@use 'styles/home/deals';
+
+// Shop
+@use 'styles/shop/product-card';
+@use 'styles/shop/listing';
+@use 'styles/shop/product';
+@use 'styles/shop/cart';
+
+// Pages
+@use 'styles/pages/common';
+@use 'styles/pages/auth';
+@use 'styles/pages/shop';
+@use 'styles/pages/account';
+@use 'styles/pages/content' as pageContent;
+@use 'styles/pages/admin';
+@use 'styles/pages/page-layouts';
+
+// App shell (last: phone/tablet overrides win) and the temporary layout switcher
+@use 'styles/layout/mobile';
+@use 'styles/layout/switcher';
+
+// Site-wide looks (glossy, Gen Z, luxe) — last, so they refine everything above
+@use 'styles/base/looks';

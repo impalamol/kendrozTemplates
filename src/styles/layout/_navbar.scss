@@ -1,0 +1,905 @@
+// ============================================================================
+// HEADER — app-navbar (common.navbar)
+//   .navbar  base: logo · search · pill actions, sticky, blurred surface
+//   .nav1    Marketplace — announcement ticker, "All categories" button, wide search, chip rail
+//   .nav2    Floating glass — rounded glass bar floating over the page, inline menu
+//   .nav3    Clean search-first — huge search bar, chip rail, no ticker
+//   .nav4    Bold brand — brand-coloured header with white search and ticker
+//   .nav5    Minimal — logo, inline menu, icon actions, generous whitespace
+//   .nav6    Dark command bar — ink header, categories button, compact menu
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.navbar {
+  // Bootstrap also ships a .navbar; reset what it adds.
+  display: block;
+  padding: 0;
+  position: sticky;
+  top: var(--impersonation-offset, 0);
+  z-index: var(--z-sticky);
+  color: var(--heading);
+
+  --navbar-bg: color-mix(in srgb, var(--surface) 88%, transparent);
+  --navbar-line: var(--border);
+  --navbar-link: var(--text);
+  --navbar-link-active: var(--primary);
+  --navbar-icon-hover: var(--surface-alt);
+  --navbar-height: 4.5rem;
+
+  // ---- announcement ticker -------------------------------------------------
+  &Announce {
+    background: var(--ink);
+    color: var(--on-ink-muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+
+    &Inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      min-height: 2.25rem;
+    }
+
+    &Links {
+      display: none;
+      align-items: center;
+      gap: var(--space-4);
+      margin-left: auto;
+      white-space: nowrap;
+
+      @include up(lg) {
+        display: flex;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        color: inherit;
+
+        @include hover {
+          color: var(--on-ink);
+        }
+      }
+    }
+  }
+
+  &Ticker {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+
+    &Track {
+      @include reset-list;
+      display: flex;
+      gap: var(--space-10);
+      width: max-content;
+      animation: marquee 32s linear infinite;
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        white-space: nowrap;
+      }
+
+      i {
+        color: var(--accent);
+      }
+    }
+
+    &:hover .navbarTickerTrack {
+      animation-play-state: paused;
+    }
+  }
+
+  // ---- main bar ---------------------------------------------------------------
+  &Main {
+    // Above the rows below it: each row's backdrop-filter makes its own layer, and the language/account
+    // dropdowns opening from this row must cover the chip rail.
+    position: relative;
+    z-index: 3;
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-line);
+    backdrop-filter: saturate(180%) blur(16px);
+
+    &Inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      min-height: var(--navbar-height);
+    }
+  }
+
+  &Toggler {
+    @include icon-button(2.75rem);
+    color: inherit;
+
+    @include hover {
+      background: var(--navbar-icon-hover);
+    }
+
+    @include up(lg) {
+      display: none;
+    }
+  }
+
+  &Brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: inherit;
+
+    @include hover {
+      color: inherit;
+    }
+  }
+
+  &Logo {
+    width: auto;
+    max-width: 9.5rem;
+    max-height: 2.5rem;
+    object-fit: contain;
+  }
+
+  &BrandText {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-black);
+    letter-spacing: -0.03em;
+  }
+
+  &MegaToggle {
+    @include reset-button;
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+    height: 2.75rem;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--primary-50);
+    color: var(--primary-700);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    white-space: nowrap;
+    transition: background-color var(--duration) var(--ease);
+
+    @include up(lg) {
+      display: inline-flex;
+    }
+
+    i {
+      font-size: 1.15rem;
+    }
+
+    @include hover {
+      background: var(--primary-100);
+    }
+  }
+
+  // ---- menu -----------------------------------------------------------------
+  &Menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  &Link {
+    position: relative;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--navbar-link);
+    white-space: nowrap;
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+
+    @include hover {
+      background: var(--navbar-icon-hover);
+      color: var(--navbar-link-active);
+    }
+
+    &.isActive {
+      background: var(--primary-50);
+      color: var(--navbar-link-active);
+    }
+  }
+
+  &MainInner > &Menu {
+    flex: 1;
+    justify-content: center;
+  }
+
+  // ---- search ---------------------------------------------------------------
+  &Search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &SearchPanel {
+    padding: var(--space-3) 0 var(--space-4);
+    border-bottom: 1px solid var(--navbar-line);
+    background: var(--surface);
+    animation: fade-up var(--duration) var(--ease);
+
+    .navbarSearch {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+  }
+
+  // ---- actions --------------------------------------------------------------
+  &Actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: auto;
+  }
+
+  &Icon {
+    @include icon-button(2.75rem);
+    color: inherit;
+
+    @include hover {
+      background: var(--navbar-icon-hover);
+      color: inherit;
+    }
+  }
+
+  &Badge {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.1rem;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding: 0 0.3rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.6875rem;
+    font-weight: var(--fw-bold);
+    line-height: 1.125rem;
+    text-align: center;
+  }
+
+  &Account {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 2.75rem;
+    padding: 0 var(--space-3) 0 0.25rem;
+    border-radius: var(--radius-pill);
+    color: inherit;
+
+    @include hover {
+      background: var(--navbar-icon-hover);
+    }
+
+    &Avatar {
+      @extend %flex-center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    &Text {
+      display: none;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+
+      @include up(xl) {
+        display: flex;
+      }
+
+      small {
+        font-size: var(--fs-2xs);
+        color: var(--muted);
+      }
+
+      strong {
+        font-size: var(--fs-sm);
+      }
+    }
+  }
+
+  &Cart {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 2.75rem;
+    margin-left: var(--space-1);
+    padding: 0 var(--space-2) 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    transition: transform var(--duration) var(--ease);
+
+    @include hover {
+      color: var(--on-ink);
+      transform: translateY(-1px);
+    }
+
+    i {
+      font-size: 1.2rem;
+    }
+
+    &Label {
+      @include down(sm) {
+        display: none;
+      }
+    }
+
+    &Count {
+      @extend %flex-center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      padding: 0 0.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: var(--fs-2xs);
+    }
+  }
+
+  &Dropdown {
+    position: relative;
+
+    .dropdown-menu {
+      margin-top: var(--space-2) !important;
+    }
+  }
+
+  // ---- category chip rail ---------------------------------------------------
+  &Rail {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--navbar-line);
+    background: var(--navbar-bg);
+    backdrop-filter: saturate(180%) blur(16px);
+
+    &Inner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      min-height: 3.25rem;
+
+      > .navbarMenu {
+        flex-shrink: 0;
+        margin-left: auto;
+      }
+    }
+  }
+
+  &Chips {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &Chip {
+    flex-shrink: 0;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--navbar-line);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--navbar-link);
+    white-space: nowrap;
+    transition:
+      border-color var(--duration) var(--ease),
+      color var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
+
+    @include hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    &.isActive {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+  }
+
+  // ---- mega panel -----------------------------------------------------------
+  &Mega {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-xl);
+    animation: fade-up 260ms var(--ease-out, ease);
+
+    &Grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+      gap: var(--space-2);
+    }
+
+    &Item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      color: var(--heading);
+      font-weight: var(--fw-semibold);
+
+      i {
+        margin-left: auto;
+        color: var(--muted);
+        opacity: 0;
+        transition: opacity var(--duration) var(--ease);
+      }
+
+      @include hover {
+        background: var(--surface-alt);
+        color: var(--primary);
+
+        i {
+          opacity: 1;
+        }
+      }
+    }
+
+    &Initial {
+      @extend %flex-center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-md);
+      background: var(--primary-50);
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-weight: var(--fw-black);
+      text-transform: uppercase;
+    }
+  }
+
+  // ---- phones & tablets: menu becomes a drawer ---------------------------------
+  @include down(lg) {
+    --navbar-height: 3.75rem;
+
+    &Menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-1);
+      padding: var(--space-4) var(--gutter) var(--space-6);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-xl);
+      animation: fade-up var(--duration) var(--ease);
+    }
+
+    &.isOpen &Menu {
+      display: flex;
+    }
+
+    &Link {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: var(--fs-md);
+    }
+
+    &MainInner > &Search {
+      display: none;
+    }
+
+    &Rail &Menu {
+      margin: 0;
+    }
+  }
+}
+
+// ============================================================================
+// Designs
+// ============================================================================
+
+// 1 — Marketplace (the base look + ticker + chips).
+.nav1 .navbarSearch .searchField {
+  max-width: 44rem;
+}
+
+// 2 — Floating glass.
+.nav2 {
+  padding: var(--space-3) var(--gutter) 0;
+  pointer-events: none;
+
+  .navbarMain {
+    max-width: 1296px;
+    margin: 0 auto;
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+  }
+
+  .navbarMainInner {
+    padding-inline: var(--space-4);
+  }
+
+  .navbarSearchPanel,
+  .navbarMega {
+    pointer-events: auto;
+    max-width: 1296px;
+    margin: var(--space-2) auto 0;
+    border-radius: var(--radius-xl);
+  }
+
+  @include down(lg) {
+    .navbarMenu {
+      top: calc(100% + var(--space-2));
+      border-radius: var(--radius-xl);
+      pointer-events: auto;
+    }
+  }
+}
+
+// 3 — Clean search-first.
+.nav3 {
+  --navbar-height: 5rem;
+
+  .navbarSearch .searchField {
+    height: 3.25rem;
+    border-width: 2px;
+    border-color: var(--border);
+    background: var(--surface-alt);
+  }
+
+  .navbarCart {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+// 4 — Bold brand header.
+.nav4 {
+  --navbar-bg: var(--primary);
+  --navbar-line: rgba(255, 255, 255, 0.16);
+  --navbar-link: rgba(255, 255, 255, 0.85);
+  --navbar-link-active: #fff;
+  --navbar-icon-hover: rgba(255, 255, 255, 0.14);
+
+  color: #fff;
+
+  .navbarMain,
+  .navbarRail {
+    backdrop-filter: none;
+  }
+
+  .navbarAnnounce {
+    background: var(--primary-800);
+  }
+
+  .navbarMegaToggle {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .navbarLink.isActive {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .navbarChip {
+    border-color: rgba(255, 255, 255, 0.3);
+
+    &.isActive {
+      background: #fff;
+      border-color: #fff;
+      color: var(--primary-800);
+    }
+  }
+
+  .navbarCart {
+    background: #fff;
+    color: #0f172a;
+  }
+
+  .navbarAccountText small {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .searchField {
+    border-color: transparent;
+  }
+
+  @include down(lg) {
+    .navbarMenu .navbarLink {
+      color: var(--text);
+    }
+  }
+}
+
+// Dark mode: the dark palette's primary is a light tint (and -800 is lighter still), which white text can't sit
+// on. Use a deep brand colour for the bar and a darker band for the ticker.
+html[data-mode='dark'] .nav4 {
+  --navbar-bg: color-mix(in srgb, var(--primary) 28%, var(--surface));
+
+  .navbarAnnounce {
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .navbarChip.isActive {
+    color: var(--surface);
+  }
+}
+
+// 5 — Minimal.
+.nav5 {
+  --navbar-bg: var(--surface);
+  --navbar-height: 5.25rem;
+
+  .navbarLink {
+    border-radius: 0;
+    background: none !important;
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+
+    &.isActive::after {
+      content: '';
+      position: absolute;
+      left: var(--space-3);
+      right: var(--space-3);
+      bottom: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+  }
+
+  .navbarCart {
+    padding-left: var(--space-3);
+    background: transparent;
+    color: var(--heading);
+    border: 1px solid var(--border-strong);
+  }
+
+  .navbarAccountText {
+    display: none;
+  }
+}
+
+// 6 — Dark command bar.
+.nav6 {
+  --navbar-bg: color-mix(in srgb, var(--ink) 94%, transparent);
+  --navbar-line: rgba(255, 255, 255, 0.08);
+  --navbar-link: var(--on-ink-muted);
+  --navbar-link-active: #fff;
+  --navbar-icon-hover: rgba(255, 255, 255, 0.1);
+
+  color: #fff;
+
+  .navbarMegaToggle {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  .navbarLink.isActive {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .navbarCart {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .navbarAccountText small {
+    color: var(--on-ink-muted);
+  }
+
+  @include down(lg) {
+    .navbarMenu {
+      background: var(--ink);
+    }
+  }
+}
+
+// ============================================================================
+// Search field + live suggestions
+// ============================================================================
+.searchField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  &:focus-within {
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
+  }
+
+  &Icon {
+    padding: 0 var(--space-2) 0 var(--space-4);
+    color: var(--muted);
+  }
+
+  &Input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--heading);
+    font-size: var(--fs-sm);
+    outline: none;
+
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &Submit {
+    @include reset-button;
+    @extend %flex-center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.3rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    transition: transform var(--duration) var(--ease);
+
+    @include hover {
+      transform: translateX(2px);
+    }
+  }
+
+  &Error {
+    display: block;
+    margin-top: var(--space-1);
+    padding-left: var(--space-4);
+    font-size: var(--fs-2xs);
+    color: var(--danger);
+  }
+}
+
+.searchSuggest {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+  animation: fade-up var(--duration) var(--ease);
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    color: inherit;
+
+    @include hover {
+      background: var(--surface-alt);
+      color: inherit;
+    }
+  }
+
+  &Thumb {
+    @extend %flex-center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+    text-transform: uppercase;
+
+    img {
+      @include cover;
+    }
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &Name {
+    @include truncate;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--heading);
+  }
+
+  &Price {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+
+  &Empty {
+    padding: var(--space-4);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  &All {
+    @include reset-button;
+    display: block;
+    width: 100%;
+    margin-top: var(--space-1);
+    padding: var(--space-2);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+}
+
+// ============================================================================
+// Admin design-preview badge (amber on purpose, so it reads on every theme)
+// ============================================================================
+.previewBadge {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: #f59e0b;
+  color: #1f1300;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-md);
+
+  &Exit {
+    @include reset-button;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: #1f1300;
+    color: #fff;
+  }
+}

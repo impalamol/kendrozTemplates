@@ -1,0 +1,101 @@
+<main class="page blogViewPage" libScrollIntoView="top" [scrollTrigger]="item.id">
+  <article class="article article{{ variantStore.blogView() ?? 1 }}">
+    <header class="articleHero">
+      <div class="container articleHeroInner">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumbList">
+            @for (crumb of breadcrumbs; track crumb.label; let last = $last) {
+              <li [attr.aria-current]="last ? 'page' : null">
+                @if (crumb.link && !last) {
+                  <a [routerLink]="crumb.link">{{ crumb.label }}</a>
+                } @else {
+                  <span class="isCurrent">{{ crumb.label }}</span>
+                }
+              </li>
+            }
+          </ol>
+        </nav>
+        @if (item.blogCategoryName) {
+          <span class="tag articleCategory">{{ item.blogCategoryName }}</span>
+        }
+        <h1 class="articleTitle">{{ item.name }}</h1>
+        <div class="articleMeta">
+          @if (item.blogDate) {
+            <span><i class="ri-calendar-line" aria-hidden="true"></i>{{ item.blogDate | date: 'dd MMM yyyy' }}</span>
+          }
+          <span><i class="ri-time-line" aria-hidden="true"></i>{{ contentParagraphs.length * 2 || 1 }} min</span>
+        </div>
+      </div>
+      <div class="container">
+        <figure class="articleCover">
+          <img [src]="item.image | showImg" [alt]="item.name || ''" />
+        </figure>
+      </div>
+    </header>
+
+    <div class="container articleLayout">
+      <div class="articleMain">
+        <div class="articleBody richText">
+          @for (para of contentParagraphs; track para; let first = $first) {
+            <div class="articleText" [class.articleLead]="first" [innerHTML]="para"></div>
+          }
+        </div>
+
+        @if (tagList.length) {
+          <div class="articleTags">
+            <span class="articleTagsLabel"><i class="ri-price-tag-3-line" aria-hidden="true"></i>{{ 'blog.keywords' | translate }}</span>
+            @for (tag of tagList; track tag) {
+              <span class="chip">{{ tag }}</span>
+            }
+          </div>
+        }
+
+        @if (nextPost; as next) {
+          @let posts = store.list.entities() || [];
+          <nav class="articleNav" [attr.aria-label]="'blog.nextArticle' | translate">
+            @for (post of posts; track post.id; let i = $index) {
+              @if (post.id === item.id) {
+                @let prev = posts[(i - 1 + posts.length) % posts.length];
+                @if (prev.id !== next.id) {
+                  <a [routerLink]="['/blogs', prev.slug]" class="articleNavLink articleNavPrev">
+                    <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                    <span>
+                      <small>{{ 'globals.previous' | translate }}</small>
+                      <strong>{{ prev.name }}</strong>
+                    </span>
+                  </a>
+                }
+              }
+            }
+            <a [routerLink]="['/blogs', next.slug]" class="articleNavLink articleNavNext">
+              <span>
+                <small>{{ 'blog.nextArticle' | translate }}</small>
+                <strong>{{ next.name }}</strong>
+              </span>
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </a>
+          </nav>
+        }
+      </div>
+
+      @if (recentPosts.length) {
+        <aside class="articleSide">
+          <h2 class="articleSideTitle">{{ 'blog.recentPosts' | translate }}</h2>
+          <div class="articleRelated">
+            @for (post of recentPosts; track post.id) {
+              <a [routerLink]="['/blogs', post.slug]" class="articleRelatedItem">
+                <img [src]="post.image | showImg" [alt]="post.name || ''" loading="lazy" />
+                <span>
+                  <strong>{{ post.name }}</strong>
+                  @if (post.blogDate) {
+                    <small>{{ post.blogDate | date: 'dd MMM yyyy' }}</small>
+                  }
+                </span>
+              </a>
+            }
+          </div>
+        </aside>
+      }
+    </div>
+  </article>
+</main>

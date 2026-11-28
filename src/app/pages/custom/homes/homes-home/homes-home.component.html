@@ -1,0 +1,78 @@
+@if (store.item.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page home" libScrollIntoView="top">
+    @if (variantStore.hero(); as v) {
+      <app-home-banner [slides]="heroSlides" [variant]="v"></app-home-banner>
+    }
+
+    <!-- Trust strip: the four store promises, right under the hero -->
+    <section class="trustStrip" aria-label="Why shop with us">
+      <div class="container">
+        <ul class="trustStripList" role="list">
+          @for (perk of newsletterPerks; track perk.title) {
+            <li class="trustStripItem">
+              <span class="trustStripIcon"><i [class]="perk.icon" aria-hidden="true"></i></span>
+              <span>
+                <strong>{{ perk.title | translate }}</strong>
+                <small>{{ perk.text | translate }}</small>
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    @if (variantStore.collectionCard(); as v) {
+      <app-home-collection [items]="collectionItems" [variant]="v"></app-home-collection>
+    }
+
+    <app-deal-rail [products]="homepageProducts" [variant]="variantStore.productCard() ?? 1"></app-deal-rail>
+
+    @if (gridShowcase && variantStore.gridShowcase(); as v) {
+      <app-grid-showcase [data]="gridShowcase" [variant]="v"></app-grid-showcase>
+    }
+
+    @if (variantStore.productCard(); as v) {
+      <app-new-arrivals [products]="newArrivals" [viewAllLink]="'/product'" [variant]="v"></app-new-arrivals>
+    }
+
+    @if (variantStore.promoBanner(); as v) {
+      <app-promo-banner [cards]="promoCards" [variant]="v"></app-promo-banner>
+    }
+
+    @if (variantStore.brands(); as v) {
+      <app-home-brands [items]="brandItems" [variant]="v"></app-home-brands>
+    }
+
+    @if (featureSpotlight) {
+      <app-feature-spotlight [data]="featureSpotlight"></app-feature-spotlight>
+    }
+
+    @if (variantStore.collections(); as v) {
+      <app-home-collections [items]="collectionsItems" [variant]="v"></app-home-collections>
+    }
+
+    @if (variantStore.aboutSection(); as v) {
+      <app-home-about [paragraphs]="aboutParagraphs" [about]="aboutRecord" [variant]="v"></app-home-about>
+    }
+
+    <app-brand-features></app-brand-features>
+
+    @if (variantStore.testimonials(); as v) {
+      <app-testimonials-section [testimonials]="testimonialData" [variant]="v"></app-testimonials-section>
+    }
+
+    @if (blogsData.length > 0) {
+      <app-blogs-section [blogs]="blogsData"></app-blogs-section>
+    }
+
+    @if (variantStore.clients(); as v) {
+      <app-clients-section [clients]="ourClientsList" [variant]="v"></app-clients-section>
+    }
+
+    @if (variantStore.newsletter(); as v) {
+      <app-newsletter-section [perks]="[]" [variant]="v"></app-newsletter-section>
+    }
+  </main>
+}

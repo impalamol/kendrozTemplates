@@ -1,0 +1,94 @@
+<main class="page searchResult" libScrollIntoView="top" [scrollTrigger]="hasResults">
+  <div class="container">
+    <header class="pageHeader pageHeaderCenter">
+        <h1 class="pageHeaderTitle">Search Results</h1>
+        @if (hasResults) {
+          <p class="pageHeaderText">Found results in {{ getResultCount() }} categories</p>
+        }
+    </header>
+
+    @if (loading) {
+      <div class="loadingState">
+        <span class="pageLoaderRing" aria-hidden="true"></span>
+        <p>Searching...</p>
+      </div>
+    }
+
+    @if (!loading && !hasResults) {
+      <div class="noResults">
+        <i class="ri-search-line"></i>
+        <h4>No results found</h4>
+        <p>Try searching with different keywords</p>
+      </div>
+    }
+
+    @if (!loading && globalSearchData.product.length > 0) {
+      <div class="resultSection">
+        <div class="resultSectionHead">
+          <h3><i class="ri-box-1-line"></i> Products</h3>
+          <span class="tag">{{ globalSearchData.product.length }}</span>
+        </div>
+        <div class="resultGrid">
+          @for (product of globalSearchData.product; track product) {
+            <div class="resultCard">
+              <figure class="resultImg">
+                @if (product.image) {
+                  <img [src]="product.image | showImg" [alt]="product.name" loading="lazy">
+                }
+                @if (!product.image) {
+                  <div class="placeholderImg">
+                    <i class="ri-box-1-line"></i>
+                  </div>
+                }
+              </figure>
+              <div class="resultContent">
+                <h4>{{ product.name }}</h4>
+                @if (product.specifications) {
+                  <p class="description">{{ product.specifications }}</p>
+                }
+                <a class="textLink viewLink" [routerLink]="['/product', product.slug]">
+                  View Details <i class="ri-arrow-right-up-line"></i>
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+
+    @if (!loading && globalSearchData.blog.length > 0) {
+      <div class="resultSection">
+        <div class="resultSectionHead">
+          <h3><i class="ri-article-line"></i> Blogs</h3>
+          <span class="tag">{{ globalSearchData.blog.length }}</span>
+        </div>
+        <div class="resultGrid">
+          @for (blog of globalSearchData.blog; track blog) {
+            <div class="resultCard">
+              <figure class="resultImg">
+                @if (blog.image) {
+                  <img [src]="blog.image | showImg" [alt]="blog.name" loading="lazy">
+                }
+                @if (!blog.image) {
+                  <div class="placeholderImg">
+                    <i class="ri-article-line"></i>
+                  </div>
+                }
+              </figure>
+              <div class="resultContent">
+                <h4>{{ blog.name }}</h4>
+                @if (blog.shortDescription) {
+                  <div class="description" [innerHTML]="blog.shortDescription"></div>
+                }
+                <a class="textLink viewLink" [routerLink]="['/blogs', blog.slug]">
+                  Read More <i class="ri-arrow-right-up-line"></i>
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</main>

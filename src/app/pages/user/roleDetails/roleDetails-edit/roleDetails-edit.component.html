@@ -1,0 +1,148 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'roleDetails.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit RoleDetail
+          } @else {
+          <i class="ri-add-circle-line"></i> Add RoleDetail
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'roleDetails.columns.fields.name' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='name' name='name' #name='ngModel' required [minlength]='2' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'roleDetails.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'roleDetails.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="roleId">{{ 'roleDetails.columns.fields.roleId' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='roleId' name='roleId' #roleId='ngModel' required class="formControl" type='text' pInputText [(ngModel)]='model.roleId' [placeholder]="'roleDetails.columns.fields.roleId'|translate">
+            <app-validator [controlHeader]="'roleDetails.columns.fields.roleId'|translate" [control]="roleId"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="action">{{ 'roleDetails.columns.fields.action' | translate }}</label>
+            </div>
+            <p-multiSelect id='action' name='action' #action='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listAction' [(ngModel)]='selectedAction' (onChange)="selectMultiData($event, 'action')" [filter]='true' [placeholder]="'roleDetails.columns.fields.action'|translate" optionLabel='name' appendTo='body'></p-multiSelect>
+            <app-validator [controlHeader]="'roleDetails.columns.fields.action'|translate" [control]="action"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="hideColumn">{{ 'roleDetails.columns.fields.hideColumn' | translate }}</label>
+            </div>
+            <p-multiSelect id='hideColumn' name='hideColumn' #hideColumn='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listHideColumn' [(ngModel)]='selectedHideColumn' (onChange)="selectMultiData($event, 'hideColumn')" [filter]='true' [placeholder]="'roleDetails.columns.fields.hideColumn'|translate" optionLabel='name' appendTo='body'></p-multiSelect>
+            <app-validator [controlHeader]="'roleDetails.columns.fields.hideColumn'|translate" [control]="hideColumn"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="status">{{ 'roleDetails.columns.fields.status' | translate }}</label>
+            </div>
+            <p-multiSelect id='status' name='status' #status='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listStatus' [(ngModel)]='selectedStatus' (onChange)="selectMultiData($event, 'status')" [filter]='true' [placeholder]="'roleDetails.columns.fields.status'|translate" optionLabel='name' appendTo='body'></p-multiSelect>
+            <app-validator [controlHeader]="'roleDetails.columns.fields.status'|translate" [control]="status"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="dbStatus">{{ 'roleDetails.columns.fields.dbStatus' | translate }}</label>
+            </div>
+            <textarea id='dbStatus' name='dbStatus' #dbStatus='ngModel'  class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.dbStatus' [placeholder]="'roleDetails.columns.fields.dbStatus'|translate"></textarea>
+            <app-validator [controlHeader]="'roleDetails.columns.fields.dbStatus'|translate" [control]="dbStatus"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'roleDetails.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'roleDetails.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'roleDetails.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

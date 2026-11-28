@@ -1,0 +1,65 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page blogListPage" libScrollIntoView="top">
+    <section class="pageBanner">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumbList breadcrumbListLight">
+            @for (crumb of blogPageData.breadcrumbs; track crumb.label; let last = $last) {
+              <li [attr.aria-current]="last ? 'page' : null">
+                @if (crumb.link && !last) {
+                  <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+                } @else {
+                  <span class="isCurrent">{{ crumb.label | translate }}</span>
+                }
+              </li>
+            }
+          </ol>
+        </nav>
+        <header class="pageHeader">
+          <h1 class="pageHeaderTitle">{{ blogPageData.title | translate }}</h1>
+        </header>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        @if (blogCategories.length) {
+          <div class="chipRow" role="group" aria-label="Categories">
+            <button type="button" class="chip" [class.isActive]="!selectedCategory" [attr.aria-pressed]="!selectedCategory"
+              (click)="selectedCategory = null">{{ 'blog.allCategories' | translate }}</button>
+            @for (cat of blogCategories; track cat) {
+              <button type="button" class="chip" [class.isActive]="selectedCategory === cat"
+                [attr.aria-pressed]="selectedCategory === cat" (click)="toggleCategory(cat)">{{ cat }}</button>
+            }
+          </div>
+        }
+
+        <div class="blogList blogList{{ variantStore.blogList() ?? 1 }}">
+          @for (post of displayedRows; track post.id; let i = $index) {
+            <article class="blogPost">
+              <a class="blogPostMedia" [routerLink]="['/blogs', post.slug]" tabindex="-1" [attr.aria-label]="post.name">
+                <img [src]="post.image | showImg" [alt]="post.name || ''" loading="lazy" />
+                @if (post.blogDate) {
+                  <span class="blogPostDate">{{ post.blogDate | date: 'dd MMM yyyy' }}</span>
+                }
+              </a>
+              <span class="blogPostNumber" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+              <div class="blogPostBody">
+                @if (post.blogCategoryName) {
+                  <span class="blogPostCategory">{{ post.blogCategoryName }}</span>
+                }
+                <h2 class="blogPostTitle"><a [routerLink]="['/blogs', post.slug]">{{ post.name }}</a></h2>
+                <div class="blogPostExcerpt" [innerHTML]="post.shortDescription"></div>
+                <a class="textLink blogPostMore" [routerLink]="['/blogs', post.slug]">
+                  {{ 'blog.readFullArticle' | translate }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+}

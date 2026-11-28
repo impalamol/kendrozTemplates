@@ -1,0 +1,17 @@
+<div class="choiceList choiceList{{ variant }}">
+  @for (method of methods; track method.id) {
+    <label class="choice" [class.isSelected]="selected?.id === method.id">
+      <input type="radio" name="checkoutPayment" class="choiceRadio" [checked]="selected?.id === method.id"
+        (change)="select.emit(method)" />
+      @if (method.icon) {
+        <span class="choiceIcon"><i [class]="method.icon" aria-hidden="true"></i></span>
+      }
+      <span class="choiceBody">
+        <span class="choiceTitle">{{ method.label | translate }}</span>
+        @if (method.sub) {
+          <span class="choiceText">{{ method.sub | translate }}</span>
+        }
+      </span>
+    </label>
+  }
+</div>

@@ -1,0 +1,31 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page shopPage wishlistPage" libScrollIntoView="top">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumbList">
+          <li><a routerLink="/home">{{ 'navbar.home' | translate }}</a></li>
+          <li aria-current="page"><span class="isCurrent">{{ 'wishlist.pageTitle' | translate }}</span></li>
+        </ol>
+      </nav>
+      <header class="pageHeader shopPageHead">
+        <h1 class="pageHeaderTitle">{{ 'wishlist.pageTitle' | translate }}</h1>
+        @if (wishListData?.length) {
+          <span class="tag">{{ wishListData.length }}</span>
+        }
+      </header>
+
+      @if (wishListData?.length) {
+        <div class="productGrid">
+          @for (item of wishListData | orderby: '!createDate'; track item.id) {
+            <app-wishlist-card [item]="item" [variant]="variantStore.wishlistCard() ?? 1" (remove)="removeItem(item)"
+              (addToCart)="addToCart(item)"></app-wishlist-card>
+          }
+        </div>
+      } @else if (variantStore.wishlistEmpty(); as v) {
+        <app-wishlist-empty [variant]="v"></app-wishlist-empty>
+      }
+    </div>
+  </main>
+}

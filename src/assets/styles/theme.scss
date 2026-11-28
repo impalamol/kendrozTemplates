@@ -1,0 +1,321 @@
+// ============================================================================
+// THEME — colour palettes and design tokens
+// ----------------------------------------------------------------------------
+// Emits CSS custom properties only. Every stylesheet reads colours through
+// var(--token), so switching <body data-theme="..."> re-skins the whole site.
+//
+// Palette keys match THEME_NAMES in variant-config.service.ts
+// (common.theme 1..6 → default, ocean, sunset, forest, berry, amber).
+// ============================================================================
+
+@use 'sass:color';
+@use 'sass:map';
+
+// ---------------------------------------------------------------------------
+// Colour math
+// ---------------------------------------------------------------------------
+@function tint($color, $amount) {
+  @return color.mix(#fff, $color, $amount);
+}
+
+@function shade($color, $amount) {
+  @return color.mix(#000, $color, $amount);
+}
+
+/// Emits --name, --name-rgb and a 50..900 tonal scale for one colour.
+@mixin color-scale($name, $color) {
+  --#{$name}: #{$color};
+  --#{$name}-50: #{tint($color, 94%)};
+  --#{$name}-100: #{tint($color, 88%)};
+  --#{$name}-200: #{tint($color, 74%)};
+  --#{$name}-300: #{tint($color, 56%)};
+  --#{$name}-400: #{tint($color, 30%)};
+  --#{$name}-600: #{shade($color, 14%)};
+  --#{$name}-700: #{shade($color, 28%)};
+  --#{$name}-800: #{shade($color, 44%)};
+  --#{$name}-900: #{shade($color, 60%)};
+  --#{$name}-rgb: #{math-channels($color)};
+}
+
+@function math-channels($color) {
+  @return color.channel($color, 'red', $space: rgb), color.channel($color, 'green', $space: rgb),
+    color.channel($color, 'blue', $space: rgb);
+}
+
+// ---------------------------------------------------------------------------
+// Palettes
+//   primary   – brand colour: buttons, links, active states
+//   secondary – supporting brand colour: highlights, chips
+//   accent    – attention colour: sale badges, ratings, promos
+//   ink       – headings and dark surfaces (dark navbars / footers)
+//   text      – body copy;  muted – secondary copy, placeholders
+//   surface   – page background;  surface-alt – tinted section background
+//   border    – hairlines and input borders
+// ---------------------------------------------------------------------------
+$themes: (
+  default: (
+    primary: #00669e,
+    secondary: #00a5ff,
+    accent: #ff9112,
+    ink: #00314c,
+    text: #2c4a5c,
+    muted: #6b7f8c,
+    surface: #ffffff,
+    surface-alt: #f1f8fc,
+    border: #d9e8f1,
+  ),
+  ocean: (
+    primary: #1d6fa5,
+    secondary: #12a17e,
+    accent: #f0a93e,
+    ink: #14212b,
+    text: #3b4a55,
+    muted: #74838d,
+    surface: #ffffff,
+    surface-alt: #eef5fa,
+    border: #dbe6ee,
+  ),
+  sunset: (
+    primary: #e8594b,
+    secondary: #8c5fd6,
+    accent: #ffb648,
+    ink: #241a2e,
+    text: #4c3f52,
+    muted: #8a7a8d,
+    surface: #ffffff,
+    surface-alt: #fdf3f3,
+    border: #f0e1e5,
+  ),
+  forest: (
+    primary: #2f8f4e,
+    secondary: #7a9a3c,
+    accent: #d9a441,
+    ink: #1a2417,
+    text: #3d4637,
+    muted: #788271,
+    surface: #ffffff,
+    surface-alt: #f1f6ee,
+    border: #dfe8dc,
+  ),
+  berry: (
+    primary: #c22a63,
+    secondary: #7c4fc2,
+    accent: #dfa53e,
+    ink: #22131f,
+    text: #4b3a47,
+    muted: #8a7586,
+    surface: #ffffff,
+    surface-alt: #fbf1f5,
+    border: #ecdee7,
+  ),
+  amber: (
+    primary: #d97706,
+    secondary: #0ea5e9,
+    accent: #dc2626,
+    ink: #1c1410,
+    text: #4a3e33,
+    muted: #8a7b6c,
+    surface: #ffffff,
+    surface-alt: #fff8ef,
+    border: #f0e2cc,
+  ),
+);
+
+// Status colours are shared by every theme so their meaning never changes.
+$status: (
+  success: #16a34a,
+  warning: #d97706,
+  danger: #dc2626,
+  info: #0284c7,
+);
+
+@mixin theme-vars($p) {
+  @include color-scale(primary, map.get($p, primary));
+  @include color-scale(secondary, map.get($p, secondary));
+  @include color-scale(accent, map.get($p, accent));
+  @include color-scale(ink, map.get($p, ink));
+
+  --heading: #{map.get($p, ink)};
+  --text: #{map.get($p, text)};
+  // Darkened from the palette value so secondary text keeps ≥ 4.5:1 on white.
+  --muted: #{shade(map.get($p, muted), 14%)};
+  --surface: #{map.get($p, surface)};
+  --surface-alt: #{map.get($p, surface-alt)};
+  --border: #{map.get($p, border)};
+  --border-strong: #{shade(map.get($p, border), 12%)};
+
+  --gradient-brand: linear-gradient(135deg, #{map.get($p, primary)} 0%, #{map.get($p, secondary)} 100%);
+  --gradient-ink: linear-gradient(160deg, #{map.get($p, ink)} 0%, #{shade(map.get($p, primary), 45%)} 100%);
+  --gradient-soft: linear-gradient(180deg, #{map.get($p, surface)} 0%, #{map.get($p, surface-alt)} 100%);
+}
+
+:root {
+  @include theme-vars(map.get($themes, default));
+
+  @each $name, $value in $status {
+    @include color-scale($name, $value);
+  }
+
+  --on-primary: #ffffff;
+  // Accents are warm ambers/oranges in every palette: dark text reads on them (white does not).
+  --on-accent: #1c1206;
+  --on-ink: #ffffff;
+  --on-ink-muted: rgba(255, 255, 255, 0.7);
+  --focus-ring: 0 0 0 3px rgba(var(--primary-rgb), 0.3);
+
+  // Shape
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  // Elevation
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 6px 16px -4px rgba(16, 24, 40, 0.1), 0 2px 6px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 16px 32px -8px rgba(16, 24, 40, 0.14), 0 6px 12px -6px rgba(16, 24, 40, 0.08);
+  --shadow-xl: 0 28px 56px -16px rgba(16, 24, 40, 0.24);
+
+  // Spacing (4px grid)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --section-y: clamp(2.25rem, 1.5rem + 2.4vw, 3.75rem);
+  --gutter: clamp(1rem, 0.6rem + 1.5vw, 1.5rem);
+
+  // Motion
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 200ms;
+
+  // Layering
+  --z-sticky: 1020;
+  --z-dropdown: 1030;
+  --z-overlay: 1040;
+  --z-modal: 1055;
+  --z-toast: 1090;
+}
+
+@each $name, $palette in $themes {
+  @if $name != default {
+    [data-theme='#{$name}'] {
+      @include theme-vars($palette);
+    }
+  }
+}
+
+// ============================================================================
+// DARK MODE — <html data-mode="dark"> (ColorModeService)
+// ----------------------------------------------------------------------------
+// Every light theme has its own dark palette: surfaces are tinted with the
+// theme's hue (so "forest" stays green-black, "berry" plum-black …) and brand
+// colours are lifted to stay readable (≥ 4.5:1 as text on the surface).
+// Because the dark primaries are light, buttons switch to dark text (on-primary).
+// Tints (-50/-100/-200) become translucent so chips and soft panels sit on the
+// surface instead of glowing. --ink stays the darkest layer (dark navbars,
+// footers); --heading flips to near-white.
+// ============================================================================
+$dark-themes: (
+  default: (
+    primary: #38bdf8, secondary: #22d3ee, accent: #fb923c, on-primary: #04121c,
+    surface: #0a1420, surface-alt: #0f1d2c, border: #1c2e40, border-strong: #2c4459,
+    text: #c8d6e2, muted: #8ea3b5, heading: #f1f7fb, ink: #050c14,
+  ),
+  ocean: (
+    primary: #4ea8de, secondary: #34d3a6, accent: #f5b85c, on-primary: #061420,
+    surface: #0b141b, surface-alt: #111e27, border: #1d2d38, border-strong: #2d4351,
+    text: #c6d3dc, muted: #8d9fab, heading: #f2f6f9, ink: #060c11,
+  ),
+  sunset: (
+    primary: #ff8a7a, secondary: #b18cf0, accent: #ffc46b, on-primary: #2a0e0a,
+    surface: #140f19, surface-alt: #1d1624, border: #2d2236, border-strong: #44344f,
+    text: #dccfe0, muted: #a594aa, heading: #fbf5fc, ink: #0b070e,
+  ),
+  forest: (
+    primary: #5cc47e, secondary: #a8c66a, accent: #e6bb62, on-primary: #06150b,
+    surface: #0c130d, surface-alt: #131c14, border: #213021, border-strong: #334633,
+    text: #ccd8c8, muted: #95a38f, heading: #f3f8f1, ink: #060a06,
+  ),
+  berry: (
+    primary: #f06a9b, secondary: #a98ae6, accent: #ecc06a, on-primary: #2a0716,
+    surface: #150c13, surface-alt: #1f131c, border: #30202b, border-strong: #483241,
+    text: #e0cfda, muted: #a8939f, heading: #fcf4f8, ink: #0b0509,
+  ),
+  amber: (
+    primary: #fbbf24, secondary: #38bdf8, accent: #f87171, on-primary: #1f1300,
+    surface: #14100b, surface-alt: #1d1810, border: #2e261a, border-strong: #463a29,
+    text: #e2d6c6, muted: #aa9c89, heading: #fcf8f2, ink: #0a0805,
+  ),
+);
+
+@mixin soft-tints($name) {
+  --#{$name}-50: rgba(var(--#{$name}-rgb), 0.14);
+  --#{$name}-100: rgba(var(--#{$name}-rgb), 0.22);
+  --#{$name}-200: rgba(var(--#{$name}-rgb), 0.32);
+}
+
+@mixin dark-vars($d) {
+  @include color-scale(primary, map.get($d, primary));
+  @include color-scale(secondary, map.get($d, secondary));
+  @include color-scale(accent, map.get($d, accent));
+  @include color-scale(ink, map.get($d, ink));
+  @include soft-tints(primary);
+  @include soft-tints(secondary);
+  @include soft-tints(accent);
+
+  // -700/-800 are used as text on tinted chips and as hover fills: keep them light and readable.
+  --primary-700: #{tint(map.get($d, primary), 30%)};
+  --primary-800: #{tint(map.get($d, primary), 50%)};
+  --on-primary: #{map.get($d, on-primary)};
+
+  --heading: #{map.get($d, heading)};
+  --text: #{map.get($d, text)};
+  --muted: #{map.get($d, muted)};
+  --surface: #{map.get($d, surface)};
+  --surface-alt: #{map.get($d, surface-alt)};
+  --border: #{map.get($d, border)};
+  --border-strong: #{map.get($d, border-strong)};
+
+  --gradient-brand: linear-gradient(135deg, #{shade(map.get($d, primary), 35%)} 0%, #{shade(map.get($d, secondary), 45%)} 100%);
+  --gradient-ink: linear-gradient(160deg, #{map.get($d, ink)} 0%, #{shade(map.get($d, primary), 72%)} 100%);
+  --gradient-soft: linear-gradient(180deg, #{map.get($d, surface)} 0%, #{map.get($d, surface-alt)} 100%);
+}
+
+html[data-mode='dark'] {
+  color-scheme: dark;
+
+  @each $name, $value in $status {
+    @include soft-tints($name);
+    --#{$name}-700: #{tint($value, 40%)};
+    --#{$name}-800: #{tint($value, 55%)};
+  }
+
+  --focus-ring: 0 0 0 3px rgba(var(--primary-rgb), 0.45);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 28px 56px -16px rgba(0, 0, 0, 0.7);
+}
+
+// The light palette is re-applied on every [data-theme] element (body and <app-root>), so the dark rules must
+// target those elements too, with higher specificity.
+html[data-mode='dark'],
+html[data-mode='dark'] body,
+html[data-mode='dark'] [data-theme] {
+  @include dark-vars(map.get($dark-themes, default));
+}
+
+@each $name, $palette in $dark-themes {
+  html[data-mode='dark'] [data-theme='#{$name}'] {
+    @include dark-vars($palette);
+  }
+}

@@ -1,0 +1,156 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'seos.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit Seo
+          } @else {
+          <i class="ri-add-circle-line"></i> Add Seo
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'seos.columns.fields.name' | translate }}</label>
+            </div>
+            <input id='name' name='name' #name='ngModel' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'seos.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'seos.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="title">{{ 'seos.columns.fields.title' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='title' name='title' #title='ngModel' required [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.title' [placeholder]="'seos.columns.fields.title'|translate">
+            <app-validator [controlHeader]="'seos.columns.fields.title'|translate" [control]="title"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="description">{{ 'seos.columns.fields.description' | translate }}</label>
+            </div>
+            <textarea id='description' name='description' #description='ngModel' [maxlength]='1000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.description' [placeholder]="'seos.columns.fields.description'|translate"></textarea>
+            <app-validator [controlHeader]="'seos.columns.fields.description'|translate" [control]="description"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="keyWords">{{ 'seos.columns.fields.keyWords' | translate }}</label>
+            </div>
+            <textarea id='keyWords' name='keyWords' #keyWords='ngModel' [maxlength]='1000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.keyWords' [placeholder]="'seos.columns.fields.keyWords'|translate"></textarea>
+            <app-validator [controlHeader]="'seos.columns.fields.keyWords'|translate" [control]="keyWords"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="imageUrl">{{ 'seos.columns.fields.imageUrl' | translate }}</label>
+            </div>
+            <input id='imageUrl' name='imageUrl' #imageUrl='ngModel' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.imageUrl' [placeholder]="'seos.columns.fields.imageUrl'|translate">
+            <app-validator [controlHeader]="'seos.columns.fields.imageUrl'|translate" [control]="imageUrl"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="url">{{ 'seos.columns.fields.url' | translate }}</label>
+            </div>
+            <input id='url' name='url' #url='ngModel' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.url' [placeholder]="'seos.columns.fields.url'|translate">
+            <app-validator [controlHeader]="'seos.columns.fields.url'|translate" [control]="url"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="mainUrl">{{ 'seos.columns.fields.mainUrl' | translate }}</label>
+            </div>
+            <input id='mainUrl' name='mainUrl' #mainUrl='ngModel' [maxlength]='1000' class="formControl" type='text' pInputText [(ngModel)]='model.mainUrl' [placeholder]="'seos.columns.fields.mainUrl'|translate">
+            <app-validator [controlHeader]="'seos.columns.fields.mainUrl'|translate" [control]="mainUrl"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'seos.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'seos.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'seos.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

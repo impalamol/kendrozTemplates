@@ -1,0 +1,246 @@
+// ============================================================================
+// AUTH — app-auth-system (login, register, forgot & reset password)
+// Desktop: brand panel + form card. Phones: full-screen app-style form.
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.auth {
+  display: grid;
+  min-height: 100vh;
+  background: var(--surface-alt);
+
+  @include up(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &Aside {
+    position: relative;
+    display: none;
+    overflow: hidden;
+    background:
+      linear-gradient(160deg, rgba(var(--primary-rgb), 0.85), rgba(0, 0, 0, 0.65)),
+      url('../../../public/images/login-bg.jpg') center / cover;
+    color: #fff;
+
+    @include up(lg) {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    &Inner {
+      padding: clamp(2rem, 5vw, 4rem);
+      animation: fade-up 700ms var(--ease-out, ease) both;
+    }
+
+    &Badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      backdrop-filter: blur(6px);
+    }
+
+    &Title {
+      margin: var(--space-4) 0 var(--space-6);
+      font-size: var(--fs-display);
+      color: #fff;
+    }
+
+    &Perks {
+      @include reset-list;
+      display: grid;
+      gap: var(--space-3);
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        font-weight: var(--fw-semibold);
+      }
+
+      i {
+        @extend %flex-center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+      }
+    }
+  }
+
+  &Main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8) var(--gutter);
+  }
+
+  &Card {
+    width: 100%;
+    max-width: 28rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    animation: fade-up 500ms var(--ease-out, ease) both;
+
+    @include down(sm) {
+      padding: var(--space-6) var(--space-2);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  &Logo {
+    width: auto;
+    max-height: 2.75rem;
+    margin-bottom: var(--space-6);
+  }
+
+  &Head {
+    margin-bottom: var(--space-6);
+
+    &Icon {
+      @extend %flex-center;
+      width: 3.25rem;
+      height: 3.25rem;
+      margin-bottom: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--primary-50);
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h2);
+  }
+
+  &Subtitle {
+    margin: var(--space-2) 0 0;
+    color: var(--muted);
+  }
+
+  &Form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    .notice {
+      margin-bottom: var(--space-3);
+    }
+  }
+
+  &Row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+  }
+
+  &Buttons {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  &Divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: var(--space-5) 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  }
+
+  &Terms {
+    margin: var(--space-2) 0 var(--space-5);
+    align-items: flex-start;
+  }
+
+  &Resend {
+    align-self: flex-end;
+    margin-bottom: var(--space-3);
+  }
+
+  &Switch {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-1);
+    margin: var(--space-6) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  &Copyright {
+    margin: var(--space-6) 0 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    text-align: center;
+  }
+}
+
+.googleBtnContainer {
+  display: flex;
+  justify-content: center;
+  min-height: 2.75rem;
+}
+
+.otpInputs {
+  display: grid;
+  grid-template-columns: repeat(4, 3.5rem);
+  justify-content: center;
+  gap: var(--space-3);
+
+  .input {
+    height: 3.5rem;
+    padding: 0;
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-bold);
+    text-align: center;
+  }
+}
+
+.passwordRules {
+  @include reset-list;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--danger);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .isMet {
+    color: var(--success);
+
+    i {
+      animation: pop-in 300ms var(--ease-spring, ease);
+    }
+  }
+}

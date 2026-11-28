@@ -1,0 +1,202 @@
+// ============================================================================
+// TRUST STRIP & DEAL OF THE DAY (home page)
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ---- trust strip ------------------------------------------------------------------
+.trustStrip {
+  padding: var(--space-4) 0 var(--space-2);
+
+  &List {
+    @include reset-list;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+
+    @include up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &Item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition:
+      transform var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+
+    @include hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+
+      .trustStripIcon {
+        transform: rotate(-8deg) scale(1.08);
+      }
+    }
+
+    strong {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--heading);
+    }
+
+    small {
+      @include line-clamp(1);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+
+    @include down(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-3);
+
+      small {
+        display: none;
+      }
+    }
+  }
+
+  &Icon {
+    @extend %flex-center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 1.25rem;
+    transition: transform var(--motion-base, 200ms) var(--ease-spring, ease);
+  }
+}
+
+// ---- deal of the day ------------------------------------------------------------------
+.dealRail {
+  &Panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb), 0.35), transparent 45%),
+      var(--gradient-ink);
+    color: var(--on-ink-muted);
+  }
+
+  &Head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  &TitleWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-right: auto;
+  }
+
+  &Icon {
+    @extend %flex-center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.5rem;
+    animation: pulse-ring 2s infinite;
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h3);
+    color: #fff;
+  }
+
+  &Text {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+
+  &Track {
+    @include scroll-x;
+    gap: var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+
+  &Item {
+    width: min(70vw, 15rem);
+  }
+}
+
+.dealClock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  &Label {
+    margin-right: var(--space-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+  }
+
+  &Unit {
+    @extend %flex-center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h5);
+    font-weight: var(--fw-black);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &Sep {
+    font-weight: var(--fw-black);
+    color: var(--accent);
+    animation: fade-in 1s steps(2) infinite alternate;
+  }
+}
+
+// ---- rail sizing: 3.5 cards on desktop (the half card hints there is more to swipe) ----------
+.dealRailTrack {
+  --rail-gap: var(--space-4);
+
+  gap: var(--rail-gap);
+
+  > .dealRailItem {
+    width: calc((100% - 3 * var(--rail-gap)) / 3.5);
+    min-width: 0;
+
+    @include down(xl) {
+      width: calc((100% - 2 * var(--rail-gap)) / 2.5);
+    }
+
+    @include down(md) {
+      width: calc((100% - var(--rail-gap)) / 1.4);
+    }
+  }
+}
+
+// The deal panel is dark in every look: cards inside it always get a solid surface (the fresh designs 0/1 are
+// otherwise transparent, leaving dark text on the dark panel).
+.dealRailPanel .productCard {
+  --card-bg: var(--surface);
+
+  background: var(--surface);
+
+  .productCardBody {
+    padding: var(--space-3);
+  }
+}

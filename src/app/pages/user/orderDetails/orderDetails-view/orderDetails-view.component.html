@@ -1,0 +1,391 @@
+<section class="detailSection" libScrollIntoView="top">
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'orderDetails.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        @if (item) {
+        <div class="pageTopBarActions">
+          <button class="pageActionBtn pageActionBtnEdit" (click)="edit()">
+            <i class="ri-pencil-line"></i>
+            {{ 'globals.edit' | translate }}
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (item) {
+  <!-- Hero -->
+  <div class="pageHero">
+    <div class="container">
+      <div class="pageHeroInner">
+        <div class="pageHeroLeft">
+          <div class="initialAvatar">
+            <span>{{ item.name ? (item.name | titlecase | slice:0:1) : 'OrderDetail'[0] }}</span>
+          </div>
+        </div>
+        <div class="pageHeroRight">
+          <div class="pageHeroMeta">
+            @if (item.orderStatusLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.orderStatusLabel }}
+            </span>
+            }
+            @if (item.gstTypeLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.gstTypeLabel }}
+            </span>
+            }
+            @if (item.vendorName) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.vendorName }}
+            </span>
+            }
+          </div>
+          <h1 class="pageHeroTitle">{{ item.name | titlecase }}</h1>
+          <div class="pageHeroInfo">
+            @if (item.returnRequestDate) {
+            <span class="infoChip"><i class="ri-calendar-line"></i> {{ item.returnRequestDate }}</span>
+            }
+            @if (item.slug) {
+            <span class="infoChip"><i class="ri-link"></i> {{ item.slug }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail body -->
+  <div class="detailBody">
+    <div class="container">
+      <div class="row g-3">
+        @switch (stepNo) {
+        @case (1) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.name' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.name || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.orderId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.orderId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.productId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.productId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-toggle-line"></i>
+              <h3>{{ 'orderDetails.columns.fields.isRefund' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.isRefund ? ('globals.yes' | translate) : ('globals.no' | translate) }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.qty' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.qty || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.regularPrice' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.regularPrice || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.salePrice' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.salePrice || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.regularShippingAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.regularShippingAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.couponDiscount' | translate }}</h3>
+            </div>
+            <p class="contentText">@if (item.couponDiscount) {-₹{{ item.couponDiscount | number:'1.2-2' }}} @else {—}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.refundedAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.refundedAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.igst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.igst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.sgst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.sgst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.cgst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.cgst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.totalGst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.totalGst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.totalAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.totalAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.image' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.image || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.slug' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.slug || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.minQty' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.minQty || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'orderDetails.columns.fields.orderStatus' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.orderStatusLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.parentSku' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.parentSku || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.igstAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.igstAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.sgstAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.sgstAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.cgstAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.cgstAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.totalGstPer' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.totalGstPer || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'orderDetails.columns.fields.gstType' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.gstTypeLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-calendar-line"></i>
+              <h3>{{ 'orderDetails.columns.fields.returnRequestDate' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.returnRequestDate | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.returnReason' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.returnReason || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'orderDetails.columns.fields.returnComment' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.returnComment || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'orderDetails.columns.fields.vendorId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.vendorName || '—' }}</p>
+          </div>
+        </div>
+
+        }
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Step navigation (only rendered for multi-step views) -->
+  @if (itemsStep.length > 1) {
+  <div class="formNavigation">
+    <div class="container">
+      <div class="formNavigationBtns">
+        <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="stepNo = stepNo - 1">
+          {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="stepNo = stepNo + 1">
+          {{ 'globals.next' | translate }}
+        </button>
+        }
+        @if (stepNo == itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="edit()">
+          {{ 'globals.edit' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+</section>

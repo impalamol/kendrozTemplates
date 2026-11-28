@@ -1,0 +1,502 @@
+// ============================================================================
+// FOOTER — app-footer (common.footer)
+//   .footer   base: help/newsletter band, brand + link columns, payment badges, brand watermark
+//   .footer1  Soft panel — light rounded panel on the page canvas
+//   .footer2  Midnight — ink footer with glowing band
+//   .footer3  Brand gradient band on a light footer
+//   .footer4  Editorial — giant outlined watermark, hairline layout
+//   .footer5  Compact — single centred link row (.footerMainCompact)
+//   .footer6  Two-tone — dark band floating over a tinted footer
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.footer {
+  --footer-bg: var(--surface-alt);
+  --footer-text: var(--text);
+  --footer-muted: var(--muted);
+  --footer-heading: var(--heading);
+  --footer-line: var(--border);
+  --footer-band-bg: var(--surface);
+  --footer-chip-bg: var(--surface-alt);
+
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+  padding-top: var(--space-12);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  font-size: var(--fs-sm);
+
+  a {
+    color: inherit;
+
+    @include hover {
+      color: var(--primary);
+    }
+  }
+
+  // ---- help + newsletter band -------------------------------------------------
+  &Band {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: var(--radius-xl);
+    background: var(--footer-band-bg);
+    box-shadow: var(--shadow-md);
+
+    @include up(lg) {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+    }
+
+    &Help {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    &Icon {
+      @extend %flex-center;
+      flex-shrink: 0;
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-brand);
+      color: #fff;
+      font-size: 1.5rem;
+    }
+
+    &Title {
+      margin: 0 0 var(--space-2);
+      font-size: var(--fs-h5);
+      color: var(--footer-heading);
+    }
+
+    &Text {
+      margin: 0 0 var(--space-3);
+      color: var(--footer-muted);
+    }
+
+    &Chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+  }
+
+  &Chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--footer-chip-bg);
+    font-weight: var(--fw-semibold);
+
+    i {
+      color: var(--primary);
+    }
+  }
+
+  &NewsletterForm {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.3rem 0.3rem 0.3rem var(--space-4);
+    border: 1px solid var(--footer-line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+
+    &:focus-within {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    > i {
+      color: var(--muted);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 2.5rem;
+      border: 0;
+      background: transparent;
+      color: var(--heading);
+      outline: none;
+    }
+
+    button {
+      height: 2.5rem;
+      padding: 0 var(--space-5);
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: var(--fw-bold);
+      white-space: nowrap;
+      transition: background-color var(--duration) var(--ease);
+
+      @include hover {
+        background: var(--primary-700);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  // ---- main ---------------------------------------------------------------------
+  &Main {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-8);
+    padding: var(--space-12) 0 var(--space-10);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include up(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include up(lg) {
+      grid-template-columns: 1.8fr repeat(4, minmax(0, 1fr));
+    }
+
+    &Compact {
+      grid-template-columns: 1fr !important;
+      justify-items: center;
+      text-align: center;
+
+      .footerAbout {
+        align-items: center;
+      }
+    }
+  }
+
+  &About {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+
+    @include up(lg) {
+      grid-column: auto;
+      padding-right: var(--space-8);
+    }
+  }
+
+  &Logo {
+    width: auto;
+    max-width: 10rem;
+    max-height: 2.75rem;
+    object-fit: contain;
+  }
+
+  &BrandText {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-black);
+    color: var(--footer-heading);
+  }
+
+  &Text {
+    max-width: 26rem;
+    margin: 0;
+    color: var(--footer-muted);
+  }
+
+  &Address {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--footer-muted);
+
+    i {
+      color: var(--primary);
+    }
+  }
+
+  &Social {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  &SocialIcon {
+    @include icon-button(2.5rem);
+    background: var(--footer-chip-bg);
+    font-size: 1.05rem;
+
+    @include hover {
+      background: var(--primary);
+      color: var(--on-primary) !important;
+      transform: translateY(-2px);
+    }
+  }
+
+  &Heading {
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--footer-muted);
+  }
+
+  &Links {
+    @include reset-list;
+    display: grid;
+    gap: var(--space-3);
+
+    a {
+      font-weight: var(--fw-semibold);
+      color: var(--footer-heading);
+      transition:
+        color var(--duration) var(--ease),
+        padding var(--duration) var(--ease);
+
+      @include hover {
+        padding-left: var(--space-1);
+      }
+    }
+  }
+
+  &Nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
+    font-weight: var(--fw-semibold);
+    color: var(--footer-heading);
+  }
+
+  // ---- bottom bar -----------------------------------------------------------------
+  &Bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--footer-line);
+    color: var(--footer-muted);
+    font-size: var(--fs-xs);
+
+    @include down(md) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &Legal {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  &Pay {
+    display: flex;
+    gap: var(--space-2);
+
+    span {
+      @extend %flex-center;
+      width: 2.75rem;
+      height: 1.875rem;
+      border: 1px solid var(--footer-line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--heading);
+      font-size: 1.1rem;
+    }
+  }
+
+  // ---- watermark ----------------------------------------------------------------------
+  &Watermark {
+    position: relative;
+    margin-bottom: -0.18em;
+    overflow: hidden;
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 13vw, 12rem);
+    font-weight: var(--fw-black);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    text-align: center;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--footer-line);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+// ============================================================================
+// Designs
+// ============================================================================
+
+// 1 — Soft panel (the base look).
+
+// 2 — Midnight.
+.footer2,
+.footer6 {
+  --footer-bg: var(--ink);
+  --footer-text: var(--on-ink-muted);
+  --footer-muted: var(--on-ink-muted);
+  --footer-heading: #fff;
+  --footer-line: rgba(255, 255, 255, 0.12);
+  --footer-band-bg: rgba(255, 255, 255, 0.05);
+  --footer-chip-bg: rgba(255, 255, 255, 0.08);
+
+  .footerBand {
+    border: 1px solid var(--footer-line);
+    box-shadow: none;
+  }
+
+  .footerNewsletterForm {
+    background: rgba(255, 255, 255, 0.06);
+
+    input {
+      color: #fff;
+    }
+  }
+
+  .footerPay span {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+}
+
+.footer2 .footerBand {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(var(--primary-rgb), 0.35), transparent 50%),
+    rgba(255, 255, 255, 0.04);
+}
+
+// 3 — Brand gradient band.
+.footer3 {
+  --footer-bg: var(--surface);
+
+  border-top: 1px solid var(--border);
+
+  .footerBand {
+    background: var(--gradient-brand);
+    color: rgba(255, 255, 255, 0.85);
+
+    --footer-heading: #fff;
+    --footer-muted: rgba(255, 255, 255, 0.8);
+    --footer-chip-bg: rgba(255, 255, 255, 0.16);
+  }
+
+  .footerBandIcon {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .footerBandChips a {
+    color: #fff;
+
+    i {
+      color: #fff;
+    }
+  }
+
+  .footerNewsletterForm {
+    border-color: transparent;
+
+    button {
+      background: var(--ink);
+      color: #fff;
+    }
+  }
+}
+
+// 4 — Editorial.
+.footer4 {
+  --footer-bg: var(--surface);
+
+  border-top: 1px solid var(--heading);
+
+  .footerBand {
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .footerWatermark {
+    color: var(--surface-alt);
+    -webkit-text-stroke: 0;
+  }
+
+  .footerSocialIcon,
+  .footerChip {
+    border-radius: var(--radius-xs);
+  }
+}
+
+// 5 — Compact.
+.footer5 {
+  --footer-bg: var(--surface);
+
+  .footerBand {
+    background: var(--surface-alt);
+    box-shadow: none;
+  }
+
+  .footerMain {
+    padding: var(--space-10) 0 var(--space-6);
+  }
+
+  .footerBottom {
+    justify-content: center;
+  }
+
+  .footerWatermark {
+    display: none;
+  }
+}
+
+// 6 — Two-tone: dark band lifted over a tinted footer.
+.footer6 {
+  --footer-bg: var(--surface-alt);
+  --footer-text: var(--text);
+  --footer-muted: var(--muted);
+  --footer-heading: var(--heading);
+  --footer-line: var(--border);
+  --footer-chip-bg: var(--surface);
+
+  .footerBand {
+    background: var(--gradient-ink);
+    color: var(--on-ink-muted);
+
+    --footer-heading: #fff;
+    --footer-muted: var(--on-ink-muted);
+    --footer-chip-bg: rgba(255, 255, 255, 0.1);
+  }
+
+  .footerBandChips a {
+    color: #fff;
+  }
+
+  .footerPay span {
+    background: var(--surface);
+    color: var(--heading);
+  }
+}
+
+// ============================================================================
+// Inline status line under small forms (newsletter, voucher, pincode)
+// ============================================================================
+.formStatus {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--success);
+
+  &Error {
+    color: var(--danger);
+  }
+}

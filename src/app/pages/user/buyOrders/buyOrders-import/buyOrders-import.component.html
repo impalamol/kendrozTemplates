@@ -1,0 +1,370 @@
+<div class="formEdit dataList download" data-testid="buyOrders-import-page">
+  <header class="formHeader">
+    <a class="backBtn" (click)="goto('buyOrders')" (keyup.enter)="goto('buyOrders')" tabindex="0">
+      <i class="ri-arrow-left-line"></i>
+      {{ 'globals.backto' | translate}}
+      {{'buyOrders.form_detail.fields.modelname'|translate}}
+    </a>
+  </header>
+  <div class="container-fluid mt-2">
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body py-3 px-3">
+            @if (model) {
+            <form autocomplete="off" #itemForm="ngForm"> <label for="importFile" class="form-label fw-semibold">
+                {{ 'globals.importFile' | translate }} <span class="text-danger">*</span>
+              </label>
+              <div class="row mt-1 g-1">
+                <div class="col-md-9">
+                  <div class="file-upload-wrapper">
+                    <app-file-upload id="importFile" name="importFile" accept=".xlsx" #importFile="ngModel" required
+                      [service]="service" [editMode]="true" [maxFileNumber]="1" [(ngModel)]="model.importFile">
+                    </app-file-upload>
+                  </div>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-center">
+                  <button type="button" class="btn btn-primary" [disabled]="!itemForm.valid"
+                    (click)="getImporData()">
+                    {{ 'globals.preview' | translate }}
+                  </button>
+                </div>
+              </div>
+              <app-validator class="text-danger small mt-2" [controlHeader]="'Import File'" [control]="importFile">
+              </app-validator>
+            </form>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body d-flex justify-content-between">
+            <div>
+              <h2 class="h6 fw-semibold mb-3">{{ 'globals.downloadFile' | translate }}</h2>
+              <div class="row g-3">
+                <div class="col-md-6"> <button type="button" class="btn btn-success"
+                    (click)="downloadImportTemplateFile('')"> <i class="ri-file-download-fill me-2"></i> {{
+                    'globals.emptyTemplate' | translate }} </button> </div>
+                <div class="col-md-6"> <button type="button" class="btn btn-primary"
+                    (click)="downloadImportTemplateFile(true)"> <i class="ri-file-download-fill me-2"></i> {{
+                    'globals.sampleTemplate' | translate }} </button> </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (importAllow && (loadingValidate || importValidateComplete)) {
+    <div class="tableSection py-4">
+      <div class="container-fluid">
+        <div id="print-section" class="tableContainer">
+          <div class="table-responsive importTable">
+            <p-table #dataTable breakpoint="400px" styleClass="p-datatable-customers" [value]="importDataList"
+              [columns]="cols" dataKey="id" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+              [rowsPerPageOptions]="[10,25,50]" [rowHover]="true">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="importAction" class="colMin">
+                    {{'buyOrders.form_detail.fields.importAction' | translate}}
+                    <p-sortIcon field="importAction"></p-sortIcon>
+                  </th>
+                  <th pSortableColumn="importRemark" class="colMin">
+                    {{'buyOrders.form_detail.fields.importRemark' | translate}}
+                    <p-sortIcon field="importRemark"></p-sortIcon>
+                  </th>
+                  <th [pSortableColumn]="'name'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.name' | translate }}<p-sortIcon [field]="'name'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'orderId'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.orderId' | translate }}<p-sortIcon [field]="'orderId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'orderStatus'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.orderStatus' | translate }}<p-sortIcon [field]="'orderStatus'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'appUserId'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.appUserId' | translate }}<p-sortIcon [field]="'appUserId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingName'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingName' | translate }}<p-sortIcon [field]="'billingName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingEmailId'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingEmailId' | translate }}<p-sortIcon [field]="'billingEmailId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingMobile'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingMobile' | translate }}<p-sortIcon [field]="'billingMobile'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingCountry'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingCountry' | translate }}<p-sortIcon [field]="'billingCountry'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingAddressLine1'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingAddressLine1' | translate }}<p-sortIcon [field]="'billingAddressLine1'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingAddressLine2'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingAddressLine2' | translate }}<p-sortIcon [field]="'billingAddressLine2'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingCity'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingCity' | translate }}<p-sortIcon [field]="'billingCity'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingState'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingState' | translate }}<p-sortIcon [field]="'billingState'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'billingPinCode'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.billingPinCode' | translate }}<p-sortIcon [field]="'billingPinCode'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'paymentMethod'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.paymentMethod' | translate }}<p-sortIcon [field]="'paymentMethod'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'transactionId'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.transactionId' | translate }}<p-sortIcon [field]="'transactionId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingName'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingName' | translate }}<p-sortIcon [field]="'shippingName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingMobile'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingMobile' | translate }}<p-sortIcon [field]="'shippingMobile'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingCountry'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingCountry' | translate }}<p-sortIcon [field]="'shippingCountry'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingAddressLine1'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingAddressLine1' | translate }}<p-sortIcon [field]="'shippingAddressLine1'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingAddressLine2'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingAddressLine2' | translate }}<p-sortIcon [field]="'shippingAddressLine2'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingCity'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingCity' | translate }}<p-sortIcon [field]="'shippingCity'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingState'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingState' | translate }}<p-sortIcon [field]="'shippingState'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingPinCode'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingPinCode' | translate }}<p-sortIcon [field]="'shippingPinCode'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'customerProvideNote'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.customerProvideNote' | translate }}<p-sortIcon [field]="'customerProvideNote'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'subTotalAmount'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.subTotalAmount' | translate }}<p-sortIcon [field]="'subTotalAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'couponAmount'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.couponAmount' | translate }}<p-sortIcon [field]="'couponAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingAmount'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingAmount' | translate }}<p-sortIcon [field]="'shippingAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'totalGstAmount'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.totalGstAmount' | translate }}<p-sortIcon [field]="'totalGstAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'orderTotalAmt'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.orderTotalAmt' | translate }}<p-sortIcon [field]="'orderTotalAmt'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'couponId'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.couponId' | translate }}<p-sortIcon [field]="'couponId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'couponCode'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.couponCode' | translate }}<p-sortIcon [field]="'couponCode'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'refundNotes'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.refundNotes' | translate }}<p-sortIcon [field]="'refundNotes'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'refundAmount'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.refundAmount' | translate }}<p-sortIcon [field]="'refundAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'refundStatus'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.refundStatus' | translate }}<p-sortIcon [field]="'refundStatus'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingDiscountAmount'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.shippingDiscountAmount' | translate }}<p-sortIcon [field]="'shippingDiscountAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'paymentId'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.paymentId' | translate }}<p-sortIcon [field]="'paymentId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'paymentSignature'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.paymentSignature' | translate }}<p-sortIcon [field]="'paymentSignature'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'paymentStatus'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.paymentStatus' | translate }}<p-sortIcon [field]="'paymentStatus'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'igst'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.igst' | translate }}<p-sortIcon [field]="'igst'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'sgst'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.sgst' | translate }}<p-sortIcon [field]="'sgst'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'cgst'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.cgst' | translate }}<p-sortIcon [field]="'cgst'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'reamrk'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.reamrk' | translate }}<p-sortIcon [field]="'reamrk'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'deliveredDate'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.deliveredDate' | translate }}<p-sortIcon [field]="'deliveredDate'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'vendorName'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.vendorName' | translate }}<p-sortIcon [field]="'vendorName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'createDate'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.createDate' | translate }}<p-sortIcon [field]="'createDate'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'createById'" pResizableColumn style="min-width: 120px;">{{ 'buyOrders.columns.fields.createById' | translate }}<p-sortIcon [field]="'createById'"></p-sortIcon></th>
+                </tr>
+                <tr class="filter-row">
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importAction')"
+                      [(ngModel)]="searchRowFilter.importAction" class="form-control form-control-sm" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importRemark')"
+                      [(ngModel)]="searchRowFilter.importRemark" class="form-control form-control-sm" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'name')" [(ngModel)]="searchRowFilter.name" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'orderId')" [(ngModel)]="searchRowFilter.orderId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'orderStatus')" [(ngModel)]="searchRowFilter.orderStatus" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'appUserId')" [(ngModel)]="searchRowFilter.appUserId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingName')" [(ngModel)]="searchRowFilter.billingName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingEmailId')" [(ngModel)]="searchRowFilter.billingEmailId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingMobile')" [(ngModel)]="searchRowFilter.billingMobile" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingCountry')" [(ngModel)]="searchRowFilter.billingCountry" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingAddressLine1')" [(ngModel)]="searchRowFilter.billingAddressLine1" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingAddressLine2')" [(ngModel)]="searchRowFilter.billingAddressLine2" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingCity')" [(ngModel)]="searchRowFilter.billingCity" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingState')" [(ngModel)]="searchRowFilter.billingState" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'billingPinCode')" [(ngModel)]="searchRowFilter.billingPinCode" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'paymentMethod')" [(ngModel)]="searchRowFilter.paymentMethod" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'transactionId')" [(ngModel)]="searchRowFilter.transactionId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingName')" [(ngModel)]="searchRowFilter.shippingName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingMobile')" [(ngModel)]="searchRowFilter.shippingMobile" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingCountry')" [(ngModel)]="searchRowFilter.shippingCountry" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingAddressLine1')" [(ngModel)]="searchRowFilter.shippingAddressLine1" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingAddressLine2')" [(ngModel)]="searchRowFilter.shippingAddressLine2" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingCity')" [(ngModel)]="searchRowFilter.shippingCity" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingState')" [(ngModel)]="searchRowFilter.shippingState" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingPinCode')" [(ngModel)]="searchRowFilter.shippingPinCode" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'customerProvideNote')" [(ngModel)]="searchRowFilter.customerProvideNote" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'subTotalAmount')" [(ngModel)]="searchRowFilter.subTotalAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'couponAmount')" [(ngModel)]="searchRowFilter.couponAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingAmount')" [(ngModel)]="searchRowFilter.shippingAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'totalGstAmount')" [(ngModel)]="searchRowFilter.totalGstAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'orderTotalAmt')" [(ngModel)]="searchRowFilter.orderTotalAmt" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'couponId')" [(ngModel)]="searchRowFilter.couponId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'couponCode')" [(ngModel)]="searchRowFilter.couponCode" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'refundNotes')" [(ngModel)]="searchRowFilter.refundNotes" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'refundAmount')" [(ngModel)]="searchRowFilter.refundAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'refundStatus')" [(ngModel)]="searchRowFilter.refundStatus" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingDiscountAmount')" [(ngModel)]="searchRowFilter.shippingDiscountAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'paymentId')" [(ngModel)]="searchRowFilter.paymentId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'paymentSignature')" [(ngModel)]="searchRowFilter.paymentSignature" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'paymentStatus')" [(ngModel)]="searchRowFilter.paymentStatus" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'igst')" [(ngModel)]="searchRowFilter.igst" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'sgst')" [(ngModel)]="searchRowFilter.sgst" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'cgst')" [(ngModel)]="searchRowFilter.cgst" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'reamrk')" [(ngModel)]="searchRowFilter.reamrk" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'deliveredDate')" [(ngModel)]="searchRowFilter.deliveredDate" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'vendorName')" [(ngModel)]="searchRowFilter.vendorName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'createDate')" [(ngModel)]="searchRowFilter.createDate" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'createById')" [(ngModel)]="searchRowFilter.createById" /></th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td>
+                    <p>{{ item.importAction }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.importRemark }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.name }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.orderId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.orderStatus }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.appUserId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingEmailId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingMobile }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingCountry }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingAddressLine1 }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingAddressLine2 }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingCity }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingState }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.billingPinCode }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.paymentMethod }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.transactionId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingMobile }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingCountry }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingAddressLine1 }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingAddressLine2 }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingCity }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingState }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingPinCode }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.customerProvideNote }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.subTotalAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.couponAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.totalGstAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.orderTotalAmt }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.couponId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.couponCode }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.refundNotes }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.refundAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.refundStatus }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingDiscountAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.paymentId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.paymentSignature }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.paymentStatus }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.igst }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.sgst }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.cgst }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.reamrk }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.deliveredDate | utcDate }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.vendorName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.createDate | utcDate }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.createById }}</p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    @if (importAllow && importValidateComplete) {
+    <div class="row">
+      <div class="col-md-12 col-lg-4">
+        <button class="btn btn-primary mt-3" [disabled]="!validFile" (click)="syncImporData()">
+          {{'globals.syncData' | translate}}
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<p-dialog [(visible)]="importSyncComplete" [closeOnEscape]="false" [modal]="true" [breakpoints]="{'960px': '75vw'}"
+  [baseZIndex]="10000" styleClass="customModal noHeader" showHeader="false">
+
+  <button (click)="importSyncComplete = false" class="closeBtn">
+    <i class="ri-close-line"></i>
+  </button>
+
+  <div class="popup rounded text-center px-4 py-3 position-relative">
+    <div class="imgContainer d-flex justify-content-center mb-4">
+      <img src="images/success.gif" alt="Onboarding form success" class="rounded-circle"
+        style="width: 7rem; height: 7rem;">
+    </div>
+    <div class="textContainer">
+      @if (importSyncComplete) {
+      <h2>
+        {{'globals.importDialogMsg' | translate}}
+      </h2>
+      }
+      @if (loadingSync) {
+      <h2>
+        {{'globals.importDialogProcessMsg' | translate}}
+      </h2>
+      }
+    </div>
+  </div>
+</p-dialog>

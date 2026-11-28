@@ -1,0 +1,174 @@
+<div class="fuvWrapper">
+
+  @if (uploadedFiles && uploadedFiles.length) {
+
+  @if (showImage) {
+  <ul class="fuvGrid">
+    @for (file of uploadedFiles; track file.filePath; let i = $index) {
+    <li class="fuvCard">
+
+      @if (isImage(file)) {
+      <button type="button" class="fuvCardMedia" (click)="openViewer(file)"
+        [attr.aria-label]="'Preview ' + getFileName(file)">
+        <img [src]="getImgUrl(file)" [alt]="getFileName(file)" class="fuvCardImg" loading="lazy" />
+        <span class="fuvCardOverlay">
+          <i class="ri-zoom-in-line fuvOverlayIcon" aria-hidden="true"></i>
+        </span>
+      </button>
+      }
+
+      @if (isVideo(file)) {
+      <button type="button" class="fuvCardMedia fuvCardVideo" (click)="openViewer(file)"
+        [attr.aria-label]="'Play ' + getFileName(file)">
+        <i class="ri-vidicon-line fuvTypeIcon" aria-hidden="true"></i>
+        <span class="fuvCardOverlay">
+          <i class="ri-play-circle-line fuvOverlayIcon" aria-hidden="true"></i>
+        </span>
+      </button>
+      }
+
+      @if (isPdf(file)) {
+      <button type="button" class="fuvCardMedia fuvCardPdf" (click)="openPdf(file)"
+        [attr.aria-label]="'Open PDF ' + getFileName(file)">
+        <i class="ri-file-pdf-2-line fuvTypeIcon" aria-hidden="true"></i>
+        <span class="fuvCardOverlay">
+          <i class="ri-external-link-line fuvOverlayIcon" aria-hidden="true"></i>
+        </span>
+      </button>
+      }
+
+      @if (getFileType(file) === 'file') {
+      <div class="fuvCardMedia fuvCardFile">
+        <i class="ri-file-line fuvTypeIcon" aria-hidden="true"></i>
+      </div>
+      }
+
+      <div class="fuvCardFooter">
+        <span class="fuvCardName" [title]="getFileName(file)">
+          {{ getFileName(file) }}
+        </span>
+        <button type="button" class="fuvCardDownload" (click)="downloadFile(file)"
+          [attr.aria-label]="'Download ' + getFileName(file)">
+          <i class="ri-download-line" aria-hidden="true"></i>
+        </button>
+      </div>
+
+    </li>
+    }
+  </ul>
+  }
+
+  @if (!showImage) {
+  <ul class="fuvFileList">
+    @for (file of uploadedFiles; track file.filePath) {
+    <li class="fuvFileItem">
+      <i class="fuvFileItemIcon" [class]="getFileIcon(file)" aria-hidden="true"></i>
+      <span class="fuvFileItemName" [title]="getFileName(file)">
+        {{ getFileName(file) }}
+      </span>
+      <button type="button" class="fuvFileItemDownload" (click)="downloadFile(file)"
+        [attr.aria-label]="'Download ' + getFileName(file)">
+        <i class="ri-download-line" aria-hidden="true"></i>
+      </button>
+    </li>
+    }
+  </ul>
+  }
+
+  } @else {
+  <div class="fuvEmpty">
+    <i class="ri-image-line fuvEmptyIcon" aria-hidden="true"></i>
+    <span>{{ 'globals.noAttachedFiles' | translate }}</span>
+  </div>
+  }
+
+</div>
+
+<p-dialog [(visible)]="isModalOpen" [modal]="true" [draggable]="false" [resizable]="false" [showHeader]="false"
+  [style]="{ width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh', margin: '0', top: '0', left: '0' }"
+  styleClass="fuvLightboxDialog" appendTo="body" [baseZIndex]="99999">
+
+  <div class="fuvLightbox">
+
+    <button type="button" class="fuvLbClose" (click)="closeModal()" aria-label="Close viewer">
+      <i class="ri-close-line" aria-hidden="true"></i>
+    </button>
+
+    @if (viewableFiles.length > 1) {
+    <div class="fuvLbCounter" aria-live="polite">
+      {{ selectedIndex + 1 }} / {{ viewableFiles.length }}
+    </div>
+    }
+
+    @if (hasPrev) {
+    <button type="button" class="fuvLbArrow fuvLbArrowPrev" (click)="prev()" aria-label="Previous">
+      <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+    </button>
+    }
+
+    <div class="fuvLbMedia">
+      @if (selectedFile) {
+
+      @if (isImage(selectedFile)) {
+      <div class="fuvLbImgWrap">
+        <img [src]="getImgUrl(selectedFile)" [alt]="getFileName(selectedFile)" class="fuvLbImg"
+          [style.transform]="imgTransform" draggable="false" />
+      </div>
+      }
+
+      @if (isVideo(selectedFile)) {
+      <div class="fuvLbVideoWrap">
+        <video controls autoplay class="fuvLbVideo" [src]="getImgUrl(selectedFile)">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      }
+
+      }
+    </div>
+
+    @if (hasNext) {
+    <button type="button" class="fuvLbArrow fuvLbArrowNext" (click)="next()" aria-label="Next">
+      <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+    </button>
+    }
+
+    <div class="fuvLbToolbar">
+      @if (selectedFile && !isVideo(selectedFile)) {
+      <button type="button" class="fuvLbTool" (click)="zoomOut()" aria-label="Zoom out">
+        <i class="ri-zoom-out-line" aria-hidden="true"></i>
+      </button>
+      <span class="fuvLbZoomLabel">{{ (zoomLevel * 100).toFixed(0) }}%</span>
+      <button type="button" class="fuvLbTool" (click)="zoomIn()" aria-label="Zoom in">
+        <i class="ri-zoom-in-line" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="fuvLbTool" (click)="resetZoom()" aria-label="Reset zoom">
+        <i class="ri-collapse-diagonal-line" aria-hidden="true"></i>
+      </button>
+      }
+      @if (selectedFile) {
+      <button type="button" class="fuvLbTool fuvLbToolDownload" (click)="downloadFile(selectedFile)"
+        aria-label="Download file">
+        <i class="ri-download-line" aria-hidden="true"></i>
+      </button>
+      }
+    </div>
+
+    @if (viewableFiles.length > 1) {
+    <div class="fuvLbStrip" role="tablist" aria-label="File thumbnails">
+      @for (file of viewableFiles; track file.filePath; let i = $index) {
+      <button type="button" class="fuvLbThumb" [class.fuvLbThumbActive]="i === selectedIndex"
+        (click)="selectedIndex = i; resetZoom()" role="tab" [attr.aria-selected]="i === selectedIndex"
+        [attr.aria-label]="getFileName(file)">
+        @if (isImage(file)) {
+        <img [src]="getImgUrl(file)" [alt]="getFileName(file)" loading="lazy" />
+        } @else {
+        <i class="ri-vidicon-line" aria-hidden="true"></i>
+        }
+      </button>
+      }
+    </div>
+    }
+
+  </div>
+</p-dialog>

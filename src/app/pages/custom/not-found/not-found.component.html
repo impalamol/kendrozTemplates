@@ -1,0 +1,30 @@
+<main class="page notFound">
+  <section class="container notFoundInner">
+    <div class="notFoundArt" aria-hidden="true">
+      <span class="notFoundDigit">4</span>
+      <span class="notFoundOrb"><i class="ri-compass-3-line"></i></span>
+      <span class="notFoundDigit">4</span>
+    </div>
+
+    <span class="notFoundEyebrow">{{ 'notFound.eyebrow' | translate }}</span>
+    <h1 class="notFoundTitle">{{ 'notFound.title' | translate }}</h1>
+    <p class="notFoundText">{{ 'notFound.text' | translate }}</p>
+
+    <form class="notFoundSearch" role="search" (ngSubmit)="search()">
+      <i class="ri-search-line" aria-hidden="true"></i>
+      <input type="search" name="q" [(ngModel)]="query" [placeholder]="'navbar.searchPlaceholder' | translate"
+        [attr.aria-label]="'navbar.searchPlaceholder' | translate" />
+      <button type="submit" class="button buttonPrimary">{{ 'notFound.search' | translate }}</button>
+    </form>
+
+    <nav class="notFoundLinks" [attr.aria-label]="'notFound.quickLinks' | translate">
+      @for (item of links; track item.link) {
+        <a class="notFoundLink" [routerLink]="item.link">
+          <i [class]="item.icon" aria-hidden="true"></i>
+          <span>{{ item.label | translate }}</span>
+          <i class="ri-arrow-right-up-line notFoundLinkArrow" aria-hidden="true"></i>
+        </a>
+      }
+    </nav>
+  </section>
+</main>

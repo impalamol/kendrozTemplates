@@ -1,0 +1,83 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar">{{ 'globals.backto' | translate}} {{'homes.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <div>
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label for="name">{{ 'homes.columns.fields.name' | translate }}  <i class='ri-information-line' [pTooltip]="'homes.columns.fields.name'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                  </div>
+                  <span>{{ this.item.name  }}</span>
+                </div> <div class="formCard">
+                <div class="formLabel">
+                  <label for="home">{{ 'homes.columns.fields.home' | translate }}  <i class='ri-information-line' [pTooltip]="'homes.columns.fields.home'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                </div>
+                <span>{{ this.item.home  }}</span>
+              </div> <div class="formCard">
+              <div class="formLabel">
+                <label for="title">{{ 'homes.columns.fields.title' | translate }}  <i class='ri-information-line' [pTooltip]="'homes.columns.fields.title'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+              </div>
+              <span>{{ this.item.title  }}</span>
+            </div> <div class="formCard">
+            <div class="formLabel">
+              <label for="detail">{{ 'homes.columns.fields.detail' | translate }}  <i class='ri-information-line' [pTooltip]="'homes.columns.fields.detail'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+            </div>
+            <span>{{ this.item.detail  }}</span>
+          </div> <div class="formCard">
+          <div class="formLabel">
+            <label for="description">{{ 'homes.columns.fields.description' | translate }}  <i class='ri-information-line' [pTooltip]="'homes.columns.fields.description'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <span>{{ this.item.description  }}</span>
+        </div>
+      </div>
+    }
+  }
+</div>
+}
+
+</div>
+</div>
+<div class="formNavigation">
+  <div class="container">
+    <div class="formNavigationBtns">
+      <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="stepNo = stepNo - 1">
+        {{ 'globals.previous' | translate }}
+      </button>
+      @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="stepNo = stepNo + 1">
+          {{ 'globals.next' | translate }}
+        </button>
+      }
+      @if (stepNo == itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="edit()">
+          {{ 'globals.edit' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+</section>

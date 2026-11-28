@@ -1,0 +1,81 @@
+@if (testimonials.length) {
+  <section class="section reviews reviews{{ variant }}">
+    <div class="container">
+      <header class="sectionHead">
+        <div>
+          <span class="sectionEyebrow">{{ 'home.testimonials.eyebrow' | translate }}</span>
+          <h2 class="sectionTitle">{{ 'home.testimonials.heading' | translate }}</h2>
+          <p class="sectionSubtitle">{{ 'home.testimonials.paragraph' | translate }}</p>
+        </div>
+        <div class="reviewsHeadActions">
+          <div class="sliderArrows">
+            <button type="button" class="sliderArrow reviewsPrev" aria-label="Previous">
+              <i class="ri-arrow-left-line" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="sliderArrow reviewsNext" aria-label="Next">
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </button>
+          </div>
+          <a class="sectionLink" routerLink="/testimonials">
+            {{ 'home.testimonials.viewAll' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </a>
+        </div>
+      </header>
+
+      @if (variant === 1) {
+        <swiper-container init="false" class="reviewsSlider" space-between="24" rewind="true" autoplay-delay="6000"
+          autoplay-disable-on-interaction="false" autoplay-pause-on-mouse-enter="true" pagination="true"
+          pagination-clickable="true" pagination-el=".reviewsPagination" navigation="true"
+          navigation-prev-el=".reviewsPrev" navigation-next-el=".reviewsNext" slides-per-view="1">
+          <ng-container *ngTemplateOutlet="slides"></ng-container>
+        </swiper-container>
+      } @else {
+        <swiper-container init="false" class="reviewsSlider" space-between="24" rewind="true" autoplay-delay="6000"
+          autoplay-disable-on-interaction="false" autoplay-pause-on-mouse-enter="true" pagination="true"
+          pagination-clickable="true" pagination-el=".reviewsPagination" navigation="true"
+          navigation-prev-el=".reviewsPrev" navigation-next-el=".reviewsNext" slides-per-view="1"
+          breakpoints='{ "768": { "slidesPerView": 2 }, "1200": { "slidesPerView": 3 } }'>
+          <ng-container *ngTemplateOutlet="slides"></ng-container>
+        </swiper-container>
+      }
+      <div class="sliderPagination reviewsPagination"></div>
+    </div>
+  </section>
+}
+
+<ng-template #slides>
+  @for (item of testimonials | slice: 0 : 9; track $index) {
+  <swiper-slide>
+    <article class="reviewCard">
+      <i class="ri-double-quotes-l reviewCardQuote" aria-hidden="true"></i>
+      <div class="stars" [attr.aria-label]="filledStars(item).length + ' / 5'">
+        @for (s of filledStars(item); track $index) {
+          <i class="ri-star-fill" aria-hidden="true"></i>
+        }
+        @for (s of emptyStars(item); track $index) {
+          <i class="ri-star-line" aria-hidden="true"></i>
+        }
+      </div>
+      @if (item?.title) {
+        <h3 class="reviewCardTitle">{{ item.title }}</h3>
+      }
+      <p class="reviewCardText">{{ item?.description }}</p>
+      <footer class="reviewCardAuthor">
+        <span class="reviewCardAvatar">
+          @if (item?.uploadPhoto | showImg; as photo) {
+            <img [src]="photo" [alt]="item?.name || ''" loading="lazy" />
+          } @else {
+            {{ (item?.name || '?') | slice: 0 : 1 }}
+          }
+        </span>
+        <span>
+          <strong class="reviewCardName">{{ item?.name }}</strong>
+          @if (item?.designation) {
+            <span class="reviewCardRole">{{ item.designation }}</span>
+          }
+        </span>
+      </footer>
+    </article>
+  </swiper-slide>
+}
+</ng-template>

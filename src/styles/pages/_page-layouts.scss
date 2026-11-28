@@ -1,0 +1,787 @@
+// ============================================================================
+// PAGE LAYOUTS — whole-page arrangements (admin-selectable, optional config keys)
+//   Product list   .shopPage1-4        products.listLayout
+//   Product page   .productPage1-4     products.detailLayout
+//   Cart           .cartPageLayout1-4  cart.pageLayout
+//   My orders      .orderGrid1-4       account.account
+// Section designs (cards, toolbar, gallery…) keep their own numbers inside these.
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ============================================================================
+// PRODUCT LIST
+// ============================================================================
+
+// Shared page header (title + quick category chips).
+.shopHero {
+  padding: var(--space-6) 0 var(--space-2);
+
+  &Inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &Eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  &Title {
+    margin: var(--space-1) 0;
+    font-size: var(--fs-h2);
+  }
+
+  &Meta {
+    margin: 0;
+    color: var(--muted);
+
+    strong {
+      color: var(--heading);
+    }
+  }
+}
+
+.shopChips {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: var(--space-1);
+}
+
+.shopChip {
+  @include reset-button;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+
+  @include hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  &.isActive {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+// 1 — Filter bar (Pexels-style): a "Filters" toggle and category chips (picture + count) above a full-width grid.
+//     The filter sidebar only appears when toggled, and its options are pills instead of checkbox rows.
+.shopFilterBar {
+  display: none;
+}
+
+.shopPage1 {
+  // The bar replaces the header chips and the toolbar's own filter button.
+  .shopChips,
+  .toolbarFilters {
+    display: none !important;
+  }
+
+  .shopLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shopFilterBar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .shopFilterToggle {
+    @include reset-button;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0 var(--space-5);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-weight: var(--fw-semibold);
+    color: var(--heading);
+    transition:
+      border-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+
+    i {
+      font-size: 1.15rem;
+    }
+
+    @include hover {
+      border-color: var(--heading);
+    }
+
+    &.isActive {
+      border-color: var(--heading);
+      box-shadow: inset 0 0 0 1px var(--heading);
+    }
+
+    &Count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 1.35rem;
+      height: 1.35rem;
+      padding: 0 0.35rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--fs-2xs);
+      font-weight: var(--fw-bold);
+    }
+  }
+
+  .shopFilterDivider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 2rem;
+    background: var(--border);
+  }
+
+  .shopFilterChips {
+    display: flex;
+    flex: 1;
+    gap: var(--space-2);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    // Fade the right edge so the row reads as scrollable.
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .shopFilterChip {
+    @include reset-button;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0.3rem var(--space-4) 0.3rem 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    scroll-snap-align: start;
+    transition:
+      border-color var(--duration) var(--ease),
+      background-color var(--duration) var(--ease);
+
+    @include hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    &.isActive {
+      border-color: var(--heading);
+      box-shadow: inset 0 0 0 1px var(--heading);
+    }
+
+    &Media {
+      display: inline-grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--primary-50);
+      color: var(--primary);
+      font-weight: var(--fw-bold);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &Label {
+      font-weight: var(--fw-medium, 500);
+      color: var(--heading);
+      white-space: nowrap;
+    }
+
+    &Count {
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+  }
+
+  // Pill options (all screen sizes, also inside the phone bottom sheet).
+  .filterGroup {
+    padding-block: var(--space-5);
+  }
+
+  .filterGroupTitle {
+    font-size: var(--fs-md);
+  }
+
+  .filterGroupBody {
+    flex-flow: row wrap;
+    gap: var(--space-2);
+    max-height: none;
+    margin-top: var(--space-4);
+    overflow: visible;
+  }
+
+  .filterOption {
+    position: relative;
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    transition:
+      border-color var(--duration) var(--ease),
+      box-shadow var(--duration) var(--ease);
+
+    input {
+      @include visually-hidden;
+    }
+
+    &:focus-within {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    @include hover {
+      border-color: var(--heading);
+      background: var(--surface);
+    }
+
+    &.isActive {
+      border-color: var(--heading);
+      box-shadow: inset 0 0 0 1px var(--heading);
+      font-weight: var(--fw-semibold);
+    }
+  }
+
+  .filterGroupMore {
+    align-self: center;
+  }
+
+  @include up(lg) {
+    // Closed: no sidebar, wide 4-up grid. Open: plain sidebar (no card) beside a 3-up grid.
+    .filterPanel {
+      display: none;
+    }
+
+    .shopGrid:not(.productGridList) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .shopLayout.isFilterOpen {
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: var(--space-8);
+
+      .filterPanel {
+        display: flex;
+        padding: 0 var(--space-5) 0 0;
+        border: 0;
+        border-right: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        animation: shopPanelIn 280ms var(--ease-out, ease) both;
+      }
+
+      .filterPanelHead {
+        padding-bottom: var(--space-2);
+        border-bottom: 0;
+      }
+
+      .shopGrid:not(.productGridList) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  }
+
+  @include down(md) {
+    .shopFilterToggle {
+      padding: 0 var(--space-4);
+    }
+
+    .shopFilterDivider {
+      display: none;
+    }
+  }
+}
+
+@keyframes shopPanelIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+// 2 — Floating sidebar: the left filter card (the base look).
+
+// 3 — Category hero + filter drawer: big gradient header, full-width grid, filters slide in.
+.shopPage3 {
+  .shopHero {
+    margin-bottom: var(--space-6);
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+    background:
+      radial-gradient(40rem 20rem at 100% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+      var(--gradient-brand);
+    color: #fff;
+  }
+
+  .shopHeroEyebrow,
+  .shopHeroTitle,
+  .shopHeroMeta,
+  .shopHeroMeta strong {
+    color: #fff;
+  }
+
+  .shopHeroTitle {
+    font-size: var(--fs-h1);
+  }
+
+  .shopChip {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+
+    &.isActive {
+      background: #fff;
+      color: var(--primary-700);
+    }
+  }
+
+  .breadcrumbBar {
+    display: none;
+  }
+
+  .shopLayout {
+    grid-template-columns: 1fr;
+  }
+
+  // Desktop: the filter panel becomes a left drawer opened from the toolbar.
+  @include up(lg) {
+    .toolbarFilters {
+      display: inline-flex;
+    }
+
+    .filterPanel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: var(--z-modal);
+      width: 22rem;
+      max-height: none;
+      border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+      transform: translateX(-105%);
+      transition: transform 320ms var(--ease-out, ease);
+
+      &.isOpen {
+        transform: none;
+      }
+    }
+
+    .filterPanelClose,
+    .filterPanelFoot {
+      display: inline-flex !important;
+    }
+
+    .filterBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: calc(var(--z-modal) - 1);
+      display: block;
+      background: rgba(2, 6, 23, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms var(--ease);
+
+      &.isOpen {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    .shopGrid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+// 4 — Featured mosaic: filters on the right, first product shown large.
+.shopPage4 {
+  @include up(lg) {
+    .shopLayout {
+      grid-template-columns: 1fr 17rem;
+    }
+
+    .filterPanel {
+      order: 2;
+    }
+
+    .shopGrid:not(.productGridList) > :first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+
+  .shopChips {
+    display: none;
+  }
+}
+
+// ============================================================================
+// PRODUCT PAGE
+// ============================================================================
+
+// 2 — Immersive: wide gallery band on top, details split into two columns below.
+.productPage2 {
+  @include up(lg) {
+    .productHeroGrid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    // Not sticky any more, but still the anchor for the wishlist button.
+    .productShowcase {
+      position: relative;
+      top: auto;
+    }
+
+    .galleryMain {
+      aspect-ratio: 21 / 9;
+    }
+
+    .productInfo {
+      position: static;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      // Left column rows stay compact; the spare height (next to the tall buy box) goes to the last one.
+      grid-template-rows: repeat(4, auto) 1fr;
+      align-items: start;
+      gap: var(--space-4) var(--space-10);
+
+      > .productInfoTop,
+      > .productInfoTitle,
+      > .productInfoMeta,
+      > .productInfoContact {
+        grid-column: 1;
+      }
+
+      .productBuyBox {
+        grid-column: 2;
+        grid-row: 1 / span 5;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        padding: var(--space-6);
+        @include surface(var(--radius-xl));
+        box-shadow: var(--shadow-lg);
+      }
+
+      > .productInfoDelivery {
+        grid-column: 1;
+      }
+    }
+  }
+}
+
+// 3 — Centred editorial: big centred gallery, centred details, buy box as a band.
+.productPage3 {
+  @include up(lg) {
+    .productHeroGrid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .productHeroInfo {
+      width: 100%;
+      max-width: 52rem;
+      margin-inline: auto;
+    }
+
+    // Full-width gallery: a landscape main picture keeps the band a sensible height.
+    .galleryMain {
+      aspect-ratio: 4 / 3;
+    }
+
+    // Not sticky any more, but still the anchor for the wishlist button.
+    .productShowcase {
+      position: relative;
+      top: auto;
+    }
+
+    .productInfo {
+      position: static;
+      align-items: center;
+      text-align: center;
+    }
+
+    .productInfoTop,
+    .productInfoMeta,
+    .productOptionValues,
+    .productInfoContact {
+      justify-content: center;
+    }
+
+    .productInfoPrice {
+      justify-content: center;
+    }
+
+    .productInfoTitle {
+      font-size: var(--fs-h1);
+    }
+
+    // Facts as one centred, wrapping row: items keep their natural width (no squeezed 4-column cells).
+    .productFacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-3) var(--space-6);
+      width: 100%;
+      padding: var(--space-4) var(--space-6);
+
+      li {
+        white-space: nowrap;
+      }
+    }
+
+    .productCta,
+    .productInfoDelivery {
+      width: 100%;
+      max-width: 36rem;
+    }
+  }
+}
+
+// 4 — Info first: details on the left, gallery on the right.
+.productPage4 {
+  @include up(lg) {
+    .productHeroGrid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .productHeroMedia {
+      order: 2;
+    }
+
+    .productInfo {
+      padding: var(--space-8);
+      border-radius: var(--radius-xl);
+      background: var(--surface-alt);
+    }
+  }
+}
+
+// ============================================================================
+// CART
+// ============================================================================
+
+// 2 — Summary on top: the order panel becomes a horizontal band above the items.
+.cartPageLayout2 .cartPage {
+  @include up(lg) {
+    .row > .col-lg-4 {
+      order: -1;
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .row > .col-lg-8 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .orderPanel {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--space-6);
+
+      > .orderPanelTitle {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .cartList {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+// 3 — Summary left: panel on the left, items on the right.
+.cartPageLayout3 {
+  @include up(lg) {
+    .cartPage .row,
+    .checkout .row {
+      flex-direction: row-reverse;
+    }
+
+    .orderPanel {
+      background: var(--surface-alt);
+      border-color: transparent;
+    }
+  }
+}
+
+// 4 — Item gallery: items as a full-width card grid, summary as a floating bar.
+.cartPageLayout4 .cartPage {
+  @include up(lg) {
+    .row > .col-lg-8,
+    .row > .col-lg-4 {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .cartList {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+
+      .cartLine {
+        grid-template-columns: 1fr;
+
+        .cartLineMedia {
+          aspect-ratio: 4 / 3;
+        }
+
+        .cartLineControls {
+          grid-column: auto;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    }
+
+    .orderPanel {
+      position: sticky;
+      bottom: var(--space-4);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--space-5);
+      box-shadow: var(--shadow-xl);
+
+      > .orderPanelTitle,
+      > .orderPanelSecure {
+        display: none;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// MY ORDERS
+// ============================================================================
+
+// 2 — Timeline: one column, each order hangs off a vertical line.
+.orderGrid2 {
+  grid-template-columns: 1fr !important;
+  max-width: 48rem;
+  padding-left: var(--space-8);
+  border-left: 3px solid var(--primary-100);
+
+  .orderCard {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: var(--space-6);
+      left: calc(-1 * var(--space-8) - 0.6rem);
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 3px solid var(--surface);
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-100);
+    }
+  }
+}
+
+// 3 — Table rows: one line per order with its facts side by side.
+.orderGrid3 {
+  grid-template-columns: 1fr !important;
+  gap: var(--space-2);
+
+  .orderCard {
+    @include up(md) {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+      padding: var(--space-4) var(--space-5);
+    }
+  }
+
+  .orderCardHead {
+    @include up(md) {
+      flex: 0 0 16rem;
+    }
+  }
+
+  .orderCardMeta {
+    @include up(md) {
+      flex: 1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 0;
+      background: transparent;
+
+      > div {
+        flex-direction: column;
+      }
+    }
+  }
+
+  .orderCard .button {
+    @include up(md) {
+      width: auto;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// 4 — Compact tiles: four per row, essentials only.
+.orderGrid4 {
+  @include up(xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .orderCard {
+    gap: var(--space-3);
+    padding: var(--space-4);
+    text-align: center;
+  }
+
+  .orderCardHead {
+    flex-direction: column;
+  }
+
+  .orderCardMeta > div:not(.orderCardTotal) {
+    display: none;
+  }
+}

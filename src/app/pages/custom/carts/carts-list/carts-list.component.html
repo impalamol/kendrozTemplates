@@ -1,0 +1,251 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page shopPage cartPageLayout{{ variantStore.cartLayout() }}">
+    @if (filteredRows.length > 0 && !checkoutView) {
+      <!-- Cart -->
+      <section class="cartPage" libScrollIntoView>
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumbList">
+              <li><a routerLink="/home">{{ 'navbar.home' | translate }}</a></li>
+              <li aria-current="page"><span class="isCurrent">{{ 'cart.page.title' | translate }}</span></li>
+            </ol>
+          </nav>
+          <header class="pageHeader shopPageHead">
+            <h1 class="pageHeaderTitle">{{ 'cart.page.title' | translate }}</h1>
+            <span class="tag">{{ filteredRows.length }}</span>
+          </header>
+
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="cartList">
+                @for (item of filteredRows; track item.id) {
+                  <app-cart-item [variant]="variantStore.cartItem() ?? 1" [item]="item"
+                    [undeliverableReason]="undeliverableReason(item)" (qtyChange)="changeQty(item, $event)"
+                    (remove)="removeItem(item)"></app-cart-item>
+                  @if (couponShareOf(item) > 0) {
+                    <p class="cartCouponShare">
+                      <i class="ri-coupon-3-line" aria-hidden="true"></i>
+                      {{ appliedCoupon?.couponCode }}: −₹{{ couponShareOf(item) | number: '1.2-2' }}
+                    </p>
+                  }
+                }
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <aside class="orderPanel">
+                <h2 class="orderPanelTitle">{{ 'cart.page.orderSummary' | translate }}</h2>
+
+                @if (variantStore.voucherForm(); as v) {
+                  <app-voucher-form [variant]="v" [couponInput]="couponInput" [couponError]="couponError"
+                    [couponLoading]="couponLoading" [hasCoupons]="couponList.length > 0"
+                    [appliedCouponCode]="appliedCoupon?.couponCode ?? null"
+                    (couponInputChange)="couponInput = $event; couponError = ''" (apply)="applyCoupon()"
+                    (viewCoupons)="openCouponList()" (remove)="removeCoupon()"></app-voucher-form>
+                }
+
+                <app-order-summary [variant]="variantStore.orderSummary() ?? 1" [subtotal]="subtotal" [shipping]="shipping"
+                  [shippingKnown]="shippingKnown" [gstTotal]="gstTotal" [couponDiscount]="couponDiscount"
+                  [appliedCouponCode]="appliedCoupon?.couponCode ?? null" [total]="total" [showNote]="true"></app-order-summary>
+
+                @if (variantStore.deliveryCheck(); as v) {
+                  <app-delivery-check [variant]="v" [pinCodeInput]="pinCodeInput" [pinCodeError]="pinCodeError"
+                    [deliveryLoading]="deliveryLoading" [delivery]="delivery" [deliveryBlocked]="deliveryBlocked"
+                    [supplyTypeNote]="supplyTypeNote" (pinCodeInputChange)="pinCodeInput = $event"
+                    (check)="checkPinCode()"></app-delivery-check>
+                }
+
+                <!-- Desktop: in the panel. Phones: pinned above the tab bar like an app checkout bar. -->
+                <div class="checkoutBar">
+                  <div class="checkoutBarTotal">
+                    <small>{{ 'cart.summary.total' | translate }}</small>
+                    <strong>₹{{ total | number: '1.2-2' }}</strong>
+                  </div>
+                  <button type="button" class="button buttonPrimary buttonLg cartCheckoutBtn" data-preview-action
+                    (click)="proceedToCheckout()">
+                    {{ 'cart.page.proceedToCheckout' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p class="orderPanelSecure"><i class="ri-shield-check-line" aria-hidden="true"></i>{{ 'home.newsletter.secureCheckoutTitle' | translate }}</p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if ((!filteredRows || filteredRows.length === 0) && !checkoutView && variantStore.cartEmpty(); as v) {
+      <section class="section cartEmpty">
+        <div class="container">
+          <app-empty-state [variant]="v" icon="ri-shopping-bag-3-line" [title]="'cart.page.emptyTitle' | translate">
+            <a class="button buttonPrimary" routerLink="/product">
+              {{ 'cart.page.viewProducts' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </a>
+          </app-empty-state>
+        </div>
+      </section>
+    }
+
+    @if (checkoutView) {
+      <!-- Checkout -->
+      <section class="checkout">
+        <div class="container">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumbList">
+              <li><a routerLink="/home">{{ 'navbar.home' | translate }}</a></li>
+              <li><a href="javascript:void(0)" (click)="backToCart()">{{ 'cart.page.title' | translate }}</a></li>
+              <li aria-current="page"><span class="isCurrent">{{ 'cart.checkout.title' | translate }}</span></li>
+            </ol>
+          </nav>
+          <header class="pageHeader shopPageHead">
+            <h1 class="pageHeaderTitle">{{ 'cart.checkout.title' | translate }}</h1>
+          </header>
+
+          <div class="row g-4">
+            <div class="col-lg-8">
+              @if (variantStore.checkoutStepper(); as v) {
+                <app-checkout-stepper [variant]="v" [currentStep]="currentStep"></app-checkout-stepper>
+              }
+
+              @if (currentStep === 1) {
+                <div class="stepCard">
+                  <h2 class="stepCardTitle"><i class="ri-map-pin-line" aria-hidden="true"></i>{{ 'cart.checkout.step1Title' | translate }}</h2>
+                  <app-address-list [variant]="variantStore.addressList() ?? 1" [addresses]="addresses"
+                    [selectedAddress]="selectedAddress" [addNewAddress]="addNewAddress" [newAddress]="newAddress"
+                    (selectAddress)="selectedAddress = $event" (editAddress)="editAddress($event)"
+                    (toggleAddNew)="toggleAddNewAddress()"></app-address-list>
+                  <div class="stepCardActions">
+                    <button type="button" class="button" (click)="backToCart()">
+                      <i class="ri-arrow-left-line" aria-hidden="true"></i>{{ 'cart.checkout.backToCart' | translate }}
+                    </button>
+                    <button type="button" class="button buttonPrimary" [disabled]="isSavingAddress" (click)="nextStep()">
+                      {{ (isSavingAddress ? 'cart.checkout.saving' : 'cart.checkout.continue') | translate }}
+                      <i [class]="isSavingAddress ? 'ri-loader-4-line spin' : 'ri-arrow-right-line'" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              }
+
+              @if (currentStep === 2) {
+                <div class="stepCard">
+                  <h2 class="stepCardTitle"><i class="ri-bank-card-line" aria-hidden="true"></i>{{ 'cart.checkout.step2Title' | translate }}</h2>
+                  <app-payment-options [variant]="variantStore.paymentOptions() ?? 1" [methods]="paymentMethods"
+                    [selected]="selectedPaymentMethod" (select)="selectedPaymentMethod = $event"></app-payment-options>
+                  <div class="stepCardActions">
+                    <button type="button" class="button" (click)="prevStep()">
+                      <i class="ri-arrow-left-line" aria-hidden="true"></i>{{ 'cart.checkout.back' | translate }}
+                    </button>
+                    <button type="button" class="button buttonPrimary" (click)="nextStep()">
+                      {{ 'cart.checkout.continue' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              }
+
+              @if (currentStep === 3) {
+                <div class="stepCard">
+                  <h2 class="stepCardTitle"><i class="ri-file-list-3-line" aria-hidden="true"></i>{{ 'cart.checkout.step3Title' | translate }}</h2>
+                  <ul class="reviewLines" role="list">
+                    @for (item of filteredRows; track item.id) {
+                      <li class="reviewLine">
+                        <span class="reviewLineInfo">
+                          <strong>{{ item.name }}</strong>
+                          <small>{{ 'cart.checkout.qty' | translate: { qty: item.qty } }}</small>
+                        </span>
+                        <span class="reviewLinePrice">₹{{ (item.salePrice || 0) * (item.qty || 1) | number }}</span>
+                      </li>
+                    }
+                  </ul>
+                  @if (deliveryBlocked) {
+                    <div class="notice noticeDanger" role="alert">
+                      <i class="ri-truck-line" aria-hidden="true"></i>{{ delivery?.message || ('cart.delivery.genericBlocked' | translate) }}
+                    </div>
+                  }
+                  @if (paymentError) {
+                    <div class="notice noticeDanger" role="alert">
+                      <i class="ri-bank-card-line" aria-hidden="true"></i>{{ paymentError }}
+                    </div>
+                  }
+                  <div class="stepCardActions">
+                    <button type="button" class="button" (click)="prevStep()">
+                      <i class="ri-arrow-left-line" aria-hidden="true"></i>{{ 'cart.checkout.back' | translate }}
+                    </button>
+                    @if (placedOrder && paymentError) {
+                      <button type="button" class="button buttonPrimary" [disabled]="isProcessingPayment" data-preview-action
+                        (click)="retryPayment()">
+                        <i [class]="isProcessingPayment ? 'ri-loader-4-line spin' : 'ri-refresh-line'" aria-hidden="true"></i>
+                        {{ (isProcessingPayment ? 'cart.checkout.processing' : 'cart.checkout.retryPayment') | translate }}
+                      </button>
+                    } @else {
+                      <button type="button" class="button buttonPrimary" [disabled]="isPlacingOrder || isProcessingPayment"
+                        data-preview-action (click)="placeOrder()">
+                        <i [class]="isPlacingOrder || isProcessingPayment ? 'ri-loader-4-line spin' : 'ri-lock-line'" aria-hidden="true"></i>
+                        {{ ((isPlacingOrder || isProcessingPayment) ? 'cart.checkout.placingOrder' : 'cart.checkout.placeOrder') | translate }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+
+              @if (currentStep === 4) {
+                <div class="stepCard orderSuccess">
+                  <div class="statusDialog">
+                    <span class="statusDialogIcon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                    <h2 class="statusDialogTitle">{{ 'cart.checkout.orderPlacedSuccess' | translate }}</h2>
+                    <p class="statusDialogText">{{ 'cart.checkout.orderConfirmedText' | translate }}</p>
+                  </div>
+                  <dl class="orderFacts">
+                    <div>
+                      <dt>{{ 'cart.checkout.orderIdLabel' | translate }}</dt>
+                      <dd>{{ orderId }}</dd>
+                    </div>
+                    <div>
+                      <dt>{{ 'cart.checkout.totalPaidLabel' | translate }}</dt>
+                      <dd>₹{{ (placedOrder?.orderTotalAmt ?? total) | number: '1.2-2' }}</dd>
+                    </div>
+                    <div>
+                      <dt>{{ 'cart.checkout.estimatedDeliveryLabel' | translate }}</dt>
+                      <dd>{{ 'cart.checkout.estimatedDeliveryValue' | translate }}</dd>
+                    </div>
+                  </dl>
+                  <div class="stepCardActions stepCardActionsCenter">
+                    @if (placedOrder?.id) {
+                      <button type="button" class="button" (click)="downloadInvoice()">
+                        <i class="ri-download-2-line" aria-hidden="true"></i>{{ 'cart.checkout.downloadInvoice' | translate }}
+                      </button>
+                    }
+                    <a class="button buttonPrimary" routerLink="/product">
+                      {{ 'cart.checkout.continueShopping' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="col-lg-4">
+              <aside class="orderPanel">
+                <h2 class="orderPanelTitle">{{ 'cart.page.orderSummary' | translate }}</h2>
+                <app-order-summary [variant]="variantStore.orderSummary() ?? 1"
+                  [subtotal]="currentStep === 4 && placedOrder ? (placedOrder.subTotalAmount ?? 0) : subtotal"
+                  [shipping]="currentStep === 4 && placedOrder ? (placedOrder.shippingAmount ?? 0) : shipping"
+                  [shippingKnown]="currentStep === 4 && placedOrder ? true : shippingKnown"
+                  [gstTotal]="currentStep === 4 && placedOrder ? (placedOrder.totalGstAmount ?? 0) : gstTotal"
+                  [couponDiscount]="currentStep === 4 && placedOrder ? (placedOrder.couponAmount ?? 0) : couponDiscount"
+                  [appliedCouponCode]="appliedCoupon?.couponCode ?? null"
+                  [total]="currentStep === 4 && placedOrder ? (placedOrder.orderTotalAmt ?? 0) : total"
+                  [showNote]="false"></app-order-summary>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (showCouponDialog) {
+      <app-coupon-sheet [coupons]="couponList" [cartTotal]="subtotal" [loading]="couponLoading" [offerOf]="couponOfferFn"
+        (closed)="showCouponDialog = false" (use)="useCoupon($event)"></app-coupon-sheet>
+    }
+  </main>
+}

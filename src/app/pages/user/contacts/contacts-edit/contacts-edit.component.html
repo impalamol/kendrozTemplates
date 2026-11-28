@@ -1,0 +1,148 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'contacts.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit Contact
+          } @else {
+          <i class="ri-add-circle-line"></i> Add Contact
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'contacts.columns.fields.name' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='name' name='name' #name='ngModel' required [minlength]='1' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'contacts.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'contacts.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="email">{{ 'contacts.columns.fields.email' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='email' name='email' #email='ngModel' required [minlength]='1' [maxlength]='150' class="formControl" type='text' pInputText [(ngModel)]='model.email' [placeholder]="'contacts.columns.fields.email'|translate">
+            <app-validator [controlHeader]="'contacts.columns.fields.email'|translate" [control]="email"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="message">{{ 'contacts.columns.fields.message' | translate }}</label>
+            </div>
+            <textarea id='message' name='message' #message='ngModel' [minlength]='1' [maxlength]='10000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.message' [placeholder]="'contacts.columns.fields.message'|translate"></textarea>
+            <app-validator [controlHeader]="'contacts.columns.fields.message'|translate" [control]="message"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="mobile">{{ 'contacts.columns.fields.mobile' | translate }}</label>
+            </div>
+            <input id='mobile' name='mobile' #mobile='ngModel' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.mobile' [placeholder]="'contacts.columns.fields.mobile'|translate">
+            <app-validator [controlHeader]="'contacts.columns.fields.mobile'|translate" [control]="mobile"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="state">{{ 'contacts.columns.fields.state' | translate }}</label>
+            </div>
+            <input id='state' name='state' #state='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.state' [placeholder]="'contacts.columns.fields.state'|translate">
+            <app-validator [controlHeader]="'contacts.columns.fields.state'|translate" [control]="state"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="city">{{ 'contacts.columns.fields.city' | translate }}</label>
+            </div>
+            <input id='city' name='city' #city='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.city' [placeholder]="'contacts.columns.fields.city'|translate">
+            <app-validator [controlHeader]="'contacts.columns.fields.city'|translate" [control]="city"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'contacts.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'contacts.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'contacts.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

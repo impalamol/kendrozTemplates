@@ -1,0 +1,27 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page">
+    <app-page-breadcrumb [links]="breadcrumbLinks"></app-page-breadcrumb>
+    <section class="section gridPage" libScrollIntoView="top">
+      <div class="container">
+        <header class="pageHeader">
+          <h1 class="pageHeaderTitle">{{ 'brands.list.pageTitle' | translate }}</h1>
+          <p class="pageHeaderText">{{ 'brands.list.subtitle' | translate: { count: activeBrands.length } }}</p>
+        </header>
+        @if (activeBrands.length && variantStore.brandList()) {
+          <app-card-grid [items]="brandCardItems" [variant]="variantStore.brandList()!"></app-card-grid>
+        } @else {
+          <div class="emptyState emptyState2">
+            <span class="emptyStateIcon"><i class="ri-price-tag-3-line" aria-hidden="true"></i></span>
+            <h2 class="emptyStateTitle">{{ 'brands.list.emptyTitle' | translate }}</h2>
+            <p class="emptyStateText">{{ 'brands.list.emptyText' | translate }}</p>
+            <div class="emptyStateActions">
+              <a class="button buttonPrimary" routerLink="/product">{{ 'products.viewAllProducts' | translate }}</a>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+}

@@ -1,0 +1,496 @@
+@if(store.list.loading()){
+<app-loader></app-loader>
+} @else {
+<section class="contactPage" libScrollIntoView="top">
+  @switch (variantStore.contact()) {
+  @case (1) {
+  <div class="contact">
+    <div class="container">
+
+      <nav class="contactBreadcrumb" [attr.aria-label]="'contact.breadcrumbAria' | translate">
+        @for (crumb of contactData.breadcrumbs; track crumb.label; let last = $last) {
+        @if (crumb.link && !last) {
+        <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+        } @else {
+        <span [class.contactBreadcrumbActive]="last">{{ crumb.label | translate }}</span>
+        }
+        }
+      </nav>
+
+      <h1 class="contactTitle">{{ contactData.title | translate:{ brand: brandName() } }}</h1>
+      <p class="contactSubtitle">{{ contactData.subtitle | translate }}</p>
+
+      <div class="contactLayout">
+
+        <div class="contactFormCard">
+          <h2 class="contactCardTitle">{{ contactData.formTitle | translate }}</h2>
+
+          <form class="contactForm" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+            <div class="contactField">
+              <input type="text" class="contactInput" formControlName="name"
+                [placeholder]="'contact.namePlaceholder' | translate" [class.contactInputInvalid]="showError('name')" />
+              @if (showError('name')) {
+              <small class="contactError">{{ errorText('name') }}</small>
+              }
+            </div>
+
+            <div class="contactFieldRow">
+              <div class="contactField">
+                <input type="email" class="contactInput" formControlName="email"
+                  [placeholder]="'contact.emailPlaceholder' | translate"
+                  [class.contactInputInvalid]="showError('email')" />
+                @if (showError('email')) {
+                <small class="contactError">{{ errorText('email') }}</small>
+                }
+              </div>
+              <div class="contactField">
+                <input type="tel" class="contactInput" formControlName="mobile"
+                  [placeholder]="'contact.phonePlaceholder' | translate" maxlength="10"
+                  [class.contactInputInvalid]="showError('mobile')" />
+                @if (showError('mobile')) {
+                <small class="contactError">{{ errorText('mobile') }}</small>
+                }
+              </div>
+            </div>
+
+            <div class="contactFieldRow">
+              <div class="contactField">
+                <input type="text" class="contactInput" formControlName="city"
+                  [placeholder]="'contact.cityPlaceholder' | translate"
+                  [class.contactInputInvalid]="showError('city')" />
+                @if (showError('city')) {
+                <small class="contactError">{{ errorText('city') }}</small>
+                }
+              </div>
+              <div class="contactField">
+                <input type="text" class="contactInput" formControlName="state"
+                  [placeholder]="'contact.statePlaceholder' | translate"
+                  [class.contactInputInvalid]="showError('state')" />
+                @if (showError('state')) {
+                <small class="contactError">{{ errorText('state') }}</small>
+                }
+              </div>
+            </div>
+
+            <div class="contactField">
+              <textarea class="contactTextarea" formControlName="message"
+                [placeholder]="'contact.messagePlaceholder' | translate" rows="6"
+                [class.contactInputInvalid]="showError('message')"></textarea>
+              @if (showError('message')) {
+              <small class="contactError">{{ errorText('message') }}</small>
+              }
+            </div>
+
+            <button type="submit" class="contactSubmitBtn" [disabled]="isSubmitting">
+              {{ (isSubmitting ? 'contact.sending' : contactData.buttonText) | translate }}
+              <i class="ri-send-plane-fill" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="contactInfoCard">
+          <h2 class="contactCardTitle">{{ contactData.infoTitle | translate }}</h2>
+
+          <div class="contactInfoList">
+            @for (item of contactData.infoItems; track item.label) {
+            <a class="contactInfoRow" [attr.href]="item.href">
+              <span class="contactInfoIcon">
+                <i [class]="item.icon" aria-hidden="true"></i>
+              </span>
+              <span class="contactInfoBody">
+                <span class="contactInfoLabel">{{ item.label | translate }}</span>
+                <span class="contactInfoValue">{{ item.value }}</span>
+              </span>
+            </a>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contactMap">
+        <iframe [src]="mapUrl" [title]="'contact.storeLocation' | translate" loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+  </div>
+  }
+  @case (2) {
+  <div class="contact2">
+    <div class="container">
+
+      <nav class="contact2Breadcrumb" [attr.aria-label]="'contact.breadcrumbAria' | translate">
+        @for (crumb of contactData.breadcrumbs; track crumb.label; let last = $last) {
+        @if (crumb.link && !last) {
+        <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+        } @else {
+        <span [class.contact2BreadcrumbActive]="last">{{ crumb.label | translate }}</span>
+        }
+        }
+      </nav>
+
+      <h1 class="contact2Title">{{ contactData.title | translate:{ brand: brandName() } }}</h1>
+
+      <div class="contact2Layout">
+
+        <div class="contact2InfoPanel">
+          <h2 class="contact2InfoTitle">{{ contactData.infoTitle | translate }}</h2>
+          <p class="contact2InfoSubtitle">{{ contactData.subtitle | translate }}</p>
+
+          <div class="contact2InfoList">
+            @for (item of contactData.infoItems; track item.label) {
+            <a class="contact2InfoRow" [attr.href]="item.href">
+              <span class="contact2InfoIcon">
+                <i [class]="item.icon" aria-hidden="true"></i>
+              </span>
+              <span class="contact2InfoBody">
+                <span class="contact2InfoLabel">{{ item.label | translate }}</span>
+                <span class="contact2InfoValue">{{ item.value }}</span>
+              </span>
+            </a>
+            }
+          </div>
+
+          @if (socialLinks().length) {
+          <div class="contact2Social">
+            @for (link of socialLinks(); track link.key) {
+            <a class="contact2SocialIcon" [href]="link.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="link.label">
+              <i [class]="link.icon" aria-hidden="true"></i>
+            </a>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="contact2FormCard">
+          <h2 class="contact2CardTitle">{{ contactData.formTitle | translate }}</h2>
+
+          <form class="contact2Form" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+            <div class="contact2Field">
+              <input type="text" class="contact2Input" formControlName="name"
+                [placeholder]="'contact.namePlaceholder' | translate"
+                [class.contact2InputInvalid]="showError('name')" />
+              @if (showError('name')) {
+              <small class="contact2Error">{{ errorText('name') }}</small>
+              }
+            </div>
+
+            <div class="contact2FieldRow">
+              <div class="contact2Field">
+                <input type="email" class="contact2Input" formControlName="email"
+                  [placeholder]="'contact.emailPlaceholder' | translate"
+                  [class.contact2InputInvalid]="showError('email')" />
+                @if (showError('email')) {
+                <small class="contact2Error">{{ errorText('email') }}</small>
+                }
+              </div>
+              <div class="contact2Field">
+                <input type="tel" class="contact2Input" formControlName="mobile"
+                  [placeholder]="'contact.phonePlaceholder' | translate" maxlength="10"
+                  [class.contact2InputInvalid]="showError('mobile')" />
+                @if (showError('mobile')) {
+                <small class="contact2Error">{{ errorText('mobile') }}</small>
+                }
+              </div>
+            </div>
+
+            <div class="contact2FieldRow">
+              <div class="contact2Field">
+                <input type="text" class="contact2Input" formControlName="city"
+                  [placeholder]="'contact.cityPlaceholder' | translate"
+                  [class.contact2InputInvalid]="showError('city')" />
+                @if (showError('city')) {
+                <small class="contact2Error">{{ errorText('city') }}</small>
+                }
+              </div>
+              <div class="contact2Field">
+                <input type="text" class="contact2Input" formControlName="state"
+                  [placeholder]="'contact.statePlaceholder' | translate"
+                  [class.contact2InputInvalid]="showError('state')" />
+                @if (showError('state')) {
+                <small class="contact2Error">{{ errorText('state') }}</small>
+                }
+              </div>
+            </div>
+
+            <div class="contact2Field">
+              <textarea class="contact2Textarea" formControlName="message"
+                [placeholder]="'contact.messagePlaceholder' | translate" rows="6"
+                [class.contact2InputInvalid]="showError('message')"></textarea>
+              @if (showError('message')) {
+              <small class="contact2Error">{{ errorText('message') }}</small>
+              }
+            </div>
+
+            <button type="submit" class="contact2SubmitBtn" [disabled]="isSubmitting">
+              {{ (isSubmitting ? 'contact.sending' : contactData.buttonText) | translate }}
+              <i class="ri-send-plane-fill" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="contact2Map">
+      <iframe [src]="mapUrl" [title]="'contact.storeLocation' | translate" loading="lazy" allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+  }
+  @case (3) {
+  <div class="contact3">
+    <div class="container">
+
+      <div class="contact3Header">
+        <span class="contact3HeaderIcon">
+          <i class="ri-customer-service-2-fill" aria-hidden="true"></i>
+        </span>
+
+        <nav class="contact3Breadcrumb" [attr.aria-label]="'contact.breadcrumbAria' | translate">
+          @for (crumb of contactData.breadcrumbs; track crumb.label; let last = $last) {
+          @if (crumb.link && !last) {
+          <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+          } @else {
+          <span [class.contact3BreadcrumbActive]="last">{{ crumb.label | translate }}</span>
+          }
+          }
+        </nav>
+
+        <h1 class="contact3Title">{{ contactData.title | translate:{ brand: brandName() } }}</h1>
+        <p class="contact3Subtitle">{{ contactData.subtitle | translate }}</p>
+      </div>
+
+      <div class="contact3InfoStrip">
+        @for (item of contactData.infoItems; track item.label) {
+        <a class="contact3InfoCard" [attr.href]="item.href">
+          <span class="contact3InfoIcon">
+            <i [class]="item.icon" aria-hidden="true"></i>
+          </span>
+          <span class="contact3InfoLabel">{{ item.label | translate }}</span>
+          <span class="contact3InfoValue">{{ item.value }}</span>
+        </a>
+        }
+      </div>
+
+      <div class="contact3Card">
+        <h2 class="contact3CardTitle">{{ contactData.formTitle | translate }}</h2>
+
+        <form class="contact3Form" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+          <div class="contact3FieldRow">
+            <div class="contact3Field">
+              <input type="text" class="contact3Input" formControlName="name"
+                [placeholder]="'contact.namePlaceholder' | translate"
+                [class.contact3InputInvalid]="showError('name')" />
+              @if (showError('name')) {
+              <small class="contact3Error">{{ errorText('name') }}</small>
+              }
+            </div>
+            <div class="contact3Field">
+              <input type="email" class="contact3Input" formControlName="email"
+                [placeholder]="'contact.emailPlaceholder' | translate"
+                [class.contact3InputInvalid]="showError('email')" />
+              @if (showError('email')) {
+              <small class="contact3Error">{{ errorText('email') }}</small>
+              }
+            </div>
+          </div>
+
+          <div class="contact3FieldRow contact3FieldRowThree">
+            <div class="contact3Field">
+              <input type="tel" class="contact3Input" formControlName="mobile"
+                [placeholder]="'contact.phonePlaceholder' | translate" maxlength="10"
+                [class.contact3InputInvalid]="showError('mobile')" />
+              @if (showError('mobile')) {
+              <small class="contact3Error">{{ errorText('mobile') }}</small>
+              }
+            </div>
+            <div class="contact3Field">
+              <input type="text" class="contact3Input" formControlName="city"
+                [placeholder]="'contact.cityPlaceholder' | translate"
+                [class.contact3InputInvalid]="showError('city')" />
+              @if (showError('city')) {
+              <small class="contact3Error">{{ errorText('city') }}</small>
+              }
+            </div>
+            <div class="contact3Field">
+              <input type="text" class="contact3Input" formControlName="state"
+                [placeholder]="'contact.statePlaceholder' | translate"
+                [class.contact3InputInvalid]="showError('state')" />
+              @if (showError('state')) {
+              <small class="contact3Error">{{ errorText('state') }}</small>
+              }
+            </div>
+          </div>
+
+          <div class="contact3Field">
+            <textarea class="contact3Textarea" formControlName="message"
+              [placeholder]="'contact.messagePlaceholder' | translate" rows="5"
+              [class.contact3InputInvalid]="showError('message')"></textarea>
+            @if (showError('message')) {
+            <small class="contact3Error">{{ errorText('message') }}</small>
+            }
+          </div>
+
+          <button type="submit" class="contact3SubmitBtn" [disabled]="isSubmitting">
+            {{ (isSubmitting ? 'contact.sending' : contactData.buttonText) | translate }}
+            <i class="ri-send-plane-fill" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="contact3Map">
+        <iframe [src]="mapUrl" [title]="'contact.storeLocation' | translate" loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+  </div>
+  }
+  @case (4) {
+  <div class="contact4">
+    <div class="container">
+
+      <nav class="contact4Breadcrumb" [attr.aria-label]="'contact.breadcrumbAria' | translate">
+        @for (crumb of contactData.breadcrumbs; track crumb.label; let last = $last) {
+        @if (crumb.link && !last) {
+        <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+        } @else {
+        <span [class.contact4BreadcrumbActive]="last">{{ crumb.label | translate }}</span>
+        }
+        }
+      </nav>
+
+      <h1 class="contact4Title">{{ contactData.title | translate:{ brand: brandName() } }}</h1>
+
+      <div class="contact4Layout">
+
+        <div class="contact4InfoPanel">
+          <h2 class="contact4InfoTitle">{{ contactData.infoTitle | translate }}</h2>
+
+          <div class="contact4InfoList">
+            @for (item of contactData.infoItems; track item.label) {
+            <a class="contact4InfoRow" [attr.href]="item.href">
+              <i [class]="item.icon" aria-hidden="true"></i>
+              <span class="contact4InfoBody">
+                <span class="contact4InfoLabel">{{ item.label | translate }}</span>
+                <span class="contact4InfoValue">{{ item.value }}</span>
+              </span>
+            </a>
+            }
+          </div>
+
+          <div class="contact4Hours">
+            <h3 class="contact4HoursTitle">
+              <i class="ri-time-line" aria-hidden="true"></i>
+              {{ 'contact.businessHours' | translate }}
+            </h3>
+            @for (slot of hours; track slot.day) {
+            <div class="contact4HoursRow">
+              <span>{{ slot.day | translate }}</span>
+              <span>{{ slot.time | translate }}</span>
+            </div>
+            }
+          </div>
+
+          <div class="contact4Map">
+            <iframe [src]="mapUrl" [title]="'contact.storeLocation' | translate" loading="lazy" allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <div class="contact4FormCard">
+          <h2 class="contact4CardTitle">{{ contactData.formTitle | translate }}</h2>
+          <p class="contact4CardSubtitle">{{ contactData.subtitle | translate }}</p>
+
+          <form class="contact4Form" [formGroup]="contactForm" (ngSubmit)="submitForm()" novalidate>
+            <div class="contact4FieldRow">
+              <div class="contact4Field">
+                <label class="contact4Label" for="contact4Name">{{ 'contact.nameLabel' | translate }}</label>
+                <input id="contact4Name" type="text" class="contact4Input" formControlName="name"
+                  [placeholder]="'contact.johnDoePlaceholder' | translate"
+                  [class.contact4InputInvalid]="showError('name')" />
+                @if (showError('name')) {
+                <small class="contact4Error">{{ errorText('name') }}</small>
+                }
+              </div>
+              <div class="contact4Field">
+                <label class="contact4Label" for="contact4Email">{{ 'contact.emailFieldLabel' | translate }}</label>
+                <input id="contact4Email" type="email" class="contact4Input" formControlName="email"
+                  [placeholder]="'contact.emailExamplePlaceholder' | translate"
+                  [class.contact4InputInvalid]="showError('email')" />
+                @if (showError('email')) {
+                <small class="contact4Error">{{ errorText('email') }}</small>
+                }
+              </div>
+            </div>
+
+            <div class="contact4FieldRow">
+              <div class="contact4Field">
+                <label class="contact4Label" for="contact4Mobile">{{ 'contact.phoneLabel' | translate }}</label>
+                <input id="contact4Mobile" type="tel" class="contact4Input" formControlName="mobile"
+                  [placeholder]="'contact.phone10DigitPlaceholder' | translate" maxlength="10"
+                  [class.contact4InputInvalid]="showError('mobile')" />
+                @if (showError('mobile')) {
+                <small class="contact4Error">{{ errorText('mobile') }}</small>
+                }
+              </div>
+              <div class="contact4Field">
+                <label class="contact4Label" for="contact4City">{{ 'contact.cityLabel' | translate }}</label>
+                <input id="contact4City" type="text" class="contact4Input" formControlName="city"
+                  [placeholder]="'contact.cityPlaceholder' | translate"
+                  [class.contact4InputInvalid]="showError('city')" />
+                @if (showError('city')) {
+                <small class="contact4Error">{{ errorText('city') }}</small>
+                }
+              </div>
+            </div>
+
+            <div class="contact4Field">
+              <label class="contact4Label" for="contact4State">{{ 'contact.stateLabel' | translate }}</label>
+              <input id="contact4State" type="text" class="contact4Input" formControlName="state"
+                [placeholder]="'contact.statePlaceholder' | translate"
+                [class.contact4InputInvalid]="showError('state')" />
+              @if (showError('state')) {
+              <small class="contact4Error">{{ errorText('state') }}</small>
+              }
+            </div>
+
+            <div class="contact4Field">
+              <label class="contact4Label" for="contact4Message">{{ 'contact.messageLabel' | translate }}</label>
+              <textarea id="contact4Message" class="contact4Textarea" formControlName="message"
+                [placeholder]="'contact.howCanWeHelpPlaceholder' | translate" rows="6"
+                [class.contact4InputInvalid]="showError('message')"></textarea>
+              @if (showError('message')) {
+              <small class="contact4Error">{{ errorText('message') }}</small>
+              }
+            </div>
+
+            <button type="submit" class="contact4SubmitBtn" [disabled]="isSubmitting">
+              {{ (isSubmitting ? 'contact.sending' : contactData.buttonText) | translate }}
+              <i class="ri-send-plane-fill" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  }
+  }
+</section>
+
+<p-dialog [(visible)]="showDialog" [modal]="true" [closable]="true" [dismissableMask]="true" [showHeader]="false"
+  [style]="{ width: '420px' }" [breakpoints]="{ '576px': '92vw' }" (onHide)="closeDialog()">
+  <div class="contactDialog">
+    <span class="contactDialogIcon" [class.contactDialogIconError]="dialogMessage">
+      <i [class]="dialogMessage ? 'ri-error-warning-line' : 'ri-checkbox-circle-line'" aria-hidden="true"></i>
+    </span>
+    <h3 class="contactDialogTitle">{{ (dialogMessage ? 'contact.somethingWentWrong' : 'contact.messageSent') | translate
+      }}</h3>
+    <p class="contactDialogText">{{ dialogMessage || ('contact.thankYouText' | translate) }}</p>
+    <button type="button" class="contactDialogBtn" (click)="showDialog = false">{{ 'contact.ok' | translate }}</button>
+  </div>
+</p-dialog>
+}

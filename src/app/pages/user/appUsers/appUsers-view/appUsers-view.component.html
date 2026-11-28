@@ -1,0 +1,245 @@
+<section class="detailSection" libScrollIntoView="top">
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'appUsers.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        @if (item) {
+        <div class="pageTopBarActions">
+          <button class="pageActionBtn pageActionBtnEdit" (click)="edit()">
+            <i class="ri-pencil-line"></i>
+            {{ 'globals.edit' | translate }}
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (item) {
+  <!-- Hero -->
+  <div class="pageHero">
+    <div class="container">
+      <div class="pageHeroInner">
+        <div class="pageHeroLeft">
+          <div class="initialAvatar">
+            <span>{{ item.name ? (item.name | titlecase | slice:0:1) : 'AppUser'[0] }}</span>
+          </div>
+        </div>
+        <div class="pageHeroRight">
+          <div class="pageHeroMeta">
+            @if (item.vendorName) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.vendorName }}
+            </span>
+            }
+            @if (item.genderLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.genderLabel }}
+            </span>
+            }
+            @if (item.roleName) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.roleName }}
+            </span>
+            }
+          </div>
+          <h1 class="pageHeroTitle">{{ item.name | titlecase }}</h1>
+          <div class="pageHeroInfo">
+            @if (item.birthDate) {
+            <span class="infoChip"><i class="ri-calendar-line"></i> {{ item.birthDate }}</span>
+            }
+            @if (item.lastLogin) {
+            <span class="infoChip"><i class="ri-calendar-line"></i> {{ item.lastLogin }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail body -->
+  <div class="detailBody">
+    <div class="container">
+      <div class="row g-3">
+        @switch (stepNo) {
+        @case (1) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'appUsers.columns.fields.name' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.name || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'appUsers.columns.fields.email' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.email || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-toggle-line"></i>
+              <h3>{{ 'appUsers.columns.fields.isActive' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.isActive ? ('globals.yes' | translate) : ('globals.no' | translate) }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'appUsers.columns.fields.mobile' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.mobile || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'appUsers.columns.fields.vendorId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.vendorName || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'appUsers.columns.fields.password' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.password || '—' }}</p>
+          </div>
+        </div>
+
+        @if (item.photo) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-image-line"></i>
+              <h3>{{ 'appUsers.columns.fields.photo' | translate }}</h3>
+            </div>
+            <app-file-upload-view [service]='service' [showImage]="true" [fileJson]='item.photo'></app-file-upload-view>
+          </div>
+        </div>
+        }
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-calendar-line"></i>
+              <h3>{{ 'appUsers.columns.fields.lastLogin' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.lastLogin | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'appUsers.columns.fields.importDataId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.importDataId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'appUsers.columns.fields.defaultLanguage' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.defaultLanguage || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'appUsers.columns.fields.roleId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.roleName || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-toggle-line"></i>
+              <h3>{{ 'appUsers.columns.fields.isAdmin' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.isAdmin ? ('globals.yes' | translate) : ('globals.no' | translate) }}</p>
+          </div>
+        </div>
+
+        }
+        @case (2) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'appUsers.columns.fields.gender' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.genderLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-calendar-line"></i>
+              <h3>{{ 'appUsers.columns.fields.birthDate' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.birthDate | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        }
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Step navigation (only rendered for multi-step views) -->
+  @if (itemsStep.length > 1) {
+  <div class="formNavigation">
+    <div class="container">
+      <div class="formNavigationBtns">
+        <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="stepNo = stepNo - 1">
+          {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="stepNo = stepNo + 1">
+          {{ 'globals.next' | translate }}
+        </button>
+        }
+        @if (stepNo == itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="edit()">
+          {{ 'globals.edit' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+</section>

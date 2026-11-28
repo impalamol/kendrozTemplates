@@ -1,0 +1,13 @@
+@if (items.length) {
+  <section class="section homeTiles" id="shopCategories">
+    <div class="container">
+      <header class="sectionHead">
+        <h2 class="sectionTitle">{{ title | translate }}</h2>
+        <a class="sectionLink" [routerLink]="viewAllLink">
+          {{ 'home.viewAll' | translate }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+        </a>
+      </header>
+      <app-card-grid [items]="items" [variant]="variant"></app-card-grid>
+    </div>
+  </section>
+}

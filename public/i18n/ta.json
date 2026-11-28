@@ -1,0 +1,3567 @@
+{
+  "validators": {
+    "required": "{{field}} அவசியம்!",
+    "email": "மின்னஞ்சல் முகவரி சரியானதல்ல!",
+    "minlength": "{{field}} குறைந்தது {{length}} எழுத்துகள் இருக்க வேண்டும்!",
+    "maxlength": "{{field}} அதிகபட்சம் {{length}} எழுத்துகள் மட்டுமே இருக்க வேண்டும்!",
+    "min": "{{field}} குறைந்தபட்ச மதிப்பு {{value}}!",
+    "max": "{{field}} அதிகபட்ச மதிப்பு {{value}}!",
+    "pattern": "{{field}} தவறான வடிவத்தில் உள்ளது!",
+    "uniqueNameExists": "{{field}} ஏற்கனவே உள்ளது!",
+    "customValidation": "உங்கள் தனிப்பயன் சரிபார்ப்புக்கான தனிப்பயன் செய்தி இங்கே காட்டப்படும்.",
+    "sum100": "மொத்தக் கூட்டுத்தொகை 100 ஆக இருக்க வேண்டும்",
+    "compare": "கணக்கு எண் பொருந்தவில்லை"
+  },
+  "globals": {
+    "emptyMessage": "பதிவுகள் எதுவும் இல்லை",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{totalRecords} பதிவுகளில் {first} முதல் {last} வரை காட்டப்படுகிறது",
+    "rowsPerPage": "ஒரு பக்கத்திற்கான வரிசைகள்",
+    "headerActions": "செயல்கள்",
+    "backto": "திரும்பச் செல்",
+    "homes": "முகப்பு",
+    "startDate": "தொடக்கத் தேதி",
+    "endDate": "முடிவுத் தேதி",
+    "apply": "பயன்படுத்து",
+    "clear": "அழி",
+    "english": "ஆங்கிலம்",
+    "hindi": "இந்தி",
+    "marathi": "மராத்தி",
+    "next": "அடுத்து",
+    "add": "சேர்",
+    "download": "பதிவிறக்கு",
+    "import": "இறக்குமதி",
+    "reload": "புதுப்பி",
+    "save": "சேமி",
+    "yes": "ஆம்",
+    "no": "இல்லை",
+    "edit": "திருத்து",
+    "previous": "முந்தையது",
+    "globalSearch": "தேடுக...",
+    "view": "காண்க",
+    "allModel": "அனைத்து {{model}}",
+    "panel": "பேனல்",
+    "resultsfor": "{{model}} க்கான {{total}} முடிவுகள்",
+    "searchfor": "{{model}} தேடு",
+    "addItem": "{{model}} சேர்",
+    "nofound": "{{model}} எதுவும் கிடைக்கவில்லை",
+    "viewAll": "அனைத்தையும் காண்க",
+    "total": "மொத்தம்",
+    "average": "சராசரி",
+    "maxNo": "அதிகபட்ச எண்",
+    "minNo": "குறைந்தபட்ச எண்",
+    "createdByMe": "நான் உருவாக்கியவை",
+    "topUsers": "முதல் {{length}} பயனர்கள்",
+    "addDialogMsg": "{{model}} சேர்க்கப்பட்டது",
+    "updateDialogMsg": "{{model}} புதுப்பிக்கப்பட்டது",
+    "successfully": "வெற்றிகரமாக!",
+    "importDialogMsg": "பதிவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது",
+    "importDialogProcessMsg": "பதிவு இறக்குமதி நடைபெறுகிறது...",
+    "importFile": " கோப்பை இறக்குமதி செய்",
+    "preview": "முன்னோட்டம்",
+    "downloadTemplates": "டெம்ப்ளேட்களைப் பதிவிறக்கு",
+    "emptyTemplate": "காலி டெம்ப்ளேட்",
+    "sampleTemplate": "மாதிரி டெம்ப்ளேட்",
+    "syncData": "தரவை ஒத்திசை",
+    "browseFileToUpload": "பதிவேற்ற கோப்பைத் தேர்ந்தெடுக்கவும்",
+    "downloadFile": "கோப்பைப் பதிவிறக்கு",
+    "confirmDelete": "இந்தப் பதிவை நிச்சயமாக நீக்க விரும்புகிறீர்களா?",
+    "deleteWarning": "இந்தச் செயலைத் திரும்பப் பெற முடியாது.",
+    "noKeepIt": "வேண்டாம், வைத்திரு",
+    "yesDelete": "ஆம், நீக்கு",
+    "recordDeleted": "பதிவு வெற்றிகரமாக நீக்கப்பட்டது",
+    "home": "முகப்பு",
+    "list": "பட்டியல்",
+    "cart": "கார்ட்",
+    "profile": "சுயவிவரம்",
+    "settings": "அமைப்புகள்",
+    "theme": "தீம்",
+    "language": "மொழி",
+    "deleteAccount": "கணக்கை நீக்கு",
+    "logout": "லாக்அவுட்",
+    "choose": "தேர்வு செய்",
+    "noResults": "முடிவுகள் எதுவும் இல்லை",
+    "noAttachedFiles": "இணைக்கப்பட்ட கோப்புகள் இல்லை"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "பெயர்",
+        "password": "கடவுச்சொல்",
+        "baseClient": "அடிப்படை கிளையன்ட்",
+        "id": "ஐடி",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர்",
+        "updateById": "புதுப்பித்தவர்",
+        "deleteById": "நீக்கியவர்",
+        "isDelete": "நீக்கப்பட்டது"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "answer": "பதில்",
+        "type": "வகை",
+        "subType": "துணை வகை",
+        "isActive": "செயலில் உள்ளதா",
+        "orderNo": "வரிசை எண்",
+        "info": "தகவல்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர்",
+        "updateById": "புதுப்பித்தவர்",
+        "deleteById": "நீக்கியவர்",
+        "isDelete": "நீக்கப்பட்டது",
+        "faqType": "FAQ வகை",
+        "faqTypeLabel": "FAQ வகை",
+        "sortOrder": "வரிசை எண்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "FAQ கேள்வி",
+        "Step1": "FAQ விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "mobileNo": "மொபைல் எண்",
+        "emailId": "ஈமெயில் ஐடி",
+        "otpNo": "OTP எண்",
+        "expiryDate": "காலாவதி தேதி",
+        "calendarExpiryDate": "காலாவதி தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "email": "மின்னஞ்சல்",
+        "expiryDateCalendar": "காலாவதி தேதி",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "OTP",
+        "Step1": "OTP விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "firstName": "முதல் பெயர்",
+        "lastName": "கடைசி பெயர்",
+        "emailId": "ஈமெயில் ஐடி",
+        "emailVerified": "ஈமெயில் சரிபார்க்கப்பட்டது",
+        "mobile": "மொபைல்",
+        "mobileVerified": "மொபைல் சரிபார்க்கப்பட்டது",
+        "password": "கடவுச்சொல்",
+        "isActive": "செயலில்",
+        "birthDate": "பிறந்த தேதி",
+        "gender": "பாலினம்",
+        "isAdmin": "நிர்வாகியா",
+        "hasImpersonateAccess": "ஆள்மாறு அணுகல் உள்ளதா",
+        "photoAttachment": "புகைப்படம்",
+        "photo": "புகைப்படம்",
+        "role": "பங்கு",
+        "roleLabel": "பங்கு",
+        "publish": "வெளியிடு",
+        "publishLabel": "வெளியிடு",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "lastLogin": "கடைசி Login",
+        "appUserId": "ஆப் பயனர் ID",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "script": "ஸ்கிரிப்ட்",
+        "scriptType": "ஸ்கிரிப்ட் வகை",
+        "scriptTypeLabel": "ஸ்கிரிப்ட் வகை",
+        "pageType": "பக்க வகை",
+        "roleType": "பங்கு வகை",
+        "roleTypeLabel": "பங்கு வகை",
+        "isCache": "தற்காலிகச் சேமிப்பா",
+        "isCommonData": "பொதுத் தரவா",
+        "tableNames": "அட்டவணைப் பெயர்கள்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "script": "ஸ்கிரிப்ட்",
+        "scriptType": "ஸ்கிரிப்ட் வகை",
+        "scriptTypeLabel": "ஸ்கிரிப்ட் வகை",
+        "pageType": "பக்க வகை",
+        "roleType": "பங்கு வகை",
+        "roleTypeLabel": "பங்கு வகை",
+        "isCache": "தற்காலிகச் சேமிப்பா",
+        "isCommonData": "பொதுத் தரவா",
+        "tableNames": "அட்டவணைப் பெயர்கள்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "value": "மதிப்பு",
+        "value2": "கூடுதல் தகவல்",
+        "value3": "கூடுதல் தகவல் 2",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "உள்ளமைவு",
+        "Step1": "முகப்பு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "roleType": "பங்கு வகை",
+        "roleTypeLabel": "பங்கு வகை",
+        "pageType": "பக்க வகை",
+        "html_en": "HTML ஆங்கிலம்",
+        "html_hi": "HTML இந்தி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "roleType": "பங்கு வகை",
+        "roleTypeLabel": "பங்கு வகை",
+        "pageType": "பக்க வகை",
+        "html_en": "HTML ஆங்கிலம்",
+        "html_hi": "HTML இந்தி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "fileName": "கோப்பின் பெயர்",
+        "type": "வகை",
+        "status": "நிலை",
+        "userId": "பயனர் ID",
+        "userName": "பயனர் பெயர்",
+        "remark": "குறிப்பு",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "expiryDate": "காலாவதித் தேதி",
+        "secretCode": "ரகசியக் குறியீடு ",
+        "emailId": "ஈமெயில் ஐடி",
+        "isActive": "செயலில் உள்ளதா",
+        "appUserId": "ஆப் பயனர் ID",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "expiryDateCalendar": "காலாவதித் தேதி",
+        "secretCode ": "ரகசியக் குறியீடு ",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "கடவுச்சொல் மறந்தது",
+        "Step1": "கடவுச்சொல் மறந்தது"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "home": "முகப்பு",
+        "title": "தலைப்பு",
+        "detail": "விவரம்",
+        "description": "விளக்கம்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பொருள்",
+        "token": "டோக்கன்",
+        "appUserId": "பயனர் ID",
+        "lastUsedDate": "கடைசிப் பயன்பாட்டுத் தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "lastUsedDateCalendar": "கடைசிப் பயன்பாட்டுத் தேதி",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "புஷ் அறிவிப்பு மேப்பர்",
+        "Step1": "அறிவிப்பு"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "firstName": "முதல் பெயர்",
+        "lastName": "கடைசி பெயர்",
+        "emailId": "ஈமெயில் ஐடி",
+        "mobile": "மொபைல்",
+        "address": "முகவரி",
+        "addressLine2": "முகவரி வரி 2",
+        "city": "நகரம்",
+        "state": "மாநிலம்",
+        "district": "மாவட்டம்",
+        "pinCode": "பின்கோடு",
+        "isDefaultAddress": "இயல்பு முகவரியா",
+        "appUserId": "ஆப் பயனர் ID",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பில்லிங் முகவரி",
+        "Step1": "பில்லிங் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர் (ஆங்கிலம்)",
+        "question": "கேள்வி",
+        "answer": "பதில்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பொருள் FAQ",
+        "Step1": "பொருள் FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "body": "உள்ளடக்கம்",
+        "imageUrl": "பட இணைப்பு",
+        "jsonData": "JSON தரவு",
+        "sentUserIds": "அனுப்பப்பட்ட பயனர்கள்",
+        "failUserIds": "தோல்வியடைந்த பயனர்கள்",
+        "isRead": "படிக்கப்பட்டது",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "புஷ் அறிவிப்பு செய்தி",
+        "Step1": "புஷ் அறிவிப்பு"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "startDate": "தொடக்கத் தேதி",
+        "endDate": "முடிவுத் தேதி",
+        "sku": "எஸ்கேயு",
+        "regularPrice": "வழக்கமான விலை",
+        "salePrice": "விற்பனை விலை",
+        "salePriceFarmer": "விவசாயிக்கான விற்பனை விலை",
+        "upToDiscount": "அதிகபட்சத் தள்ளுபடி",
+        "minQty": "குறைந்தபட்ச அளவு",
+        "minQtyFarmer": "விவசாயிக்கான குறைந்தபட்ச அளவு",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "startDateCalendar": "தொடக்கத் தேதி",
+        "endDateCalendar": "முடிவுத் தேதி",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "குறிப்பிட்ட கால விற்பனை",
+        "Step1": "குறிப்பிட்ட கால விற்பனை"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "couponCode": "கூப்பன் குறியீடு",
+        "discountType": "தள்ளுபடி வகை",
+        "discountTypeLabel": "தள்ளுபடி வகை",
+        "discount": "தள்ளுபடி",
+        "minBill": "குறைந்தபட்ச பில்",
+        "maxDiscount": "அதிகபட்சத் தள்ளுபடித் தொகை",
+        "validFrom": "செல்லுபடி தொடக்கத் தேதி",
+        "validTill": "செல்லுபடி இறுதித் தேதி",
+        "usageLimit": "பயன்பாட்டு வரம்பு",
+        "isActive": "செயலில் உள்ளதா",
+        "productLiveId": "தொடர்புடைய பொருள்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "validFromCalendar": "செல்லுபடி தொடக்கத் தேதி",
+        "validTillCalendar": "செல்லுபடி இறுதித் தேதி",
+        "productId": "தொடர்புடைய பொருள்",
+        "productName": "தொடர்புடைய பொருள்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "கூப்பன்",
+        "Step1": "கூப்பன் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர் (ஆங்கிலம்)",
+        "url": "இணைப்பு (URL)",
+        "validFrom": "செல்லுபடி தொடக்கத் தேதி",
+        "image": "படம்",
+        "validTill": "செல்லுபடி இறுதித் தேதி",
+        "shortDescription": "சுருக்கமான விளக்கம்",
+        "description": "விளக்கம்",
+        "isActive": "செயலில்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "validFromCalendar": "செல்லுபடி தொடக்கத் தேதி",
+        "validTillCalendar": "செல்லுபடி இறுதித் தேதி",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "அறிவிப்பு",
+        "Step1": "அறிவிப்பு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "slug": "ஸ்லக்",
+        "icon": "ஐகான்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "isShowHome": "முகப்புப் பக்கத்தில் காட்டு",
+        "categoryId": "தாய் வகை",
+        "categoryName": "தாய் வகை",
+        "isParent": "தாய் வகையா",
+        "isActive": "செயலில் உள்ளதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "வகை",
+        "Step1": "வகை விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "வகைகள்",
+      "pageTitle": "வகை வாரியாக வாங்குங்கள்",
+      "subtitle": "காண {{count}} வகைகள்",
+      "subcategories": "{{count}} துணை வகைகள்",
+      "viewProducts": "பொருட்களைக் காண்க",
+      "emptyTitle": "இன்னும் வகைகள் இல்லை",
+      "emptyText": "விரைவில் மீண்டும் பாருங்கள் - புதிய வகைகள் வருகின்றன."
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பங்கு",
+        "Step1": "பங்கு"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "roleId": "பங்கு ID",
+        "action": "செயல்",
+        "hideColumn": "நெடுவரிசையை மறை",
+        "status": "நிலை",
+        "dbStatus": "DB நிலை",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "actionName": "செயல்",
+        "hideColumnName": "நெடுவரிசையை மறை",
+        "statusName": "நிலை",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பங்கு விவரம்",
+        "Step1": "பங்கு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "title": "தலைப்பு",
+        "description": "விளக்கம்",
+        "keyWords": "முக்கியச் சொற்கள்",
+        "imageUrl": "பட URL",
+        "url": "இணைப்பு (URL)",
+        "mainUrl": "முதன்மை URL",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "SEO",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "உருவாக்கிய தேதி",
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "subTitle": "துணைத் தலைப்பு",
+        "shortDescription": "சுருக்கமான விளக்கம்",
+        "isActive": "செயலில் உள்ளதா",
+        "image": "படம்",
+        "description": "விளக்கம்",
+        "url": "இணைப்பு (URL)",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "buttonText": "பொத்தான் உரை"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பேனர்",
+        "Step1": "பேனர் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "slug": "ஸ்லக்",
+        "image": "படம்",
+        "blogDate": "வலைப்பதிவு தேதி",
+        "blogDateCalendar": "வலைப்பதிவு தேதி",
+        "isActive": "செயலில் உள்ளதா",
+        "shortDescription": "சுருக்கமான விளக்கம்",
+        "longDescription": "விரிவான விளக்கம்",
+        "blogCategoryId": "பிளாக் வகை",
+        "blogCategoryIdName": "பிளாக் வகை",
+        "tags": "டேக்குகள்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "blogCategoryName": "பிளாக் வகை",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பிளாக்",
+        "Step1": "வலைப்பதிவு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "slug": "ஸ்லக்",
+        "icon": "ஐகான்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "வலைப்பதிவு வகை",
+        "Step1": "வகை விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "isActive": "செயலில் உள்ளதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "வாடிக்கையாளர் வகை",
+        "Step1": "வாடிக்கையாளர் வகை விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "email": "மின்னஞ்சல்",
+        "message": "செய்தி",
+        "mobile": "மொபைல்",
+        "state": "மாநிலம்",
+        "city": "நகரம்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "தொடர்பு",
+        "Step1": "தொடர்பு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "email": "மின்னஞ்சல்",
+        "mobile": "மொபைல்",
+        "location": "இருப்பிடம்",
+        "company": "நிறுவனப் பெயர்",
+        "role": "பங்கு",
+        "industrieId": "தொழிலைத் தேர்ந்தெடு",
+        "industrieIdName": "தொழிலைத் தேர்ந்தெடு",
+        "otherIndusrtri": "பிற தொழில்",
+        "productId": "பொருளைத் தேர்ந்தெடு",
+        "productIdName": "பொருளைத் தேர்ந்தெடு",
+        "description": "விளக்கம்",
+        "enquiryType": "விசாரணை வகை",
+        "enquiryTypeLabel": "விசாரணை வகை",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "industrieName": "தொழிலைத் தேர்ந்தெடு",
+        "productName": "பொருளைத் தேர்ந்தெடு",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "விசாரணை",
+        "Step1": "விசாரணை விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "uniqueName": "தனித்துவப் பெயர்",
+        "name": "பெயர்",
+        "value": "மதிப்பு",
+        "section": "பிரிவு",
+        "isActive": "செயலில் உள்ளதா",
+        "orderNo": "வரிசை எண்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "Enum விவரம்",
+        "Step1": "விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "photo": "புகைப்படம்",
+        "isActive": "செயலில் உள்ளதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "அம்சம் & நன்மை",
+        "Step1": "அம்சம் & நன்மை"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "photo": "புகைப்படம்",
+        "isActive": "செயலில் உள்ளதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "தொகுப்பகம்",
+        "Step1": "தொகுப்பகம்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "model": "மாடல்",
+        "i18nType": "மொழி வகை",
+        "i18nTypeLabel": "மொழி வகை",
+        "propName": "பண்பின் பெயர்",
+        "value": "மதிப்பு",
+        "value_Hi": "இந்தி மதிப்பு",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "மொழிபெயர்ப்பு"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "image": "படம்",
+        "isActive": "செயலில் உள்ளதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "clientCategoryId": "வாடிக்கையாளர் வகை",
+        "clientCategoryName": "வாடிக்கையாளர் வகை",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "எங்கள் வாடிக்கையாளர்",
+        "Step1": "எங்கள் வாடிக்கையாளர்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "videoLink": "வீடியோ இணைப்பு",
+        "isActive": "செயலில் உள்ளதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "எங்கள் வீடியோ",
+        "Step1": "எங்கள் வீடியோ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "email": "மின்னஞ்சல்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "சந்தாதாரர்",
+        "Step1": "சந்தாதாரர்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "title": "தலைப்பு",
+        "description": "விளக்கம்",
+        "uploadPhoto": "புகைப்படத்தைப் பதிவேற்று",
+        "rating": "மதிப்பீடு",
+        "designation": "பதவி",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "சான்றுரை",
+        "Step1": "சான்று விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "உருவாக்கிய தேதி",
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "firstName": "முதல் பெயர்",
+        "lastName": "கடைசி பெயர்",
+        "mobile": "மொபைல்",
+        "mobileVerified": "மொபைல் சரிபார்க்கப்பட்டது",
+        "emailId": "ஈமெயில் ஐடி",
+        "emailVerified": "ஈமெயில் சரிபார்க்கப்பட்டது",
+        "password": "கடவுச்சொல்",
+        "isActive": "செயலில்",
+        "isAdmin": "நிர்வாகியா",
+        "hasImpersonateAccess": "ஆள்மாறு அணுகல் உள்ளதா",
+        "photoAttachment": "புகைப்படம்",
+        "role": "பங்கு",
+        "roleLabel": "பங்கு",
+        "publish": "வெளியிடு",
+        "publishLabel": "வெளியிடு",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "lastLogin": "கடைசி Login",
+        "lastLoginCalendar": "கடைசி Login",
+        "defaultLanguage": "இயல்பு மொழி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "email": "மின்னஞ்சல்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "photo": "புகைப்படம்",
+        "gender": "பாலினம்",
+        "genderLabel": "பாலினம்",
+        "birthDate": "பிறந்த தேதி",
+        "birthDateCalendar": "பிறந்த தேதி",
+        "roleId": "பங்கு",
+        "roleName": "பங்கு"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "ஆப் பயனர்",
+        "Step1": "அணுகல் விவரங்கள்",
+        "Step2": "வாடிக்கையாளர் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பொருளின் பெயர் ",
+        "productId": "பொருள் ID",
+        "qty": "அளவு",
+        "regularPrice": "வழக்கமான விலை",
+        "salePrice": "விற்பனை விலை",
+        "couponDiscount": "கூப்பன் தள்ளுபடி",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "மொத்த GST",
+        "totalAmount": "மொத்தத் தொகை",
+        "appUserId": "ஆப் பயனர் ID",
+        "image": "படம்",
+        "slug": "ஸ்லக்",
+        "minQty": "குறைந்தபட்ச அளவு",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "கார்ட்",
+        "Step1": "கார்ட் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "productId": "பொருள் ID",
+        "appUserId": "ஆப் பயனர் ID",
+        "slug": "ஸ்லக்",
+        "image": "படம்",
+        "regularPrice": "வழக்கமான விலை",
+        "salePrice": "விற்பனை விலை",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "விருப்பப் பட்டியல்",
+        "Step1": "விருப்பப் பட்டியல் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பொருளின் பெயர் ",
+        "orderId": "ஆர்டர் ID",
+        "productId": "பொருள் ID",
+        "isRefund": "பணம் திருப்பப்பட்டது",
+        "qty": "அளவு",
+        "regularPrice": "வழக்கமான விலை",
+        "salePrice": "விற்பனை விலை",
+        "actualSalePrice": "உண்மையான விற்பனை விலை",
+        "wogActualSalePrice": "GST இல்லாத உண்மையான விற்பனை விலை",
+        "regularShippingAmount": "ஷிப்பிங் தொகை",
+        "actualShippingAmount": "உண்மையான ஷிப்பிங் தொகை",
+        "couponDiscount": "கூப்பன் தள்ளுபடி",
+        "refundedAmount": "திருப்பிய தொகை",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "மொத்த GST",
+        "totalAmount": "மொத்தத் தொகை",
+        "image": "படம்",
+        "slug": "ஸ்லக்",
+        "minQty": "குறைந்தபட்ச அளவு",
+        "orderStatus": "ஆர்டர் நிலை",
+        "orderStatusLabel": "ஆர்டர் நிலை",
+        "parentSku": "பேரண்ட் SKU",
+        "igstAmount": "IGST தொகை",
+        "sgstAmount": "SGST தொகை",
+        "cgstAmount": "CGST தொகை",
+        "totalGstPer": "மொத்த GST %",
+        "gstType": "GST வகை",
+        "gstTypeLabel": "GST வகை",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "returnRequestDate": "திருப்புதல் கோரிக்கை தேதி",
+        "returnRequestDateCalendar": "திருப்புதல் கோரிக்கை தேதி",
+        "returnReason": "திருப்புதல் காரணம்",
+        "returnComment": "திருப்புதல் கருத்து",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "ஆர்டர் விவரம்",
+        "Step1": "ஆர்டர் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "orderId": "ஆர்டர் ID",
+        "orderStatus": "ஆர்டர் நிலை",
+        "orderStatusLabel": "ஆர்டர் நிலை",
+        "orderSubStatus": "ஆர்டர் துணை நிலை",
+        "orderSubStatusLabel": "ஆர்டர் துணை நிலை",
+        "appUserId": "ஆப் பயனர் ID",
+        "billingName": "பில்லிங் பெயர்",
+        "billingLastName": "பில்லிங் கடைசிப் பெயர்",
+        "billingEmailId": "பில்லிங் மின்னஞ்சல்",
+        "billingMobile": "பில்லிங் மொபைல்",
+        "billingCountry": "பில்லிங் நாடு",
+        "billingCountryLabel": "பில்லிங் நாடு",
+        "billingAddressLine1": "பில்லிங் முகவரி",
+        "billingAddressLine2": "பில்லிங் முகவரி வரி 2",
+        "billingCity": "பில்லிங் நகரம்",
+        "billingState": "பில்லிங் மாநிலம்",
+        "billingPinCode": "பில்லிங் பின்கோடு",
+        "paymentMethod": "பணம் செலுத்தும் முறை",
+        "paymentMethodLabel": "பணம் செலுத்தும் முறை",
+        "transactionId": "பரிவர்த்தனை ஐடி",
+        "shippingName": "ஷிப்பிங் பெயர்",
+        "shippingMobile": "ஷிப்பிங் மொபைல்",
+        "shippingCountry": "ஷிப்பிங் நாடு",
+        "shippingCountryLabel": "ஷிப்பிங் நாடு",
+        "shippingAddressLine1": "டெலிவரி முகவரி",
+        "shippingAddressLine2": "ஷிப்பிங் முகவரி வரி 2",
+        "shippingCity": "ஷிப்பிங் நகரம்",
+        "shippingState": "ஷிப்பிங் மாநிலம்",
+        "shippingPinCode": "ஷிப்பிங் பின்கோடு",
+        "customerProvideNote": "வாடிக்கையாளர் குறிப்பு",
+        "subTotalAmount": "பொருட்களின் துணைமொத்தம்",
+        "couponAmount": "கூப்பன் தொகை",
+        "shippingAmount": "ஷிப்பிங் தொகை",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "ஆர்டர் மொத்தத் தொகை",
+        "couponId": "கூப்பன் ID",
+        "couponCode": "கூப்பன் குறியீடு",
+        "refundNotes": "பணத்திருப்பக் குறிப்புகள்",
+        "refundAmount": "ரீஃபண்ட் தொகை",
+        "refundStatus": "ரீஃபண்ட் நிலை",
+        "isShipToDiffAddr": "வேறு முகவரிக்கு அனுப்பவா",
+        "adminDiscountAmount": "நிர்வாகத் தள்ளுபடித் தொகை",
+        "shippingDiscountAmount": "ஷிப்பிங் தள்ளுபடித் தொகை",
+        "registerUser": "பதிவுசெய்த பயனர்",
+        "paymentId": "பணம் செலுத்துதல் ID",
+        "paymentSignature": "பணம் செலுத்தும் கையொப்பம்",
+        "paymentStatus": "பணம் செலுத்தும் நிலை",
+        "paymentStatusLabel": "பணம் செலுத்தும் நிலை",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "SGST",
+        "reamrk": "குறிப்பு",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "வாங்குதல் ஆர்டர்",
+        "Step1": "ஆர்டர் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "slug": "ஸ்லக்",
+        "image": "படம்",
+        "mainContent": "முக்கிய உள்ளடக்கம்",
+        "featureBenifit": "அம்சங்கள் & நன்மைகள்",
+        "specifiaction": "விவரக்குறிப்பு",
+        "industrieId": "தொடர்புடைய தொழில்",
+        "industrieIdName": "தொடர்புடைய தொழில்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "productId": "ஒத்த பொருள்",
+        "productIdName": "ஒத்த பொருள்",
+        "isActive": "செயலில் உள்ளதா",
+        "brochure": "சிற்றேடு",
+        "isParent": "முதன்மை தயாரிப்பா",
+        "variantProductId": "மாறுபாட்டுப் பொருள்",
+        "variantProductIdName": "மாறுபாட்டுப் பொருள்",
+        "productFaqId": "FAQ தேர்ந்தெடு",
+        "productFaqIdName": "FAQ தேர்ந்தெடு",
+        "bannerImage": "பேனர் படம்",
+        "orderNo": "வரிசை எண்",
+        "regularPrice": "வழக்கமான விலை",
+        "salePrice": "விற்பனை விலை",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "sku": "எஸ்கேயு",
+        "videos": "வீடியோக்கள்",
+        "size": "அளவு",
+        "specifications": "விவரக்குறிப்புகள்",
+        "shippingAmount": "ஷிப்பிங் தொகை",
+        "sgst": "SGST",
+        "igst": "IGST",
+        "cgst": "CGST",
+        "popularity": "பிரபலம்",
+        "rating": "மதிப்பீடு",
+        "categoryId": "வகை ஐடிகள்",
+        "productStatus": "தயாரிப்பு நிலை",
+        "productStatusLabel": "தயாரிப்பு நிலை",
+        "relatedProduct": "தொடர்புடைய தயாரிப்பு",
+        "minQty": "குறைந்தபட்ச அளவு",
+        "productFaqName": "பொருள் FAQ-கள்",
+        "deliveredData": "டெலிவரி தரவு",
+        "totalDeliverProduct": "மொத்த டெலிவரி தயாரிப்புகள்",
+        "variableLabel": "வேரியபிள் லேபிள்",
+        "variableValue": "வேரியபிள் மதிப்பு",
+        "parentSku": "பேரண்ட் SKU",
+        "comment": "கருத்து",
+        "isLimitedSale": "குறிப்பிட்ட கால விற்பனை",
+        "endDate": "முடிவுத் தேதி",
+        "endDateCalendar": "முடிவுத் தேதி",
+        "brandId": "பிராண்ட்",
+        "isShowHome": "முகப்புப் பக்கத்தில் காட்டு",
+        "categoryName": "வகை ஐடிகள்",
+        "brandName": "பிராண்ட்",
+        "collectionId": "கலெக்ஷன்",
+        "collectionName": "கலெக்ஷன்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "delegate_AppUser_Id": "பிரதிநிதி பயனர்",
+        "delegate_AppUser_Name": "பிரதிநிதி பயனர்",
+        "approver_VendorId": "அங்கீகரிப்பவர் (விற்பனையாளர்)",
+        "approver_VendorName": "அங்கீகரிப்பவர் (விற்பனையாளர்)",
+        "approver_SystemId": "அங்கீகரிப்பவர் (சிஸ்டம்)",
+        "trackStock": "இருப்பைக் கண்காணி",
+        "stockQty": "இருப்பு அளவு",
+        "lowStockThreshold": "குறைந்த இருப்பு வரம்பு"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "தயாரிப்பு",
+        "Step1": "பொருள் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "சேர்க்கப்படுகிறது...",
+    "outOfStock": "இருப்பில் இல்லை",
+    "addToCart": "கார்ட்டில் சேர்",
+    "buyNow": "இப்போதே வாங்கு",
+    "viewProduct": "பொருளைக் காண்க",
+    "addedToCart": "கார்ட்டில் சேர்க்கப்பட்டது",
+    "addedToCartDetail": "{{name}} உங்கள் கார்ட்டில் சேர்க்கப்பட்டது.",
+    "failed": "தோல்வி",
+    "failedToAddToCart": "கார்ட்டில் சேர்க்க முடியவில்லை.",
+    "failedToProceed": "தொடர முடியவில்லை. மீண்டும் முயலவும்.",
+    "stockLimit": "இருப்பு வரம்பு",
+    "stockLimitDetail": "{{name}} இருப்பில் {{qty}} மட்டுமே உள்ளது.",
+    "stock": {
+      "outOfStock": "இருப்பில் இல்லை",
+      "lowStock": "{{qty}} மட்டுமே உள்ளது",
+      "inStock": "இருப்பில் உள்ளது"
+    },
+    "sale": "விற்பனை",
+    "offSuffix": "% தள்ளுபடி",
+    "filters": "வடிப்பான்கள்",
+    "clearAll": "அனைத்தையும் அழி",
+    "clearAllCaps": "அனைத்தையும் அழி",
+    "closeFilters": "வடிப்பான்களை மூடு",
+    "category": "வகை",
+    "brand": "பிராண்ட்",
+    "rating": "மதிப்பீடு",
+    "price": "விலை",
+    "showProduct": "{{count}} பொருளைக் காட்டு",
+    "showProducts": "{{count}} பொருட்களைக் காட்டு",
+    "categoryNotFound": "வகை கிடைக்கவில்லை",
+    "categoryNotFoundText": "இந்த வகையின் பெயர் மாற்றப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம்.",
+    "brandNotFound": "பிராண்ட் கிடைக்கவில்லை",
+    "brandNotFoundText": "இந்த பிராண்ட் பெயர் மாற்றப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம்.",
+    "collectionNotFound": "கலெக்ஷன் கிடைக்கவில்லை",
+    "collectionNotFoundText": "இந்த கலெக்ஷன் பெயர் மாற்றப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம்.",
+    "viewAllProducts": "அனைத்துப் பொருட்களையும் காண்க",
+    "clearFilters": "வடிப்பான்களை அழி",
+    "noProductsFound": "பொருட்கள் எதுவும் கிடைக்கவில்லை",
+    "noProductsFoundText": "வடிப்பான்கள் அல்லது தேடல் சொல்லை மாற்றிப் பாருங்கள்.",
+    "reset": "மீட்டமை",
+    "showLess": "குறைவாகக் காட்டு",
+    "moreCount": "+{{count}} மேலும்",
+    "selectedFilters": "தேர்ந்தெடுத்த வடிப்பான்கள்:",
+    "filtersColon": "வடிப்பான்கள்:",
+    "activeFilters": "செயலில் உள்ள வடிப்பான்கள்",
+    "removeFilter": "{{label}} வடிப்பானை நீக்கு",
+    "searchProducts": "பொருட்களைத் தேடுங்கள்",
+    "sortBy": "வரிசைப்படுத்து",
+    "productsPerRow": "வரிசைக்குப் பொருட்கள்",
+    "perRow": "வரிசைக்கு {{cols}}",
+    "listView": "பட்டியல் காட்சி",
+    "openFilters": "வடிப்பான்களைத் திற",
+    "toolbarProductSingular": "பொருள் கிடைத்தது",
+    "toolbarProductPlural": "பொருட்கள் கிடைத்தன",
+    "toolbarProductSingularShort": "பொருள்",
+    "toolbarProductPluralShort": "பொருட்கள்",
+    "toolbarResultSingular": "முடிவு",
+    "toolbarResultPlural": "முடிவுகள்",
+    "sortFeatured": "சிறப்பு",
+    "sortPriceLowHigh": "விலை: குறைவு முதல் அதிகம்",
+    "sortPriceHighLow": "விலை: அதிகம் முதல் குறைவு",
+    "sortNameAsc": "பெயர்: A முதல் Z",
+    "previous": "முந்தையது",
+    "next": "அடுத்து",
+    "prev": "முந்தைய",
+    "previousPage": "முந்தைய பக்கம்",
+    "nextPage": "அடுத்த பக்கம்",
+    "page": "பக்கம் {{p}}",
+    "pageOf": "பக்கம் {{page}} / {{pageCount}}",
+    "showing": "{{total}} இல் {{from}}–{{to}} காட்டப்படுகிறது",
+    "ratingAndAbove": "{{stars}}★ மற்றும் அதற்கு மேல்",
+    "productsFallback": "பொருட்கள்",
+    "seoDescription": "{{brand}} இல் {{name}} வாங்குங்கள். முழுத் தேர்வையும் பார்த்து ஆன்லைனில் ஆர்டர் செய்யுங்கள்.",
+    "view": {
+      "loadingVariant": "ஏற்றப்படுகிறது...",
+      "inStock": "இருப்பில் உள்ளது",
+      "limitedTimeOffer": "குறிப்பிட்ட கால சலுகை",
+      "inclusiveTaxes": "அனைத்து வரிகளும் உட்பட",
+      "discountOffSuffix": "% தள்ளுபடி",
+      "selectAttr": "{{attr}} தேர்ந்தெடு",
+      "enquireProducts": "பொருட்கள் பற்றி விசாரிக்கவும்",
+      "minQtyFull": "குறைந்தபட்ச ஆர்டர் அளவு: ",
+      "shippingPrefix": "ஷிப்பிங்: ₹",
+      "shippingShortPrefix": "ஷிப்பிங் ₹",
+      "minOrderShort": "குறைந்தபட்ச ஆர்டர் ",
+      "freeShipping": "இலவச ஷிப்பிங்",
+      "contactNote": "ஏதேனும் கேள்விகள்? தயங்காமல் தொடர்பு கொள்ளுங்கள்:",
+      "skuLabel": "எஸ்கேயு: {{sku}}",
+      "productFallback": "தயாரிப்பு",
+      "imagesAriaLabel": "{{name}} படங்கள்",
+      "close": "மூடு",
+      "imageAlt": "{{name}} - படம் {{index}}",
+      "mediaTypeVideo": "வீடியோ",
+      "mediaTypeImage": "படம்",
+      "showMediaThumb": "{{type}} {{index}} காட்டு",
+      "description": "விளக்கம்",
+      "videoTab": "வீடியோ",
+      "frequentlyBoughtTogether": "அடிக்கடி சேர்த்து வாங்கப்படுபவை",
+      "featuresAndBenefits": "அம்சங்கள் & நன்மைகள்",
+      "specification": "விவரக்குறிப்பு",
+      "otherProducts": "பிற பொருட்கள்",
+      "contactUs": "எங்களைத் தொடர்பு கொள்ளுங்கள்",
+      "whatsapp": "வாட்ஸ்ஆப்",
+      "callUs": "எங்களை அழையுங்கள்",
+      "faqs": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+      "gallery": {
+        "showPicture": "படம் {{index}} காட்டு",
+        "viewPictureFullScreen": "படம் {{index}}-ஐ முழுத் திரையில் காண்க",
+        "goToImage": "படம் {{index}}-க்குச் செல்",
+        "previousImage": "முந்தைய படம்",
+        "nextImage": "அடுத்த படம்",
+        "viewFullScreen": "{{total}}-இல் {{type}} {{index}}-ஐ முழுத் திரையில் காண்க"
+      },
+      "reviews": {
+        "title": "மதிப்பீடுகள் & மதிப்புரைகள்",
+        "ratedOutOf5": "5-க்கு {{rating}} மதிப்பீடு",
+        "basedOn": "அடிப்படையில் ",
+        "review": "மதிப்புரை",
+        "reviewsPlural": "மதிப்புரைகள்",
+        "starBreakdown": "{{star}} நட்சத்திரங்கள்: {{count}} மதிப்புரைகள்",
+        "verifiedPurchase": "சரிபார்க்கப்பட்ட கொள்முதல்",
+        "openMedia": "{{fileName}}-ஐத் திற",
+        "showMoreReviews": "மேலும் மதிப்புரைகளைக் காட்டு",
+        "loadingReviews": "ஏற்றப்படுகிறது...",
+        "couldNotLoad": "இப்போது மதிப்புரைகளை ஏற்ற முடியவில்லை.",
+        "loadingReviewsText": "மதிப்புரைகள் ஏற்றப்படுகின்றன..."
+      },
+      "share": {
+        "share": "பகிர்",
+        "copied": "நகலெடுக்கப்பட்டது",
+        "copyLink": "இணைப்பை நகலெடு",
+        "linkCopied": "இணைப்பு நகலெடுக்கப்பட்டது",
+        "linkCopiedDetail": "இந்தப் பொருளைப் பகிர எங்கு வேண்டுமானாலும் ஒட்டுங்கள்.",
+        "couldNotCopy": "நகலெடுக்க முடியவில்லை"
+      },
+      "videoCard": {
+        "thumbnailAlt": "வீடியோ சிறுபடம்",
+        "playVideo": "வீடியோவை இயக்கு",
+        "videoPlayer": "வீடியோ பிளேயர்"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "விருப்பப் பட்டியலில் சேர்",
+      "removeFromWishlist": "விருப்பப் பட்டியலிலிருந்து நீக்கு",
+      "added": "விருப்பப் பட்டியலில் சேர்க்கப்பட்டது",
+      "removed": "விருப்பப் பட்டியலிலிருந்து நீக்கப்பட்டது",
+      "failedToAdd": "விருப்பப் பட்டியலில் சேர்க்க முடியவில்லை",
+      "failedToRemove": "விருப்பப் பட்டியலிலிருந்து நீக்க முடியவில்லை"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "slug": "ஸ்லக்",
+        "image": "படம்",
+        "blogDate": "வலைப்பதிவு தேதி",
+        "blogDateCalendar": "வலைப்பதிவு தேதி",
+        "isActive": "செயலில் உள்ளதா",
+        "shortDescription": "சுருக்கமான விளக்கம்",
+        "longDescription": "விரிவான விளக்கம்",
+        "blogCategoryId": "பிளாக் வகை",
+        "blogCategoryName": "பிளாக் வகை",
+        "tags": "டேக்குகள்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "வலைப்பதிவு சோதனை",
+        "Step1": "வலைப்பதிவு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "designation": "பதவி",
+        "description": "விளக்கம்",
+        "uploadPhoto": "புகைப்படத்தைப் பதிவேற்று",
+        "isActive": "செயலில் உள்ளதா",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "தலைமை",
+        "Step1": "தலைமை"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "slug": "ஸ்லக்",
+        "icon": "ஐகான்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "isShowHome": "முகப்புப் பக்கத்தில் காட்டு",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பிராண்ட்",
+        "Step1": "பிராண்ட் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "பிராண்டுகள்",
+      "pageTitle": "பிராண்ட் வாரியாக ஷாப்பிங்",
+      "subtitle": "பார்க்க {{count}} பிராண்டுகள்",
+      "emptyTitle": "இன்னும் பிராண்டுகள் இல்லை",
+      "emptyText": "விரைவில் மீண்டும் பாருங்கள் - புதிய பிராண்டுகள் வரவுள்ளன."
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "slug": "ஸ்லக்",
+        "icon": "ஐகான்",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "isShowHome": "முகப்புப் பக்கத்தில் காட்டு",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "கலெக்ஷன்",
+        "Step1": "தொகுப்பு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "கலெக்ஷன்கள்",
+      "pageTitle": "கலெக்ஷன் வாரியாக ஷாப்பிங்",
+      "subtitle": "பார்க்க {{count}} கலெக்ஷன்கள்",
+      "emptyTitle": "இன்னும் கலெக்ஷன்கள் இல்லை",
+      "emptyText": "விரைவில் மீண்டும் பாருங்கள் - புதிய கலெக்ஷன்கள் வரவுள்ளன."
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "productId": "தயாரிப்பு",
+        "appUserId": "ஆப் பயனர் ID",
+        "rating": "மதிப்பீடு",
+        "comment": "கருத்து",
+        "isApproved": "அங்கீகரிக்கப்பட்டது",
+        "isReject": "நிராகரிக்கப்பட்டது",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "buyOrderId": "வாங்குதல் ஆர்டர் ID",
+        "orderSubId": "ஆர்டர் துணை ID",
+        "image": "இணைப்பு",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பொருள் மதிப்புரை",
+        "Step1": "மதிப்புரை விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "விற்பனையாளர் பெயர்",
+        "vendorCode": "விற்பனையாளர் குறியீடு",
+        "businessType": "வணிக வகை",
+        "slug": "ஸ்லக்",
+        "domain": "டொமைன்",
+        "email": "மின்னஞ்சல்",
+        "mobile": "மொபைல்",
+        "addressLine": "முகவரி வரி",
+        "city": "நகரம்",
+        "state": "மாநிலம்",
+        "country": "நாடு",
+        "pincode": "பின்கோடு",
+        "gstNumber": "GST எண்",
+        "commissionPercent": "கமிஷன் சதவீதம்",
+        "subscriptionPlan": "சந்தா திட்டம்",
+        "subscriptionExpiryDate": "சந்தா காலாவதி தேதி",
+        "subscriptionExpiryDateCalendar": "சந்தா காலாவதி தேதி",
+        "isApproved": "அங்கீகரிக்கப்பட்டது",
+        "isActive": "செயலில் உள்ளதா",
+        "importDataId": "இறக்குமதி தரவு ID",
+        "password": "கடவுச்சொல் ஹாஷ்",
+        "photo": "புகைப்படம்",
+        "roleId": "பங்கு",
+        "roleName": "பங்கு",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "விற்பனையாளர்",
+        "Step1": "விற்பனையாளர் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "title": "தலைப்பு",
+        "description": "விளக்கம்",
+        "schemaId": "ஸ்கீமா ID",
+        "type": "வகை",
+        "imageUrl": "பட URL",
+        "url": "இணைப்பு (URL)",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "ஸ்கீமா விவரம்",
+        "Step1": "ஸ்கீமா விவரம்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "subTitle": "துணைத் தலைப்பு",
+        "description": "விளக்கம்",
+        "image": "படம்",
+        "foundedYear": "நிறுவப்பட்ட ஆண்டு",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா",
+        "address": "முகவரி",
+        "locationUrl": "இருப்பிட இணைப்பு",
+        "mobile": "மொபைல்"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "எங்களைப் பற்றி",
+        "Step1": "எங்களைப் பற்றிய விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "subTitle": "துணைத் தலைப்பு",
+        "description": "விளக்கம்",
+        "image": "படம்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "விதிமுறைகள்",
+        "Step1": "விதிமுறைகள் விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "subTitle": "துணைத் தலைப்பு",
+        "description": "விளக்கம்",
+        "image": "படம்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "தனியுரிமைக் கொள்கை",
+        "Step1": "தனியுரிமைக் கொள்கை விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "பெயர்",
+        "slug": "ஸ்லக்",
+        "images": "படங்கள்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பட ஆவணம்",
+        "Step1": "பட ஆவணம்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "இப்போதே வாங்கு",
+    "helpCenter": "உதவி மையம்",
+    "trackOrder": "ஆர்டரைக் கண்காணி",
+    "allCategories": "அனைத்து வகைகள்",
+    "dealHelp": "தேர்வு செய்ய உதவி வேண்டுமா? நிபுணரிடம் பேசுங்கள்",
+    "cart": "கார்ட்",
+    "myOrders": "எனது ஆர்டர்கள்",
+    "wishlist": "விருப்பப் பட்டியல்",
+    "logout": "லாக்அவுட்",
+    "login": "லாகின்",
+    "account": "கணக்கு",
+    "searchPlaceholder": "பொருட்களைத் தேடுங்கள்...",
+    "searchDialogTitle": "எதைப் பற்றி அறிய விரும்புகிறீர்கள்?",
+    "searchDialogPlaceholder": "மேலும் பொருட்களை இங்கே காணுங்கள்",
+    "searchDialogButton": "மேலும் காண்க",
+    "searchDialogMinChars": "தேட குறைந்தது 2 எழுத்துகள் உள்ளிடவும்.",
+    "viewAllResults": "அனைத்து முடிவுகளையும் காண்க",
+    "home": "முகப்பு",
+    "products": "பொருட்கள்",
+    "about": "எங்களைப் பற்றி",
+    "contact": "தொடர்பு",
+    "blogs": "வலைப்பதிவுகள்",
+    "faqs": "அடிக்கடி கேட்கப்படும் கேள்விகள்"
+  },
+  "footer": {
+    "description": "{{brand}} உணவு மற்றும் பானம், மருந்துத் தொழில்களுக்கு மேம்பட்ட வடிகட்டல் தீர்வுகளை வழங்கும் சிறப்பு பிராண்ட் ஆகும்; தரம், பாதுகாப்பு, செயல்திறன் ஆகியவற்றின் உயர்ந்த தரங்களை நிறைவேற்ற வடிவமைக்கப்பட்டது.",
+    "whyUs": "ஏன் நாங்கள்?",
+    "followUs": "எங்களைப் பின்தொடருங்கள்",
+    "shopHeading": "கடை",
+    "companyHeading": "நிறுவனம்",
+    "quickLinksHeading": "விரைவு இணைப்புகள்",
+    "supportHeading": "ஆதரவு",
+    "home": "முகப்பு",
+    "products": "பொருட்கள்",
+    "blogs": "வலைப்பதிவுகள்",
+    "aboutUs": "எங்களைப் பற்றி",
+    "contactUs": "தொடர்பு கொள்ளுங்கள்",
+    "faqs": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+    "myOrders": "எனது ஆர்டர்கள்",
+    "wishlist": "விருப்பப் பட்டியல்",
+    "login": "லாகின்",
+    "privacyPolicy": "தனியுரிமைக் கொள்கை",
+    "termsConditions": "விதிமுறைகள் மற்றும் நிபந்தனைகள்",
+    "headOffice": "தலைமை அலுவலகம்",
+    "headOfficeAddress": "2972 Westheimer Rd, Santa Ana, Illinois 85486",
+    "newsletterTitle": "செய்திமடல்",
+    "newsletterText": "எப்போது வேண்டுமானாலும் விருப்பங்களை மாற்றலாம், சந்தா செலுத்தலாம்.",
+    "newsletterPlaceholder": "உங்கள் மின்னஞ்சலை உள்ளிடுங்கள்",
+    "subscribe": "சந்தா செலுத்து",
+    "tagline": "மேம்பட்ட வடிகட்டல் தீர்வுகள்",
+    "copyright": "© {{year}} {{brand}} அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+  },
+  "home": {
+    "shopNow": "இப்போதே வாங்கு",
+    "contactUs": "தொடர்பு கொள்ளுங்கள்",
+    "viewAll": "அனைத்தையும் காண்க",
+    "trust": {
+      "shippingTitle": "இலவச ஷிப்பிங்",
+      "shippingText": "₹500க்கு மேலான ஆர்டர்களுக்கு",
+      "paymentsTitle": "பாதுகாப்பான பணம் செலுத்துதல்",
+      "paymentsText": "Razorpay மூலம் ஆன்லைனில் செலுத்துங்கள் அல்லது கேஷ் ஆன் டெலிவரி",
+      "ordersTitle": "உங்கள் ஆர்டர்களைக் கண்காணியுங்கள்",
+      "ordersText": "எனது ஆர்டர்கள் பக்கத்தில் ஒவ்வொரு ஆர்டரையும் பின்தொடருங்கள்",
+      "supportTitle": "வாடிக்கையாளர் ஆதரவு",
+      "supportText": "கேள்விகள் உள்ளதா? தொடர்பு பக்கத்திலிருந்து எங்களை அணுகுங்கள்"
+    },
+    "gridShowcase": {
+      "title": "சிறப்புப் பொருட்கள்"
+    },
+    "featureSpotlight": {
+      "title": "சிறப்புத் தேர்வுகள்"
+    },
+    "promo": {
+      "specialOffer": "சிறப்புச் சலுகை",
+      "orderToday": "இருப்பு இருக்கும்போதே இன்றே ஆர்டர் செய்யுங்கள்.",
+      "bestPrice": "சிறந்த விலை",
+      "offSuffix": "{{discount}}% தள்ளுபடி",
+      "orderTodayWithBrand": "{{brand}} வழங்கும். இருப்பு இருக்கும்போதே இன்றே ஆர்டர் செய்யுங்கள்."
+    },
+    "collection": {
+      "title": "வகை"
+    },
+    "brands": {
+      "title": "பிராண்டுகள்"
+    },
+    "collections": {
+      "title": "கலெக்ஷன்கள்"
+    },
+    "newArrivals": {
+      "title": "புதிய வரவுகள்"
+    },
+    "about": {
+      "eyebrow": "எங்கள் நிறுவனம் பற்றி",
+      "heading": "நம்பகமான தரம், சார்ந்திருக்கக்கூடிய சேவை",
+      "moreAboutUs": "எங்களைப் பற்றி மேலும்",
+      "highlight1": "தரத்திற்கான அளவுகோலை நாங்கள் அமைக்கிறோம்",
+      "highlight2": "உங்கள் எதிர்பார்ப்புகளை மிஞ்சுவதே எங்கள் நோக்கம்",
+      "pillShort1": "அளவுகோலை அமைத்தல்",
+      "pillShort2": "எதிர்பார்ப்புகளை மிஞ்சுதல்",
+      "pillShorter1": "நம்பகமான தரம்",
+      "pillShorter2": "வாடிக்கையாளரே முதன்மை",
+      "establishedLabel": "நிறுவப்பட்டது",
+      "clientSatisfaction": "வாடிக்கையாளர் திருப்தி",
+      "happyClients": "மகிழ்ச்சியான வாடிக்கையாளர்கள்",
+      "aboutUsAlt": "எங்களைப் பற்றி",
+      "about1Alt": "எங்களைப் பற்றி 1",
+      "about2Alt": "எங்களைப் பற்றி 2",
+      "client1Alt": "வாடிக்கையாளர் 1",
+      "client2Alt": "வாடிக்கையாளர் 2",
+      "client3Alt": "வாடிக்கையாளர் 3",
+      "joinClients": "உலகெங்கும் உள்ள எங்கள் 60000+ திருப்தியான வாடிக்கையாளர்களுடன் இணையுங்கள்",
+      "paragraph1": "{{brand}} உணவு மற்றும் பானம், மருந்துத் தொழில்களுக்கு மேம்பட்ட வடிகட்டல் தீர்வுகளை வழங்கும் சிறப்பு பிராண்ட் ஆகும்; தரம், பாதுகாப்பு, செயல்திறன் ஆகியவற்றின் உயர்ந்த தரங்களை நிறைவேற்ற வடிவமைக்கப்பட்டது.",
+      "paragraph2": "புதுமை மற்றும் அறிவியல் சார்ந்த பொறியியலில் வலுவான கவனத்துடன் நிறுவப்பட்ட {{brand}}, முக்கியமான வடிகட்டல் தேவைகளுக்கான நம்பகமான கூட்டாளியாகத் தொடர்ந்து வளர்ந்து வருகிறது."
+    },
+    "strengths": {
+      "eyebrow": "எங்களை ஏன் தேர்வு செய்ய வேண்டும்",
+      "heading": "எங்கள் பலங்கள்",
+      "paragraph": "நீண்ட அனுபவம், மேம்பட்ட R&D, சான்றிதழ்கள், வாடிக்கையாளர் மையத் தீர்வுகள் ஆகியவை வடிகட்டலில் எங்களை முன்னணியில் வைக்கின்றன.",
+      "alt": "எங்கள் பலங்கள்",
+      "performanceTitle": "சிறந்த வடிகட்டல் செயல்திறன்",
+      "performanceText": "பல்வேறு பயன்பாடுகளுக்குச் சுத்தமான, தூய முடிவுகள்",
+      "complianceTitle": "விதிமுறை இணக்கம்",
+      "complianceText": "தொழில்துறையின் உயர்ந்த தரங்களை நிறைவேற்றும் தீர்வுகள்",
+      "customTitle": "தனிப்பயன் தீர்வுகள்",
+      "customText": "உங்கள் தனிப்பட்ட தேவைகளுக்கு ஏற்ப",
+      "reliableTitle": "நம்பகமான தொழில்நுட்பம்",
+      "reliableText": "பொருளின் தூய்மையைக் காத்து மாசுபாட்டைத் தடுக்கிறது"
+    },
+    "brandFeatures": {
+      "eyebrow": "நம்பிக்கை மற்றும் புதுமையில் கட்டமைக்கப்பட்டது",
+      "heading": "பிராண்ட் அம்சங்கள்",
+      "paragraph": "எங்கள் பிராண்ட் நீண்ட அனுபவம், நவீன தொழில்நுட்பம், வடிகட்டலில் சிறப்பை நோக்கிய இடைவிடாத முயற்சி ஆகியவற்றின் அடையாளம்.",
+      "yearsTitle": "35+ ஆண்டுகள், வடிகட்டலில் முன்னோடிகள்",
+      "yearsText": "தொடர்ச்சியான, நிரூபிக்கப்பட்ட வடிகட்டல் முடிவுகளை வழங்கும் நம்பகமான நிபுணத்துவம்.",
+      "rdTitle": "சொந்த R&D திறன்கள்",
+      "rdText": "சிறந்த வடிகட்டல் தீர்வுகளுக்காகத் தொடர்ந்த புதுமை.",
+      "deliveryTitle": "சரியான நேரத்தில் டெலிவரி",
+      "deliveryText": "வாக்களித்தபடி எப்போதும் நம்பகமான டெலிவரி.",
+      "rangeTitle": "பரந்த தேர்வுகள்",
+      "rangeText": "பல்வேறு பயன்பாடுகளுக்கும் தேவைகளுக்குமான வடிகட்டல் விருப்பங்கள்.",
+      "serviceTitle": "விற்பனைக்குப் பிந்தைய சேவை",
+      "serviceText": "வாங்கிய பிறகு ஒவ்வொரு பொருளுக்கும் தனி ஆதரவு.",
+      "reachTitle": "உலகளாவிய சேவை",
+      "reachText": "நம்பகமான வடிகட்டல் தீர்வுகளுடன் உலகெங்கும் வாடிக்கையாளர்களுக்குச் சேவை."
+    },
+    "blogs": {
+      "eyebrow": "நுண்ணறிவுகள் மற்றும் புதுமைகள்",
+      "heading": "எங்கள் வலைப்பதிவின் புதியவை",
+      "paragraph": "ஒவ்வொரு தொழிலுக்குமான வடிகட்டல் போக்குகள், குறிப்புகள், நிபுணர் கருத்துகளை அறியுங்கள்."
+    },
+    "newsletter": {
+      "eyebrow": "தகவலறிந்து இருங்கள்",
+      "heading": "எங்கள் செய்திமடலில் இணையுங்கள்",
+      "paragraph": "புதிய பொருட்கள், பிரத்யேக சலுகைகள், தள்ளுபடிகள் பற்றிய புதிய தகவல்களை ஒவ்வொரு வாரமும் நேரடியாக உங்கள் இன்பாக்ஸில் பெறுங்கள்.",
+      "paragraphShort": "புதிய வரவுகளும் சலுகைகளும், நேரடியாக உங்கள் இன்பாக்ஸில்.",
+      "emailLabel": "மின்னஞ்சல் முகவரி",
+      "placeholder": "உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்",
+      "clearEmail": "Email-ஐ அழி",
+      "subscribe": "சந்தா செலுத்து",
+      "privacy": "உங்கள் தனியுரிமையை மதிக்கிறோம். எப்போது வேண்டுமானாலும் சந்தாவை நிறுத்தலாம்.",
+      "subscribeAlt": "செய்திமடலுக்குச் சந்தா செலுத்து",
+      "cardHeading": "எங்கள் ஸ்டோரில் இணையுங்கள்",
+      "offBadge": "விற்பனை",
+      "visualCaption": "ஒவ்வொரு வாரமும் புதிய சலுகைகள்",
+      "freeShippingTitle": "இலவச ஷிப்பிங்",
+      "freeShippingText": "ஒவ்வொரு ஆர்டருக்கும் இலவச டெலிவரி, குறைந்தபட்ச தொகை இல்லை.",
+      "secureCheckoutTitle": "பாதுகாப்பான Checkout",
+      "secureCheckoutText": "உங்கள் பணப்பரிவர்த்தனைகள் என்க்ரிப்ட் செய்யப்பட்டு பாதுகாக்கப்படுகின்றன.",
+      "easyReturnsTitle": "எளிதான ரிட்டர்ன்",
+      "easyReturnsText": "30 நாட்களுக்குள் சிரமமில்லா ரிட்டர்ன்.",
+      "exclusiveDiscountsTitle": "பிரத்யேக தள்ளுபடிகள்",
+      "exclusiveDiscountsText": "சப்ஸ்கிரைபர்களுக்கு மட்டுமான Coupon குறியீடுகள் மற்றும் சேலில் முன்கூட்டிய அணுகல்.",
+      "sending": "சந்தா செலுத்தப்படுகிறது...",
+      "success": "நன்றி! எங்கள் செய்திமடலுக்கு இப்போது சந்தா செலுத்தியுள்ளீர்கள்.",
+      "already": "நீங்கள் ஏற்கனவே எங்கள் செய்திமடலுக்குச் சந்தா செலுத்தியுள்ளீர்கள்.",
+      "invalid": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.",
+      "failed": "இப்போது சந்தா செலுத்த முடியவில்லை. மீண்டும் முயலவும்."
+    },
+    "clients": {
+      "eyebrow": "முன்னணி பிராண்டுகளின் நம்பிக்கை",
+      "heading": "எங்கள் வாடிக்கையாளர்கள்",
+      "paragraph": "NIRAN உணவு, மருந்து, நீர் மற்றும் பல துறைகளின் முன்னணி நிறுவனங்களுடன் இணைந்து செயல்படுகிறது— வெற்றியையும் நீடித்த உறவுகளையும் உருவாக்கும் நிரூபிக்கப்பட்ட வடிகட்டல் தீர்வுகளை வழங்குகிறது.",
+      "logoAlt": "வாடிக்கையாளர் லோகோ"
+    },
+    "testimonials": {
+      "eyebrow": "வாடிக்கையாளர் கருத்து",
+      "heading": "எங்கள் கூட்டாளிகள் என்ன சொல்கிறார்கள்",
+      "paragraph": "உண்மையான வெற்றி, நம்பகமான முடிவுகள்—நாங்கள் சேவை செய்பவர்களிடமிருந்து கேளுங்கள்.",
+      "viewAll": "அனைத்தையும் காண்க"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "கார்ட்",
+      "orderSummary": "ஆர்டர் சுருக்கம்",
+      "proceedToCheckout": "செக்அவுட்டுக்குச் செல்",
+      "emptyTitle": "உங்கள் கார்ட் காலியாக உள்ளது",
+      "viewProducts": "பொருட்களைக் காண்க"
+    },
+    "item": {
+      "remove": "நீக்கு",
+      "removing": "நீக்கப்படுகிறது...",
+      "removeItem": "பொருளை நீக்கு"
+    },
+    "voucher": {
+      "placeholderDiscount": "தள்ளுபடி வவுச்சர்",
+      "placeholderEnter": "வவுச்சர் குறியீட்டை உள்ளிடுங்கள்",
+      "placeholderCode": "தள்ளுபடி வவுச்சர் குறியீடு",
+      "haveVoucher": "வவுச்சர் உள்ளதா?",
+      "apply": "பயன்படுத்து",
+      "applyVoucher": "வவுச்சரைப் பயன்படுத்து",
+      "checking": "சரிபார்க்கப்படுகிறது...",
+      "viewAvailableCoupons": "கிடைக்கும் கூப்பன்களைக் காண்க",
+      "applied": "Coupon {{code}} பயன்படுத்தப்பட்டது",
+      "remove": "நீக்கு",
+      "clear": "அழி"
+    },
+    "summary": {
+      "subtotal": "துணைமொத்தம்",
+      "shipping": "ஷிப்பிங்",
+      "free": "இலவசம்",
+      "tax": "வரி",
+      "discount": "தள்ளுபடி ({{code}})",
+      "total": "மொத்தம்",
+      "note": "ஷிப்பிங் & வரிகள் செக்அவுட்டில் கணக்கிடப்படும்",
+      "pending": "செக்அவுட்டில் கணக்கிடப்படும்"
+    },
+    "delivery": {
+      "checkLabel": "டெலிவரி & GST சரிபார்",
+      "placeholderPincode": "பின்கோடை உள்ளிடுங்கள்",
+      "placeholderCheckPincode": "டெலிவரி பின்கோடைச் சரிபார்",
+      "deliveryPincodeLabel": "டெலிவரி பின்கோடு",
+      "checking": "சரிபார்க்கப்படுகிறது...",
+      "check": "சரிபார்",
+      "deliversTo": "{{pinCode}}-க்கு டெலிவரி",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " சுமார் {{days}} நாட்களில்",
+      "intraNote": "CGST + SGST பொருந்தும் (கடையின் அதே மாநிலம்).",
+      "interNote": "IGST பொருந்தும் (வேறு மாநிலம்).",
+      "exportNote": "GST இல்லை (இந்தியாவுக்கு வெளியே டெலிவரி).",
+      "defaultNote": "GST பிரிவு (CGST + SGST அல்லது IGST) செக்அவுட்டில் உங்கள் முகவரியைக் கொண்டு உறுதிசெய்யப்படும்.",
+      "invalidPincode": "சரியான 6-இலக்கப் பின்கோடை உள்ளிடுங்கள்.",
+      "checkFailed": "இப்போது டெலிவரியைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "notDeliverable": "இந்தப் பின்கோடுக்கு டெலிவரி இல்லை.",
+      "cannotDeliverHere": "இங்கு டெலிவரி செய்ய முடியாது",
+      "genericBlocked": "சில பொருட்களை இந்த முகவரிக்கு டெலிவரி செய்ய முடியாது."
+    },
+    "address": {
+      "firstName": "முதல் பெயர்",
+      "lastName": "கடைசி பெயர்",
+      "streetAddress": "தெரு முகவரி",
+      "houseStreetPlaceholder": "வீட்டு எண் மற்றும் தெருப் பெயர்",
+      "aptPlaceholder": "குடியிருப்பு, அறை, யூனிட் போன்றவை.",
+      "townCity": "ஊர் / நகரம்",
+      "stateCounty": "மாநிலம் / மாவட்டம்",
+      "postcodeZip": "அஞ்சல் குறியீடு / ZIP",
+      "phone": "தொலைபேசி",
+      "emailAddress": "மின்னஞ்சல் முகவரி",
+      "default": "இயல்பு",
+      "cancel": "ரத்து செய்",
+      "addNewAddress": "புதிய முகவரியைச் சேர்",
+      "addNewAddressShort": "+ புதிய முகவரியைச் சேர்",
+      "required": "தேவை",
+      "edit": "திருத்து"
+    },
+    "payment": {
+      "cod": "கேஷ் ஆன் டெலிவரி",
+      "codSub": "ஆர்டர் வந்ததும் பணம் செலுத்துங்கள்.",
+      "online": "ஆன்லைனில் செலுத்து",
+      "onlineSub": "Razorpay மூலம் UPI, கார்டுகள், நெட்பேங்கிங் & வாலெட்டுகள்."
+    },
+    "couponSheet": {
+      "title": "கூப்பனைப் பயன்படுத்து",
+      "cartTotal": "கார்ட் மொத்தம் ",
+      "addMore": "இந்தக் கூப்பனைப் பயன்படுத்த இன்னும் ₹{{amount}} சேருங்கள்",
+      "youSave": "இந்த ஆர்டரில் ₹{{amount}} சேமிக்கிறீர்கள்",
+      "validTill": "{{date}} வரை செல்லுபடியாகும்",
+      "applied": "பயன்படுத்தப்பட்டது",
+      "apply": "பயன்படுத்து",
+      "noCoupons": "தற்போது கூப்பன்கள் எதுவும் இல்லை.",
+      "close": "மூடு",
+      "minOrder": "குறைந்தபட்ச ஆர்டர் ₹{{amount}}",
+      "maxDiscount": "அதிகபட்சத் தள்ளுபடி ₹{{amount}}",
+      "percentOff": "{{value}}% தள்ளுபடி",
+      "amountOff": "₹{{value}} தள்ளுபடி"
+    },
+    "checkout": {
+      "title": "செக்அவுட்",
+      "stepShipping": "ஷிப்பிங்",
+      "stepPayment": "பணம் செலுத்துதல்",
+      "stepReview": "சரிபார்ப்பு",
+      "stepComplete": "முடிந்தது",
+      "stepOf": "படி {{current}} / {{total}} · ",
+      "step1Title": "01. ஷிப்பிங் முகவரி",
+      "step2Title": "02. பணம் செலுத்தும் முறை",
+      "step3Title": "03. ஆர்டரைச் சரிபார்",
+      "backToCart": "கார்ட்டுக்குத் திரும்பு",
+      "saving": "சேமிக்கப்படுகிறது...",
+      "continue": "தொடர்",
+      "back": "பின்செல்",
+      "qty": "அளவு: {{qty}}",
+      "processing": "செயலாக்கப்படுகிறது...",
+      "retryPayment": "மீண்டும் பணம் செலுத்து",
+      "placingOrder": "ஆர்டர் செய்யப்படுகிறது...",
+      "placeOrder": "ஆர்டர் செய்",
+      "orderPlacedSuccess": "ஆர்டர் வெற்றிகரமாகச் செய்யப்பட்டது 🎉",
+      "orderConfirmedText": "உங்கள் ஆர்டர் உறுதிசெய்யப்பட்டது, விரைவில் டெலிவரி செய்யப்படும்.",
+      "orderIdLabel": "ஆர்டர் ID",
+      "totalPaidLabel": "மொத்தம் செலுத்தியது",
+      "estimatedDeliveryLabel": "மதிப்பிடப்பட்ட டெலிவரி",
+      "estimatedDeliveryValue": "3 - 5 நாட்கள்",
+      "downloadInvoice": "விலைப்பட்டியலைப் பதிவிறக்கு",
+      "continueShopping": "வாங்குதலைத் தொடர்",
+      "addressRequired": "முகவரி தேவை",
+      "fillAllAddressFields": "தொடர முகவரியின் அனைத்துத் தேவையான புலங்களையும் நிரப்புங்கள்.",
+      "selectOrAddAddress": "ஷிப்பிங் முகவரியைத் தேர்ந்தெடுங்கள் அல்லது சேருங்கள்.",
+      "selectAddress": "ஷிப்பிங் முகவரியைத் தேர்ந்தெடுங்கள்."
+    },
+    "errors": {
+      "couldNotUpdateQty": "அளவைப் புதுப்பிக்க முடியவில்லை",
+      "couldNotRemoveItem": "பொருளை நீக்க முடியவில்லை",
+      "tryAgain": "மீண்டும் முயலவும்.",
+      "couldNotSaveAddress": "முகவரியைச் சேமிக்க முடியவில்லை",
+      "couldNotAddAddress": "முகவரியைச் சேர்க்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "couponRemoved": "கூப்பன் நீக்கப்பட்டது",
+      "couponRemovedMinBill": "கூப்பன் நீக்கப்பட்டது - கார்ட் மொத்தம் இப்போது குறைந்தபட்சத் தொகைக்குக் கீழே உள்ளது.",
+      "orderFailed": "ஆர்டர் தோல்வி",
+      "orderNotPlaced": "ஆர்டர் செய்யப்படவில்லை. மீண்டும் முயலவும்.",
+      "paymentCancelled": "பணம் செலுத்துதல் ரத்து",
+      "paymentCancelledDetail": "உங்கள் ஆர்டர் செய்யப்பட்டு பணம் செலுத்துதலுக்காகக் காத்திருக்கிறது. ஆர்டர் விவரங்களுக்குத் திருப்பப்படுகிறது.",
+      "paymentFailed": "பணம் செலுத்துதல் தோல்வி. மீண்டும் முயலவும்.",
+      "couldNotLoadGateway": "பணம் செலுத்தும் நுழைவாயிலை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+      "couldNotStartPayment": "பணம் செலுத்துதலைத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "paymentVerificationFailed": "பணம் செலுத்துதல் சரிபார்ப்பு தோல்வி. தொகை கழிக்கப்பட்டிருந்தால் ஆதரவைத் தொடர்புகொள்ளுங்கள்."
+    },
+    "coupon": {
+      "enterCode": "கூப்பன் குறியீட்டை உள்ளிடுங்கள்.",
+      "notFound": "கூப்பன் குறியீடு கிடைக்கவில்லை.",
+      "notActiveYet": "இந்தக் கூப்பன் இன்னும் செயல்பாட்டில் இல்லை.",
+      "expired": "இந்தக் கூப்பன் காலாவதியானது.",
+      "addMoreToUse": "இந்தக் கூப்பனைப் பயன்படுத்த ₹{{minBill}} அல்லது அதற்கு மேல் மதிப்புள்ள பொருட்களைச் சேருங்கள்.",
+      "validateFailed": "கூப்பனைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "cannotBeUsed": "இந்தக் கூப்பனை இந்த ஆர்டரில் பயன்படுத்த முடியாது.",
+      "notApplicable": "இந்தக் கூப்பன் உங்கள் கார்ட்டில் உள்ள பொருட்களுக்குப் பொருந்தாது."
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "வாங்குதல் ஆர்டர்கள்",
+    "status": {
+      "placed": "செய்யப்பட்டது",
+      "orderPlaced": "ஆர்டர் செய்யப்பட்டது",
+      "processing": "செயலாக்கத்தில்",
+      "shipped": "அனுப்பப்பட்டது",
+      "outForDelivery": "டெலிவரிக்குப் புறப்பட்டது",
+      "delivered": "டெலிவரி செய்யப்பட்டது",
+      "cancelled": "ரத்து செய்யப்பட்டது",
+      "returnRequested": "திருப்பி அனுப்பக் கோரப்பட்டது",
+      "returnApproved": "திருப்பி அனுப்புதல் அனுமதிக்கப்பட்டது",
+      "returnRejected": "திருப்பி அனுப்புதல் நிராகரிக்கப்பட்டது",
+      "returned": "திருப்பி அனுப்பப்பட்டது",
+      "refund": "பணத்திருப்பம்",
+      "pending": "நிலுவையில்",
+      "failed": "தோல்வி",
+      "completed": "முடிந்தது"
+    },
+    "list": {
+      "title": "எனது ஆர்டர்கள்",
+      "heading": "வாங்குதல் ஆர்டர்கள்",
+      "subtitle": "எங்களிடம் செய்த அனைத்து ஆர்டர்களையும் கண்காணித்து மதிப்பாய்வு செய்யுங்கள்.",
+      "pleaseLogin": "உங்கள் ஆர்டர்களைக் காண உள்நுழையுங்கள்",
+      "login": "லாகின்",
+      "orderId": "ஆர்டர் ID",
+      "orderDate": "ஆர்டர் தேதி",
+      "payment": "பணம் செலுத்துதல்",
+      "totalAmount": "மொத்தத் தொகை",
+      "viewDetails": "விவரங்களைக் காண்க",
+      "noOrdersYet": "நீங்கள் இன்னும் ஆர்டர் எதுவும் செய்யவில்லை",
+      "startShopping": "வாங்கத் தொடங்குங்கள்"
+    },
+    "view": {
+      "orderPrefix": "ஆர்டர் {{orderId}}",
+      "orderDetailsTitle": "ஆர்டர் விவரங்கள்",
+      "placedOn": "{{date}} அன்று ஆர்டர் செய்யப்பட்டது",
+      "orderTrackingTitle": "ஆர்டர் கண்காணிப்பு",
+      "orderProgress": "ஆர்டர் முன்னேற்றம்",
+      "itemsOrderedTitle": "ஆர்டர் செய்த பொருட்கள்",
+      "qty": "அளவு: {{qty}}",
+      "returnReasonPrefix": "திருப்புதல் காரணம்: ",
+      "requestedOn": "· {{date}} அன்று கோரப்பட்டது",
+      "returnItem": "பொருளைத் திருப்பி அனுப்பு",
+      "leftSuffix": " ({{qty}} மீதம்)",
+      "rateAndReviewShort": "மதிப்பீடு & மதிப்பாய்வு",
+      "editReview": "மதிப்பாய்வைத் திருத்து",
+      "youRatedOutOf5": "நீங்கள் 5-க்கு {{rating}} மதிப்பிட்டீர்கள்",
+      "mediaAttached": "{{count}} புகைப்படங்கள் அல்லது வீடியோக்கள் இணைக்கப்பட்டன",
+      "photosVideosWithReturn": "திருப்புதலுடன் அனுப்பிய புகைப்படங்கள் மற்றும் வீடியோக்கள்",
+      "openFile": "{{fileName}}-ஐத் திற",
+      "shippingAddressTitle": "டெலிவரி முகவரி",
+      "billingAddressTitle": "பில்லிங் முகவரி",
+      "paymentInfoTitle": "பணம் செலுத்தும் விவரம்",
+      "paymentMethod": "பணம் செலுத்தும் முறை",
+      "paymentStatus": "பேமெண்ட் நிலை",
+      "notChargedCancelled": "கட்டணம் வசூலிக்கப்படவில்லை (ஆர்டர் ரத்து)",
+      "transactionId": "பரிவர்த்தனை ஐடி",
+      "trackingTitle": "ஷிப்மென்ட் கண்காணிப்பு",
+      "trackingNumber": "கண்காணிப்பு எண்",
+      "courier": "கூரியர்",
+      "estimatedDelivery": "மதிப்பிடப்பட்ட டெலிவரி",
+      "viewLabel": "ஷிப்பிங் லேபிளைக் காண்க",
+      "orderNotesTitle": "ஆர்டர் குறிப்புகள்",
+      "refundInfoTitle": "பணத்திருப்ப விவரம்",
+      "refundStatus": "ரீஃபண்ட் நிலை",
+      "refundAmount": "ரீஃபண்ட் தொகை",
+      "refundForCancelled": "ரத்து செய்த ஆர்டருக்கான பணத்திருப்பம்",
+      "refundForReturned": "திருப்பி அனுப்பிய பொருட்களுக்கான பணத்திருப்பம்",
+      "itemsTotal": "பொருட்களின் மொத்தம்",
+      "shippingChargeRefunded": "ஷிப்பிங் கட்டணம் திருப்பி அளிக்கப்பட்டது",
+      "amountBeforeDeductions": "கழிவுகளுக்கு முன் தொகை",
+      "lessPrefix": "கழிவு: ",
+      "totalDeductions": "மொத்தக் கழிவுகள்",
+      "finalRefundableAmount": "இறுதியாகத் திருப்பி அளிக்கக்கூடிய தொகை",
+      "amountRefunded": "திருப்பி அளிக்கப்பட்ட தொகை",
+      "amountKeptBack": "நிறுத்தி வைக்கப்பட்ட தொகை",
+      "refundReference": "பணத்திருப்பக் குறிப்பு",
+      "orderTotal": "ஆர்டர் மொத்தம்",
+      "totalRefunded": "மொத்தம் திருப்பி அளிக்கப்பட்டது",
+      "notRefundedFromTotal": "ஆர்டர் மொத்தத்திலிருந்து திருப்பி அளிக்கப்படவில்லை",
+      "detailsSuffix": " விவரங்கள்",
+      "cancellationLabel": "ரத்து",
+      "noPaymentReceived": "இந்த ஆர்டருக்குப் பணம் பெறப்படவில்லை, எனவே திருப்பி அளிக்க எதுவும் இல்லை.",
+      "needHelpTitle": "இந்த ஆர்டரில் உதவி வேண்டுமா?",
+      "paymentNotCompleted": "இந்த ஆர்டருக்கான பணம் செலுத்துதல் முடியவில்லை.",
+      "processing": "செயலாக்கப்படுகிறது...",
+      "retryPayment": "மீண்டும் பணம் செலுத்து",
+      "canCancelText": "அனுப்பப்படும் வரை இந்த ஆர்டரை ரத்து செய்யலாம்.",
+      "cancelOrder": "ஆர்டரை ரத்து செய்",
+      "canReturnText": "{{date}} வரை இந்த ஆர்டரின் பொருட்களைத் திருப்பி அனுப்பலாம்.",
+      "returnItems": "பொருட்களைத் திருப்பி அனுப்பு",
+      "returnWindowClosedText": "இந்த ஆர்டருக்கான திருப்புதல் காலம் {{date}} அன்று முடிந்தது.",
+      "returnInReviewText": "உங்கள் திருப்புதல் கோரிக்கை பரிசீலிக்கப்படுகிறது. முடிவானதும் இந்தப் பக்கத்தைப் புதுப்பிப்போம்.",
+      "orderSummaryTitle": "ஆர்டர் சுருக்கம்",
+      "subtotal": "துணைமொத்தம்",
+      "shipping": "ஷிப்பிங்",
+      "discount": "தள்ளுபடி",
+      "taxableValue": "வரிக்குட்பட்ட மதிப்பு (தள்ளுபடிக்குப் பின்)",
+      "gst": "GST",
+      "total": "மொத்தம்",
+      "preparingInvoice": "விலைப்பட்டியல் தயாராகிறது...",
+      "downloadInvoice": "விலைப்பட்டியலைப் பதிவிறக்கு",
+      "backToMyOrders": "எனது ஆர்டர்களுக்குத் திரும்பு",
+      "pricePart": "விலை ₹{{price}}",
+      "couponSharePart": " − கூப்பன் ₹{{amount}}",
+      "taxPart": " + வரி ₹{{amount}}",
+      "selectReason": "காரணத்தைத் தேர்ந்தெடு",
+      "dialogs": {
+        "cancelHeader": "ஆர்டரை ரத்து செய்",
+        "willBeCancelled": "ஆர்டர் {{orderId}} ரத்து செய்யப்படும். இதைத் திரும்பப் பெற முடியாது.",
+        "whyCancelling": "ஏன் ரத்து செய்கிறீர்கள்?",
+        "anythingElse": "வேறு ஏதாவது தெரிவிக்க வேண்டுமா? (விருப்பம்)",
+        "paidOnlineRefundPrefix": "நீங்கள் ஆன்லைனில் செலுத்தினீர்கள், எனவே ",
+        "paidOnlineRefundSuffix": " பணத்திருப்பம் இந்த ஆர்டருக்குத் தொடங்கப்படும்.",
+        "noPaymentNoRefund": "இந்த ஆர்டருக்குப் பணம் செலுத்தப்படவில்லை, எனவே பணத்திருப்பம் தேவையில்லை.",
+        "keepOrder": "ஆர்டரை வைத்திரு",
+        "cancelling": "ரத்து செய்யப்படுகிறது...",
+        "returnHeader": "பொருளைத் திருப்பி அனுப்பு",
+        "itemToReturn": "திருப்பி அனுப்ப வேண்டிய பொருள்",
+        "availableSuffix": " ({{qty}} கிடைக்கும்)",
+        "orderLabelSmall": "ஆர்டர் {{orderId}}",
+        "ordered": "ஆர்டர் செய்தது",
+        "alreadyReturnedInReturn": "ஏற்கனவே திருப்பப்பட்டது / திருப்புதலில்",
+        "availableToReturn": "திருப்பி அனுப்பக் கிடைப்பவை",
+        "quantityToReturn": "திருப்பி அனுப்ப வேண்டிய அளவு",
+        "reasonForReturn": "திருப்பி அனுப்புவதற்கான காரணம்",
+        "pleaseDescribeProblem": "சிக்கலை விவரியுங்கள்",
+        "commentOptional": "கருத்து (விருப்பம்)",
+        "photosVideosOfItem": "பொருளின் புகைப்படங்கள் & வீடியோக்கள் (விருப்பம்)",
+        "add": "சேர்",
+        "uploading": "பதிவேற்றப்படுகிறது",
+        "showingDamageHelps": "சேதம் அல்லது தவறான பொருளைக் காட்டினால் விரைவாக அனுமதிக்க உதவும். அதிகபட்சம் {{max}} கோப்புகள்; புகைப்படங்கள் 5 MB வரை, வீடியோக்கள் 25 MB வரை.",
+        "estimatedRefund": "மதிப்பிடப்பட்ட பணத்திருப்பம்:",
+        "estimatedRefundNote": "(பொருள் விலை மற்றும் வரி, கூப்பன் பங்கு கழித்து; ஷிப்பிங் திருப்பி அளிக்கப்படாது). திருப்புதல் அனுமதிக்கப்படும்போது இறுதித் தொகை உறுதிசெய்யப்படும்.",
+        "close": "மூடு",
+        "submitting": "சமர்ப்பிக்கப்படுகிறது...",
+        "requestReturn": "திருப்பி அனுப்பக் கோரு",
+        "editYourReview": "உங்கள் மதிப்பாய்வைத் திருத்து",
+        "rateAndReview": "மதிப்பீடு & மதிப்பாய்வு",
+        "yourRating": "உங்கள் மதிப்பீடு",
+        "starSingular": "{{n}} நட்சத்திரம்",
+        "starPlural": "{{n}} நட்சத்திரங்கள்",
+        "titleOptional": "தலைப்பு (விருப்பம்)",
+        "sumItUp": "சில வார்த்தைகளில் சுருக்கமாக",
+        "yourReviewOptional": "உங்கள் மதிப்பாய்வு (விருப்பம்)",
+        "whatDidYouLike": "உங்களுக்கு என்ன பிடித்தது அல்லது பிடிக்கவில்லை?",
+        "photosVideosOptional": "புகைப்படங்கள் & வீடியோக்கள் (விருப்பம்)",
+        "upToFilesNote": "அதிகபட்சம் {{max}} கோப்புகள். புகைப்படங்கள் 5 MB வரை, வீடியோக்கள் 25 MB வரை.",
+        "reviewsCheckedNote": "மதிப்பாய்வுகள் வெளியிடப்படும் முன் சரிபார்க்கப்படும்.",
+        "editingSendsApproval": "திருத்தினால் உங்கள் மதிப்பாய்வு மீண்டும் அனுமதிக்கு அனுப்பப்படும்.",
+        "saving": "சேமிக்கப்படுகிறது...",
+        "submitReview": "மதிப்பாய்வைச் சமர்ப்பி",
+        "removeFile": "{{fileName}}-ஐ நீக்கு"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "தவறுதலாக ஆர்டர் செய்தேன்",
+      "betterPrice": "வேறு இடத்தில் நல்ல விலை கிடைத்தது",
+      "tooLong": "டெலிவரிக்கு அதிக நேரம் ஆகிறது",
+      "changeAddress": "முகவரி அல்லது பணம் செலுத்தும் முறையை மாற்ற வேண்டும்",
+      "noLongerNeed": "இனி இந்தப் பொருள் தேவையில்லை",
+      "other": "மற்றவை"
+    },
+    "returnReasons": {
+      "damaged": "பொருள் சேதமடைந்துள்ளது அல்லது குறைபாடுடையது",
+      "wrongItem": "தவறான பொருள் வந்தது",
+      "notAsDescribed": "பொருள் விவரத்துடன் பொருந்தவில்லை",
+      "arrivedLate": "பொருள் தாமதமாக வந்தது",
+      "qualityNotExpected": "தரம் எதிர்பார்த்தபடி இல்லை",
+      "other": "மற்றவை"
+    },
+    "reviewState": {
+      "notPublished": "வெளியிடப்படவில்லை",
+      "published": "வெளியிடப்பட்டது",
+      "awaitingApproval": "அனுமதிக்காகக் காத்திருக்கிறது"
+    },
+    "ratingWords": {
+      "poor": "மோசம்",
+      "fair": "பரவாயில்லை",
+      "good": "நல்லது",
+      "veryGood": "மிக நல்லது",
+      "excellent": "மிகச் சிறப்பு"
+    },
+    "errors": {
+      "downloadFailed": "பதிவிறக்கம் தோல்வி",
+      "couldNotDownloadInvoice": "விலைப்பட்டியலைப் பதிவிறக்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "reasonNeeded": "காரணம் தேவை",
+      "selectCancelReason": "ஆர்டரை ரத்து செய்வதற்கான காரணத்தைத் தேர்ந்தெடுங்கள்.",
+      "paymentCancelled": "பணம் செலுத்துதல் ரத்து செய்யப்பட்டது. கீழே மீண்டும் முயலலாம்.",
+      "paymentFailed": "பணம் செலுத்துதல் தோல்வி. மீண்டும் முயலவும்.",
+      "couldNotLoadGateway": "பணம் செலுத்தும் நுழைவாயிலை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+      "couldNotStartPayment": "பணம் செலுத்துதலைத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "paymentSuccessful": "பணம் செலுத்துதல் வெற்றி",
+      "paymentCompletedDetail": "ஆர்டர் {{orderId}}-க்கான பணம் செலுத்துதல் முடிந்தது.",
+      "paymentVerificationFailed": "பணம் செலுத்துதல் சரிபார்ப்பு தோல்வி. தொகை கழிக்கப்பட்டிருந்தால் ஆதரவைத் தொடர்புகொள்ளுங்கள்.",
+      "orderCancelled": "ஆர்டர் ரத்து செய்யப்பட்டது",
+      "orderCancelledDetail": "ஆர்டர் {{orderId}} ரத்து செய்யப்பட்டது.",
+      "couldNotCancel": "ரத்து செய்ய முடியவில்லை",
+      "couldNotCancelOrder": "ஆர்டரை ரத்து செய்ய முடியவில்லை. மீண்டும் முயலவும்.",
+      "checkQuantity": "அளவைச் சரிபார்க்கவும்",
+      "returnQtyRange": "இந்தப் பொருளில் 1 முதல் {{max}} வரை திருப்பி அனுப்பலாம்.",
+      "selectReturnReason": "திருப்பி அனுப்புவதற்கான காரணத்தைத் தேர்ந்தெடுங்கள்.",
+      "commentNeeded": "கருத்து தேவை",
+      "tellUsMore": "இந்தப் பொருளை ஏன் திருப்பி அனுப்புகிறீர்கள் என்று இன்னும் கொஞ்சம் சொல்லுங்கள்.",
+      "stillUploading": "இன்னும் பதிவேற்றப்படுகிறது",
+      "waitForUploads": "உங்கள் புகைப்படங்கள்/வீடியோக்கள் பதிவேற்றம் முடியும் வரை காத்திருங்கள்.",
+      "returnRequested": "திருப்பி அனுப்பக் கோரப்பட்டது",
+      "returnRequestedDetail": "{{qty}} × {{name}}-க்குத் திருப்பி அனுப்பக் கோரப்பட்டது. விரைவில் பரிசீலிப்போம்.",
+      "couldNotRequestReturn": "திருப்பி அனுப்பக் கோர முடியவில்லை",
+      "couldNotRequestReturnDetail": "திருப்பி அனுப்பக் கோர முடியவில்லை. மீண்டும் முயலவும்.",
+      "ratingNeeded": "மதிப்பீடு தேவை",
+      "chooseStarRating": "நட்சத்திர மதிப்பீட்டைத் தேர்ந்தெடுங்கள்.",
+      "reviewUpdated": "மதிப்பாய்வு புதுப்பிக்கப்பட்டது",
+      "thanksForReview": "உங்கள் மதிப்பாய்வுக்கு நன்றி",
+      "reviewApprovalNote": "அனுமதிக்கப்பட்டதும் உங்கள் மதிப்பாய்வு பொருள் பக்கத்தில் தோன்றும்.",
+      "couldNotSaveReview": "மதிப்பாய்வைச் சேமிக்க முடியவில்லை",
+      "couldNotSaveReviewDetail": "உங்கள் மதிப்பாய்வைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+      "tooManyFiles": "அதிகமான கோப்புகள்",
+      "maxFilesDetail": "அதிகபட்சம் {{max}} புகைப்படங்கள் அல்லது வீடியோக்கள் சேர்க்கலாம்.",
+      "fileNotSupported": "கோப்பு ஆதரிக்கப்படவில்லை",
+      "fileNotSupportedDetail": "{{fileName}}: புகைப்படங்கள் (JPG, PNG, WEBP, GIF) மற்றும் வீடியோக்கள் (MP4, WEBM, MOV) மட்டுமே சேர்க்க முடியும்.",
+      "fileTooLarge": "கோப்பு மிகப் பெரியது",
+      "fileTooLargeVideo": "{{fileName}}: வீடியோக்கள் அதிகபட்சம் 25 MB இருக்கலாம்.",
+      "fileTooLargeImage": "{{fileName}}: புகைப்படங்கள் அதிகபட்சம் 5 MB இருக்கலாம்.",
+      "uploadFailed": "பதிவேற்றம் தோல்வி",
+      "couldNotUploadFile": "{{fileName}}-ஐப் பதிவேற்ற முடியவில்லை. மீண்டும் முயலவும்."
+    }
+  },
+  "about": {
+    "pageTitle": "எங்களைப் பற்றி",
+    "breadcrumbLabel": "எங்களைப் பற்றி",
+    "paragraph1": "{{brand}} உணவு மற்றும் பானம், மருந்துத் தொழில்களுக்கு மேம்பட்ட வடிகட்டல் தீர்வுகளை வழங்கும் சிறப்பு பிராண்ட் ஆகும்; தரம், பாதுகாப்பு, செயல்திறன் ஆகியவற்றின் உயர்ந்த தரங்களை நிறைவேற்ற வடிவமைக்கப்பட்டது.",
+    "paragraph2": "1987 முதல் வடிகட்டலில் முன்னணியில் உள்ள Fleetguard Filters Private Limited (FFPL)-இன் வலுவான மரபின் ஆதரவுடன், NIRAN அதிநவீன வடிகட்டல் தொழில்நுட்பங்களை உருவாக்குவதில் மூன்று தசாப்தங்களுக்கும் மேலான நிபுணத்துவத்தைப் பயன்படுத்துகிறது.",
+    "paragraph3": "புனே, மகாராஷ்டிராவைத் தலைமையிடமாகக் கொண்ட FFPL, Atmus Filtration Technologies (முன்பு Cummins Filtration U.S.A) உடன் இணைந்து, ஆன்-ஹைவே மற்றும் ஆஃப்-ஹைவே பயன்பாடுகளில் OEMs மற்றும் இறுதிப் பயனர்களின் பல்வேறு தேவைகளுக்கு உலகத்தரத் தீர்வுகளை வழங்குகிறது.",
+    "paragraph4": "இப்போது NIRAN மூலம், இந்த நிரூபிக்கப்பட்ட அனுபவமும் சிறப்புக்கான அர்ப்பணிப்பும் புதிய தொழில்களுக்கு விரிவடைந்து, முக்கியப் பயன்பாடுகளில் நம்பகமான வடிகட்டல் தீர்வுகளை உறுதி செய்கின்றன.",
+    "section": {
+      "eyebrow": "எங்கள் நிறுவனம் பற்றி",
+      "heading": "ஸ்மார்ட் வடிகட்டல், நிரூபிக்கப்பட்ட தரம் & நம்பகமான சேவை",
+      "highlight1": "NIRAN வடிகட்டலில் தொழில்துறை தரங்களை அமைக்கிறது",
+      "highlight2": "உங்கள் முன்னேற்றத்தைப் பாதுகாப்பதே எங்கள் நோக்கம்",
+      "about1Alt": "எங்களைப் பற்றி 1",
+      "about2Alt": "எங்களைப் பற்றி 2",
+      "clientSatisfaction": "வாடிக்கையாளர் திருப்தி",
+      "ctaMoreAboutUs": "எங்களைப் பற்றி மேலும்",
+      "ctaJoinClients": "உலகெங்கும் உள்ள எங்கள் 60000+ திருப்தியான வாடிக்கையாளர்களுடன் இணையுங்கள்",
+      "client1Alt": "வாடிக்கையாளர் 1",
+      "client2Alt": "வாடிக்கையாளர் 2",
+      "client3Alt": "வாடிக்கையாளர் 3"
+    },
+    "mission": {
+      "eyebrow": "எங்கள் வழிகாட்டும் கொள்கைகள்",
+      "heading": "நோக்கம், தொலைநோக்கு & மதிப்புகள்",
+      "intro": "நோக்கமும் கொள்கைகளும் வழிநடத்த, தரத்தை உயர்த்தி, நம்பிக்கையை வளர்த்து, பாதுகாப்பான நிலையான உலகை நோக்கிச் செல்லும் வடிகட்டல் தீர்வுகளை உருவாக்குகிறோம்.",
+      "missionTitle": "எங்கள் நோக்கம்",
+      "missionBullets": [
+        "சிறந்த முடிவுகளுக்காக ஊழியர்களின் பணிக்கு முன்னுரிமை அளித்தல்.",
+        "சிறந்த உற்பத்தித்திறனை உறுதி செய்தல்.",
+        "அனைத்து சந்தைகளிலும் எப்போதும் பொருட்கள் கிடைக்கச் செய்தல்.",
+        "தேவைக்கு முன்னோடியான, சந்தைக்கு ஏற்ற தொழில்நுட்பம்.",
+        "நிறுவன மேலாண்மைக்கு TOC கொள்கைகளைப் பயன்படுத்துதல்."
+      ],
+      "visionTitle": "எங்கள் தொலைநோக்கு",
+      "visionText": "உலகத்தரம் வாய்ந்த வடிகட்டல் தீர்வுகளுடன் லாபகரமாக வளர்ந்து பங்குதாரர்களுக்கு மதிப்பை உருவாக்குதல்.",
+      "valuesTitle": "எங்கள் மதிப்புகள்",
+      "valueIntegrityLabel": "நேர்மை:",
+      "valueIntegrityText": "சொல்வதைச் செய்யுங்கள்.",
+      "valueEthicalLabel": "நெறிமுறை நடத்தை:",
+      "valueEthicalText": "லஞ்சம் இல்லை.",
+      "valueRespectLabel": "மரியாதை:",
+      "valueRespectText": "மற்றவர்களை நன்றாக நடத்துங்கள்."
+    },
+    "why": {
+      "eyebrow": "எங்களைத் தனித்துவமாக்குவது எது",
+      "heading": "NIRAN-இன் சிறப்பைக் கண்டறியுங்கள்",
+      "intro": "நம்பகமான வடிகட்டல், தனிப்பயன் தீர்வுகள், நிபுணர் ஆதரவை அனுபவியுங்கள் — தரம், இணக்கம், நீண்டகாலக் கூட்டாண்மைக்காகத் தொழில்துறை முன்னோடிகள் நம்புவது.",
+      "reasons": [
+        {
+          "title": "நிரூபிக்கப்பட்ட நிபுணத்துவம்",
+          "text": "அதிநவீன உற்பத்தி ஒவ்வொரு கருவியையும் துல்லியத்தின் அளவுகோலாக்குகிறது."
+        },
+        {
+          "title": "தனிப்பயன் தீர்வுகள்",
+          "text": "உங்கள் துல்லியமான தேவைகளுக்கு ஏற்ப வடிவமைக்கப்பட்ட அமைப்புகள்."
+        },
+        {
+          "title": "சமரசமற்ற தரம்",
+          "text": "தூய்மை, செயல்திறன், ஒழுங்குமுறைத் தரங்களுக்காகக் கடுமையாகச் சோதிக்கப்பட்டது."
+        },
+        {
+          "title": "தொடர் புதுமை",
+          "text": "உங்கள் தேவைகளுடன் வளரும் மேம்பட்ட வடிகட்டல் தீர்வுகளை வழங்க R&D-யில் முதலீடு செய்கிறோம்."
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "தொலைநோக்கின் பின்னால் உள்ள இதயங்கள்",
+      "heading": "நோக்கமும் அர்ப்பணிப்பும் இணைந்த இசை",
+      "intro": "சிறப்புக்கு அர்ப்பணிக்கப்பட்ட புதுமையாளர்களின் கூட்டுக் குடும்பம் நாங்கள்; KENDROZ தொலைநோக்கை நனவாக்கத் திறனையும் இதயத்தையும் இணைக்கிறோம்.",
+      "photoAlt": "தலைவர்கள்"
+    },
+    "video": {
+      "kicker": "எங்கள் தீர்வுகள் செயல்படுவதைப் பாருங்கள்",
+      "heading": "எங்கள் வடிகட்டல் நிபுணத்துவத்தைப் பாருங்கள்",
+      "text": "NIRAN பொருட்கள் நிஜப் பயன்பாடுகளில் தரம், பாதுகாப்பு, திறனை எவ்வாறு உயர்த்துகின்றன என்பதைக் கண்டறியுங்கள்.",
+      "playVideo": "வீடியோவை இயக்கு",
+      "close": "மூடு"
+    },
+    "hero": {
+      "breadcrumbHome": "முகப்பு",
+      "breadcrumbAbout": "எங்களைப் பற்றி",
+      "title": "{{brand}} பற்றி",
+      "badgeLabel": "நம்பகமான",
+      "ratingText": "உலகெங்கும் 60,000+ வாடிக்கையாளர்களால் மதிப்பிடப்பட்டது",
+      "sectionTitle": "வடிகட்டலில் சிறப்பின் பொறியியல்",
+      "establishedLabel": "நிறுவப்பட்டது",
+      "viewOnMap": "வரைபடத்தில் காண்க",
+      "infoTitle": "நிறுவன விவரங்கள்",
+      "statsYears": "ஆண்டுகள் அனுபவம்",
+      "statsClients": "மகிழ்ச்சியான வாடிக்கையாளர்கள்",
+      "statsQuality": "தர உத்தரவாதம்",
+      "statsProducts": "வடிகட்டல் பொருட்கள்"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "முகப்பு",
+    "breadcrumbContact": "தொடர்பு கொள்ளுங்கள்",
+    "breadcrumbAria": "வழிச்சுவடு",
+    "title": "{{brand}}-ஐத் தொடர்பு கொள்ளுங்கள்",
+    "subtitle": "ஆர்டர் அல்லது எங்கள் ஃபில்டர்கள் பற்றிக் கேள்வியா? தொடர்பு கொள்ளுங்கள், எங்கள் குழு விரைவில் பதிலளிக்கும்.",
+    "formTitle": "எங்களுக்குச் செய்தி அனுப்புங்கள்",
+    "buttonText": "செய்தி அனுப்பு",
+    "sending": "அனுப்பப்படுகிறது...",
+    "infoTitle": "உதவ நாங்கள் இருக்கிறோம்",
+    "addressLabel": "முகவரி",
+    "contactNoLabel": "தொடர்பு எண்",
+    "whatsappLabel": "வாட்ஸ்ஆப்",
+    "emailLabel": "மின்னஞ்சல்",
+    "locationLabel": "இருப்பிடம்",
+    "viewOnMap": "வரைபடத்தில் காண்க",
+    "businessHours": "வணிக நேரம்",
+    "dayMonFri": "திங்கள் - வெள்ளி",
+    "daySaturday": "சனிக்கிழமை",
+    "daySunday": "ஞாயிற்றுக்கிழமை",
+    "closed": "மூடப்பட்டது",
+    "storeLocation": "கடை இருப்பிடம்",
+    "namePlaceholder": "உங்கள் பெயர்",
+    "emailPlaceholder": "மின்னஞ்சல் முகவரி",
+    "phonePlaceholder": "தொலைபேசி எண்",
+    "cityPlaceholder": "நகரம்",
+    "statePlaceholder": "மாநிலம்",
+    "messagePlaceholder": "செய்தி",
+    "nameLabel": "உங்கள் பெயர்",
+    "emailFieldLabel": "மின்னஞ்சல்",
+    "phoneLabel": "தொலைபேசி எண்",
+    "cityLabel": "நகரம்",
+    "stateLabel": "மாநிலம்",
+    "messageLabel": "செய்தி",
+    "johnDoePlaceholder": "ராஜ் குமார்",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10-இலக்க மொபைல்",
+    "howCanWeHelpPlaceholder": "நாங்கள் எப்படி உதவலாம்?",
+    "somethingWentWrong": "ஏதோ தவறு நடந்தது",
+    "messageSent": "செய்தி அனுப்பப்பட்டது",
+    "thankYouText": "தொடர்பு கொண்டதற்கு நன்றி. எங்கள் குழு விரைவில் பதிலளிக்கும்.",
+    "ok": "சரி",
+    "failedToSend": "செய்தியை அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.",
+    "fields": {
+      "name": "பெயர்",
+      "email": "மின்னஞ்சல்",
+      "mobile": "தொலைபேசி எண்",
+      "city": "நகரம்",
+      "state": "மாநிலம்",
+      "message": "செய்தி"
+    },
+    "errors": {
+      "required": "{{label}} தேவை.",
+      "invalidEmail": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.",
+      "invalidPhone": "சரியான 10-இலக்கத் தொலைபேசி எண்ணை உள்ளிடுங்கள்.",
+      "minLength": "{{label}} குறைந்தது {{length}} எழுத்துகள் இருக்க வேண்டும்.",
+      "invalid": "{{label}} செல்லாது."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "மீண்டும் வருக",
+      "subtitle": "உங்கள் {{brand}}-இல் தொடரவும் அனைத்தையும் ஒரே இடத்தில் நிர்வகிக்கவும் உள்நுழையுங்கள்.",
+      "emailLabel": "மின்னஞ்சல் முகவரி",
+      "emailPlaceholder": "உங்கள் மின்னஞ்சல் அல்லது பயனர்பெயரை உள்ளிடுங்கள்",
+      "passwordLabel": "கடவுச்சொல்",
+      "passwordPlaceholder": "உங்கள் கடவுச்சொல்லை உள்ளிடுங்கள்",
+      "invalidCredentials": "தவறான மின்னஞ்சல் அல்லது கடவுச்சொல். மீண்டும் முயலவும்.",
+      "rememberMe": "என்னை நினைவில் கொள்",
+      "forgotPassword": "கடவுச்சொல் மறந்துவிட்டதா?",
+      "signIn": "உள்நுழை",
+      "orContinueWith": "அல்லது இதன் மூலம் தொடரவும்",
+      "noAccount": "கணக்கு இல்லையா? ",
+      "signUp": "பதிவு செய்"
+    },
+    "register": {
+      "createAccount": "கணக்கை உருவாக்கு",
+      "subtitle": "இன்றே {{brand}}-இல் இணைந்து அனைத்தையும் ஒரே இடத்தில் நிர்வகியுங்கள்.",
+      "firstNameLabel": "முதல் பெயர்",
+      "firstNamePlaceholder": "முதல் பெயர்",
+      "lastNameLabel": "கடைசி பெயர்",
+      "lastNamePlaceholder": "கடைசிப் பெயர்",
+      "emailLabel": "மின்னஞ்சல் முகவரி",
+      "emailPlaceholder": "உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்",
+      "mobileLabel": "மொபைல் எண்",
+      "mobilePlaceholder": "உங்கள் மொபைல் எண்ணை உள்ளிடுங்கள்",
+      "passwordLabel": "கடவுச்சொல்",
+      "passwordPlaceholder": "கடவுச்சொல்லை உருவாக்குங்கள்",
+      "confirmPasswordLabel": "கடவுச்சொல்லை உறுதிசெய்",
+      "confirmPasswordPlaceholder": "உங்கள் கடவுச்சொல்லை உறுதிசெய்யுங்கள்",
+      "passwordMismatch": "கடவுச்சொற்கள் பொருந்தவில்லை. மீண்டும் முயலவும்.",
+      "passwordWeak": "கடவுச்சொல் அனைத்து நிபந்தனைகளையும் பூர்த்தி செய்யவில்லை.",
+      "criteriaNumber": "குறைந்தது ஒரு எண்",
+      "agreeTermsPrefix": "நான் ஒப்புக்கொள்கிறேன்: ",
+      "termsOfService": "சேவை விதிமுறைகள்",
+      "agreeTermsMiddle": " மற்றும் ",
+      "privacyPolicy": "தனியுரிமைக் கொள்கை",
+      "createAccountBtn": "கணக்கை உருவாக்கு",
+      "orContinueWith": "அல்லது இதன் மூலம் தொடரவும்",
+      "signUpWithGoogle": "Google மூலம் பதிவு செய்யுங்கள்",
+      "alreadyHaveAccount": "ஏற்கனவே கணக்கு உள்ளதா? ",
+      "signIn": "உள்நுழை"
+    },
+    "forgotPass": {
+      "sendCode": "குறியீட்டை அனுப்பு",
+      "waitBeforeResend": "மற்றொரு குறியீட்டைக் கேட்கும் முன் ஒரு நிமிடம் காத்திருங்கள்.",
+      "sendFailed": "மின்னஞ்சலை அனுப்ப முடியவில்லை. பின்னர் முயலவும்.",
+      "genericError": "ஏதோ தவறு நடந்தது. மீண்டும் முயலவும்.",
+      "title": "கடவுச்சொல் மறந்துவிட்டது",
+      "subtitle": "உங்கள் மின்னஞ்சலை உள்ளிடுங்கள், கடவுச்சொல்லை மீட்டமைக்க ஒரு குறியீட்டை அனுப்புவோம்",
+      "otpSentSuccess": "உங்கள் பதிவு செய்த மின்னஞ்சலுக்கு OTP வெற்றிகரமாக அனுப்பப்பட்டது.",
+      "cancel": "ரத்து செய்",
+      "recoverPassword": "என் கடவுச்சொல்லை மீட்டெடு"
+    },
+    "resetPass": {
+      "codeExpired": "இந்தக் குறியீடு காலாவதியானது. புதியதைக் கோருங்கள்.",
+      "tooManyAttempts": "அதிக தவறான முயற்சிகள். புதிய குறியீட்டைக் கோருங்கள்.",
+      "resendCode": "குறியீட்டை மீண்டும் அனுப்பு",
+      "verifyCode": "குறியீட்டைச் சரிபார்",
+      "savePassword": "கடவுச்சொல்லை மீட்டமை",
+      "title": "கடவுச்சொல்லை மீட்டமை",
+      "enterCode": "கடவுச்சொல்லை மீட்டமைக்க {{email}}-க்கு அனுப்பிய குறியீட்டை உள்ளிடுங்கள்.",
+      "enterNewPassword": "உங்கள் புதிய கடவுச்சொல்லை உள்ளிடுங்கள்.",
+      "otpLabel": "OTP",
+      "otpInvalid": "தவறான OTP. மீண்டும் முயலவும்.",
+      "otpVerified": "OTP வெற்றிகரமாகச் சரிபார்க்கப்பட்டது.",
+      "newPasswordLabel": "புதிய கடவுச்சொல்",
+      "newPasswordPlaceholder": "உங்கள் புதிய கடவுச்சொல்லை உள்ளிடுங்கள்",
+      "criteriaLowercase": "குறைந்தது ஒரு சிறிய எழுத்து",
+      "criteriaUppercase": "குறைந்தது ஒரு பெரிய எழுத்து",
+      "criteriaSpecialChar": "குறைந்தது ஒரு சிறப்பு எழுத்து",
+      "criteriaLength": "குறைந்தது 8 எழுத்துகள்"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    },
+    "dialogs": {
+      "passwordResetTitle": "கடவுச்சொல் மீட்டமைப்பு",
+      "passwordResetLine1": "உங்கள் கடவுச்சொல் மாற்றப்பட்டது. புதிய கடவுச்சொல்லுடன் உள்நுழையுங்கள்.",
+      "registrationSuccessTitle": "பதிவு வெற்றி!",
+      "registrationSuccessLine1": "உங்கள் கணக்கு வெற்றிகரமாக உருவாக்கப்பட்டது.",
+      "registrationSuccessLine2": "இப்போது உங்கள் விவரங்களுடன் உள்நுழையலாம்.",
+      "goToSignIn": "உள்நுழைவுக்குச் செல்",
+      "accountNotFoundTitle": "கணக்கு கிடைக்கவில்லை",
+      "accountNotFoundLine1": "இந்த மின்னஞ்சல் இன்னும் பதிவு செய்யப்படவில்லை.",
+      "accountNotFoundLine2": "கணக்கை உருவாக்கித் தொடங்க பதிவு செய்யுங்கள்.",
+      "createAccount": "கணக்கை உருவாக்கு",
+      "accountExistsTitle": "கணக்கு ஏற்கனவே உள்ளது",
+      "accountExistsLine1": "இந்த மின்னஞ்சல் அல்லது மொபைல் எண்ணுடன் ஏற்கனவே ஒரு கணக்கு உள்ளது.",
+      "accountExistsLine2": "தொடர உள்நுழையுங்கள்.",
+      "registrationFailedTitle": "பதிவு தோல்வி",
+      "registrationFailedLine1": "பதிவின்போது ஏதோ தவறு நடந்தது.",
+      "registrationFailedLine2": "மீண்டும் முயலவும்.",
+      "tryAgain": "மீண்டும் முயல்க"
+    },
+    "google": {
+      "signInWithGoogle": "Google மூலம் உள்நுழையுங்கள்"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "விருப்பப் பட்டியல்",
+    "sale": "விற்பனை",
+    "offSuffix": "% தள்ளுபடி",
+    "removing": "நீக்கப்படுகிறது...",
+    "removeFromWishlist": "விருப்பப் பட்டியலிலிருந்து நீக்கு",
+    "remove": "நீக்கு",
+    "removeAriaLabel": "{{name}}-ஐ விருப்பப் பட்டியலிலிருந்து நீக்கு",
+    "removeTitle": "விருப்பப் பட்டியலிலிருந்து நீக்கு",
+    "ratedOutOf5": "5-க்கு {{rating}} மதிப்பீடு",
+    "adding": "சேர்க்கப்படுகிறது...",
+    "addToCart": "கார்ட்டில் சேர்",
+    "empty": {
+      "title": "உங்கள் விருப்பப் பட்டியல் காலியாக உள்ளது",
+      "message": "நீங்கள் இன்னும் எதையும் சேமிக்கவில்லை.",
+      "continueShopping": "வாங்குதலைத் தொடர்"
+    },
+    "addedToCart": "கார்ட்டில் சேர்க்கப்பட்டது",
+    "addedToCartDetail": "{{name}} உங்கள் கார்ட்டில் சேர்க்கப்பட்டது.",
+    "failed": "தோல்வி",
+    "failedToAddToCart": "கார்ட்டில் சேர்க்க முடியவில்லை.",
+    "success": "வெற்றி",
+    "removedFromWishlist": "விருப்பப் பட்டியலிலிருந்து நீக்கப்பட்டது.",
+    "error": "பிழை",
+    "failedToRemove": "விருப்பப் பட்டியலிலிருந்து பொருளை நீக்க முடியவில்லை."
+  },
+  "legal": {
+    "lastUpdated": "கடைசியாகப் புதுப்பிக்கப்பட்டது: {{date}}",
+    "onThisPage": "இந்தப் பக்கத்தில்",
+    "legalLabel": "சட்டம்",
+    "faqs": {
+      "title": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+      "sections": [
+        {
+          "heading": "இந்தத் தளம் என்ன?",
+          "blocks": {
+            "0": "எங்கள் தளம் ஆன்லைனில் பொருட்களை உலாவ, தேட, வாங்க உதவும் ஒரு இ-காமர்ஸ் தீர்வு. பாதுகாப்பான பணம் செலுத்துதல் மற்றும் நம்பகமான டெலிவரியுடன் தடையற்ற ஷாப்பிங் அனுபவத்தை வழங்க முயல்கிறோம்."
+          }
+        },
+        {
+          "heading": "நான் எப்படிக் கணக்கை உருவாக்குவது?",
+          "blocks": {
+            "0": "எந்தப் பக்கத்தின் மேல் வலதுபுறத்தில் உள்ள \"Sign Up\" பொத்தானைக் கிளிக் செய்து கணக்கை உருவாக்கலாம். உங்கள் பெயர், மின்னஞ்சல் முகவரி, பாதுகாப்பான கடவுச்சொல் தேவைப்படும். பதிவு செய்ததும், உள்நுழைந்து ஆர்டர்கள், விருப்பப் பட்டியல், சுயவிவரத்தை நிர்வகிக்கலாம்."
+          }
+        },
+        {
+          "heading": "நான் எப்படி ஆர்டர் செய்வது?",
+          "blocks": {
+            "0": "ஆர்டர் செய்ய:",
+            "1": {
+              "items": {
+                "0": "வாங்க விரும்பும் பொருளை உலாவுங்கள் அல்லது தேடுங்கள்",
+                "1": "\"Add to Cart\" அல்லது \"Buy Now\" கிளிக் செய்யுங்கள்",
+                "2": "உங்கள் கார்ட்டைச் சரிபார்த்து செக்அவுட்டுக்குச் செல்லுங்கள்",
+                "3": "உங்கள் ஷிப்பிங் முகவரி மற்றும் பணம் செலுத்தும் விவரங்களை உள்ளிடுங்கள்",
+                "4": "உங்கள் ஆர்டரை உறுதிசெய்யுங்கள் — மின்னஞ்சல் உறுதிப்படுத்தல் பெறுவீர்கள்"
+              }
+            }
+          }
+        },
+        {
+          "heading": "எந்தப் பணம் செலுத்தும் முறைகள் ஏற்கப்படுகின்றன?",
+          "blocks": {
+            "0": "நாங்கள் பின்வரும் பணம் செலுத்தும் முறைகளை ஏற்கிறோம்:",
+            "1": {
+              "items": {
+                "0": "கிரெடிட் மற்றும் டெபிட் கார்டுகள் (Visa, MasterCard, RuPay)",
+                "1": "நெட் பேங்கிங்",
+                "2": "UPI (Google Pay, PhonePe, Paytm) மூலம்",
+                "3": "வாலெட்டுகள் (Paytm, Amazon Pay)",
+                "4": "கேஷ் ஆன் டெலிவரி (குறிப்பிட்ட ஆர்டர்களுக்கு மட்டும்)"
+              }
+            },
+            "2": "அனைத்துப் பணப் பரிவர்த்தனைகளும் நம்பகமான மூன்றாம் தரப்பு நுழைவாயில்கள் மூலம் பாதுகாப்பாகச் செயலாக்கப்படுகின்றன."
+          }
+        },
+        {
+          "heading": "என் ஆர்டரை எப்படிக் கண்காணிப்பது?",
+          "blocks": {
+            "0": "உங்கள் ஆர்டர் அனுப்பப்பட்டதும், மின்னஞ்சல் மற்றும் SMS மூலம் கண்காணிப்பு எண் கிடைக்கும். டெலிவரி நிலையை நேரலையில் அறிய எங்கள் \"Track Order\" பக்கத்தில் அல்லது கூரியர் இணையதளத்தில் இதைப் பயன்படுத்தலாம்."
+          }
+        },
+        {
+          "heading": "உங்கள் திருப்புதல் & பணத்திருப்பக் கொள்கை என்ன?",
+          "blocks": {
+            "0": "தகுதியான பொருட்களுக்கு டெலிவரியிலிருந்து 7 நாட்களுக்குள் எளிதான திருப்புதல் கொள்கை உள்ளது. திருப்புதலைத் தொடங்க:",
+            "1": {
+              "items": {
+                "0": "உங்கள் கணக்கில் உள்நுழைந்து \"My Orders\"-க்குச் செல்லுங்கள்",
+                "1": "திருப்பி அனுப்ப விரும்பும் பொருளைத் தேர்ந்தெடுத்து காரணத்தைத் தேர்வு செய்யுங்கள்",
+                "2": "பிக்அப் திட்டமிடுங்கள் அல்லது அருகிலுள்ள கூரியர் மையத்தில் ஒப்படையுங்கள்",
+                "3": "பொருள் பெறப்பட்டுச் சரிபார்க்கப்பட்ட பிறகு 5–7 வேலை நாட்களில் பணம் திருப்பி அளிக்கப்படும்"
+              }
+            }
+          }
+        },
+        {
+          "heading": "என் தனிப்பட்ட தகவல் பாதுகாப்பானதா?",
+          "blocks": {
+            "0": "ஆம். தரவுத் தனியுரிமையை நாங்கள் தீவிரமாகக் கருதுகிறோம். உங்கள் தனிப்பட்ட தகவல்கள் மறையாக்கம் செய்யப்பட்டுப் பாதுகாப்பாகச் சேமிக்கப்படுகின்றன. சந்தைப்படுத்தலுக்காக உங்கள் தரவை மூன்றாம் தரப்பினருக்கு விற்பதோ பகிர்வதோ இல்லை. முழு விவரங்களுக்கு எங்கள் <a href=\"/privacy-policy\">தனியுரிமைக் கொள்கையைப்</a> பாருங்கள்."
+          }
+        },
+        {
+          "heading": "நான் எப்படி ஆர்டரை ரத்து செய்வது?",
+          "blocks": {
+            "0": "அனுப்பப்படுவதற்கு முன் உங்கள் கணக்கில் \"My Orders\"-க்குச் சென்று ஆர்டரை ரத்து செய்யலாம். ஏற்கனவே அனுப்பப்பட்டிருந்தால், டெலிவரிக்குக் காத்திருந்து பின்னர் திருப்புதலைத் தொடங்க வேண்டியிருக்கலாம். ரத்து செய்த ஆர்டர்களுக்கான பணம் 3–5 வேலை நாட்களில் திருப்பி அளிக்கப்படும்."
+          }
+        },
+        {
+          "heading": "வாடிக்கையாளர் ஆதரவை எப்படித் தொடர்பு கொள்வது?",
+          "blocks": {
+            "0": "எங்கள் ஆதரவுக் குழு திங்கள் முதல் சனி வரை, காலை 9 – மாலை 6 மணி வரை கிடைக்கும். எங்களைத் தொடர்பு கொள்ள:",
+            "1": {
+              "items": {
+                "0": "மின்னஞ்சல்: support@yourstore.com",
+                "1": "தொலைபேசி: +91-XXXXXXXXXX",
+                "2": "நேரலை அரட்டை: எங்கள் இணையதளத்தில் கிடைக்கும்",
+                "3": "தொடர்புப் படிவம்: <a href=\"/contacts\">எங்கள் தொடர்புப் பக்கத்தைப் பாருங்கள்</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "நீங்கள் தள்ளுபடிகள் அல்லது கூப்பன் குறியீடுகள் வழங்குகிறீர்களா?",
+          "blocks": {
+            "0": "ஆம்! பதிவு செய்த பயனர்களுக்குப் பருவகாலத் தள்ளுபடிகள், பண்டிகை விற்பனைகள், பிரத்யேகக் கூப்பன் குறியீடுகளைத் தொடர்ந்து வழங்குகிறோம். புதிய சலுகைகளை அறிய எங்கள் செய்திமடலுக்குச் சந்தா செலுத்துங்கள் அல்லது சமூக ஊடகங்களில் பின்தொடருங்கள்."
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "தனியுரிமைக் கொள்கை",
+      "sections": [
+        {
+          "heading": "அறிமுகம்",
+          "blocks": {
+            "0": "[Your Store Name]-க்கு (\"நாங்கள்\", \"எங்கள்\") வரவேற்கிறோம். உங்கள் தனியுரிமையை மதித்து, உங்கள் தனிப்பட்ட தரவைப் பாதுகாக்க உறுதிபூண்டுள்ளோம். நீங்கள் எங்கள் இணையதளம் [yourstore.com]-ஐப் பார்வையிடும்போது, சேவைகளைப் பயன்படுத்தும்போது அல்லது வாங்கும்போது (மொத்தமாக, \"சேவைகள்\") உங்கள் தகவலை எப்படிச் சேகரிக்கிறோம், பயன்படுத்துகிறோம், வெளியிடுகிறோம், பாதுகாக்கிறோம் என்பதை இந்தத் தனியுரிமைக் கொள்கை விளக்குகிறது.",
+            "1": "எங்கள் சேவைகளைப் பயன்படுத்துவதன் மூலம், இந்தக் கொள்கையின்படி தகவல் சேகரிப்பு மற்றும் பயன்பாட்டுக்கு ஒப்புக்கொள்கிறீர்கள். ஒப்புக்கொள்ளாவிட்டால், எங்கள் சேவைகளைப் பயன்படுத்த வேண்டாம்."
+          }
+        },
+        {
+          "heading": "நாங்கள் சேகரிக்கும் தகவல்",
+          "blocks": {
+            "0": "உங்களுக்குச் சேவைகளை வழங்கவும் மேம்படுத்தவும் பல்வேறு நோக்கங்களுக்காகப் பல வகையான தகவல்களைச் சேகரிக்கிறோம்.",
+            "1": "தனிப்பட்ட தரவு",
+            "2": "எங்கள் சேவைகளைப் பயன்படுத்தும்போது, உங்களைத் தொடர்பு கொள்ள அல்லது அடையாளம் காணப் பயன்படும் சில தனிப்பட்ட அடையாளத் தகவல்களை (\"தனிப்பட்ட தரவு\") வழங்குமாறு கேட்கலாம். இதில் அடங்கக்கூடியவை, ஆனால் இவை மட்டுமல்ல:",
+            "3": {
+              "items": {
+                "0": "மின்னஞ்சல் முகவரி",
+                "1": "முதல் பெயர் மற்றும் கடைசிப் பெயர்",
+                "2": "தொலைபேசி எண்",
+                "3": "முகவரி, மாநிலம், மாகாணம், ZIP/அஞ்சல் குறியீடு, நகரம்",
+                "4": "குக்கீகள் மற்றும் பயன்பாட்டுத் தரவு",
+                "5": "பணம் செலுத்தும் தகவல் (மூன்றாம் தரப்பு வழங்குநர்கள் மூலம் பாதுகாப்பாகச் செயலாக்கப்படுகிறது)"
+              }
+            },
+            "4": "பயன்பாட்டுத் தரவு",
+            "5": "நீங்கள் எங்கள் இணையதளத்தைப் பார்வையிடும்போது அல்லது மொபைல் சாதனம் மூலம் சேவையை அணுகும்போது உங்கள் உலாவி அனுப்பும் தகவலையும் சேகரிக்கலாம் (\"பயன்பாட்டுத் தரவு\")."
+          }
+        },
+        {
+          "heading": "உங்கள் தரவை நாங்கள் எப்படிப் பயன்படுத்துகிறோம்",
+          "blocks": {
+            "0": "சேகரித்த தரவைப் பல்வேறு நோக்கங்களுக்குப் பயன்படுத்துகிறோம்:",
+            "1": {
+              "items": {
+                "0": "எங்கள் சேவையை வழங்கவும் பராமரிக்கவும்",
+                "1": "எங்கள் சேவையில் ஏற்படும் மாற்றங்களைப் பற்றித் தெரிவிக்க",
+                "2": "ஊடாடும் அம்சங்களில் பங்கேற்க அனுமதிக்க",
+                "3": "வாடிக்கையாளர் ஆதரவு வழங்க",
+                "4": "எங்கள் சேவையை மேம்படுத்தப் பகுப்பாய்வு அல்லது பயனுள்ள தகவல்களைச் சேகரிக்க",
+                "5": "எங்கள் சேவையின் பயன்பாட்டைக் கண்காணிக்க",
+                "6": "தொழில்நுட்பச் சிக்கல்களைக் கண்டறிய, தடுக்க, தீர்க்க",
+                "7": "பணம் செலுத்துதலைச் செயலாக்கவும் ஆர்டர்களை நிறைவேற்றவும்"
+              }
+            }
+          }
+        },
+        {
+          "heading": "செயலாக்கத்திற்கான சட்ட அடிப்படை (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "நீங்கள் ஐரோப்பிய ஒன்றியம் / இந்தியா / கலிபோர்னியாவைச் சேர்ந்தவராக இருந்தால், இந்தத் தனியுரிமைக் கொள்கையில் விவரிக்கப்பட்ட தனிப்பட்ட தகவல்களைச் சேகரித்துப் பயன்படுத்துவதற்கான எங்கள் சட்ட அடிப்படை, நாங்கள் சேகரிக்கும் தரவு மற்றும் அதைச் சேகரிக்கும் குறிப்பிட்ட சூழலைப் பொறுத்தது.",
+            "1": "உங்கள் தனிப்பட்ட தரவை நாங்கள் செயலாக்கலாம், ஏனெனில்:",
+            "2": {
+              "items": {
+                "0": "உங்களுடனான ஒப்பந்தத்தை நிறைவேற்ற வேண்டும் (எ.கா. பொருட்களை டெலிவரி செய்ய)",
+                "1": "நீங்கள் எங்களுக்கு அனுமதி அளித்துள்ளீர்கள்",
+                "2": "இந்தச் செயலாக்கம் எங்கள் நியாயமான நலன்களுக்கு உட்பட்டது, உங்கள் உரிமைகளால் மீறப்படவில்லை",
+                "3": "சட்டத்திற்கு இணங்க"
+              }
+            }
+          }
+        },
+        {
+          "heading": "உங்கள் உரிமைகள்",
+          "blocks": {
+            "0": "உங்களுக்கு உரிமை உண்டு:",
+            "1": {
+              "items": {
+                "0": "உங்களைப் பற்றி எங்களிடம் உள்ள தகவலை அணுக, புதுப்பிக்க அல்லது நீக்க",
+                "1": "செயலாக்கத்தை எதிர்க்க",
+                "2": "செயலாக்கத்தைக் கட்டுப்படுத்தக் கோர",
+                "3": "தரவு பெயர்வுத்திறனைக் கோர",
+                "4": "எப்போது வேண்டுமானாலும் ஒப்புதலைத் திரும்பப் பெற"
+              }
+            },
+            "2": "இந்த உரிமைகளைப் பயன்படுத்த [privacy@yourstore.com]-இல் எங்களைத் தொடர்பு கொள்ளுங்கள்."
+          }
+        },
+        {
+          "heading": "தரவுத் தக்கவைப்பு",
+          "blocks": {
+            "0": "இந்தத் தனியுரிமைக் கொள்கையில் குறிப்பிட்ட நோக்கங்களுக்குத் தேவையான காலம் வரை மட்டுமே உங்கள் தனிப்பட்ட தரவை வைத்திருப்போம். எங்கள் சட்டக் கடமைகளுக்கு இணங்கத் தேவையான அளவுக்கு அதை வைத்திருந்து பயன்படுத்துவோம்."
+          }
+        },
+        {
+          "heading": "குழந்தைகளின் தனியுரிமை",
+          "blocks": {
+            "0": "எங்கள் சேவை 18 வயதுக்குட்பட்டவர்களுக்கானது அல்ல (\"குழந்தைகள்\"). 18 வயதுக்குட்பட்ட எவரிடமிருந்தும் தனிப்பட்ட அடையாளத் தகவலை நாங்கள் தெரிந்தே சேகரிப்பதில்லை."
+          }
+        },
+        {
+          "heading": "இந்தத் தனியுரிமைக் கொள்கையில் மாற்றங்கள்",
+          "blocks": {
+            "0": "எங்கள் தனியுரிமைக் கொள்கையை அவ்வப்போது புதுப்பிக்கலாம். புதிய கொள்கையை இந்தப் பக்கத்தில் வெளியிட்டு \"கடைசியாகப் புதுப்பிக்கப்பட்டது\" தேதியை மாற்றி மாற்றங்களைத் தெரிவிப்போம்."
+          }
+        },
+        {
+          "heading": "தொடர்பு கொள்ளுங்கள்",
+          "blocks": {
+            "0": "இந்தத் தனியுரிமைக் கொள்கை பற்றி ஏதேனும் கேள்விகள் இருந்தால், எங்களைத் தொடர்பு கொள்ளுங்கள்:",
+            "1": {
+              "items": {
+                "0": "மின்னஞ்சல் மூலம்: privacy@yourstore.com",
+                "1": "இந்தப் பக்கத்தைப் பார்வையிட்டு: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "விதிமுறைகள் மற்றும் நிபந்தனைகள்",
+      "sections": [
+        {
+          "heading": "அறிமுகம்",
+          "blocks": {
+            "0": "[Your Store Name]-க்கு (\"நாங்கள்\", \"எங்கள்\") வரவேற்கிறோம். எங்கள் இணையதளம் [yourstore.com] மற்றும் தொடர்புடைய சேவைகளை (மொத்தமாக, \"சேவைகள்\") பயன்படுத்துவதன் மூலம், இந்த விதிமுறைகள் மற்றும் நிபந்தனைகளுக்குக் கட்டுப்பட ஒப்புக்கொள்கிறீர்கள். தளத்தைப் பயன்படுத்தும் முன் கவனமாகப் படியுங்கள்.",
+            "1": "இந்த விதிமுறைகளின் எந்தப் பகுதியுடனும் உடன்படாவிட்டால், எங்கள் சேவைகளைப் பயன்படுத்தக் கூடாது."
+          }
+        },
+        {
+          "heading": "தகுதி",
+          "blocks": {
+            "0": "எங்கள் சேவைகளைப் பயன்படுத்த நீங்கள்:",
+            "1": {
+              "items": {
+                "0": "குறைந்தது 18 வயது இருக்க வேண்டும், அல்லது பெற்றோர்/பாதுகாவலர் ஒப்புதல் இருக்க வேண்டும்",
+                "1": "துல்லியமான, முழுமையான பதிவுத் தகவலை வழங்க வேண்டும்",
+                "2": "பொருந்தும் சட்டங்களின் கீழ் எங்கள் சேவைகளைப் பயன்படுத்தத் தடை இருக்கக் கூடாது"
+              }
+            },
+            "2": "எங்கள் சேவைகளைப் பயன்படுத்துவதன் மூலம், அனைத்துத் தகுதித் தேவைகளையும் பூர்த்தி செய்வதாக உறுதியளிக்கிறீர்கள்."
+          }
+        },
+        {
+          "heading": "கணக்குப் பொறுப்புகள்",
+          "blocks": {
+            "0": "எங்களுடன் கணக்கை உருவாக்கும்போது, நீங்கள் பொறுப்பானவர்:",
+            "1": {
+              "items": {
+                "0": "உங்கள் கணக்கு உள்நுழைவு விவரங்களை ரகசியமாக வைத்திருத்தல்",
+                "1": "உங்கள் கணக்கின் கீழ் நடக்கும் அனைத்துச் செயல்பாடுகளும்",
+                "2": "அங்கீகரிக்கப்படாத அணுகல் அல்லது மீறலை உடனே எங்களுக்குத் தெரிவித்தல்",
+                "3": "உங்கள் கணக்குத் தகவல் துல்லியமாகவும் புதுப்பிக்கப்பட்டதாகவும் இருப்பதை உறுதி செய்தல்"
+              }
+            },
+            "2": "இந்த விதிமுறைகளை மீறும் கணக்குகளை இடைநிறுத்த அல்லது நிறுத்த எங்களுக்கு உரிமை உண்டு."
+          }
+        },
+        {
+          "heading": "பொருட்கள் மற்றும் விலை",
+          "blocks": {
+            "0": "அனைத்துப் பொருள் விளக்கங்கள், படங்கள், விலைகள் முன்னறிவிப்பின்றி மாறலாம். துல்லியமான தகவலைக் காட்ட எல்லா முயற்சியும் செய்கிறோம், இருப்பினும்:",
+            "1": {
+              "items": {
+                "0": "திரை அமைப்புகளால் நிறங்களும் தோற்றமும் மாறுபடலாம்",
+                "1": "விலைகள் இந்திய ரூபாயில் (INR) உள்ளன; வேறுவிதமாகக் குறிப்பிடாவிட்டால் பொருந்தும் வரிகள் அடங்கும்",
+                "2": "தட்டச்சுப் பிழையால் தவறான விலையில் செய்யப்பட்ட ஆர்டர்களை ரத்து செய்ய எங்களுக்கு உரிமை உண்டு",
+                "3": "பொருள் கிடைப்பது உறுதியல்ல; முன்னறிவிப்பின்றி மாறலாம்"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ஆர்டர்கள் மற்றும் பணம் செலுத்துதல்",
+          "blocks": {
+            "0": "ஆர்டர் செய்வதன் மூலம் நீங்கள் ஒப்புக்கொள்கிறீர்கள்:",
+            "1": {
+              "items": {
+                "0": "தேர்ந்தெடுத்த பணம் செலுத்தும் முறையில் மொத்த ஆர்டர் தொகையை வசூலிக்க அனுமதிக்கிறீர்கள்",
+                "1": "வழங்கிய அனைத்துப் பணம் செலுத்தும் தகவலும் துல்லியமானது, உங்களுடையது",
+                "2": "எங்கள் விருப்பப்படி எந்த ஆர்டரையும் ரத்து செய்யலாம் அல்லது மறுக்கலாம்",
+                "3": "ஆர்டர் உறுதிப்படுத்தல் பொருள் கிடைப்பதை உறுதி செய்யாது"
+              }
+            },
+            "2": "பணம் செலுத்துதல் மூன்றாம் தரப்பு நுழைவாயில்கள் மூலம் பாதுகாப்பாகச் செயலாக்கப்படுகிறது. உங்கள் கார்டு விவரங்களை எங்கள் சர்வர்களில் சேமிப்பதில்லை."
+          }
+        },
+        {
+          "heading": "ஷிப்பிங் மற்றும் டெலிவரி",
+          "blocks": {
+            "0": "மதிப்பிட்ட காலத்திற்குள் உங்கள் ஆர்டர்களை டெலிவரி செய்ய முயல்கிறோம். இருப்பினும்:",
+            "1": {
+              "items": {
+                "0": "டெலிவரி காலக்கெடு மதிப்பீடுகளே, உறுதியானவை அல்ல",
+                "1": "எதிர்பாராத சூழ்நிலைகளால் (வானிலை, வேலைநிறுத்தம் போன்றவை) ஏற்படும் தாமதங்கள் எங்கள் கட்டுப்பாட்டில் இல்லை",
+                "2": "ஷிப்பிங் நிறுவனத்திடம் ஒப்படைத்தவுடன் இழப்பு அபாயமும் உரிமையும் உங்களுக்குச் செல்லும்",
+                "3": "துல்லியமான ஷிப்பிங் தகவலை வழங்குவது உங்கள் பொறுப்பு"
+              }
+            }
+          }
+        },
+        {
+          "heading": "திருப்புதல் மற்றும் பணத்திருப்பம்",
+          "blocks": {
+            "0": "எங்கள் திருப்புதல் & பணத்திருப்பக் கொள்கை குறிப்பிட்ட காலத்திற்குள் தகுதியான பொருட்களுக்குப் பொருந்தும். முழு விவரங்களுக்கு எங்கள் திருப்புதல் கொள்கையைப் பாருங்கள். முக்கிய அம்சங்கள்:",
+            "1": {
+              "items": {
+                "0": "பொருட்கள் டேக்குகளுடன் அசல் நிலையில் இருக்க வேண்டும்",
+                "1": "சில பொருள் வகைகள் (எ.கா. அழுகக்கூடியவை, டிஜிட்டல் பொருட்கள்) திருப்பி அனுப்ப முடியாதவை",
+                "2": "பணம் அசல் பணம் செலுத்தும் முறைக்கே திருப்பி அளிக்கப்படும்",
+                "3": "பணத்திருப்பச் செயலாக்க நேரம் 5–7 வேலை நாட்கள்"
+              }
+            }
+          }
+        },
+        {
+          "heading": "அறிவுசார் சொத்து",
+          "blocks": {
+            "0": "இந்த இணையதளத்தில் உள்ள உரை, வரைகலை, லோகோக்கள், ஐகான்கள், படங்கள், ஆடியோ கிளிப்புகள், மென்பொருள் உட்பட (இவை மட்டுமல்ல) அனைத்து உள்ளடக்கமும் [Your Store Name] அல்லது அதன் உள்ளடக்க வழங்குநர்களின் சொத்து; பொருந்தும் அறிவுசார் சொத்துச் சட்டங்களால் பாதுகாக்கப்படுகிறது.",
+            "1": "எங்கள் வெளிப்படையான எழுத்துப்பூர்வ அனுமதியின்றி எங்கள் உள்ளடக்கத்தை மறுஉருவாக்கம், விநியோகம் செய்யவோ அதிலிருந்து வழிப்பொருட்களை உருவாக்கவோ கூடாது."
+          }
+        },
+        {
+          "heading": "பொறுப்பு வரம்பு",
+          "blocks": {
+            "0": "சட்டம் அனுமதிக்கும் முழு அளவில், [Your Store Name] பின்வருவனவற்றுக்குப் பொறுப்பாகாது:",
+            "1": {
+              "items": {
+                "0": "எந்த மறைமுக, தற்செயலான அல்லது விளைவு சேதங்களும்",
+                "1": "லாபம், தரவு அல்லது வணிக வாய்ப்புகளின் இழப்பு",
+                "2": "உங்கள் தரவில் அங்கீகரிக்கப்படாத அணுகல் அல்லது மாற்றத்தால் ஏற்படும் சேதங்கள்",
+                "3": "எங்கள் தளத்தில் இணைக்கப்பட்ட எந்த மூன்றாம் தரப்பு உள்ளடக்கமும் சேவைகளும்"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ஆளும் சட்டம்",
+          "blocks": {
+            "0": "இந்த விதிமுறைகள் மற்றும் நிபந்தனைகள் இந்தியச் சட்டங்களின்படி நிர்வகிக்கப்பட்டு விளக்கப்படுகின்றன. இவற்றின் கீழ் எழும் எந்தத் தகராறும் [Your City], இந்தியாவில் உள்ள நீதிமன்றங்களின் பிரத்யேக அதிகார வரம்புக்கு உட்பட்டது."
+          }
+        },
+        {
+          "heading": "இந்த விதிமுறைகளில் மாற்றங்கள்",
+          "blocks": {
+            "0": "இந்த விதிமுறைகள் மற்றும் நிபந்தனைகளை எந்நேரமும் புதுப்பிக்க அல்லது மாற்ற எங்களுக்கு உரிமை உண்டு. இந்தப் பக்கத்தில் வெளியிட்டவுடன் மாற்றங்கள் நடைமுறைக்கு வரும். மாற்றங்களுக்குப் பிறகும் சேவைகளைத் தொடர்ந்து பயன்படுத்துவது திருத்திய விதிமுறைகளை ஏற்பதாகக் கருதப்படும்."
+          }
+        },
+        {
+          "heading": "தொடர்பு கொள்ளுங்கள்",
+          "blocks": {
+            "0": "இந்த விதிமுறைகள் மற்றும் நிபந்தனைகள் பற்றி ஏதேனும் கேள்விகள் இருந்தால், எங்களைத் தொடர்பு கொள்ளுங்கள்:",
+            "1": {
+              "items": {
+                "0": "மின்னஞ்சல் மூலம்: legal@yourstore.com",
+                "1": "இந்தப் பக்கத்தைப் பார்வையிட்டு: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "எங்கள் வலைப்பதிவு",
+    "allCategories": "அனைத்தும்",
+    "breadcrumbHome": "முகப்பு",
+    "breadcrumbBlog": "பிளாக்",
+    "readFullArticle": "முழுக் கட்டுரையைப் படிக்க",
+    "recentPosts": "சமீபத்திய பதிவுகள்",
+    "relatedPosts": "தொடர்புடைய பதிவுகள்",
+    "keywords": "முக்கியச் சொற்கள்",
+    "nextArticle": "அடுத்த கட்டுரை"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "வாடிக்கையாளர் கருத்துகள்",
+    "eyebrow": "வாடிக்கையாளர் கருத்து",
+    "heading": "எங்கள் வாடிக்கையாளர்கள் என்ன சொல்கிறார்கள்",
+    "paragraph": "எங்களிடம் ஷாப்பிங் செய்பவர்களின் உண்மையான அனுபவங்கள்.",
+    "emptyTitle": "இதுவரை சான்றுரைகள் இல்லை",
+    "emptyText": "விரைவில் மீண்டும் பாருங்கள் - எங்கள் வாடிக்கையாளர்களிடமிருந்து புதிய அனுபவங்களை நாங்கள் எப்போதும் சேகரித்து வருகிறோம்."
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "tempDetail": "விளக்கம்",
+        "logoImage": "லோகோ படம்",
+        "faviconImage": "ஃபேவிகான் படம்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "status": "நிலை",
+        "statusLabel": "நிலை",
+        "sellerState": "விற்பனையாளர் மாநிலம்",
+        "allowCodPayment": "கேஷ் ஆன் டெலிவரி அனுமதி",
+        "paymentDetail": "பணம் செலுத்தும் விவரம்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "விற்பனையாளர் அமைப்பு",
+        "Step1": "வலை வார்ப்புரு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "தலைப்பு",
+        "tempDetail": "விளக்கம்",
+        "logoImage": "லோகோ படம்",
+        "faviconImage": "ஃபேவிகான் படம்",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "status": "நிலை",
+        "statusLabel": "நிலை",
+        "sellerState": "விற்பனையாளர் மாநிலம்",
+        "allowCodPayment": "கேஷ் ஆன் டெலிவரி அனுமதி",
+        "paymentDetail": "பணம் செலுத்தும் விவரம்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர் ID",
+        "updateById": "புதுப்பித்தவர் ID",
+        "deleteById": "நீக்கியவர் ID",
+        "isDelete": "நீக்கப்பட்டதா"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "விற்பனையாளர் வடிவமைப்பு அமைப்பு",
+        "Step1": "வலை வார்ப்புரு விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "ஐடி",
+        "name": "அம்சம்",
+        "description": "விளக்கம்",
+        "icon": "ஐகான்",
+        "sortOrder": "வரிசை எண்",
+        "isActive": "செயலில் உள்ளதா",
+        "vendorId": "விற்பனையாளர்",
+        "vendorName": "விற்பனையாளர்",
+        "createDate": "உருவாக்கிய தேதி",
+        "updateDate": "புதுப்பித்த தேதி",
+        "deleteDate": "நீக்கிய தேதி",
+        "createById": "உருவாக்கியவர்",
+        "updateById": "புதுப்பித்தவர்",
+        "deleteById": "நீக்கியவர்",
+        "isDelete": "நீக்கப்பட்டது"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "இறக்குமதி செயல்",
+        "importRemark": "இறக்குமதி குறிப்பு",
+        "modelname": "பிராண்ட் அம்சங்கள்",
+        "Step1": "பிராண்ட் அம்ச விவரங்கள்"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "டெலிவரி கட்டணத்தை சரிபார்க்கவும்",
+    "placeholder": "பின்கோடு உள்ளிடவும்",
+    "checkButton": "சரிபார்க்கவும்",
+    "checking": "சரிபார்க்கப்படுகிறது...",
+    "invalidPinCode": "சரியான 6-இலக்க பின்கோடை உள்ளிடவும்.",
+    "resultAvailable": "மதிப்பிடப்பட்ட டெலிவரி கட்டணம்: ₹{{amount}}",
+    "unavailable": "இந்த தயாரிப்புக்கு தற்போது டெலிவரி கட்டண மதிப்பீடு கிடைக்கவில்லை.",
+    "noSavedAddress": "உங்களிடம் இதுவரை சேமிக்கப்பட்ட முகவரி இல்லை.",
+    "addAddressLink": "முகவரியைச் சேர்க்கவும்",
+    "addAddressDialogTitle": "முகவரியைச் சேர்க்கவும்",
+    "nameLabel": "முழுப் பெயர்",
+    "mobileLabel": "மொபைல் எண்",
+    "addressLabel": "முகவரி",
+    "cityLabel": "நகரம்",
+    "stateLabel": "மாநிலம்",
+    "pinCodeLabel": "பின்கோடு",
+    "addAddressError": "முகவரியைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    "saving": "சேமிக்கிறது...",
+    "saveAddress": "முகவரியைச் சேமிக்கவும்",
+    "cancel": "ரத்து செய்",
+    "checkNowButton": "இப்போது சரிபார்க்கவும்",
+    "loadingAddresses": "உங்கள் முகவரிகள் ஏற்றப்படுகின்றன...",
+    "defaultAddress": "இயல்புநிலை",
+    "addNewAddressOption": "புதிய முகவரியைச் சேர்க்கவும்",
+    "changeAddress": "முகவரியை மாற்றவும்",
+    "orEnterPinCode": "அல்லது ஒரு பின்கோடை உள்ளிடவும்"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  }
+}

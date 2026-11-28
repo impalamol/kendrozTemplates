@@ -1,0 +1,131 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar">{{ 'globals.backto' | translate}} {{'appUsers.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <div>
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.name' | translate }}</label>
+                  </div>
+                  <span>{{ item.name || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.email' | translate }}</label>
+                  </div>
+                  <span>{{ item.email || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.mobile' | translate }}</label>
+                  </div>
+                  <span>{{ item.mobile || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.vendorName' | translate }}</label>
+                  </div>
+                  <span>{{ item.vendorName || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.roleName' | translate }}</label>
+                  </div>
+                  <span>{{ item.roleName || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.genderLabel' | translate }}</label>
+                  </div>
+                  <span>{{ item.genderLabel || item.gender || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.birthDate' | translate }}</label>
+                  </div>
+                  <span>{{ (item.birthDate | date:'dd/MM/yyyy') || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.lastLogin' | translate }}</label>
+                  </div>
+                  <span>{{ (item.lastLogin | date:'dd/MM/yyyy') || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.defaultLanguage' | translate }}</label>
+                  </div>
+                  <span>{{ item.defaultLanguage || '-' }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.isActive' | translate }}</label>
+                  </div>
+                  <span>{{ (item.isActive ? 'globals.yes' : 'globals.no') | translate }}</span>
+                </div>
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.isAdmin' | translate }}</label>
+                  </div>
+                  <span>{{ (item.isAdmin ? 'globals.yes' : 'globals.no') | translate }}</span>
+                </div>
+                @if (item.photo) {
+                <div class="formCard">
+                  <div class="formLabel">
+                    <label>{{ 'appUsers.columns.fields.photo' | translate }}</label>
+                  </div>
+                  <img [src]="item.photo | showImg" [alt]="item.name" class="rounded" />
+                </div>
+                }
+              </div>
+}
+}
+</div>
+}
+
+</div>
+</div>
+<div class="formNavigation">
+  <div class="container">
+    <div class="formNavigationBtns">
+      <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="stepNo = stepNo - 1">
+        {{ 'globals.previous' | translate }}
+      </button>
+      @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="stepNo = stepNo + 1">
+          {{ 'globals.next' | translate }}
+        </button>
+      }
+      @if (stepNo == itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="edit()">
+          {{ 'globals.edit' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+</section>

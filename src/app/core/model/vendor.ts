@@ -1,0 +1,33 @@
+export interface Vendor {
+	id?: number;
+	name?: string;
+	vendorCode?: string;
+	businessType?: string;
+	slug?: string;
+	domain?: string;
+	email?: string;
+	mobile?: string;
+	addressLine?: string;
+	city?: string;
+	state?: string;
+	country?: string;
+	pincode?: string;
+	gstNumber?: string;
+	commissionPercent?: number;
+	subscriptionPlan?: string;
+	subscriptionExpiryDate?: Date;
+	isApproved?: boolean;
+	isActive?: boolean;
+	importDataId?: number;
+	password?: string;
+	photo?: string;
+	roleId?: number;
+	roleName?: string;
+	createDate?: Date;
+	updateDate?: Date;
+	deleteDate?: Date;
+	createById?: number;
+	updateById?: number;
+	deleteById?: number;
+	isDelete?: boolean;
+}

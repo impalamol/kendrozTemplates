@@ -1,0 +1,32 @@
+export interface WebUser {
+	id?: number;
+	name?: string;
+	firstName?: string;
+	lastName?: string;
+	emailId?: string;
+	emailVerified?: boolean;
+	mobile?: string;
+	mobileVerified?: boolean;
+	password?: string;
+	isActive?: boolean;
+	birthDate?: Date;
+	gender?: string;
+	isAdmin?: boolean;
+	hasImpersonateAccess?: boolean;
+	photoAttachment?: string;
+	photo?: string;
+	role?: string;
+	roleLabel?: string;
+	publish?: string;
+	publishLabel?: string;
+	importDataId?: number;
+	lastLogin?: Date;
+	appUserId?: number;
+	createDate?: Date;
+	updateDate?: Date;
+	deleteDate?: Date;
+	createById?: number;
+	updateById?: number;
+	deleteById?: number;
+	isDelete?: boolean;
+}

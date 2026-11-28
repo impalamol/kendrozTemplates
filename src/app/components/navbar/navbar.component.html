@@ -1,0 +1,259 @@
+@if (isPreview) {
+  <div class="previewBadge" role="status">
+    <i class="ri-eye-line" aria-hidden="true"></i>
+    <span>Preview mode</span>
+    <button type="button" class="previewBadgeExit" (click)="exitPreview()">Exit</button>
+  </div>
+}
+
+<header class="navbar nav{{ variant }}" [class.isOpen]="mobileOpen" [class.isMegaOpen]="categoriesOpen">
+  <!-- Announcement ticker -->
+  @if (hasTopBar) {
+    <div class="navbarAnnounce">
+      <div class="container navbarAnnounceInner">
+        <div class="navbarTicker" aria-label="Store promises">
+          <ul class="navbarTickerTrack" role="list">
+            @for (round of [0, 1]; track round) {
+              @for (item of announcements; track item.text) {
+                <li [attr.aria-hidden]="round === 1 ? true : null">
+                  <i [class]="item.icon" aria-hidden="true"></i>{{ item.text | translate }}
+                </li>
+              }
+            }
+          </ul>
+        </div>
+        <nav class="navbarAnnounceLinks" aria-label="Help">
+          <a routerLink="/buyOrders"><i class="ri-map-pin-time-line" aria-hidden="true"></i>{{ 'navbar.trackOrder' | translate }}</a>
+          <a routerLink="/contacts"><i class="ri-question-line" aria-hidden="true"></i>{{ 'navbar.helpCenter' | translate }}</a>
+          @for (link of socialLinks(); track link.key) {
+            <a class="navbarAnnounceSocial" [href]="link.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="link.label">
+              <i [class]="link.icon" aria-hidden="true"></i>
+            </a>
+          }
+        </nav>
+      </div>
+    </div>
+  }
+
+  <!-- Main bar -->
+  <div class="navbarMain">
+    <div class="container navbarMainInner">
+      <button type="button" class="navbarToggler" (click)="toggleMobile()" [attr.aria-expanded]="mobileOpen"
+        aria-controls="navbarMenu" aria-label="Toggle navigation">
+        <i [class]="mobileOpen ? 'ri-close-line' : 'ri-menu-4-line'" aria-hidden="true"></i>
+      </button>
+
+      <a class="navbarBrand" routerLink="/home" (click)="closeMobile()">
+        @if (logoSrc()) {
+          <img class="navbarLogo" [src]="logoSrc()" [alt]="logoAlt() || ''" />
+        } @else {
+          <span class="navbarBrandText">{{ logoAlt() }}</span>
+        }
+      </a>
+
+      @if (hasCategoryButton && categoryLinks().length) {
+        <button type="button" class="navbarMegaToggle" (click)="toggleCategories()" [attr.aria-expanded]="categoriesOpen"
+          aria-controls="navbarMega">
+          <i [class]="categoriesOpen ? 'ri-close-line' : 'ri-apps-2-line'" aria-hidden="true"></i>
+          <span>{{ 'navbar.allCategories' | translate }}</span>
+        </button>
+      }
+
+      @if (!hasBottomBar) {
+        <ng-container *ngTemplateOutlet="menu"></ng-container>
+      }
+
+      @if (hasInlineSearch) {
+        <div class="navbarSearch navbarSearchAnchor">
+          <ng-container *ngTemplateOutlet="searchField"></ng-container>
+        </div>
+      }
+
+      <div class="navbarActions">
+        @if (!hasInlineSearch) {
+          <button type="button" class="navbarIcon" (click)="toggleSearch()" [attr.aria-expanded]="searchOpen" aria-label="Search">
+            <i [class]="searchOpen ? 'ri-close-line' : 'ri-search-2-line'" aria-hidden="true"></i>
+          </button>
+        }
+
+        <button type="button" class="navbarIcon navbarMode" (click)="colorMode.toggle()"
+          [attr.aria-pressed]="colorMode.mode() === 'dark'"
+          [attr.aria-label]="colorMode.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          [title]="colorMode.mode() === 'dark' ? 'Light mode' : 'Dark mode'">
+          <i [class]="colorMode.mode() === 'dark' ? 'ri-sun-line' : 'ri-moon-clear-line'" aria-hidden="true"></i>
+        </button>
+
+        @if (languages().length > 1) {
+          <div class="dropdown navbarDropdown">
+            <button type="button" class="navbarIcon" data-bs-toggle="dropdown" data-bs-display="static"
+              aria-expanded="false" aria-label="Change language">
+              <i class="ri-translate-2" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-label="Choose language">
+              @for (lang of languages(); track lang.code) {
+                <li>
+                  <button type="button" class="dropdown-item" [class.active]="currentLang() === lang.code"
+                    (click)="changeLang(lang.code)">{{ lang.label }}</button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <a class="navbarIcon d-none d-lg-inline-flex" routerLink="/wishLists" aria-label="Wishlist">
+          <i class="ri-heart-3-line" aria-hidden="true"></i>
+          @if (wishlistCount() > 0) {
+            <span class="navbarBadge">{{ badge(wishlistCount()) }}</span>
+          }
+        </a>
+
+        <div class="dropdown navbarDropdown d-none d-lg-block">
+          <button type="button" class="navbarAccount" data-bs-toggle="dropdown" data-bs-display="static"
+            aria-expanded="false" [attr.aria-label]="loginStore.loginInfo.isUserLoggedIn() ? 'Account' : 'Login'">
+            <span class="navbarAccountAvatar"><i class="ri-user-smile-line" aria-hidden="true"></i></span>
+            <span class="navbarAccountText">
+              <small>{{ 'navbar.account' | translate }}</small>
+              <strong>{{ (loginStore.loginInfo.isUserLoggedIn() ? 'navbar.myOrders' : 'navbar.login') | translate }}</strong>
+            </span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-label="User menu">
+            @if (loginStore.loginInfo.isUserLoggedIn()) {
+              <li><a class="dropdown-item" routerLink="/buyOrders"><i class="ri-file-list-3-line" aria-hidden="true"></i>{{ 'navbar.myOrders' | translate }}</a></li>
+              <li><a class="dropdown-item" routerLink="/wishLists"><i class="ri-heart-3-line" aria-hidden="true"></i>{{ 'navbar.wishlist' | translate }}</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><button type="button" class="dropdown-item" (click)="logout()"><i class="ri-logout-box-r-line" aria-hidden="true"></i>{{ 'navbar.logout' | translate }}</button></li>
+            } @else {
+              <li><a class="dropdown-item" routerLink="/login"><i class="ri-login-box-line" aria-hidden="true"></i>{{ 'navbar.login' | translate }}</a></li>
+            }
+          </ul>
+        </div>
+
+        <a class="navbarCart" routerLink="/carts" aria-label="Cart">
+          <i class="ri-shopping-bag-4-line" aria-hidden="true"></i>
+          <span class="navbarCartLabel">{{ 'navbar.cart' | translate }}</span>
+          <span class="navbarCartCount">{{ badge(cartCount()) }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category chip rail + page links -->
+  @if (hasBottomBar) {
+    <div class="navbarRail">
+      <div class="container navbarRailInner">
+        @if (categoryLinks().length) {
+          <nav class="navbarChips" aria-label="Categories">
+            @for (link of categoryLinks(); track link.label) {
+              <a class="navbarChip" [routerLink]="link.href" routerLinkActive="isActive">{{ link.label }}</a>
+            }
+          </nav>
+        }
+        <ng-container *ngTemplateOutlet="menu"></ng-container>
+      </div>
+    </div>
+  }
+
+  <!-- All categories mega panel -->
+  @if (categoriesOpen) {
+    <div class="navbarMega" id="navbarMega">
+      <div class="container">
+        <div class="navbarMegaGrid">
+          @for (link of categoryLinks(); track link.label) {
+            <a class="navbarMegaItem" [routerLink]="link.href" (click)="categoriesOpen = false">
+              <span class="navbarMegaInitial">{{ link.label.charAt(0) }}</span>
+              <span>{{ link.label }}</span>
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (searchOpen && !hasInlineSearch) {
+    <div class="navbarSearchPanel">
+      <div class="container">
+        <div class="navbarSearch navbarSearchAnchor">
+          <ng-container *ngTemplateOutlet="searchField"></ng-container>
+        </div>
+      </div>
+    </div>
+  }
+</header>
+
+<!-- Phones & tablets: app-style bottom tab bar (max five destinations). -->
+<nav class="tabBar d-lg-none" aria-label="Quick navigation">
+  <a class="tabBarItem" routerLink="/home" routerLinkActive="isActive" [routerLinkActiveOptions]="{ exact: true }">
+    <i class="ri-home-5-line" aria-hidden="true"></i><span>{{ 'navbar.home' | translate }}</span>
+  </a>
+  <a class="tabBarItem" routerLink="/product" routerLinkActive="isActive">
+    <i class="ri-store-2-line" aria-hidden="true"></i><span>{{ 'navbar.products' | translate }}</span>
+  </a>
+  <a class="tabBarItem" routerLink="/wishLists" routerLinkActive="isActive">
+    <i class="ri-heart-3-line" aria-hidden="true"></i><span>{{ 'navbar.wishlist' | translate }}</span>
+    @if (wishlistCount() > 0) {
+      <span class="tabBarBadge">{{ badge(wishlistCount()) }}</span>
+    }
+  </a>
+  <a class="tabBarItem" routerLink="/carts" routerLinkActive="isActive">
+    <i class="ri-shopping-bag-4-line" aria-hidden="true"></i><span>{{ 'navbar.cart' | translate }}</span>
+    @if (cartCount() > 0) {
+      <span class="tabBarBadge">{{ badge(cartCount()) }}</span>
+    }
+  </a>
+  <a class="tabBarItem" [routerLink]="loginStore.loginInfo.isUserLoggedIn() ? '/buyOrders' : '/login'" routerLinkActive="isActive">
+    <i class="ri-user-smile-line" aria-hidden="true"></i>
+    <span>{{ (loginStore.loginInfo.isUserLoggedIn() ? 'navbar.account' : 'navbar.login') | translate }}</span>
+  </a>
+</nav>
+
+<ng-template #menu>
+  <nav class="navbarMenu" id="navbarMenu" aria-label="Main">
+    @for (link of menuLinks; track link.href) {
+      <a class="navbarLink" [routerLink]="link.href" routerLinkActive="isActive"
+        [routerLinkActiveOptions]="{ exact: link.href === '/home' }" (click)="closeMobile()">
+        {{ link.label | translate }}
+      </a>
+    }
+  </nav>
+</ng-template>
+
+<ng-template #searchField>
+  <form class="searchField" role="search" (ngSubmit)="submitSearch()" novalidate>
+    <i class="ri-search-2-line searchFieldIcon" aria-hidden="true"></i>
+    <input type="search" class="searchFieldInput" name="searchText" autocomplete="off"
+      [placeholder]="'navbar.searchPlaceholder' | translate" [(ngModel)]="searchText" (input)="onSearchInput()" />
+    <button type="submit" class="searchFieldSubmit" aria-label="Search">
+      <i class="ri-arrow-right-line" aria-hidden="true"></i>
+    </button>
+  </form>
+  @if (showError) {
+    <small class="searchFieldError">{{ 'navbar.searchDialogMinChars' | translate }}</small>
+  }
+  @if (showSearchResults) {
+    <div class="searchSuggest">
+      @for (result of searchResults; track result.id) {
+        <a class="searchSuggestItem" [routerLink]="['/product', result.slug]" (click)="selectSearchResult()">
+          <span class="searchSuggestThumb">
+            @if (result.image) {
+              <img [src]="result.image | showImg" [alt]="result.name" loading="lazy" />
+            } @else {
+              {{ result.name ? (result.name | slice: 0 : 1) : '-' }}
+            }
+          </span>
+          <span class="searchSuggestInfo">
+            <span class="searchSuggestName">{{ result.name }}</span>
+            @if (resultPrice(result) !== null) {
+              <span class="searchSuggestPrice">₹{{ resultPrice(result) | number: '1.2-2' }}</span>
+            }
+          </span>
+        </a>
+      } @empty {
+        <p class="searchSuggestEmpty">{{ 'products.noProductsFound' | translate }}</p>
+      }
+      @if (searchResults.length) {
+        <button type="button" class="searchSuggestAll" (click)="submitSearch()">{{ 'navbar.viewAllResults' | translate }}</button>
+      }
+    </div>
+  }
+</ng-template>

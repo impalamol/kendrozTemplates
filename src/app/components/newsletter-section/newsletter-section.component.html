@@ -1,0 +1,57 @@
+<section class="section newsletter newsletter{{ variant }}">
+  <div class="container">
+    <div class="newsletterCard">
+      <div class="newsletterVisual" aria-hidden="true">
+        <img src="images/newsletter-bg.jpg" alt="" loading="lazy" />
+        <span class="newsletterBadge">
+          <i class="ri-price-tag-3-fill"></i>{{ 'home.newsletter.offBadge' | translate }}
+        </span>
+      </div>
+
+      <div class="newsletterBody">
+        <span class="sectionEyebrow">{{ 'home.newsletter.eyebrow' | translate }}</span>
+        <h2 class="newsletterTitle">{{ 'home.newsletter.heading' | translate }}</h2>
+        <p class="newsletterText">{{ 'home.newsletter.paragraph' | translate }}</p>
+
+        <form class="newsletterForm" (ngSubmit)="newsletter.submit()" novalidate>
+          <label for="newsletterEmail" class="visually-hidden">{{ 'home.newsletter.emailLabel' | translate }}</label>
+          <div class="newsletterInput">
+            <i class="ri-mail-line" aria-hidden="true"></i>
+            <input type="email" id="newsletterEmail" name="email" autocomplete="email"
+              [(ngModel)]="newsletter.email" [placeholder]="'home.newsletter.placeholder' | translate" />
+            @if (newsletter.email) {
+              <button type="button" class="newsletterClear" (click)="newsletter.email = ''; newsletter.status.set('idle')"
+                [attr.aria-label]="'home.newsletter.clearEmail' | translate">
+                <i class="ri-close-line" aria-hidden="true"></i>
+              </button>
+            }
+          </div>
+          <button type="submit" class="button buttonPrimary" [disabled]="newsletter.sending()">
+            {{ (newsletter.sending() ? 'home.newsletter.sending' : 'home.newsletter.subscribe') | translate }}
+            <i class="ri-send-plane-line" aria-hidden="true"></i>
+          </button>
+        </form>
+        @if (newsletter.message()) {
+          <small class="formStatus" [class.formStatusError]="newsletter.isError()" role="status">
+            {{ newsletter.message() | translate }}
+          </small>
+        }
+        <small class="newsletterPrivacy">{{ 'home.newsletter.privacy' | translate }}</small>
+      </div>
+    </div>
+
+    @if (perks.length) {
+      <ul class="newsletterPerks" role="list">
+        @for (perk of perks; track perk.title) {
+          <li class="newsletterPerk">
+            <span class="newsletterPerkIcon"><i [class]="perk.icon" aria-hidden="true"></i></span>
+            <span>
+              <strong>{{ perk.title | translate }}</strong>
+              <small>{{ perk.text | translate }}</small>
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

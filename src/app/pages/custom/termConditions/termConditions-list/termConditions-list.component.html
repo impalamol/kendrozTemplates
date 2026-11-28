@@ -1,0 +1,5 @@
+<main class="page">
+  <app-legal-page [title]="'legal.terms.title' | translate" [eyebrow]="'legal.legalLabel' | translate"
+    [variant]="variantStore.termCondition() ?? 1" [sections]="sections"
+    [updated]="lastUpdated ? ('legal.lastUpdated' | translate: { date: lastUpdated }) : ''"></app-legal-page>
+</main>

@@ -1,0 +1,117 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar"> {{ 'globals.backto' | translate}}  {{'importDatas.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <form autocomplete="off" #itemForm="ngForm">
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="name">{{ 'importDatas.columns.fields.name' | translate }}   <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.name'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                  </div>
+                  <input id='name' name='name' #name='ngModel' minlength='2' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.name' [placeholder]="'importDatas.columns.fields.name'|translate">
+                  <app-validator [controlHeader]="'importDatas.columns.fields.name'|translate" [control]="name" ></app-validator>
+                </div><div class="formGroup">
+                <div class="formLabel">
+                  <label for="fileName">{{ 'importDatas.columns.fields.fileName' | translate }} <span class="requiredMark">*</span>  <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.fileName'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                </div>
+                <input id='fileName' name='fileName' #fileName='ngModel' required minlength='2' maxlength='1000' class="formControl"  type='text' pInputText  [(ngModel)]='model.fileName' [placeholder]="'importDatas.columns.fields.fileName'|translate">
+                <app-validator [controlHeader]="'importDatas.columns.fields.fileName'|translate" [control]="fileName" ></app-validator>
+              </div><div class="formGroup">
+              <div class="formLabel">
+                <label for="type">{{ 'importDatas.columns.fields.type' | translate }}   <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.type'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+              </div>
+              <input id='type' name='type' #type='ngModel' minlength='2' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.type' [placeholder]="'importDatas.columns.fields.type'|translate">
+              <app-validator [controlHeader]="'importDatas.columns.fields.type'|translate" [control]="type" ></app-validator>
+            </div><div class="formGroup">
+            <div class="formLabel">
+              <label for="status">{{ 'importDatas.columns.fields.status' | translate }}   <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.status'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+            </div>
+            <input id='status' name='status' #status='ngModel' minlength='2' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.status' [placeholder]="'importDatas.columns.fields.status'|translate">
+            <app-validator [controlHeader]="'importDatas.columns.fields.status'|translate" [control]="status" ></app-validator>
+          </div><div class="formGroup">
+          <div class="formLabel">
+            <label for="userId">{{ 'importDatas.columns.fields.userId' | translate }}   <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.userId'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <input id='userId' name='userId' #userId='ngModel'  class="formControl"  type='text' pInputText  [(ngModel)]='model.userId' [placeholder]="'importDatas.columns.fields.userId'|translate">
+          <app-validator [controlHeader]="'importDatas.columns.fields.userId'|translate" [control]="userId" ></app-validator>
+        </div><div class="formGroup">
+        <div class="formLabel">
+          <label for="userName">{{ 'importDatas.columns.fields.userName' | translate }}   <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.userName'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+        </div>
+        <input id='userName' name='userName' #userName='ngModel' minlength='2' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.userName' [placeholder]="'importDatas.columns.fields.userName'|translate">
+        <app-validator [controlHeader]="'importDatas.columns.fields.userName'|translate" [control]="userName" ></app-validator>
+      </div><div class="formGroup">
+      <div class="formLabel">
+        <label for="remark">{{ 'importDatas.columns.fields.remark' | translate }}   <i class='ri-information-line' [pTooltip]="'importDatas.columns.fields.remark'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+      </div>
+      <input id='remark' name='remark' #remark='ngModel' minlength='2' maxlength='1000000' class="formControl"  type='text' pInputText  [(ngModel)]='model.remark' [placeholder]="'importDatas.columns.fields.remark'|translate">
+      <app-validator [controlHeader]="'importDatas.columns.fields.remark'|translate" [control]="remark" ></app-validator>
+    </div>
+  </div>
+}
+}
+</form>
+}
+</div>
+</div>
+<div class="formNavigation">
+  <div class="container">
+    <div class="formNavigationBtns">
+      <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+        {{ 'globals.previous' | translate }}
+      </button>
+      @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }}
+        </button>
+      }
+      @if (stepNo >= itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="formSubmit()">
+          {{ 'globals.save' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="customModal noPadding w-full max-w-xs sm:max-w-md md:max-w-lg" [showHeader]="false">
+  <div class="close" (click)="showSuccessDialog = false; navigateHome()">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div id="imgContainer" class="mb-5">
+    <img src="images/success.gif" alt="Update success" class="mx-auto" />
+  </div>
+  <div class="textContainer">
+    @if (item && item.id) {
+      <p> {{ 'globals.updateDialogMsg' | translate:{ model: "ImportData"} }}</p>
+    }
+    @if (!(item && item.id)) {
+      <p>{{ 'globals.addDialogMsg' | translate:{ model: "ImportData" } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

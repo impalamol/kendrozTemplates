@@ -1,0 +1,25 @@
+@if (clients.length) {
+  <section class="section clients clients{{ variant }}">
+    <div class="container">
+      <header class="sectionHead sectionHeadCenter">
+        <span class="sectionEyebrow">{{ 'home.clients.eyebrow' | translate }}</span>
+        <h2 class="sectionTitle">{{ 'home.clients.heading' | translate }}</h2>
+        <p class="sectionSubtitle">{{ 'home.clients.paragraph' | translate }}</p>
+      </header>
+
+      <div class="clientsViewport" [class.clientsViewportMarquee]="isMarquee">
+        <ul class="clientsTrack" role="list">
+          @for (client of logos; track $index) {
+            <li class="clientsLogo" [attr.aria-hidden]="isMarquee && $index >= clients.length ? true : null">
+              <img [src]="client.image | showImg" [attr.alt]="client.name || ('home.clients.logoAlt' | translate)"
+                loading="lazy" />
+              @if (client.name) {
+                <span class="clientsName">{{ client.name }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,3574 @@
+{
+  "validators": {
+    "required": "{{field}} is required!",
+    "email": "E-mail is not valid!",
+    "minlength": "{{field}} should have minimum {{length}} characters!",
+    "maxlength": "{{field}} should have maximum {{length}} characters!",
+    "min": "{{field}} minimum values is {{value}}!",
+    "max": "{{field}} maximum values is {{value}}!",
+    "pattern": "{{field}} have incorrect format!",
+    "uniqueNameExists": "{{field}} already exist!",
+    "customValidation": "Here will be custom message for your custom validation.",
+    "sum100": "Value of sum must be 100",
+    "compare": "Account Number did not Match"
+  },
+  "globals": {
+    "emptyMessage": "No record found",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "Showing {first} to {last} of {totalRecords} entries",
+    "rowsPerPage": "Rows per page",
+    "headerActions": "Actions",
+    "backto": "Back to",
+    "homes": "Home",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "apply": "Apply",
+    "clear": "Clear",
+    "english": "English",
+    "hindi": "Hindi",
+    "marathi": "Marathi",
+    "next": "Next",
+    "add": "Add",
+    "download": "Download",
+    "import": "Import",
+    "reload": "Refresh",
+    "save": "Save",
+    "yes": "Yes",
+    "no": "No",
+    "edit": "Edit",
+    "previous": "Previous",
+    "globalSearch": "Search...",
+    "view": "View",
+    "allModel": "All {{model}}",
+    "panel": "Panel",
+    "resultsfor": "{{total}} Results for {{model}}",
+    "searchfor": "Search {{model}}",
+    "addItem": "Add {{model}}",
+    "nofound": "No {{model}} found",
+    "viewAll": "View all",
+    "total": "Total",
+    "average": "Average",
+    "maxNo": "Max No",
+    "minNo": "Min No",
+    "createdByMe": "Created by Me",
+    "topUsers": "Top {{length}} Users",
+    "addDialogMsg": "{{model}} Added",
+    "updateDialogMsg": "{{model}} Updated",
+    "successfully": "successfully!",
+    "importDialogMsg": "Record Imported Successfully",
+    "importDialogProcessMsg": "Record Importing is in Process...",
+    "importFile": " Import File",
+    "preview": "Preview",
+    "downloadTemplates": "Download Templates",
+    "emptyTemplate": "Empty Template",
+    "sampleTemplate": "Sample Template",
+    "syncData": "Sync Data",
+    "browseFileToUpload": "Browse file to upload",
+    "downloadFile": "Download file",
+    "confirmDelete": "Are you sure you want to delete this record?",
+    "deleteWarning": "This action cannot be undone.",
+    "noKeepIt": "No, Keep It",
+    "yesDelete": "Yes, Delete",
+    "recordDeleted": "Record Deleted Successfully",
+    "home": "Home",
+    "list": "List",
+    "cart": "Cart",
+    "profile": "Profile",
+    "settings": "Settings",
+    "theme": "Theme",
+    "language": "Language",
+    "deleteAccount": "Delete Account",
+    "logout": "Logout",
+    "choose": "Choose",
+    "noResults": "No results found",
+    "noAttachedFiles": "No attached files"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "Name",
+        "password": "Password",
+        "baseClient": "BaseClient",
+        "id": "Id",
+        "createDate": "CreateDate",
+        "updateDate": "UpdateDate",
+        "deleteDate": "DeleteDate",
+        "createById": "CreateById",
+        "updateById": "UpdateById",
+        "deleteById": "DeleteById",
+        "isDelete": "IsDelete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "answer": "Answer",
+        "type": "Type",
+        "subType": "SubType",
+        "isActive": "IsActive",
+        "orderNo": "OrderNo",
+        "info": "Info",
+        "createDate": "CreateDate",
+        "updateDate": "UpdateDate",
+        "deleteDate": "DeleteDate",
+        "createById": "CreateById",
+        "updateById": "UpdateById",
+        "deleteById": "DeleteById",
+        "isDelete": "IsDelete",
+        "faqType": "FaqType",
+        "faqTypeLabel": "FaqType",
+        "sortOrder": "Sort Order",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Faq",
+        "Step1": "FAQ Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "mobileNo": "Mobile Number",
+        "emailId": "Email Id",
+        "otpNo": "OTP Number",
+        "expiryDate": "ExpiryDate",
+        "calendarExpiryDate": "ExpiryDate",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "email": "Email",
+        "expiryDateCalendar": "ExpiryDate",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Otp",
+        "Step1": "Otp Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "emailId": "Email Id",
+        "emailVerified": "Email Verified",
+        "mobile": "Mobile",
+        "mobileVerified": "Mobile Verified",
+        "password": "Password",
+        "isActive": "Active",
+        "birthDate": "Birth Date",
+        "gender": "Gender",
+        "isAdmin": "Is Admin",
+        "hasImpersonateAccess": "Has Impersonate Access",
+        "photoAttachment": "Photo",
+        "photo": "Photo",
+        "role": "Role",
+        "roleLabel": "Role",
+        "publish": "Publish",
+        "publishLabel": "Publish",
+        "importDataId": "Import Data Id",
+        "lastLogin": "Last Login",
+        "appUserId": "App User Id",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "script": "Script",
+        "scriptType": "Script Type",
+        "scriptTypeLabel": "Script Type",
+        "pageType": "Page Type",
+        "roleType": "Role Type",
+        "roleTypeLabel": "Role Type",
+        "isCache": "Is Cache",
+        "isCommonData": "Is Common Data",
+        "tableNames": "TableNames",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "script": "Script",
+        "scriptType": "Script Type",
+        "scriptTypeLabel": "Script Type",
+        "pageType": "Page Type",
+        "roleType": "Role Type",
+        "roleTypeLabel": "Role Type",
+        "isCache": "Is Cache",
+        "isCommonData": "Is Common Data",
+        "tableNames": "TableNames",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "value": "Value",
+        "value2": "Additional Info",
+        "value3": "Additional Info 2",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "createDate": "Create Date",
+        "createById": "Create By Id",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Configuration",
+        "Step1": "Home Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "roleType": "Role Type",
+        "roleTypeLabel": "Role Type",
+        "pageType": "Page Type",
+        "html_en": "Html Eng",
+        "html_hi": "Html Hindi",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "roleType": "Role Type",
+        "roleTypeLabel": "Role Type",
+        "pageType": "Page Type",
+        "html_en": "Html Eng",
+        "html_hi": "Html Hindi",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "fileName": "FileName",
+        "type": "Type",
+        "status": "Status",
+        "userId": "UserId",
+        "userName": "UserName",
+        "remark": "Remark",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "expiryDate": "Expiry Date",
+        "secretCode": "Secret Code ",
+        "emailId": "Email Id",
+        "isActive": "Is Active",
+        "appUserId": "App User Id",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "expiryDateCalendar": "Expiry Date",
+        "secretCode ": "Secret Code ",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "ForgetPassword",
+        "Step1": "ForgetPassword"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "home": "Home",
+        "title": "Title",
+        "detail": "Detail",
+        "description": "Description",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Subject",
+        "token": "Token",
+        "appUserId": "User Id",
+        "lastUsedDate": "LastUsedDate",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "lastUsedDateCalendar": "LastUsedDate",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "PushNotificationMapper",
+        "Step1": "Notification"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "emailId": "Email Id",
+        "mobile": "Mobile",
+        "address": "Address",
+        "addressLine2": "AddressLine2",
+        "city": "City",
+        "state": "State",
+        "district": "District",
+        "pinCode": "Pin Code",
+        "isDefaultAddress": "IsDefault Address",
+        "appUserId": "App User Id",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "createDate": "Create Date",
+        "createById": "Create By Id",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "BillingAddress",
+        "Step1": "Billing Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name English",
+        "question": "Question",
+        "answer": "Answer",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "createDate": "Create Date",
+        "createById": "Create By Id",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "ProductFaq",
+        "Step1": "ProductFaq"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "body": "Body",
+        "imageUrl": "Image Url",
+        "jsonData": "Json Data",
+        "sentUserIds": "Sent UserIds",
+        "failUserIds": "Fail UserIds",
+        "isRead": "IsRead",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "PushNotificationMessage",
+        "Step1": "PushNotification"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "startDate": "StartDate",
+        "endDate": "EndDate",
+        "sku": "Sku",
+        "regularPrice": "Regular Price",
+        "salePrice": "Sale Price",
+        "salePriceFarmer": "Sale Price Farmer",
+        "upToDiscount": "UpToDiscount",
+        "minQty": "Minimum Qty",
+        "minQtyFarmer": "Minimum Qty Farmer",
+        "importDataId": "Import Data Id",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "startDateCalendar": "StartDate",
+        "endDateCalendar": "EndDate",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "LimitedTimeSale",
+        "Step1": "LimitedTimeSale"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "couponCode": "Coupon Code",
+        "discountType": "Discount Type",
+        "discountTypeLabel": "Discount Type",
+        "discount": "Discount",
+        "minBill": "Minimum Bill",
+        "maxDiscount": "Discount Max Amt",
+        "validFrom": "Valid From Date",
+        "validTill": "Valid To Date",
+        "usageLimit": "Usage Limit",
+        "isActive": "Is Active",
+        "productLiveId": "Related Product",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "validFromCalendar": "Valid From Date",
+        "validTillCalendar": "Valid To Date",
+        "productId": "Related Product",
+        "productName": "Related Product",
+        "createDate": "Create Date",
+        "createById": "Create By Id",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Coupon",
+        "Step1": "Coupon Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name English",
+        "url": "Url",
+        "validFrom": "Valid From Date",
+        "image": "Image",
+        "validTill": "Valid To Date",
+        "shortDescription": "Short Description",
+        "description": "Description",
+        "isActive": "Active",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "validFromCalendar": "Valid From Date",
+        "validTillCalendar": "Valid To Date",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Notification",
+        "Step1": "Notification Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "slug": "Slug",
+        "icon": "Icon Attachment",
+        "importDataId": "Import Data Id",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "createDate": "Create Date",
+        "createById": "Create By Id",
+        "isShowHome": "Is Display In Home Page",
+        "categoryId": "Parent Category",
+        "categoryName": "Parent Category",
+        "isParent": "Is Parent",
+        "isActive": "IsActive",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Category",
+        "Step1": "Category Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "Categories",
+      "pageTitle": "Shop by Category",
+      "subtitle": "{{count}} categories to explore",
+      "subcategories": "{{count}} Subcategories",
+      "viewProducts": "View Products",
+      "emptyTitle": "No categories yet",
+      "emptyText": "Check back soon - new categories are on the way."
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Role",
+        "Step1": "Role"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "roleId": "RoleId",
+        "action": "Action",
+        "hideColumn": "HideColumn",
+        "status": "Status",
+        "dbStatus": "DbStatus",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "actionName": "Action",
+        "hideColumnName": "HideColumn",
+        "statusName": "Status",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "createById": "Create By Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "RoleDetail",
+        "Step1": "Role Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "title": "Title",
+        "description": "Description",
+        "keyWords": "KeyWords",
+        "imageUrl": "ImageUrl",
+        "url": "Url",
+        "mainUrl": "MainUrl",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Seo",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "Created Date",
+        "id": "Id",
+        "name": "Title",
+        "subTitle": "SubTitle",
+        "shortDescription": "ShortDescription",
+        "isActive": "Is Active",
+        "image": "Image",
+        "description": "Description",
+        "url": "Url",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "buttonText": "ButtonText"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Banner",
+        "Step1": "Banner Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "slug": "Slug",
+        "image": "Image",
+        "blogDate": "BlogDate",
+        "blogDateCalendar": "BlogDate",
+        "isActive": "Is Active",
+        "shortDescription": "Short Description",
+        "longDescription": "Long Description",
+        "blogCategoryId": "Blog Category",
+        "blogCategoryIdName": "Blog Category",
+        "tags": "Tags",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "blogCategoryName": "Blog Category",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Blog",
+        "Step1": "Blog Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "slug": "Slug",
+        "icon": "Icon Attachment",
+        "importDataId": "Import Data Id",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "BlogCategory",
+        "Step1": "Category Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "importDataId": "Import Data Id",
+        "isActive": "Is Active",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "ClientCategory",
+        "Step1": "ClientCategory Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "mobile": "Mobile",
+        "state": "State",
+        "city": "City",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Contact",
+        "Step1": "Contact Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "email": "Email",
+        "mobile": "Mobile",
+        "location": "Location",
+        "company": "Company Name",
+        "role": "Role",
+        "industrieId": "Select Industrie",
+        "industrieIdName": "Select Industrie",
+        "otherIndusrtri": "other Industrie",
+        "productId": "Select Product",
+        "productIdName": "Select Product",
+        "description": "Description",
+        "enquiryType": "EnquiryType",
+        "enquiryTypeLabel": "EnquiryType",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "industrieName": "Select Industrie",
+        "productName": "Select Product",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Enquiry",
+        "Step1": "Enquiry Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "uniqueName": "Unique Name",
+        "name": "Name",
+        "value": "Value",
+        "section": "Section",
+        "isActive": "Is Active",
+        "orderNo": "Order No",
+        "importDataId": "Import Data Id",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "EnumDetail",
+        "Step1": "Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "photo": "Photo",
+        "isActive": "Is Active",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "FeatureBenefit",
+        "Step1": "FeatureBenefit"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "photo": "Photo",
+        "isActive": "Is Active",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Gallery",
+        "Step1": "Gallery"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "model": "Model",
+        "i18nType": "I18nType",
+        "i18nTypeLabel": "I18nType",
+        "propName": "PropName",
+        "value": "Value",
+        "value_Hi": "Value_Hi",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "I18n"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "image": "Image",
+        "isActive": "Is Active",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "clientCategoryId": "Client Category",
+        "clientCategoryName": "Client Category",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "OurClient",
+        "Step1": "Our Client"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "videoLink": "Video Link",
+        "isActive": "Is Active",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "OurVideo",
+        "Step1": "OurVideo"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "email": "Email",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Subscriber",
+        "Step1": "Subscriber"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "title": "Title",
+        "description": "Description",
+        "uploadPhoto": "Upload Photo",
+        "rating": "Rating",
+        "designation": "Designation",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Testimonial",
+        "Step1": "Testimonial Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "Created Date",
+        "id": "Id",
+        "name": "Name ",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "mobile": "Mobile",
+        "mobileVerified": "Mobile Verified",
+        "emailId": "Email Id",
+        "emailVerified": "Email Verified",
+        "password": "Password",
+        "isActive": "Active",
+        "isAdmin": "Is Admin",
+        "hasImpersonateAccess": "Has Impersonate Access",
+        "photoAttachment": "Photo",
+        "role": "Role",
+        "roleLabel": "Role",
+        "publish": "Publish",
+        "publishLabel": "Publish",
+        "importDataId": "Import Data Id",
+        "lastLogin": "Last Login",
+        "lastLoginCalendar": "Last Login",
+        "defaultLanguage": "DefaultLanguage",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "email": "Email",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "photo": "Photo",
+        "gender": "Gender",
+        "genderLabel": "Gender",
+        "birthDate": "Birth Date",
+        "birthDateCalendar": "Birth Date",
+        "roleId": "Role",
+        "roleName": "Role"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "AppUser",
+        "Step1": "Access Deatails",
+        "Step2": "Customer Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Item Name ",
+        "productId": "ProductId",
+        "qty": "Quantity",
+        "regularPrice": "Regular Price",
+        "salePrice": "Sale Price",
+        "couponDiscount": "Coupon Discount",
+        "igst": "Igst",
+        "sgst": "Sgst",
+        "cgst": "Cgst",
+        "totalGst": "Total Gst",
+        "totalAmount": "Total Amount",
+        "appUserId": "App User Id",
+        "image": "Image",
+        "slug": "Slug",
+        "minQty": "Minimum Qty",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Cart",
+        "Step1": "Cart Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "productId": "Product Id",
+        "appUserId": "App User Id",
+        "slug": "Slug",
+        "image": "Image",
+        "regularPrice": "Regular Price",
+        "salePrice": "Sale Price",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "WishList",
+        "Step1": "WishList Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Item Name ",
+        "orderId": "Order Id",
+        "productId": "ProductId",
+        "isRefund": "Is Refunded",
+        "qty": "Quantity",
+        "regularPrice": "Regular Price",
+        "salePrice": "Sale Price",
+        "actualSalePrice": "Actual Sale Price",
+        "wogActualSalePrice": "Wog Actual Sale Price",
+        "regularShippingAmount": "Shipping Amount",
+        "actualShippingAmount": "Actual Shipping Amount",
+        "couponDiscount": "Coupon Discount",
+        "refundedAmount": "Refunded Amount",
+        "igst": "Igst",
+        "sgst": "Sgst",
+        "cgst": "Cgst",
+        "totalGst": "Total Gst",
+        "totalAmount": "Total Amount",
+        "image": "Image",
+        "slug": "Slug",
+        "minQty": "Minimum Qty",
+        "orderStatus": "Order Status",
+        "orderStatusLabel": "Order Status",
+        "parentSku": "Parent SKU",
+        "igstAmount": "IgstAmount",
+        "sgstAmount": "SgstAmount",
+        "cgstAmount": "CgstAmount",
+        "totalGstPer": "TotalGstPer",
+        "gstType": "GstType",
+        "gstTypeLabel": "GstType",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "returnRequestDate": "ReturnRequestDate",
+        "returnRequestDateCalendar": "ReturnRequestDate",
+        "returnReason": "ReturnReason",
+        "returnComment": "ReturnComment",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "OrderDetail",
+        "Step1": "Order Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "orderId": "Order Id",
+        "orderStatus": "Order Status",
+        "orderStatusLabel": "Order Status",
+        "orderSubStatus": "Order Sub Status",
+        "orderSubStatusLabel": "Order Sub Status",
+        "appUserId": "App User Id",
+        "billingName": "Billing Name",
+        "billingLastName": "Billing Last Name",
+        "billingEmailId": "Billing Email Id",
+        "billingMobile": "Billing Mobile",
+        "billingCountry": "Billing Country",
+        "billingCountryLabel": "Billing Country",
+        "billingAddressLine1": "Billing Address",
+        "billingAddressLine2": "Billing Address Line 2",
+        "billingCity": "Billing City",
+        "billingState": "Billing State",
+        "billingPinCode": "Billing Pincode",
+        "paymentMethod": "Payment Method",
+        "paymentMethodLabel": "Payment Method",
+        "transactionId": "Transaction Id",
+        "shippingName": "Shipping Name",
+        "shippingMobile": "Shipping Mobile",
+        "shippingCountry": "Shipping Country",
+        "shippingCountryLabel": "Shipping Country",
+        "shippingAddressLine1": "Shipping Address",
+        "shippingAddressLine2": "Shipping Address Line 2",
+        "shippingCity": "Shipping City",
+        "shippingState": "Shipping State",
+        "shippingPinCode": "Shipping Pincode",
+        "customerProvideNote": "Customer ProvideNote",
+        "subTotalAmount": "Items SubTotal",
+        "couponAmount": "Coupon Amount",
+        "shippingAmount": "Shipping Amount",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "Order Total Amt",
+        "couponId": "Coupon Id",
+        "couponCode": "Coupon Code",
+        "refundNotes": "Refund Notes",
+        "refundAmount": "Refund Amount",
+        "refundStatus": "Refund Status",
+        "isShipToDiffAddr": "IsShip To DiffAddr",
+        "adminDiscountAmount": "AdminDiscountAmount",
+        "shippingDiscountAmount": "Shipping Discount Amount",
+        "registerUser": "RegisterUser",
+        "paymentId": "PaymentId",
+        "paymentSignature": "PaymentSignature",
+        "paymentStatus": "PaymentStatus",
+        "paymentStatusLabel": "PaymentStatus",
+        "igst": "Igst",
+        "sgst": "Sgst",
+        "cgst": "Sgst",
+        "reamrk": "Remark",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "BuyOrder",
+        "Step1": "Order Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "slug": "Slug",
+        "image": "Image",
+        "mainContent": "Main Content",
+        "featureBenifit": "Beatures & Benefits",
+        "specifiaction": "Specifiaction",
+        "industrieId": "Related Industrie",
+        "industrieIdName": "Related Industrie",
+        "importDataId": "Import Data Id",
+        "productId": "Similar Product",
+        "productIdName": "Similar Product",
+        "isActive": "Is Active",
+        "brochure": "Brochure",
+        "isParent": "IsParent Product",
+        "variantProductId": "Variant Product",
+        "variantProductIdName": "Variant Product",
+        "productFaqId": "Select Faq",
+        "productFaqIdName": "Select Faq",
+        "bannerImage": "Banner Image",
+        "orderNo": "Order No",
+        "regularPrice": "Regular Price",
+        "salePrice": "Sale Price",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "sku": "SKU",
+        "videos": "Videos",
+        "size": "Size",
+        "specifications": "Specifications",
+        "shippingAmount": "Shipping Amount",
+        "sgst": "SGST",
+        "igst": "Igst",
+        "cgst": "CGST",
+        "popularity": "Popularity",
+        "rating": "Rating",
+        "categoryId": "CategoryIds",
+        "productStatus": "Product Status",
+        "productStatusLabel": "Product Status",
+        "relatedProduct": "RelatedProduct",
+        "minQty": "Minimum Qty",
+        "productFaqName": "ProductFaqIds",
+        "deliveredData": "Delivered Data",
+        "totalDeliverProduct": "TotalDeliver Product",
+        "variableLabel": "Variable Label",
+        "variableValue": "Variable Value",
+        "parentSku": "Parent SKU",
+        "comment": "Comment",
+        "isLimitedSale": "IsLimitedSale",
+        "endDate": "EndDate",
+        "endDateCalendar": "EndDate",
+        "brandId": "Brand",
+        "isShowHome": "Is Display In Home Page",
+        "categoryName": "CategoryIds",
+        "brandName": "Brand",
+        "collectionId": "Collection",
+        "collectionName": "Collection",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "delegate_AppUser_Id": "Delegate_AppUser_Id",
+        "delegate_AppUser_Name": "Delegate_AppUser_Id",
+        "approver_VendorId": "Approver_VendorId",
+        "approver_VendorName": "Approver_VendorId",
+        "approver_SystemId": "Approver_SystemId",
+        "trackStock": "TrackStock",
+        "stockQty": "StockQty",
+        "lowStockThreshold": "LowStockThreshold"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Product",
+        "Step1": "Product Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "Adding...",
+    "outOfStock": "Out of Stock",
+    "addToCart": "Add to Cart",
+    "buyNow": "Buy Now",
+    "viewProduct": "View product",
+    "addedToCart": "Added to Cart",
+    "addedToCartDetail": "{{name}} has been added to your cart.",
+    "failed": "Failed",
+    "failedToAddToCart": "Failed to add to cart.",
+    "failedToProceed": "Failed to proceed. Please try again.",
+    "stockLimit": "Stock limit",
+    "stockLimitDetail": "Only {{qty}} of {{name}} left in stock.",
+    "stock": {
+      "outOfStock": "Out of stock",
+      "lowStock": "Only {{qty}} left",
+      "inStock": "In stock"
+    },
+    "sale": "SALE",
+    "offSuffix": "% OFF",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "clearAllCaps": "Clear All",
+    "closeFilters": "Close filters",
+    "category": "Category",
+    "brand": "Brand",
+    "rating": "Rating",
+    "price": "Price",
+    "showProduct": "Show {{count}} Product",
+    "showProducts": "Show {{count}} Products",
+    "categoryNotFound": "Category not found",
+    "categoryNotFoundText": "This category may have been renamed or removed.",
+    "brandNotFound": "Brand not found",
+    "brandNotFoundText": "This brand may have been renamed or removed.",
+    "collectionNotFound": "Collection not found",
+    "collectionNotFoundText": "This collection may have been renamed or removed.",
+    "viewAllProducts": "View All Products",
+    "clearFilters": "Clear Filters",
+    "noProductsFound": "No products found",
+    "noProductsFoundText": "Try adjusting your filters or search keyword.",
+    "reset": "Reset",
+    "showLess": "Show less",
+    "moreCount": "+{{count}} more",
+    "selectedFilters": "Selected Filters:",
+    "filtersColon": "Filters:",
+    "activeFilters": "Active Filters",
+    "removeFilter": "Remove filter {{label}}",
+    "searchProducts": "Search products",
+    "sortBy": "Sort by",
+    "productsPerRow": "Products per row",
+    "perRow": "{{cols}} per row",
+    "listView": "List view",
+    "openFilters": "Open filters",
+    "toolbarProductSingular": "product found",
+    "toolbarProductPlural": "products found",
+    "toolbarProductSingularShort": "product",
+    "toolbarProductPluralShort": "products",
+    "toolbarResultSingular": "result",
+    "toolbarResultPlural": "results",
+    "sortFeatured": "Featured",
+    "sortPriceLowHigh": "Price: Low to High",
+    "sortPriceHighLow": "Price: High to Low",
+    "sortNameAsc": "Name: A to Z",
+    "previous": "Previous",
+    "next": "Next",
+    "prev": "Prev",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {{p}}",
+    "pageOf": "Page {{page}} of {{pageCount}}",
+    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "ratingAndAbove": "{{stars}}★ & above",
+    "productsFallback": "Products",
+    "seoDescription": "Shop {{name}} at {{brand}}. Browse the full range and order online.",
+    "view": {
+      "loadingVariant": "Loading...",
+      "inStock": "In Stock",
+      "limitedTimeOffer": "Limited Time Offer",
+      "inclusiveTaxes": "Inclusive of all taxes",
+      "discountOffSuffix": "% OFF",
+      "selectAttr": "Select {{attr}}",
+      "enquireProducts": "Enquire Products",
+      "minQtyFull": "Minimum order quantity: ",
+      "shippingPrefix": "Shipping: ₹",
+      "shippingShortPrefix": "Shipping ₹",
+      "minOrderShort": "Min. order ",
+      "freeShipping": "Free Shipping",
+      "contactNote": "Any questions? Please feel free to reach us at",
+      "skuLabel": "SKU: {{sku}}",
+      "productFallback": "Product",
+      "imagesAriaLabel": "{{name}} images",
+      "close": "Close",
+      "imageAlt": "{{name}} - image {{index}}",
+      "mediaTypeVideo": "video",
+      "mediaTypeImage": "image",
+      "showMediaThumb": "Show {{type}} {{index}}",
+      "description": "Description",
+      "videoTab": "Video",
+      "frequentlyBoughtTogether": "Frequently Bought Together",
+      "featuresAndBenefits": "Features & Benefits",
+      "specification": "Specification",
+      "otherProducts": "Other Products",
+      "contactUs": "Contact us",
+      "whatsapp": "WhatsApp",
+      "callUs": "Call us",
+      "faqs": "FAQ's",
+      "gallery": {
+        "showPicture": "Show picture {{index}}",
+        "viewPictureFullScreen": "View picture {{index}} full screen",
+        "goToImage": "Go to image {{index}}",
+        "previousImage": "Previous image",
+        "nextImage": "Next image",
+        "viewFullScreen": "View {{type}} {{index}} of {{total}} full screen"
+      },
+      "reviews": {
+        "title": "Ratings & Reviews",
+        "ratedOutOf5": "Rated {{rating}} out of 5",
+        "basedOn": "Based on ",
+        "review": "review",
+        "reviewsPlural": "reviews",
+        "starBreakdown": "{{star}} stars: {{count}} reviews",
+        "verifiedPurchase": "Verified Purchase",
+        "openMedia": "Open {{fileName}}",
+        "showMoreReviews": "Show more reviews",
+        "loadingReviews": "Loading...",
+        "couldNotLoad": "Reviews could not be loaded right now.",
+        "loadingReviewsText": "Loading reviews..."
+      },
+      "share": {
+        "share": "Share",
+        "copied": "Copied",
+        "copyLink": "Copy link",
+        "linkCopied": "Link copied",
+        "linkCopiedDetail": "Paste it anywhere to share this product.",
+        "couldNotCopy": "Could not copy"
+      },
+      "videoCard": {
+        "thumbnailAlt": "Video thumbnail",
+        "playVideo": "Play video",
+        "videoPlayer": "Video player"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "Add to Wishlist",
+      "removeFromWishlist": "Remove from Wishlist",
+      "added": "Added to Wishlist",
+      "removed": "Removed from Wishlist",
+      "failedToAdd": "Failed to add to wishlist",
+      "failedToRemove": "Failed to remove from wishlist"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "slug": "Slug",
+        "image": "Image",
+        "blogDate": "BlogDate",
+        "blogDateCalendar": "BlogDate",
+        "isActive": "Is Active",
+        "shortDescription": "Short Description",
+        "longDescription": "Long Description",
+        "blogCategoryId": "Blog Category",
+        "blogCategoryName": "Blog Category",
+        "tags": "Tags",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "BlogTest",
+        "Step1": "Blog Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "designation": "Designation",
+        "description": "Description",
+        "uploadPhoto": "UploadPhoto",
+        "isActive": "Is Active",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Leadership",
+        "Step1": "Leadership"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "slug": "Slug",
+        "icon": "Icon Attachment",
+        "importDataId": "Import Data Id",
+        "isShowHome": "Is Display In Home Page",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Brand",
+        "Step1": "Brand Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "Brands",
+      "pageTitle": "Shop by Brand",
+      "subtitle": "{{count}} brands to explore",
+      "emptyTitle": "No brands yet",
+      "emptyText": "Check back soon - new brands are on the way."
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "slug": "Slug",
+        "icon": "Icon Attachment",
+        "importDataId": "Import Data Id",
+        "isShowHome": "Is Display In Home Page",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Collection",
+        "Step1": "Collection Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "Collections",
+      "pageTitle": "Shop by Collection",
+      "subtitle": "{{count}} collections to explore",
+      "emptyTitle": "No collections yet",
+      "emptyText": "Check back soon - new collections are on the way."
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "productId": "Product",
+        "appUserId": "App User Id",
+        "rating": "Rating",
+        "comment": "Comment",
+        "isApproved": "Is Approved",
+        "isReject": "IsReject",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "buyOrderId": "BuyOrderId",
+        "orderSubId": "OrderSubId",
+        "image": "Attachment",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "ProductReview",
+        "Step1": "Review Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Vendor Name",
+        "vendorCode": "Vendor Code",
+        "businessType": "Business Type",
+        "slug": "Slug",
+        "domain": "Domain",
+        "email": "Email",
+        "mobile": "Mobile",
+        "addressLine": "Address Line",
+        "city": "City",
+        "state": "State",
+        "country": "Country",
+        "pincode": "Pincode",
+        "gstNumber": "Gst Number",
+        "commissionPercent": "Commission Percent",
+        "subscriptionPlan": "Subscription Plan",
+        "subscriptionExpiryDate": "Subscription ExpiryDate",
+        "subscriptionExpiryDateCalendar": "Subscription ExpiryDate",
+        "isApproved": "IsApproved",
+        "isActive": "IsActive",
+        "importDataId": "Import Data Id",
+        "password": "Password Hash",
+        "photo": "Photo",
+        "roleId": "Role",
+        "roleName": "Role",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Vendor",
+        "Step1": "Vendor Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name",
+        "title": "Title",
+        "description": "Description",
+        "schemaId": "SchemaID",
+        "type": "Type",
+        "imageUrl": "ImageUrl",
+        "url": "Url",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "SchemaDetail",
+        "Step1": "SchemaDetail"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "subTitle": "Sub Title",
+        "description": "Description",
+        "image": "Image",
+        "foundedYear": "Founded Year",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "address": "Address",
+        "locationUrl": "Location Url",
+        "mobile": "Mobile"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "About",
+        "Step1": "About Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "subTitle": "Sub Title",
+        "description": "Description",
+        "image": "Image",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "TermCondition",
+        "Step1": "TermCondition Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "subTitle": "Sub Title",
+        "description": "Description",
+        "image": "Image",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "PrivacyPolicy",
+        "Step1": "PrivacyPolicy Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Name ",
+        "slug": "Slug",
+        "images": "Images",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "ImageDocument",
+        "Step1": "ImageDocument"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "Shop Now",
+    "helpCenter": "Help Center",
+    "trackOrder": "Track Order",
+    "allCategories": "All Categories",
+    "dealHelp": "Need help choosing? Talk to an expert",
+    "cart": "Cart",
+    "myOrders": "My Orders",
+    "wishlist": "Wishlist",
+    "logout": "Logout",
+    "login": "Login",
+    "account": "Account",
+    "searchPlaceholder": "Search products...",
+    "searchDialogTitle": "What would you like to know about?",
+    "searchDialogPlaceholder": "Explore more products here",
+    "searchDialogButton": "Explore More",
+    "searchDialogMinChars": "SearchText should have minimum 2 characters.",
+    "viewAllResults": "View all results",
+    "home": "Home",
+    "products": "Products",
+    "about": "About",
+    "contact": "Contact",
+    "blogs": "Blogs",
+    "faqs": "FAQs"
+  },
+  "footer": {
+    "description": "{{brand}} is a specialized brand offering advanced filtration solutions for the Food & Beverage and Pharmaceutical industries, designed to meet the highest standards of quality, safety, and performance.",
+    "whyUs": "WHY US???",
+    "followUs": "Follow Us",
+    "shopHeading": "Shop",
+    "companyHeading": "Company",
+    "quickLinksHeading": "Quick Links",
+    "supportHeading": "Support",
+    "home": "Home",
+    "products": "Products",
+    "blogs": "Blogs",
+    "aboutUs": "About Us",
+    "contactUs": "Contact Us",
+    "faqs": "FAQs",
+    "myOrders": "My Orders",
+    "wishlist": "Wishlist",
+    "login": "Login",
+    "privacyPolicy": "Privacy Policy",
+    "termsConditions": "Terms & Conditions",
+    "headOffice": "Head Office",
+    "headOfficeAddress": "2972 Westheimer Rd, Santa Ana, Illinois 85486",
+    "newsletterTitle": "Newsletter",
+    "newsletterText": "You can update preferences & subscribe at any time.",
+    "newsletterPlaceholder": "Enter your email id",
+    "subscribe": "Subscribe",
+    "tagline": "Advanced Filtration Solutions",
+    "copyright": "© {{year}} {{brand}} All Rights Reserved."
+  },
+  "home": {
+    "shopNow": "Shop Now",
+    "contactUs": "Contact Us",
+    "viewAll": "View All",
+    "trust": {
+      "shippingTitle": "Free Shipping",
+      "shippingText": "On orders above ₹500",
+      "paymentsTitle": "Secure Payments",
+      "paymentsText": "Pay online with Razorpay or Cash on Delivery",
+      "ordersTitle": "Track Your Orders",
+      "ordersText": "Follow every order from My Orders",
+      "supportTitle": "Customer Support",
+      "supportText": "Questions? Reach us from the Contact page"
+    },
+    "gridShowcase": {
+      "title": "Featured Products"
+    },
+    "featureSpotlight": {
+      "title": "Featured Picks"
+    },
+    "promo": {
+      "specialOffer": "Special Offer",
+      "orderToday": "Order today while stocks last.",
+      "bestPrice": "Best Price",
+      "offSuffix": "{{discount}}% OFF",
+      "orderTodayWithBrand": "From {{brand}}. Order today while stocks last."
+    },
+    "collection": {
+      "title": "Category"
+    },
+    "brands": {
+      "title": "Brands"
+    },
+    "collections": {
+      "title": "Collections"
+    },
+    "newArrivals": {
+      "title": "New Arrivals"
+    },
+    "about": {
+      "eyebrow": "About Our Company",
+      "heading": "Quality You Can Trust, Service You Can Rely On",
+      "moreAboutUs": "More About Us",
+      "highlight1": "We Set The Standard For Quality",
+      "highlight2": "Our Mission Is To Exceed Your Expectations",
+      "pillShort1": "Setting The Standard",
+      "pillShort2": "Exceeding Expectations",
+      "pillShorter1": "Trusted Standard",
+      "pillShorter2": "Customer First",
+      "establishedLabel": "Established In",
+      "clientSatisfaction": "Client Satisfaction",
+      "happyClients": "Happy Clients",
+      "aboutUsAlt": "About Us",
+      "about1Alt": "About 1",
+      "about2Alt": "About 2",
+      "client1Alt": "Client 1",
+      "client2Alt": "Client 2",
+      "client3Alt": "Client 3",
+      "joinClients": "Join our 60000+ Satisfied Worldwide Clients",
+      "paragraph1": "{{brand}} is a specialized brand offering advanced filtration solutions for the Food & Beverage and Pharmaceutical industries, designed to meet the highest standards of quality, safety, and performance.",
+      "paragraph2": "Founded with a strong focus on innovation and science-driven engineering, {{brand}} continues to evolve as a trusted partner for mission-critical filtration needs."
+    },
+    "strengths": {
+      "eyebrow": "Why Choose Us",
+      "heading": "Our Strengths",
+      "paragraph": "Legacy expertise, advanced R&D, certifications, and customer-focused solutions drive our filtration leadership.",
+      "alt": "Our Strengths",
+      "performanceTitle": "Exceptional Filtration Performance",
+      "performanceText": "Clean, pure results for various applications",
+      "complianceTitle": "Regulatory Compliance",
+      "complianceText": "Solutions that meet the highest industry standards",
+      "customTitle": "Customized Solutions",
+      "customText": "Tailored to your specific needs",
+      "reliableTitle": "Reliable Technology",
+      "reliableText": "Ensuring product integrity and preventing contamination"
+    },
+    "brandFeatures": {
+      "eyebrow": "Built On Trust & Innovation",
+      "heading": "Brand Features",
+      "paragraph": "Our brand stands for legacy expertise, modern technology, and a relentless pursuit of excellence in filtration.",
+      "yearsTitle": "35+ Years, Leaders In Filtration",
+      "yearsText": "Trusted expertise delivering consistent, proven filtration results.",
+      "rdTitle": "Inhouse R&D Capabilities",
+      "rdText": "Continuous innovation to create better filtration solutions.",
+      "deliveryTitle": "On-Time Delivery",
+      "deliveryText": "Reliable product delivery, always as promised.",
+      "rangeTitle": "Offering Wide Range",
+      "rangeText": "Filtration options for diverse applications and needs.",
+      "serviceTitle": "After Sales Service",
+      "serviceText": "Dedicated support for every product, post-purchase.",
+      "reachTitle": "Global Reach",
+      "reachText": "Serving customers worldwide with trusted filtration solutions."
+    },
+    "blogs": {
+      "eyebrow": "Insights & Innovations",
+      "heading": "Latest From Our Blog",
+      "paragraph": "Explore trends, tips, and expert views on filtration for every industry."
+    },
+    "newsletter": {
+      "eyebrow": "Stay Informed",
+      "heading": "Join Our Newsletter",
+      "paragraph": "Get the latest updates on new products, exclusive offers and discounts delivered straight to your inbox every week.",
+      "paragraphShort": "New arrivals and offers, straight to your inbox.",
+      "emailLabel": "Email Address",
+      "placeholder": "Enter your Email Address",
+      "clearEmail": "Clear email",
+      "subscribe": "Subscribe",
+      "privacy": "We respect your privacy. Unsubscribe at any time.",
+      "subscribeAlt": "Subscribe Newsletter",
+      "cardHeading": "Join Our Store",
+      "offBadge": "SALE",
+      "visualCaption": "New deals, every week",
+      "freeShippingTitle": "Free Shipping",
+      "freeShippingText": "Free delivery on every order, no minimum.",
+      "secureCheckoutTitle": "Secure Checkout",
+      "secureCheckoutText": "Your payments are encrypted and protected.",
+      "easyReturnsTitle": "Easy Returns",
+      "easyReturnsText": "Hassle-free returns within 30 days.",
+      "exclusiveDiscountsTitle": "Exclusive Discounts",
+      "exclusiveDiscountsText": "Subscriber-only coupon codes and early sale access.",
+      "sending": "Subscribing...",
+      "success": "Thank you! You're now subscribed to our newsletter.",
+      "already": "You're already subscribed to our newsletter.",
+      "invalid": "Please enter a valid email address.",
+      "failed": "We couldn't subscribe you right now. Please try again."
+    },
+    "clients": {
+      "eyebrow": "Trusted by Leading Brands",
+      "heading": "Our Clients",
+      "paragraph": "NIRAN partners with top organizations across food, pharma, water, and more— delivering proven filtration solutions that drive success and lasting relationships.",
+      "logoAlt": "Client Logo"
+    },
+    "testimonials": {
+      "eyebrow": "Client Speaks",
+      "heading": "What Our Partners Say",
+      "paragraph": "Real-world success, trusted results—hear from those we serve.",
+      "viewAll": "View All"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "Cart",
+      "orderSummary": "Order Summary",
+      "proceedToCheckout": "Proceed to Checkout",
+      "emptyTitle": "Your cart is empty",
+      "viewProducts": "View Products"
+    },
+    "item": {
+      "remove": "Remove",
+      "removing": "Removing...",
+      "removeItem": "Remove item"
+    },
+    "voucher": {
+      "placeholderDiscount": "Discount Voucher",
+      "placeholderEnter": "Enter voucher code",
+      "placeholderCode": "Discount voucher code",
+      "haveVoucher": "Have a voucher?",
+      "apply": "Apply",
+      "applyVoucher": "Apply Voucher",
+      "checking": "Checking...",
+      "viewAvailableCoupons": "View available coupons",
+      "applied": "Coupon {{code}} applied",
+      "remove": "Remove",
+      "clear": "Clear"
+    },
+    "summary": {
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "free": "Free",
+      "tax": "Tax",
+      "discount": "Discount ({{code}})",
+      "total": "Total",
+      "note": "Shipping & taxes calculated at checkout",
+      "pending": "Calculated at checkout"
+    },
+    "delivery": {
+      "checkLabel": "Check delivery & GST",
+      "placeholderPincode": "Enter pincode",
+      "placeholderCheckPincode": "Check delivery pincode",
+      "deliveryPincodeLabel": "Delivery pincode",
+      "checking": "Checking...",
+      "check": "Check",
+      "deliversTo": "Delivers to {{pinCode}}",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " in about {{days}} days",
+      "intraNote": "CGST + SGST applies (same state as the store).",
+      "interNote": "IGST applies (another state).",
+      "exportNote": "No GST (delivery outside India).",
+      "defaultNote": "GST split (CGST + SGST or IGST) is confirmed at checkout from your address.",
+      "invalidPincode": "Please enter a valid 6-digit pincode.",
+      "checkFailed": "Could not check delivery right now. Please try again.",
+      "notDeliverable": "Not delivered to this pincode.",
+      "cannotDeliverHere": "Cannot deliver here",
+      "genericBlocked": "Some items cannot be delivered to this address."
+    },
+    "address": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "streetAddress": "Street Address",
+      "houseStreetPlaceholder": "House number and street name",
+      "aptPlaceholder": "Apartment, suite, unit etc.",
+      "townCity": "Town / City",
+      "stateCounty": "State / County",
+      "postcodeZip": "Postcode / ZIP",
+      "phone": "Phone",
+      "emailAddress": "Email Address",
+      "default": "Default",
+      "cancel": "Cancel",
+      "addNewAddress": "Add New Address",
+      "addNewAddressShort": "+ Add New Address",
+      "required": "required",
+      "edit": "Edit"
+    },
+    "payment": {
+      "cod": "Cash on Delivery",
+      "codSub": "Pay when your order arrives.",
+      "online": "Pay Online",
+      "onlineSub": "UPI, Cards, NetBanking & Wallets via Razorpay."
+    },
+    "couponSheet": {
+      "title": "Apply Coupon",
+      "cartTotal": "Cart total ",
+      "addMore": "Add ₹{{amount}} more to use this coupon",
+      "youSave": "You save ₹{{amount}} on this order",
+      "validTill": "Valid till {{date}}",
+      "applied": "Applied",
+      "apply": "Apply",
+      "noCoupons": "No coupons available right now.",
+      "close": "Close",
+      "minOrder": "Min. order ₹{{amount}}",
+      "maxDiscount": "Max. discount ₹{{amount}}",
+      "percentOff": "{{value}}% OFF",
+      "amountOff": "₹{{value}} OFF"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "stepShipping": "Shipping",
+      "stepPayment": "Payment",
+      "stepReview": "Review",
+      "stepComplete": "Complete",
+      "stepOf": "Step {{current}} of {{total}} · ",
+      "step1Title": "01. Shipping Address",
+      "step2Title": "02. Payment Method",
+      "step3Title": "03. Review Order",
+      "backToCart": "Back to Cart",
+      "saving": "Saving...",
+      "continue": "Continue",
+      "back": "Back",
+      "qty": "Qty: {{qty}}",
+      "processing": "Processing...",
+      "retryPayment": "Retry Payment",
+      "placingOrder": "Placing Order...",
+      "placeOrder": "Place Order",
+      "orderPlacedSuccess": "Order Placed Successfully 🎉",
+      "orderConfirmedText": "Your order has been confirmed and will be delivered soon.",
+      "orderIdLabel": "Order ID",
+      "totalPaidLabel": "Total Paid",
+      "estimatedDeliveryLabel": "Estimated Delivery",
+      "estimatedDeliveryValue": "3 - 5 Days",
+      "downloadInvoice": "Download Invoice",
+      "continueShopping": "Continue Shopping",
+      "addressRequired": "Address required",
+      "fillAllAddressFields": "Please fill all required address fields to continue.",
+      "selectOrAddAddress": "Please select or add a shipping address.",
+      "selectAddress": "Please select a shipping address."
+    },
+    "errors": {
+      "couldNotUpdateQty": "Could not update the quantity",
+      "couldNotRemoveItem": "Could not remove the item",
+      "tryAgain": "Please try again.",
+      "couldNotSaveAddress": "Could not save address",
+      "couldNotAddAddress": "Could not add the address. Please try again.",
+      "couponRemoved": "Coupon removed",
+      "couponRemovedMinBill": "Coupon removed - cart total is now below its minimum bill.",
+      "orderFailed": "Order failed",
+      "orderNotPlaced": "Order not placed. Please try again.",
+      "paymentCancelled": "Payment cancelled",
+      "paymentCancelledDetail": "Your order was placed and is awaiting payment. Redirecting to your order details.",
+      "paymentFailed": "Payment failed. Please try again.",
+      "couldNotLoadGateway": "Could not load the payment gateway. Please check your connection and try again.",
+      "couldNotStartPayment": "Could not start the payment. Please try again.",
+      "paymentVerificationFailed": "Payment verification failed. Please contact support if the amount was deducted."
+    },
+    "coupon": {
+      "enterCode": "Please enter a coupon code.",
+      "notFound": "Coupon code not found.",
+      "notActiveYet": "This coupon is not active yet.",
+      "expired": "This coupon has expired.",
+      "addMoreToUse": "Add items worth ₹{{minBill}} or more to use this coupon.",
+      "validateFailed": "Could not validate the coupon. Please try again.",
+      "cannotBeUsed": "This coupon cannot be used on this order.",
+      "notApplicable": "This coupon does not apply to the items in your cart."
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "Buy Orders",
+    "status": {
+      "placed": "Placed",
+      "orderPlaced": "Order Placed",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "outForDelivery": "Out for Delivery",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "returnRequested": "Return Requested",
+      "returnApproved": "Return Approved",
+      "returnRejected": "Return Rejected",
+      "returned": "Returned",
+      "refund": "Refund",
+      "pending": "Pending",
+      "failed": "Failed",
+      "completed": "Completed"
+    },
+    "list": {
+      "title": "My Orders",
+      "heading": "Buy Orders",
+      "subtitle": "Track and review all the orders you've placed with us.",
+      "pleaseLogin": "Please login to view your orders",
+      "login": "Login",
+      "orderId": "Order ID",
+      "orderDate": "Order Date",
+      "payment": "Payment",
+      "totalAmount": "Total Amount",
+      "viewDetails": "View Details",
+      "noOrdersYet": "You haven't placed any orders yet",
+      "startShopping": "Start Shopping"
+    },
+    "view": {
+      "orderPrefix": "Order {{orderId}}",
+      "orderDetailsTitle": "Order Details",
+      "placedOn": "Placed on {{date}}",
+      "orderTrackingTitle": "Order Tracking",
+      "orderProgress": "Order progress",
+      "itemsOrderedTitle": "Items Ordered",
+      "qty": "Qty: {{qty}}",
+      "returnReasonPrefix": "Return reason: ",
+      "requestedOn": "· requested on {{date}}",
+      "returnItem": "Return item",
+      "leftSuffix": " ({{qty}} left)",
+      "rateAndReviewShort": "Rate & review",
+      "editReview": "Edit review",
+      "youRatedOutOf5": "You rated {{rating}} out of 5",
+      "mediaAttached": "{{count}} photos or videos attached",
+      "photosVideosWithReturn": "Photos and videos sent with the return",
+      "openFile": "Open {{fileName}}",
+      "shippingAddressTitle": "Shipping Address",
+      "billingAddressTitle": "Billing Address",
+      "paymentInfoTitle": "Payment Information",
+      "paymentMethod": "Payment Method",
+      "paymentStatus": "Payment Status",
+      "notChargedCancelled": "Not charged (order cancelled)",
+      "transactionId": "Transaction Id",
+      "trackingTitle": "Shipment Tracking",
+      "trackingNumber": "Tracking Number",
+      "courier": "Courier",
+      "estimatedDelivery": "Estimated Delivery",
+      "viewLabel": "View Shipping Label",
+      "orderNotesTitle": "Order Notes",
+      "refundInfoTitle": "Refund Information",
+      "refundStatus": "Refund Status",
+      "refundAmount": "Refund Amount",
+      "refundForCancelled": "Refund for the cancelled order",
+      "refundForReturned": "Refund for returned items",
+      "itemsTotal": "Items total",
+      "shippingChargeRefunded": "Shipping charge refunded",
+      "amountBeforeDeductions": "Amount before deductions",
+      "lessPrefix": "Less: ",
+      "totalDeductions": "Total deductions",
+      "finalRefundableAmount": "Final refundable amount",
+      "amountRefunded": "Amount refunded",
+      "amountKeptBack": "Amount kept back",
+      "refundReference": "Refund reference",
+      "orderTotal": "Order total",
+      "totalRefunded": "Total refunded",
+      "notRefundedFromTotal": "Not refunded from the order total",
+      "detailsSuffix": " Details",
+      "cancellationLabel": "Cancellation",
+      "noPaymentReceived": "No payment was received for this order, so there is nothing to refund.",
+      "needHelpTitle": "Need help with this order?",
+      "paymentNotCompleted": "Payment for this order was not completed.",
+      "processing": "Processing...",
+      "retryPayment": "Retry Payment",
+      "canCancelText": "You can cancel this order until it is shipped.",
+      "cancelOrder": "Cancel Order",
+      "canReturnText": "You can return items from this order until {{date}}.",
+      "returnItems": "Return Items",
+      "returnWindowClosedText": "The return window for this order closed on {{date}}.",
+      "returnInReviewText": "Your return request is being reviewed. We will update this page once it is decided.",
+      "orderSummaryTitle": "Order Summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "discount": "Discount",
+      "taxableValue": "Taxable value (after discount)",
+      "gst": "GST",
+      "total": "Total",
+      "preparingInvoice": "Preparing invoice...",
+      "downloadInvoice": "Download Invoice",
+      "backToMyOrders": "Back to My Orders",
+      "pricePart": "price ₹{{price}}",
+      "couponSharePart": " − coupon ₹{{amount}}",
+      "taxPart": " + tax ₹{{amount}}",
+      "selectReason": "Select a reason",
+      "dialogs": {
+        "cancelHeader": "Cancel Order",
+        "willBeCancelled": "Order {{orderId}} will be cancelled. This cannot be undone.",
+        "whyCancelling": "Why are you cancelling?",
+        "anythingElse": "Anything else we should know? (optional)",
+        "paidOnlineRefundPrefix": "You paid online, so a refund of ",
+        "paidOnlineRefundSuffix": " will be started for this order.",
+        "noPaymentNoRefund": "No payment has been made for this order, so no refund is needed.",
+        "keepOrder": "Keep Order",
+        "cancelling": "Cancelling...",
+        "returnHeader": "Return Item",
+        "itemToReturn": "Item to return",
+        "availableSuffix": " ({{qty}} available)",
+        "orderLabelSmall": "Order {{orderId}}",
+        "ordered": "Ordered",
+        "alreadyReturnedInReturn": "Already returned / in return",
+        "availableToReturn": "Available to return",
+        "quantityToReturn": "Quantity to return",
+        "reasonForReturn": "Reason for return",
+        "pleaseDescribeProblem": "Please describe the problem",
+        "commentOptional": "Comment (optional)",
+        "photosVideosOfItem": "Photos & videos of the item (optional)",
+        "add": "Add",
+        "uploading": "Uploading",
+        "showingDamageHelps": "Showing damage or the wrong item helps us approve your return faster. Up to {{max}} files; photos up to 5 MB, videos up to 25 MB.",
+        "estimatedRefund": "Estimated refund:",
+        "estimatedRefundNote": "(item price plus tax, less any coupon share; shipping is not refunded). The final amount is confirmed when the return is approved.",
+        "close": "Close",
+        "submitting": "Submitting...",
+        "requestReturn": "Request Return",
+        "editYourReview": "Edit Your Review",
+        "rateAndReview": "Rate & Review",
+        "yourRating": "Your rating",
+        "starSingular": "{{n}} star",
+        "starPlural": "{{n}} stars",
+        "titleOptional": "Title (optional)",
+        "sumItUp": "Sum it up in a few words",
+        "yourReviewOptional": "Your review (optional)",
+        "whatDidYouLike": "What did you like or dislike?",
+        "photosVideosOptional": "Photos & videos (optional)",
+        "upToFilesNote": "Up to {{max}} files. Photos up to 5 MB, videos up to 25 MB.",
+        "reviewsCheckedNote": "Reviews are checked before they are published.",
+        "editingSendsApproval": "Editing sends your review for approval again.",
+        "saving": "Saving...",
+        "submitReview": "Submit Review",
+        "removeFile": "Remove {{fileName}}"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "Ordered by mistake",
+      "betterPrice": "Found a better price elsewhere",
+      "tooLong": "Delivery is taking too long",
+      "changeAddress": "Want to change the address or payment method",
+      "noLongerNeed": "No longer need the item",
+      "other": "Other"
+    },
+    "returnReasons": {
+      "damaged": "Item is damaged or defective",
+      "wrongItem": "Wrong item received",
+      "notAsDescribed": "Item does not match the description",
+      "arrivedLate": "Item arrived late",
+      "qualityNotExpected": "Quality is not as expected",
+      "other": "Other"
+    },
+    "reviewState": {
+      "notPublished": "Not published",
+      "published": "Published",
+      "awaitingApproval": "Awaiting approval"
+    },
+    "ratingWords": {
+      "poor": "Poor",
+      "fair": "Fair",
+      "good": "Good",
+      "veryGood": "Very good",
+      "excellent": "Excellent"
+    },
+    "errors": {
+      "downloadFailed": "Download failed",
+      "couldNotDownloadInvoice": "Could not download the invoice. Please try again.",
+      "reasonNeeded": "Reason needed",
+      "selectCancelReason": "Please select a reason for cancelling the order.",
+      "paymentCancelled": "Payment was cancelled. You can try again below.",
+      "paymentFailed": "Payment failed. Please try again.",
+      "couldNotLoadGateway": "Could not load the payment gateway. Please check your connection and try again.",
+      "couldNotStartPayment": "Could not start the payment. Please try again.",
+      "paymentSuccessful": "Payment successful",
+      "paymentCompletedDetail": "Payment for order {{orderId}} was completed.",
+      "paymentVerificationFailed": "Payment verification failed. Please contact support if the amount was deducted.",
+      "orderCancelled": "Order cancelled",
+      "orderCancelledDetail": "Order {{orderId}} has been cancelled.",
+      "couldNotCancel": "Could not cancel",
+      "couldNotCancelOrder": "Could not cancel the order. Please try again.",
+      "checkQuantity": "Check the quantity",
+      "returnQtyRange": "You can return between 1 and {{max}} of this item.",
+      "selectReturnReason": "Please select a reason for the return.",
+      "commentNeeded": "Comment needed",
+      "tellUsMore": "Please tell us a little more about why you are returning this item.",
+      "stillUploading": "Still uploading",
+      "waitForUploads": "Please wait for your photos/videos to finish uploading.",
+      "returnRequested": "Return requested",
+      "returnRequestedDetail": "Return requested for {{qty}} × {{name}}. We will review it shortly.",
+      "couldNotRequestReturn": "Could not request return",
+      "couldNotRequestReturnDetail": "Could not request the return. Please try again.",
+      "ratingNeeded": "Rating needed",
+      "chooseStarRating": "Please choose a star rating.",
+      "reviewUpdated": "Review updated",
+      "thanksForReview": "Thanks for your review",
+      "reviewApprovalNote": "Your review will appear on the product page once it has been approved.",
+      "couldNotSaveReview": "Could not save review",
+      "couldNotSaveReviewDetail": "Could not save your review. Please try again.",
+      "tooManyFiles": "Too many files",
+      "maxFilesDetail": "You can add up to {{max}} photos or videos.",
+      "fileNotSupported": "File not supported",
+      "fileNotSupportedDetail": "{{fileName}}: only photos (JPG, PNG, WEBP, GIF) and videos (MP4, WEBM, MOV) can be added.",
+      "fileTooLarge": "File too large",
+      "fileTooLargeVideo": "{{fileName}}: videos can be at most 25 MB.",
+      "fileTooLargeImage": "{{fileName}}: photos can be at most 5 MB.",
+      "uploadFailed": "Upload failed",
+      "couldNotUploadFile": "Could not upload {{fileName}}. Please try again."
+    }
+  },
+  "about": {
+    "pageTitle": "About Us",
+    "breadcrumbLabel": "About Us",
+    "paragraph1": "{{brand}} is a specialized brand offering advanced filtration solutions for the Food & Beverage and Pharmaceutical industries, designed to meet the highest standards of quality, safety, and performance.",
+    "paragraph2": "Backed by the strong legacy of Fleetguard Filters Private Limited (FFPL), a leader in filtration since 1987, NIRAN draws upon over three decades of expertise in developing cutting-edge filtration technologies.",
+    "paragraph3": "Headquartered in Pune, Maharashtra, FFPL has partnered with Atmus Filtration Technologies (formerly Cummins Filtration U.S.A) to deliver world-class solutions that serve the diverse needs of OEMs and end-users in both on-highway and off-highway applications.",
+    "paragraph4": "Now, with NIRAN, this proven experience and commitment to excellence are being extended to new industries, ensuring trusted filtration solutions across critical applications.",
+    "section": {
+      "eyebrow": "About Our Company",
+      "heading": "Smart Filtration, Proven Quality, & Reliable Service",
+      "highlight1": "NIRAN Sets Industry Standards in Filtration",
+      "highlight2": "Our Mission Is To Safeguard Your Progress",
+      "about1Alt": "About 1",
+      "about2Alt": "About 2",
+      "clientSatisfaction": "Client Satisfaction",
+      "ctaMoreAboutUs": "More About Us",
+      "ctaJoinClients": "Join our 60000+ Satisfied Worldwide Clients",
+      "client1Alt": "Client 1",
+      "client2Alt": "Client 2",
+      "client3Alt": "Client 3"
+    },
+    "mission": {
+      "eyebrow": "Our Guiding Principles",
+      "heading": "Mission Vision & Values",
+      "intro": "Guided by purpose and principles, we create filtration solutions that elevate quality, inspire trust, and advance a safer, sustainable world.",
+      "missionTitle": "Our Mission",
+      "missionBullets": [
+        "Prioritize work of the employees to get best results.",
+        "Ensure we have best in class productivity.",
+        "Make products available in all markets at all times.",
+        "Technology ahead of demand and fit for market.",
+        "Use TOC principles for managing the organization."
+      ],
+      "visionTitle": "Our Vision",
+      "visionText": "To create value for stakeholders by growing profitably with world-class filtration solutions.",
+      "valuesTitle": "Our Values",
+      "valueIntegrityLabel": "Integrity:",
+      "valueIntegrityText": "Do what you say.",
+      "valueEthicalLabel": "Ethical Behavior:",
+      "valueEthicalText": "No bribes.",
+      "valueRespectLabel": "Respect:",
+      "valueRespectText": "Treat others well."
+    },
+    "why": {
+      "eyebrow": "What sets us Apart",
+      "heading": "Discover the NIRAN Advantage",
+      "intro": "Experience reliable filtration, personalized solutions, and expert support — trusted by industry leaders for quality, compliance, and long-term partnership.",
+      "reasons": [
+        {
+          "title": "Proven Expertise",
+          "text": "State-of-the-art manufacturing ensures every instrument is a benchmark for accuracy."
+        },
+        {
+          "title": "Custom-Made Solutions",
+          "text": "Tailored systems designed to meet your precise requirements."
+        },
+        {
+          "title": "Uncompromising Quality",
+          "text": "Rigorously tested for purity, performance, and regulatory standards."
+        },
+        {
+          "title": "Continuous Innovation",
+          "text": "We invest in R&D to deliver advanced filtration solutions that evolve with your needs."
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "The Hearts Behind the Vision",
+      "heading": "A Symphony of Purpose & Dedication",
+      "intro": "A collaborative family of innovators dedicated to excellence, we combine skill and heart to bring the KENDROZ vision to life.",
+      "photoAlt": "Leaders"
+    },
+    "video": {
+      "kicker": "See Our Solutions In Action",
+      "heading": "Watch Our Filtration Expertise",
+      "text": "Discover how NIRAN products elevate quality, safety, and efficiency in real-world applications.",
+      "playVideo": "Play video",
+      "close": "Close"
+    },
+    "hero": {
+      "breadcrumbHome": "Home",
+      "breadcrumbAbout": "About Us",
+      "title": "About {{brand}}",
+      "badgeLabel": "Trusted",
+      "ratingText": "Rated by 60,000+ clients worldwide",
+      "sectionTitle": "Engineering Filtration Excellence",
+      "establishedLabel": "Established In",
+      "viewOnMap": "View on Map",
+      "infoTitle": "Company Details",
+      "statsYears": "Years of Experience",
+      "statsClients": "Happy Clients",
+      "statsQuality": "Quality Assurance",
+      "statsProducts": "Filtration Products"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "Home",
+    "breadcrumbContact": "Contact Us",
+    "breadcrumbAria": "Breadcrumb",
+    "title": "Get in Touch with {{brand}}",
+    "subtitle": "Have a question about an order or our filters? Reach out and our team will get back to you shortly.",
+    "formTitle": "Send Us a Message",
+    "buttonText": "Send Message",
+    "sending": "Sending...",
+    "infoTitle": "We're Here to Help",
+    "addressLabel": "Address",
+    "contactNoLabel": "Contact No.",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email",
+    "locationLabel": "Location",
+    "viewOnMap": "View on Map",
+    "businessHours": "Business Hours",
+    "dayMonFri": "Mon - Fri",
+    "daySaturday": "Saturday",
+    "daySunday": "Sunday",
+    "closed": "Closed",
+    "storeLocation": "Store location",
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Email Address",
+    "phonePlaceholder": "Phone Number",
+    "cityPlaceholder": "City",
+    "statePlaceholder": "State",
+    "messagePlaceholder": "Message",
+    "nameLabel": "Your Name",
+    "emailFieldLabel": "Email",
+    "phoneLabel": "Phone Number",
+    "cityLabel": "City",
+    "stateLabel": "State",
+    "messageLabel": "Message",
+    "johnDoePlaceholder": "John Doe",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10-digit mobile",
+    "howCanWeHelpPlaceholder": "How can we help you?",
+    "somethingWentWrong": "Something went wrong",
+    "messageSent": "Message Sent",
+    "thankYouText": "Thank you for reaching out. Our team will get back to you shortly.",
+    "ok": "OK",
+    "failedToSend": "Failed to send message. Please try again.",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "mobile": "Phone number",
+      "city": "City",
+      "state": "State",
+      "message": "Message"
+    },
+    "errors": {
+      "required": "{{label}} is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidPhone": "Enter a valid 10-digit phone number.",
+      "minLength": "{{label}} must be at least {{length}} characters.",
+      "invalid": "{{label}} is invalid."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "Welcome Back",
+      "subtitle": "Sign in to continue to your {{brand}} and manage everything in one place.",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email or username",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "invalidCredentials": "Invalid email or password. Please try again.",
+      "rememberMe": "Remember Me",
+      "forgotPassword": "Forgot Password?",
+      "signIn": "Sign In",
+      "orContinueWith": "or continue with",
+      "noAccount": "Don't have an account? ",
+      "signUp": "Sign up"
+    },
+    "register": {
+      "createAccount": "Create Account",
+      "subtitle": "Join {{brand}} today and manage everything in one place.",
+      "firstNameLabel": "First Name",
+      "firstNamePlaceholder": "First name",
+      "lastNameLabel": "Last Name",
+      "lastNamePlaceholder": "Last name",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "mobileLabel": "Mobile Number",
+      "mobilePlaceholder": "Enter your mobile number",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Create a password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+      "passwordMismatch": "Passwords do not match. Please try again.",
+      "passwordWeak": "Password does not meet all the requirements.",
+      "criteriaNumber": "At least one number",
+      "agreeTermsPrefix": "I agree to the ",
+      "termsOfService": "Terms of Service",
+      "agreeTermsMiddle": " and ",
+      "privacyPolicy": "Privacy Policy",
+      "createAccountBtn": "Create Account",
+      "orContinueWith": "or continue with",
+      "signUpWithGoogle": "Sign up with Google",
+      "alreadyHaveAccount": "Already have an account? ",
+      "signIn": "Sign in"
+    },
+    "forgotPass": {
+      "sendCode": "Send Code",
+      "waitBeforeResend": "Please wait a minute before requesting another code.",
+      "sendFailed": "We could not send the email. Please try again later.",
+      "genericError": "Something went wrong. Please try again.",
+      "title": "Forgot Password",
+      "subtitle": "Enter your e-mail address and we'll send you a code to reset your password",
+      "otpSentSuccess": "We have successfully sent you an OTP to your registered email address.",
+      "cancel": "Cancel",
+      "recoverPassword": "Recover My Password"
+    },
+    "resetPass": {
+      "codeExpired": "This code has expired. Please request a new one.",
+      "tooManyAttempts": "Too many wrong attempts. Please request a new code.",
+      "resendCode": "Resend code",
+      "verifyCode": "Verify Code",
+      "savePassword": "Reset Password",
+      "title": "Reset Password",
+      "enterCode": "Enter the code sent to {{email}} to reset your password.",
+      "enterNewPassword": "Enter Your New password.",
+      "otpLabel": "OTP",
+      "otpInvalid": "Invalid OTP. Please try again.",
+      "otpVerified": "OTP verified successfully.",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "criteriaLowercase": "At least one lowercase letter",
+      "criteriaUppercase": "At least one uppercase letter",
+      "criteriaSpecialChar": "At least one special character",
+      "criteriaLength": "At least 8 characters long"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. All rights reserved."
+    },
+    "dialogs": {
+      "passwordResetTitle": "Password Reset",
+      "passwordResetLine1": "Your password has been changed. Please sign in with your new password.",
+      "registrationSuccessTitle": "Registration Successful!",
+      "registrationSuccessLine1": "Your account has been created successfully.",
+      "registrationSuccessLine2": "You can now sign in with your credentials.",
+      "goToSignIn": "Go to Sign In",
+      "accountNotFoundTitle": "Account Not Found",
+      "accountNotFoundLine1": "This email is not registered yet.",
+      "accountNotFoundLine2": "Sign up to create your account and get started.",
+      "createAccount": "Create Account",
+      "accountExistsTitle": "Account Already Exists",
+      "accountExistsLine1": "An account with this email or mobile number already exists.",
+      "accountExistsLine2": "Please sign in to continue.",
+      "registrationFailedTitle": "Registration Failed",
+      "registrationFailedLine1": "Something went wrong during registration.",
+      "registrationFailedLine2": "Please try again.",
+      "tryAgain": "Try Again"
+    },
+    "google": {
+      "signInWithGoogle": "Sign in with Google"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "Wishlist",
+    "sale": "SALE",
+    "offSuffix": "% OFF",
+    "removing": "Removing...",
+    "removeFromWishlist": "Remove from Wishlist",
+    "remove": "Remove",
+    "removeAriaLabel": "Remove {{name}} from wishlist",
+    "removeTitle": "Remove from wishlist",
+    "ratedOutOf5": "Rated {{rating}} out of 5",
+    "adding": "Adding...",
+    "addToCart": "Add To Cart",
+    "empty": {
+      "title": "Your Wishlist Is Empty",
+      "message": "You haven't saved anything yet.",
+      "continueShopping": "Continue Shopping"
+    },
+    "addedToCart": "Added to Cart",
+    "addedToCartDetail": "{{name}} has been added to your cart.",
+    "failed": "Failed",
+    "failedToAddToCart": "Failed to add to cart.",
+    "success": "Success",
+    "removedFromWishlist": "Removed from Wishlist.",
+    "error": "Error",
+    "failedToRemove": "Failed to remove item from wishlist."
+  },
+  "legal": {
+    "lastUpdated": "Last updated: {{date}}",
+    "onThisPage": "On this page",
+    "legalLabel": "Legal",
+    "faqs": {
+      "title": "Frequently Asked Questions",
+      "sections": [
+        {
+          "heading": "What is this platform?",
+          "blocks": {
+            "0": "Our platform is an e-commerce solution that allows you to browse, search, and purchase products online. We strive to provide a seamless shopping experience with secure payments and reliable delivery."
+          }
+        },
+        {
+          "heading": "How do I create an account?",
+          "blocks": {
+            "0": "You can create an account by clicking the \"Sign Up\" button on the top right of any page. You will need to provide your name, email address, and a secure password. Once registered, you can log in to manage your orders, wishlist, and profile."
+          }
+        },
+        {
+          "heading": "How do I place an order?",
+          "blocks": {
+            "0": "To place an order:",
+            "1": {
+              "items": {
+                "0": "Browse or search for the product you wish to purchase",
+                "1": "Click \"Add to Cart\" or \"Buy Now\"",
+                "2": "Review your cart and proceed to checkout",
+                "3": "Enter your shipping address and payment details",
+                "4": "Confirm your order — you will receive an email confirmation"
+              }
+            }
+          }
+        },
+        {
+          "heading": "What payment methods are accepted?",
+          "blocks": {
+            "0": "We accept the following payment methods:",
+            "1": {
+              "items": {
+                "0": "Credit and Debit Cards (Visa, MasterCard, RuPay)",
+                "1": "Net Banking",
+                "2": "UPI (Google Pay, PhonePe, Paytm)",
+                "3": "Wallets (Paytm, Amazon Pay)",
+                "4": "Cash on Delivery (available on select orders)"
+              }
+            },
+            "2": "All payments are processed securely through trusted third-party payment gateways."
+          }
+        },
+        {
+          "heading": "How can I track my order?",
+          "blocks": {
+            "0": "Once your order is shipped, you will receive a tracking number via email and SMS. You can use this number on our \"Track Order\" page or the courier's website to monitor the delivery status in real-time."
+          }
+        },
+        {
+          "heading": "What is your return & refund policy?",
+          "blocks": {
+            "0": "We offer a hassle-free return policy within 7 days of delivery for eligible items. To initiate a return:",
+            "1": {
+              "items": {
+                "0": "Log in to your account and go to \"My Orders\"",
+                "1": "Select the item you wish to return and choose a reason",
+                "2": "Schedule a pickup or drop-off at the nearest courier center",
+                "3": "Refunds are processed within 5–7 business days after the item is received and inspected"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Is my personal information secure?",
+          "blocks": {
+            "0": "Yes. We take data privacy seriously. Your personal information is encrypted and stored securely. We do not sell or share your data with third parties for marketing purposes. Please refer to our <a href=\"/privacy-policy\">Privacy Policy</a> for full details."
+          }
+        },
+        {
+          "heading": "How do I cancel an order?",
+          "blocks": {
+            "0": "You can cancel an order before it is shipped by visiting \"My Orders\" in your account. If the order has already been dispatched, you may need to wait for delivery and then initiate a return. Refunds for cancelled orders are processed within 3–5 business days."
+          }
+        },
+        {
+          "heading": "How do I contact customer support?",
+          "blocks": {
+            "0": "Our support team is available Monday to Saturday, 9 AM – 6 PM. You can reach us via:",
+            "1": {
+              "items": {
+                "0": "Email: support@yourstore.com",
+                "1": "Phone: +91-XXXXXXXXXX",
+                "2": "Live Chat: Available on our website",
+                "3": "Contact Form: <a href=\"/contacts\">Visit our Contact page</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Do you offer discounts or coupon codes?",
+          "blocks": {
+            "0": "Yes! We regularly offer seasonal discounts, festive sales, and exclusive coupon codes to our registered users. Subscribe to our newsletter or follow us on social media to stay updated on the latest offers."
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "heading": "Introduction",
+          "blocks": {
+            "0": "Welcome to [Your Store Name] (\"we\", \"us\", \"our\"). We respect your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website [yourstore.com], use our services, or make a purchase (collectively, the \"Services\").",
+            "1": "By using our Services, you agree to the collection and use of information in accordance with this policy. If you do not agree, please do not use our Services."
+          }
+        },
+        {
+          "heading": "Information We Collect",
+          "blocks": {
+            "0": "We collect several different types of information for various purposes to provide and improve our Services to you.",
+            "1": "Personal Data",
+            "2": "While using our Services, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you (\"Personal Data\"). Personally identifiable information may include, but is not limited to:",
+            "3": {
+              "items": {
+                "0": "Email address",
+                "1": "First name and last name",
+                "2": "Phone number",
+                "3": "Address, State, Province, ZIP/Postal code, City",
+                "4": "Cookies and Usage Data",
+                "5": "Payment information (processed securely via third-party providers)"
+              }
+            },
+            "4": "Usage Data",
+            "5": "We may also collect information that your browser sends whenever you visit our website or access the Service by or through a mobile device (\"Usage Data\")."
+          }
+        },
+        {
+          "heading": "How We Use Your Data",
+          "blocks": {
+            "0": "We use the collected data for various purposes:",
+            "1": {
+              "items": {
+                "0": "To provide and maintain our Service",
+                "1": "To notify you about changes to our Service",
+                "2": "To allow you to participate in interactive features",
+                "3": "To provide customer support",
+                "4": "To gather analysis or valuable information so that we can improve our Service",
+                "5": "To monitor the usage of our Service",
+                "6": "To detect, prevent and address technical issues",
+                "7": "To process payments and fulfill orders"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Legal Basis for Processing (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "If you are from the European Union / India / California, our legal basis for collecting and using the personal information described in this Privacy Policy depends on the Personal Data we collect and the specific context in which we collect it.",
+            "1": "We may process your Personal Data because:",
+            "2": {
+              "items": {
+                "0": "We need to perform a contract with you (e.g. to deliver products)",
+                "1": "You have given us permission to do so",
+                "2": "The processing is in our legitimate interests and it's not overridden by your rights",
+                "3": "To comply with the law"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Your Rights",
+          "blocks": {
+            "0": "You have the right to:",
+            "1": {
+              "items": {
+                "0": "Access, update or delete the information we have on you",
+                "1": "Object to processing",
+                "2": "Request restriction of processing",
+                "3": "Request data portability",
+                "4": "Withdraw consent at any time"
+              }
+            },
+            "2": "To exercise these rights, contact us at [privacy@yourstore.com]."
+          }
+        },
+        {
+          "heading": "Data Retention",
+          "blocks": {
+            "0": "We will retain your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use your Personal Data to the extent necessary to comply with our legal obligations."
+          }
+        },
+        {
+          "heading": "Children's Privacy",
+          "blocks": {
+            "0": "Our Service does not address anyone under the age of 18 (\"Children\"). We do not knowingly collect personally identifiable information from anyone under the age of 18."
+          }
+        },
+        {
+          "heading": "Changes to This Privacy Policy",
+          "blocks": {
+            "0": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the \"Last updated\" date."
+          }
+        },
+        {
+          "heading": "Contact Us",
+          "blocks": {
+            "0": "If you have any questions about this Privacy Policy, please contact us:",
+            "1": {
+              "items": {
+                "0": "By email: privacy@yourstore.com",
+                "1": "By visiting this page: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "sections": [
+        {
+          "heading": "Introduction",
+          "blocks": {
+            "0": "Welcome to [Your Store Name] (\"we\", \"us\", \"our\"). By accessing or using our website [yourstore.com] and any related services (collectively, the \"Services\"), you agree to be bound by these Terms &amp; Conditions. Please read them carefully before using our platform.",
+            "1": "If you do not agree with any part of these terms, you must not use our Services."
+          }
+        },
+        {
+          "heading": "Eligibility",
+          "blocks": {
+            "0": "To use our Services, you must:",
+            "1": {
+              "items": {
+                "0": "Be at least 18 years of age, or have parental/guardian consent",
+                "1": "Provide accurate and complete registration information",
+                "2": "Not be prohibited from using our Services under applicable laws"
+              }
+            },
+            "2": "By using our Services, you represent and warrant that you meet all eligibility requirements."
+          }
+        },
+        {
+          "heading": "Account Responsibilities",
+          "blocks": {
+            "0": "When you create an account with us, you are responsible for:",
+            "1": {
+              "items": {
+                "0": "Maintaining the confidentiality of your account credentials",
+                "1": "All activities that occur under your account",
+                "2": "Notifying us immediately of any unauthorized access or breach",
+                "3": "Ensuring your account information is accurate and up to date"
+              }
+            },
+            "2": "We reserve the right to suspend or terminate accounts that violate these Terms."
+          }
+        },
+        {
+          "heading": "Products and Pricing",
+          "blocks": {
+            "0": "All product descriptions, images, and prices are subject to change without notice. We make every effort to display accurate product information, however:",
+            "1": {
+              "items": {
+                "0": "Colors and appearances may vary due to display settings",
+                "1": "Prices are listed in Indian Rupees (INR) and include applicable taxes unless stated otherwise",
+                "2": "We reserve the right to cancel orders placed at incorrect prices due to typographical errors",
+                "3": "Product availability is not guaranteed and may change without notice"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Orders and Payments",
+          "blocks": {
+            "0": "By placing an order, you agree that:",
+            "1": {
+              "items": {
+                "0": "You authorize us to charge your selected payment method for the total order amount",
+                "1": "All payment information provided is accurate and belongs to you",
+                "2": "We may cancel or refuse any order at our discretion",
+                "3": "Order confirmation does not guarantee product availability"
+              }
+            },
+            "2": "Payment is processed securely through third-party payment gateways. We do not store your card details on our servers."
+          }
+        },
+        {
+          "heading": "Shipping and Delivery",
+          "blocks": {
+            "0": "We aim to deliver your orders within the estimated timeframe. However:",
+            "1": {
+              "items": {
+                "0": "Delivery timelines are estimates and not guaranteed",
+                "1": "Delays due to unforeseen circumstances (weather, strikes, etc.) are beyond our control",
+                "2": "Risk of loss and title pass to you upon delivery to the shipping carrier",
+                "3": "You are responsible for providing accurate shipping information"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Returns and Refunds",
+          "blocks": {
+            "0": "Our return and refund policy applies to eligible items within the specified return window. Please review our Return Policy for full details. Key points include:",
+            "1": {
+              "items": {
+                "0": "Items must be in original condition with tags intact",
+                "1": "Certain product categories (e.g., perishables, digital goods) are non-returnable",
+                "2": "Refunds are credited to the original payment method",
+                "3": "Processing time for refunds is 5–7 business days"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Intellectual Property",
+          "blocks": {
+            "0": "All content on this website, including but not limited to text, graphics, logos, icons, images, audio clips, and software, is the property of [Your Store Name] or its content suppliers and is protected by applicable intellectual property laws.",
+            "1": "You may not reproduce, distribute, or create derivative works from our content without our express written permission."
+          }
+        },
+        {
+          "heading": "Limitation of Liability",
+          "blocks": {
+            "0": "To the fullest extent permitted by law, [Your Store Name] shall not be liable for:",
+            "1": {
+              "items": {
+                "0": "Any indirect, incidental, or consequential damages",
+                "1": "Loss of profits, data, or business opportunities",
+                "2": "Damages resulting from unauthorized access to or alteration of your data",
+                "3": "Any third-party content or services linked on our platform"
+              }
+            }
+          }
+        },
+        {
+          "heading": "Governing Law",
+          "blocks": {
+            "0": "These Terms &amp; Conditions are governed by and construed in accordance with the laws of India. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts located in [Your City], India."
+          }
+        },
+        {
+          "heading": "Changes to These Terms",
+          "blocks": {
+            "0": "We reserve the right to update or modify these Terms &amp; Conditions at any time. Changes will be effective immediately upon posting on this page. Your continued use of our Services after any changes constitutes your acceptance of the revised Terms."
+          }
+        },
+        {
+          "heading": "Contact Us",
+          "blocks": {
+            "0": "If you have any questions about these Terms &amp; Conditions, please contact us:",
+            "1": {
+              "items": {
+                "0": "By email: legal@yourstore.com",
+                "1": "By visiting this page: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "Our Blog",
+    "allCategories": "All",
+    "breadcrumbHome": "Home",
+    "breadcrumbBlog": "Blog",
+    "readFullArticle": "Read Full Article",
+    "recentPosts": "Recent Posts",
+    "relatedPosts": "Related Posts",
+    "keywords": "Keywords",
+    "nextArticle": "Next Article"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "Testimonials",
+    "eyebrow": "Client Speaks",
+    "heading": "What Our Customers Say",
+    "paragraph": "Real stories from the people who shop with us.",
+    "emptyTitle": "No testimonials yet",
+    "emptyText": "Check back soon - we're always collecting new stories from our customers."
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "tempDetail": "Description",
+        "logoImage": "Logo Image",
+        "faviconImage": "Favicon Image",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "status": "Status",
+        "statusLabel": "Status",
+        "sellerState": "SellerState",
+        "allowCodPayment": "AllowCodPayment",
+        "paymentDetail": "PaymentDetail",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "VendorConfiguration",
+        "Step1": "WebTemplate Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Title",
+        "tempDetail": "Description",
+        "logoImage": "Logo Image",
+        "faviconImage": "Favicon Image",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "status": "Status",
+        "statusLabel": "Status",
+        "sellerState": "SellerState",
+        "allowCodPayment": "AllowCodPayment",
+        "paymentDetail": "PaymentDetail",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "VendorConfigurationDesign",
+        "Step1": "WebTemplate Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "Id",
+        "name": "Feature",
+        "description": "Description",
+        "icon": "Icon",
+        "sortOrder": "Sort Order",
+        "isActive": "Is Active",
+        "vendorId": "Vendor",
+        "vendorName": "Vendor",
+        "createDate": "CreateDate",
+        "updateDate": "UpdateDate",
+        "deleteDate": "DeleteDate",
+        "createById": "CreateById",
+        "updateById": "UpdateById",
+        "deleteById": "DeleteById",
+        "isDelete": "IsDelete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "Import Action",
+        "importRemark": "Import Remark",
+        "modelname": "Brand Features",
+        "Step1": "Brand Feature Details"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "Check Delivery Cost",
+    "placeholder": "Enter pincode",
+    "checkButton": "Check",
+    "checking": "Checking...",
+    "invalidPinCode": "Please enter a valid 6-digit pincode.",
+    "resultAvailable": "Estimated delivery cost: ₹{{amount}}",
+    "unavailable": "Delivery cost estimate is not available for this product right now.",
+    "noSavedAddress": "You have no saved address yet.",
+    "addAddressLink": "Add an address",
+    "addAddressDialogTitle": "Add Address",
+    "nameLabel": "Full Name",
+    "mobileLabel": "Mobile Number",
+    "addressLabel": "Address",
+    "cityLabel": "City",
+    "stateLabel": "State",
+    "pinCodeLabel": "Pincode",
+    "addAddressError": "Could not save address. Please try again.",
+    "saving": "Saving...",
+    "saveAddress": "Save Address",
+    "cancel": "Cancel",
+    "checkNowButton": "Check Now",
+    "loadingAddresses": "Loading your addresses...",
+    "defaultAddress": "Default",
+    "addNewAddressOption": "Add a new address",
+    "changeAddress": "Change address",
+    "orEnterPinCode": "Or enter a pincode"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page wandered off",
+    "text": "The link may be broken or the page may have moved. Try a search, or pick up from one of these.",
+    "search": "Search",
+    "quickLinks": "Quick links"
+  }
+}

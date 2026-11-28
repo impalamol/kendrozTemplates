@@ -1,0 +1,553 @@
+<section class="detailSection" libScrollIntoView="top">
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'buyOrders.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        @if (item) {
+        <div class="pageTopBarActions">
+          <button class="pageActionBtn pageActionBtnEdit" (click)="edit()">
+            <i class="ri-pencil-line"></i>
+            {{ 'globals.edit' | translate }}
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (item) {
+  <!-- Hero -->
+  <div class="pageHero">
+    <div class="container">
+      <div class="pageHeroInner">
+        <div class="pageHeroLeft">
+          <div class="initialAvatar">
+            <span>{{ item.name ? (item.name | titlecase | slice:0:1) : 'BuyOrder'[0] }}</span>
+          </div>
+        </div>
+        <div class="pageHeroRight">
+          <div class="pageHeroMeta">
+            @if (item.orderStatusLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.orderStatusLabel }}
+            </span>
+            }
+            @if (item.billingCountryLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.billingCountryLabel }}
+            </span>
+            }
+            @if (item.paymentMethodLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.paymentMethodLabel }}
+            </span>
+            }
+            @if (item.shippingCountryLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.shippingCountryLabel }}
+            </span>
+            }
+            @if (item.paymentStatusLabel) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.paymentStatusLabel }}
+            </span>
+            }
+            @if (item.vendorName) {
+            <span class="chipCategory">
+              <i class="ri-price-tag-3-line"></i> {{ item.vendorName }}
+            </span>
+            }
+          </div>
+          <h1 class="pageHeroTitle">{{ item.name | titlecase }}</h1>
+          <div class="pageHeroInfo">
+            @if (item.deliveredDate) {
+            <span class="infoChip"><i class="ri-calendar-line"></i> {{ item.deliveredDate }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail body -->
+  <div class="detailBody">
+    <div class="container">
+      <div class="row g-3">
+        @switch (stepNo) {
+        @case (1) {
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.name' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.name || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.orderId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.orderId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.orderStatus' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.orderStatusLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.appUserId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.appUserId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingName' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingName || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingEmailId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingEmailId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingMobile' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingMobile || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingCountry' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingCountryLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingAddressLine1' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingAddressLine1 || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingAddressLine2' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingAddressLine2 || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingCity' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingCity || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingState' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingState || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.billingPinCode' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.billingPinCode || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.paymentMethod' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.paymentMethodLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.transactionId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.transactionId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingName' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingName || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingMobile' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingMobile || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingCountry' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingCountryLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingAddressLine1' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingAddressLine1 || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingAddressLine2' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingAddressLine2 || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingCity' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingCity || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingState' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingState || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingPinCode' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingPinCode || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.customerProvideNote' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.customerProvideNote || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.subTotalAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.subTotalAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.couponAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.couponAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.totalGstAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.totalGstAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.orderTotalAmt' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.orderTotalAmt || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.couponId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.couponId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.couponCode' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.couponCode || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.refundNotes' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.refundNotes || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.refundAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.refundAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.refundStatus' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.refundStatus || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.shippingDiscountAmount' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.shippingDiscountAmount || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.paymentId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.paymentId || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.paymentSignature' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.paymentSignature || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.paymentStatus' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.paymentStatusLabel || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.igst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.igst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.sgst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.sgst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.cgst' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.cgst || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-text"></i>
+              <h3>{{ 'buyOrders.columns.fields.reamrk' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.reamrk || '—' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-calendar-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.deliveredDate' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.deliveredDate | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="contentCard">
+            <div class="contentCardHeader">
+              <i class="ri-price-tag-3-line"></i>
+              <h3>{{ 'buyOrders.columns.fields.vendorId' | translate }}</h3>
+            </div>
+            <p class="contentText">{{ item.vendorName || '—' }}</p>
+          </div>
+        </div>
+
+        }
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Step navigation (only rendered for multi-step views) -->
+  @if (itemsStep.length > 1) {
+  <div class="formNavigation">
+    <div class="container">
+      <div class="formNavigationBtns">
+        <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="stepNo = stepNo - 1">
+          {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="stepNo = stepNo + 1">
+          {{ 'globals.next' | translate }}
+        </button>
+        }
+        @if (stepNo == itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="edit()">
+          {{ 'globals.edit' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+  }
+
+</section>

@@ -1,0 +1,76 @@
+<div class="choiceList choiceList{{ variant }}">
+  @for (address of addresses; track address.id) {
+    <label class="choice" [class.isSelected]="selectedAddress?.id === address.id">
+      <input type="radio" name="checkoutAddress" class="choiceRadio" [checked]="selectedAddress?.id === address.id"
+        (change)="selectAddress.emit(address)" />
+      <span class="choiceBody">
+        <span class="choiceTitle">
+          {{ address.firstName || address.name }}
+          @if (address.isDefaultAddress) {
+            <span class="tag">{{ 'cart.address.default' | translate }}</span>
+          }
+        </span>
+        <span class="choiceText">
+          {{ address.address }}@if (address.addressLine2) {, {{ address.addressLine2 }}}
+          <br /><strong>{{ address.city }}, {{ address.state }} {{ address.pinCode }}</strong>
+        </span>
+      </span>
+      <button type="button" class="textLink choiceAction"
+        (click)="$event.stopPropagation(); $event.preventDefault(); editAddress.emit(address)">
+        <i class="ri-edit-line" aria-hidden="true"></i>{{ 'cart.address.edit' | translate }}
+      </button>
+    </label>
+  }
+</div>
+
+<button type="button" class="button buttonOutline choiceListAdd" (click)="toggleAddNew.emit()">
+  <i [class]="addNewAddress ? 'ri-close-line' : 'ri-add-line'" aria-hidden="true"></i>
+  {{ (addNewAddress ? 'cart.address.cancel' : 'cart.address.addNewAddress') | translate }}
+</button>
+
+@if (addNewAddress) {
+  <div class="formGrid addressForm">
+    <div class="field">
+      <label class="fieldLabel" for="addrFirstName">{{ 'cart.address.firstName' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrFirstName" type="text" class="input" [(ngModel)]="newAddress.firstName" />
+    </div>
+    <div class="field">
+      <label class="fieldLabel" for="addrLastName">{{ 'cart.address.lastName' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrLastName" type="text" class="input" [(ngModel)]="newAddress.lastName" />
+    </div>
+    <div class="field formGridFull">
+      <label class="fieldLabel" for="addrStreet">{{ 'cart.address.streetAddress' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrStreet" type="text" class="input" [placeholder]="'cart.address.houseStreetPlaceholder' | translate"
+        [(ngModel)]="newAddress.address" />
+      <input type="text" class="input" [placeholder]="'cart.address.aptPlaceholder' | translate"
+        [(ngModel)]="newAddress.addressLine2" aria-label="Address line 2" />
+    </div>
+    <div class="field">
+      <label class="fieldLabel" for="addrCity">{{ 'cart.address.townCity' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrCity" type="text" class="input" [(ngModel)]="newAddress.city" />
+    </div>
+    <div class="field">
+      <label class="fieldLabel" for="addrState">{{ 'cart.address.stateCounty' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrState" type="text" class="input" [(ngModel)]="newAddress.state" />
+    </div>
+    <div class="field">
+      <label class="fieldLabel" for="addrPin">{{ 'cart.address.postcodeZip' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrPin" type="text" class="input" inputmode="numeric" [(ngModel)]="newAddress.pinCode" />
+    </div>
+    <div class="field">
+      <label class="fieldLabel" for="addrPhone">{{ 'cart.address.phone' | translate }}
+        <abbr class="required" [title]="'cart.address.required' | translate">*</abbr></label>
+      <input id="addrPhone" type="tel" class="input" [(ngModel)]="newAddress.mobile" />
+    </div>
+    <div class="field formGridFull">
+      <label class="fieldLabel" for="addrEmail">{{ 'cart.address.emailAddress' | translate }}</label>
+      <input id="addrEmail" type="email" class="input" [(ngModel)]="newAddress.emailId" />
+    </div>
+  </div>
+}

@@ -1,0 +1,64 @@
+<div class="fileAttachments">
+
+  @if (editMode) {
+    @if (uploadedFiles.length) {
+      <ul class="uploadList">
+        @for (file of uploadedFiles; track file) {
+          <li>
+            @if (!showImage) {
+              <a class="uploadedImg" (click)="downloadFile(file)">{{file.fileName}}</a>
+            }
+            @if (showImage) {
+              <div class="imgList">
+                @if (!getImgUrl(file).includes('.pdf')) {
+                  <img [src]="getImgUrl(file)" [title]="file.fileName">
+                }
+                @if (getImgUrl(file).includes('.pdf')) {
+                  <img src="images/pdf-icon.png" class="pdfIcon"
+                    [title]="file.fileName" (click)="viewFile(file)">
+                }
+                <div class="deleteIcon">
+                  <i class="ri-delete-bin-line" (click)="deleteAttachment(file)"></i>
+                </div>
+              </div>
+            }
+            @if (showDefault) {
+              <p-radioButton [value]="file.filePath" [(ngModel)]="selectedValue" name="defaultAttachments"
+              (onClick)="setDefaultAttachment(file)"></p-radioButton>
+            }
+          </li>
+        }
+        <li class="clearAll" (click)="clearAllAttachments()">
+          <a><i class="ri-delete-bin-line"></i> Clear All</a>
+        </li>
+      </ul>
+    }
+    @if (uploadingFiles.length) {
+      <ul class="uploadingFiles">
+        @for (file of uploadingFiles; track file) {
+          <li>{{file.name}} (Uploading...)</li>
+        }
+      </ul>
+    }
+    @if (maxFileNumber > uploadedFiles.length) {
+      <p-fileUpload customUpload="true" [multiple]="multiple"
+        (uploadHandler)="fileUpload($event)" [maxFileSize]="maxFileSize" [fileLimit]="maxFileNumber" [auto]="true"
+        [accept]="accept" [mode]="'basic'" styleClass="fileUploadBtn"
+        [chooseLabel]="'globals.choose' | translate">
+      </p-fileUpload>
+    }
+  } @else {
+    @if (uploadedFiles.length) {
+      <ul>
+        @for (file of uploadedFiles; track file) {
+          <li>
+            <a (click)="downloadFile(file)">{{file.fileName}}</a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <span>No attached files</span>
+    }
+  }
+
+</div>

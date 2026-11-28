@@ -1,0 +1,188 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'enquiries.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit Enquiry
+          } @else {
+          <i class="ri-add-circle-line"></i> Add Enquiry
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'enquiries.columns.fields.name' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='name' name='name' #name='ngModel' required [minlength]='1' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'enquiries.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="email">{{ 'enquiries.columns.fields.email' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='email' name='email' #email='ngModel' required [minlength]='1' [maxlength]='150' class="formControl" type='text' pInputText [(ngModel)]='model.email' [placeholder]="'enquiries.columns.fields.email'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.email'|translate" [control]="email"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="mobile">{{ 'enquiries.columns.fields.mobile' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='mobile' name='mobile' #mobile='ngModel' required [maxlength]='200' class="formControl" type='text' pInputText [(ngModel)]='model.mobile' [placeholder]="'enquiries.columns.fields.mobile'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.mobile'|translate" [control]="mobile"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="location">{{ 'enquiries.columns.fields.location' | translate }}</label>
+            </div>
+            <input id='location' name='location' #location='ngModel' [maxlength]='200' class="formControl" type='text' pInputText [(ngModel)]='model.location' [placeholder]="'enquiries.columns.fields.location'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.location'|translate" [control]="location"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="company">{{ 'enquiries.columns.fields.company' | translate }}</label>
+            </div>
+            <input id='company' name='company' #company='ngModel' [maxlength]='200' class="formControl" type='text' pInputText [(ngModel)]='model.company' [placeholder]="'enquiries.columns.fields.company'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.company'|translate" [control]="company"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="role">{{ 'enquiries.columns.fields.role' | translate }}</label>
+            </div>
+            <input id='role' name='role' #role='ngModel' [maxlength]='200' class="formControl" type='text' pInputText [(ngModel)]='model.role' [placeholder]="'enquiries.columns.fields.role'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.role'|translate" [control]="role"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="industrieId">{{ 'enquiries.columns.fields.industrieId' | translate }}</label>
+            </div>
+            <p-select id='industrieId' name='industrieId' #industrieId='ngModel' [maxlength]='500' [emptyFilterMessage]="'globals.noResults' | translate" [options]='listIndustrie' [(ngModel)]='selectedIndustrie' (onChange)="selectDropdown($event, 'industrieId')" [filter]='true' [placeholder]="'enquiries.columns.fields.industrieId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'enquiries.columns.fields.industrieId'|translate" [control]="industrieId"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="otherIndusrtri">{{ 'enquiries.columns.fields.otherIndusrtri' | translate }}</label>
+            </div>
+            <input id='otherIndusrtri' name='otherIndusrtri' #otherIndusrtri='ngModel' [maxlength]='500' class="formControl" type='text' pInputText [(ngModel)]='model.otherIndusrtri' [placeholder]="'enquiries.columns.fields.otherIndusrtri'|translate">
+            <app-validator [controlHeader]="'enquiries.columns.fields.otherIndusrtri'|translate" [control]="otherIndusrtri"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="productId">{{ 'enquiries.columns.fields.productId' | translate }}</label>
+            </div>
+            <p-multiSelect id='productId' name='productId' #productId='ngModel' [maxlength]='500' [emptyFilterMessage]="'globals.noResults' | translate" [options]='listProduct' [(ngModel)]='selectedProduct' (onChange)="selectMultiData($event, 'productId')" [filter]='true' [placeholder]="'enquiries.columns.fields.productId'|translate" optionLabel='name' appendTo='body'></p-multiSelect>
+            <app-validator [controlHeader]="'enquiries.columns.fields.productId'|translate" [control]="productId"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardFull">
+            <div class="formLabel">
+              <label for="description">{{ 'enquiries.columns.fields.description' | translate }}</label>
+            </div>
+            <textarea id='description' name='description' #description='ngModel' [maxlength]='10000' class="formControl" [rows]='3' pInputTextarea [(ngModel)]='model.description' [placeholder]="'enquiries.columns.fields.description'|translate"></textarea>
+            <app-validator [controlHeader]="'enquiries.columns.fields.description'|translate" [control]="description"></app-validator>
+          </div>
+
+        <div class="formGroup">
+          <div class="formLabel">
+            <label for="enquiryType">{{ 'enquiries.columns.fields.enquiryType' | translate }}<span class="requiredMark">*</span> <i class='ri-information-line' [pTooltip]="'enquiries.columns.fields.enquiryType'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <p-select id='enquiryType' name='enquiryType' #enquiryType='ngModel' required [maxlength]='100' [emptyFilterMessage]="'globals.noResults' | translate" [options]='listEnquiryType' class="common-input-style" [(ngModel)]='selectedEnquiryType' (onChange)="selectDropdownEnum($event, 'enquiryType')" [filter]='true' [placeholder]="'enquiries.columns.fields.enquiryType'|translate" optionLabel='name' appendTo='body'></p-select>
+          <app-validator [controlHeader]="'enquiries.columns.fields.enquiryType'|translate" [control]="enquiryType"></app-validator>
+        </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'enquiries.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'enquiries.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'enquiries.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

@@ -1,0 +1,10 @@
+<div class="emptyState emptyState{{ variant }}">
+  <span class="emptyStateIcon"><i [class]="icon" aria-hidden="true"></i></span>
+  <h3 class="emptyStateTitle">{{ title | translate }}</h3>
+  @if (text) {
+    <p class="emptyStateText">{{ text | translate }}</p>
+  }
+  <div class="emptyStateActions">
+    <ng-content></ng-content>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="toolbar toolbar{{ variant }}">
+  <button type="button" class="toolbarFilters" (click)="filterToggle.emit()" [attr.aria-expanded]="filterOpen"
+    [attr.aria-label]="'products.openFilters' | translate">
+    <i class="ri-equalizer-line" aria-hidden="true"></i>
+    <span>{{ 'products.filters' | translate }}</span>
+    @if (activeFilterCount) {
+      <span class="toolbarFiltersCount">{{ activeFilterCount }}</span>
+    }
+  </button>
+
+  <p class="toolbarCount">
+    <strong>{{ count }}</strong>
+    {{ (count === 1 ? 'products.toolbarProductSingular' : 'products.toolbarProductPlural') | translate }}
+  </p>
+
+  <label class="toolbarSearch">
+    <i class="ri-search-line" aria-hidden="true"></i>
+    <input type="search" [ngModel]="query" (ngModelChange)="queryChange.emit($event)"
+      [placeholder]="'products.searchProducts' | translate" [attr.aria-label]="'products.searchProducts' | translate" />
+  </label>
+
+  <select class="select toolbarSort" [ngModel]="sortOption" (ngModelChange)="sortOptionChange.emit($event)"
+    [attr.aria-label]="'products.sortBy' | translate">
+    @for (option of sortOptions; track option.value) {
+      <option [value]="option.value">{{ option.label | translate }}</option>
+    }
+  </select>
+
+  <div class="toolbarViews" role="group" [attr.aria-label]="'products.productsPerRow' | translate">
+    @for (cols of gridColOptions; track cols) {
+      <button type="button" class="toolbarView" [class.isActive]="viewMode === 'grid' && gridCols === cols"
+        (click)="showGrid(cols)" [attr.aria-pressed]="viewMode === 'grid' && gridCols === cols"
+        [attr.aria-label]="'products.perRow' | translate: { cols: cols }"
+        [title]="'products.perRow' | translate: { cols: cols }">
+        <span class="toolbarDots" [style.--cols]="cols" aria-hidden="true">
+          @for (dot of gridBars.slice(0, cols); track dot) {
+            <span></span><span></span>
+          }
+        </span>
+      </button>
+    }
+    <button type="button" class="toolbarView" [class.isActive]="viewMode === 'list'"
+      (click)="viewModeChange.emit('list')" [attr.aria-pressed]="viewMode === 'list'"
+      [attr.aria-label]="'products.listView' | translate" [title]="'products.listView' | translate">
+      <i class="ri-list-unordered" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>

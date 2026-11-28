@@ -1,0 +1,190 @@
+<section class="formSection" libScrollIntoView="top">
+
+  <!-- Loading overlay while fetching data or saving -->
+  @if (editId && !store.item.loading()) {
+  <app-loader></app-loader>
+  }
+
+  <!-- Top bar -->
+  <div class="pageTopBar">
+    <div class="container">
+      <div class="pageTopBarInner">
+        <button class="backBtn" (click)="navigateHome()">
+          <i class="ri-arrow-left-line"></i>
+          <span>{{ 'globals.backto' | translate }} {{'coupons.form_detail.fields.modelname' | translate}}</span>
+        </button>
+        <div class="pageTopBarTitle">
+          @if (item && item.id) {
+          <i class="ri-pencil-line"></i> Edit Coupon
+          } @else {
+          <i class="ri-add-circle-line"></i> Add Coupon
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper (only rendered for multi-step forms) -->
+  @if (itemsStep.length > 1) {
+  <div class="stepperBar">
+    <div class="container">
+      <p-stepper [value]="stepNo">
+        <p-step-list>
+          @for (step of stepsData; track $index; let i = $index) {
+          <p-step [value]="i+1">{{ step | translate }}</p-step>
+          }
+        </p-step-list>
+      </p-stepper>
+    </div>
+  </div>
+  }
+
+  <!-- Form body -->
+  <div class="formBody">
+    <div class="container">
+      @if (item) {
+      <form autocomplete="off" #itemForm="ngForm">
+        @switch (stepNo) {
+        @case (1) {
+          <div class="formGrid">
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="name">{{ 'coupons.columns.fields.name' | translate }}</label>
+            </div>
+            <input id='name' name='name' #name='ngModel' [minlength]='2' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.name' [placeholder]="'coupons.columns.fields.name'|translate">
+            <app-validator [controlHeader]="'coupons.columns.fields.name'|translate" [control]="name"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="couponCode">{{ 'coupons.columns.fields.couponCode' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='couponCode' name='couponCode' #couponCode='ngModel' required [minlength]='2' [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.couponCode' [placeholder]="'coupons.columns.fields.couponCode'|translate">
+            <app-validator [controlHeader]="'coupons.columns.fields.couponCode'|translate" [control]="couponCode"></app-validator>
+          </div>
+
+        <div class="formGroup">
+          <div class="formLabel">
+            <label for="discountType">{{ 'coupons.columns.fields.discountType' | translate }}<span class="requiredMark">*</span> <i class='ri-information-line' [pTooltip]="'coupons.columns.fields.discountType'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <p-select id='discountType' name='discountType' #discountType='ngModel' required [maxlength]='100' [emptyFilterMessage]="'globals.noResults' | translate" [options]='listDiscountType' class="common-input-style" [(ngModel)]='selectedDiscountType' (onChange)="selectDropdownEnum($event, 'discountType')" [filter]='true' [placeholder]="'coupons.columns.fields.discountType'|translate" optionLabel='name' appendTo='body'></p-select>
+          <app-validator [controlHeader]="'coupons.columns.fields.discountType'|translate" [control]="discountType"></app-validator>
+        </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="discount">{{ 'coupons.columns.fields.discount' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='discount' name='discount' #discount='ngModel' required class="formControl" type='text' pInputText [(ngModel)]='model.discount' [placeholder]="'coupons.columns.fields.discount'|translate">
+            <app-validator [controlHeader]="'coupons.columns.fields.discount'|translate" [control]="discount"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="minBill">{{ 'coupons.columns.fields.minBill' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='minBill' name='minBill' #minBill='ngModel' required class="formControl" type='text' pInputText [(ngModel)]='model.minBill' [placeholder]="'coupons.columns.fields.minBill'|translate">
+            <app-validator [controlHeader]="'coupons.columns.fields.minBill'|translate" [control]="minBill"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="maxDiscount">{{ 'coupons.columns.fields.maxDiscount' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='maxDiscount' name='maxDiscount' #maxDiscount='ngModel' required class="formControl" type='text' pInputText [(ngModel)]='model.maxDiscount' [placeholder]="'coupons.columns.fields.maxDiscount'|translate">
+            <app-validator [controlHeader]="'coupons.columns.fields.maxDiscount'|translate" [control]="maxDiscount"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="validFrom">{{ 'coupons.columns.fields.validFrom' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <p-datepicker id='validFrom' name='validFrom' #validFrom='ngModel' required [(ngModel)]='calendarValidFrom' dateFormat='dd/mm/yy' showButtonBar='true' [showIcon]='true' [readonlyInput]='true' appendTo="body" yearRange="1920:2040" (onSelect)="onSelectDate($event,'validFrom')" (onClearClick)="onClearDate($event,'validFrom')" [placeholder]="'coupons.columns.fields.validFrom'|translate"></p-datepicker>
+            <app-validator [controlHeader]="'coupons.columns.fields.validFrom'|translate" [control]="validFrom" customName='validFromCalender'></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="validTill">{{ 'coupons.columns.fields.validTill' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <p-datepicker id='validTill' name='validTill' #validTill='ngModel' required [(ngModel)]='calendarValidTill' dateFormat='dd/mm/yy' showButtonBar='true' [showIcon]='true' [readonlyInput]='true' appendTo="body" yearRange="1920:2040" (onSelect)="onSelectDate($event,'validTill')" (onClearClick)="onClearDate($event,'validTill')" [placeholder]="'coupons.columns.fields.validTill'|translate"></p-datepicker>
+            <app-validator [controlHeader]="'coupons.columns.fields.validTill'|translate" [control]="validTill" customName='validTillCalender'></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="usageLimit">{{ 'coupons.columns.fields.usageLimit' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <input id='usageLimit' name='usageLimit' #usageLimit='ngModel' required [maxlength]='100' class="formControl" type='text' pInputText [(ngModel)]='model.usageLimit' [placeholder]="'coupons.columns.fields.usageLimit'|translate">
+            <app-validator [controlHeader]="'coupons.columns.fields.usageLimit'|translate" [control]="usageLimit"></app-validator>
+          </div>
+
+          <div class="formFieldCard formFieldCardInline">
+            <div class="formLabel">
+              <label for="isActive">{{ 'coupons.columns.fields.isActive' | translate }}<span class="requiredMark">*</span></label>
+            </div>
+            <div class="checkboxWrap">
+              <p-checkbox id='isActive' name='isActive' #isActive='ngModel' required [binary]="true" [(ngModel)]='model.isActive'></p-checkbox>
+            </div>
+            <app-validator [controlHeader]="'coupons.columns.fields.isActive'|translate" [control]="isActive"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="productIds">{{ 'coupons.columns.fields.productId' | translate }}</label>
+            </div>
+            <p-multiSelect id='productIds' name='productIds' #productIds='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listProduct' [(ngModel)]='selectedProduct' (onChange)="selectMultiData($event, 'productIds')" [filter]='true' [placeholder]="'coupons.columns.fields.productId'|translate" optionLabel='name' appendTo='body'></p-multiSelect>
+            <app-validator [controlHeader]="'coupons.columns.fields.productId'|translate" [control]="productIds"></app-validator>
+          </div>
+
+          <div class="formFieldCard">
+            <div class="formLabel">
+              <label for="vendorId">{{ 'coupons.columns.fields.vendorId' | translate }}</label>
+            </div>
+            <p-select id='vendorId' name='vendorId' #vendorId='ngModel'  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listVendor' [(ngModel)]='selectedVendor' (onChange)="selectDropdown($event, 'vendorId')" [filter]='true' [placeholder]="'coupons.columns.fields.vendorId'|translate" optionLabel='name' appendTo='body'></p-select>
+            <app-validator [controlHeader]="'coupons.columns.fields.vendorId'|translate" [control]="vendorId"></app-validator>
+          </div>
+
+          </div>
+        }
+        }
+      </form>
+      }
+      <div class="formNav">
+        <button class="navBtn navBtnOutline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+          <i class="ri-arrow-left-line"></i> {{ 'globals.previous' | translate }}
+        </button>
+        @if (stepNo < itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }} <i class="ri-arrow-right-line"></i>
+        </button>
+        }
+        @if (stepNo >= itemsStep.length) {
+        <button class="navBtn navBtnPrimary" pRipple (click)="formSubmit()">
+          <i class="ri-save-line"></i> {{ 'globals.save' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Success dialog -->
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="successDialog" [showHeader]="false">
+  <div class="successDialogClose" (click)="showSuccessDialog = false; navigateHome()" (keyup.enter)="showSuccessDialog = false; navigateHome()" tabindex="0" role="button">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div class="successDialogImg">
+    <img src="images/success.gif" alt="Success" />
+  </div>
+  <div class="successDialogBody">
+    @if (item && item.id) {
+    <p>{{ 'globals.updateDialogMsg' | translate:{ model: type } }}</p>
+    } @else {
+    <p>{{ 'globals.addDialogMsg' | translate:{ model: type } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

@@ -1,0 +1,7 @@
+<button type="button" class="wishlistToggle" [class.isActive]="watchObj" [class.isLoading]="loading"
+  [disabled]="loading" [attr.aria-pressed]="!!watchObj"
+  [title]="(watchObj ? 'products.wishlist.removeFromWishlist' : 'products.wishlist.addToWishlist') | translate"
+  [attr.aria-label]="(watchObj ? 'products.wishlist.removeFromWishlist' : 'products.wishlist.addToWishlist') | translate"
+  (click)="addRemove()">
+  <i [class]="loading ? 'ri-loader-4-line spin' : watchObj ? 'ri-heart-fill' : 'ri-heart-line'" aria-hidden="true"></i>
+</button>

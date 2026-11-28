@@ -1,0 +1,243 @@
+// ============================================================================
+// SHOWCASE — app-grid-showcase (home.gridShowcase)
+//   .showcase    base: feature tile + product tiles in a grid
+//   .showcase1   feature left, 2×2 cards right
+//   .showcase2   bento: tall feature, names overlaid
+//   .showcase3   wide banner on top, product strip below
+//   .showcase4   product cards left, feature right
+//   .showcase5   mosaic: big feature + overlaid cells
+//   .showcase6   horizontal scroll rail
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.showcase {
+  &Grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    @include up(lg) {
+      gap: var(--space-6);
+    }
+  }
+
+  &Feature {
+    position: relative;
+    grid-column: 1 / -1;
+    display: block;
+    min-height: 16rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-alt);
+
+    img {
+      @include overlay;
+      @include cover;
+      transition: transform 600ms var(--ease);
+    }
+
+    @include hover {
+      img {
+        transform: scale(1.04);
+      }
+    }
+  }
+
+  &FeatureLabel {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    color: var(--heading);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    backdrop-filter: blur(6px);
+  }
+
+  &Item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    color: var(--heading);
+
+    @include hover {
+      color: var(--primary);
+
+      .showcaseMedia img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &Media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-alt);
+
+    img {
+      @include cover;
+      transition: transform 500ms var(--ease);
+    }
+  }
+
+  &Badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 1;
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &Name {
+    @include line-clamp(1);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+  }
+
+  &Price {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+}
+
+// Names over the image (2 and 5).
+@mixin overlaid-info {
+  .showcaseItem {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .showcaseMedia {
+    height: 100%;
+    border-radius: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+    }
+  }
+
+  .showcaseInfo {
+    position: absolute;
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 1;
+    color: #fff;
+  }
+
+  .showcasePrice {
+    color: #fff;
+    opacity: 0.85;
+  }
+}
+
+// 1 — feature left, 2×2 right.
+.showcase1 .showcaseGrid {
+  @include up(md) {
+    grid-template-columns: 5fr 3.5fr 3.5fr;
+    grid-template-rows: auto auto;
+
+    .showcaseFeature {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+  }
+}
+
+// 2 — bento.
+.showcase2 {
+  @include overlaid-info;
+
+  .showcaseGrid {
+    @include up(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 14rem;
+
+      .showcaseFeature {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+  }
+}
+
+// 3 — banner + strip.
+.showcase3 .showcaseGrid {
+  @include up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    .showcaseFeature {
+      min-height: 22rem;
+    }
+  }
+}
+
+// 4 — cards left, feature right.
+.showcase4 {
+  .showcaseItem {
+    padding: var(--space-3);
+    @include surface;
+    @include lift;
+  }
+
+  .showcaseGrid {
+    @include up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) 1.4fr;
+
+      .showcaseFeature {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+      }
+    }
+  }
+}
+
+// 5 — mosaic.
+.showcase5 {
+  @include overlaid-info;
+
+  .showcaseGrid {
+    @include up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 15rem;
+
+      .showcaseFeature {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+  }
+}
+
+// 6 — scroll rail.
+.showcase6 .showcaseGrid {
+  @include scroll-x;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+
+  .showcaseFeature {
+    width: min(85vw, 26rem);
+  }
+
+  .showcaseItem {
+    width: min(60vw, 15rem);
+  }
+}

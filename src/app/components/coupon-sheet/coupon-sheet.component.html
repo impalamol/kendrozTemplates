@@ -1,0 +1,63 @@
+<div class="sheetBackdrop" (click)="closed.emit()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="couponSheetTitle" (click)="$event.stopPropagation()">
+    <header class="sheetHead">
+      <div>
+        <h4 class="sheetTitle" id="couponSheetTitle">{{ 'cart.couponSheet.title' | translate }}</h4>
+        <small class="sheetSubtitle">{{ 'cart.couponSheet.cartTotal' | translate }}₹{{ cartTotal | number: '1.2-2' }}</small>
+      </div>
+      <button type="button" class="iconButton" [attr.aria-label]="'cart.couponSheet.close' | translate"
+        (click)="closed.emit()">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="sheetBody">
+      @for (item of coupons; track item.id) {
+        @let offer = offerOf(item);
+        <article class="coupon" [class.isLocked]="offer.shortBy > 0" [class.isApplied]="offer.applied">
+          <div class="couponOffer">
+            <i class="ri-coupon-3-line" aria-hidden="true"></i>
+            <strong>{{ offer.headline }}</strong>
+          </div>
+          <div class="couponMain">
+            <div class="couponHead">
+              <span class="couponCode">{{ item.couponCode }}</span>
+              @if (item.name) {
+                <h6 class="couponName">{{ item.name }}</h6>
+              }
+            </div>
+            @if (offer.terms.length) {
+              <p class="couponTerms">{{ offer.terms.join(' · ') }}</p>
+            }
+            @if (offer.shortBy > 0) {
+              <p class="couponHint">{{ addMoreText(offer.shortBy) }}</p>
+            } @else if (offer.saves > 0) {
+              <p class="couponSave">{{ youSaveText(offer.saves) }}</p>
+            }
+            <div class="couponFoot">
+              <small>
+                @if (item.validTill) {
+                  <i class="ri-calendar-check-line" aria-hidden="true"></i> {{ validTillText(item.validTill) }}
+                }
+              </small>
+              @if (offer.applied) {
+                <span class="tag tagSuccess"><i class="ri-check-line" aria-hidden="true"></i>
+                  {{ 'cart.couponSheet.applied' | translate }}</span>
+              } @else {
+                <button type="button" class="button buttonOutline buttonSm"
+                  [disabled]="offer.shortBy > 0 || loading" (click)="use.emit(item)">
+                  {{ 'cart.couponSheet.apply' | translate }}
+                </button>
+              }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="emptyState">
+          <span class="emptyStateIcon"><i class="ri-coupon-3-line" aria-hidden="true"></i></span>
+          <p class="emptyStateText">{{ 'cart.couponSheet.noCoupons' | translate }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

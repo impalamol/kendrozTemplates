@@ -1,0 +1,54 @@
+<p-dialog [header]="'enquiries.formTitle' | translate" [(visible)]="showDialog" [modal]="true"
+  [dismissableMask]="true" [draggable]="false" [resizable]="false" [baseZIndex]="10000" styleClass="customModal"
+  [style]="{ width: '34rem' }" [breakpoints]="{ '576px': '94vw' }" (onHide)="cancel()">
+  <form #f="ngForm" class="enquiryForm" novalidate>
+    <div class="formGrid">
+      <div class="field">
+        <label class="fieldLabel" for="enquiryName">
+          {{ 'enquiries.fields.name' | translate }} <span class="required">*</span>
+        </label>
+        <input id="enquiryName" name="name" class="input" autocomplete="name" [(ngModel)]="formData.name" required
+          #name="ngModel" [placeholder]="'enquiries.fields.name' | translate" />
+        @if (name.invalid && (name.dirty || name.touched)) {
+          <p class="fieldError" role="alert">{{ 'enquiries.errors.nameRequired' | translate }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="fieldLabel" for="enquiryEmail">
+          {{ 'enquiries.fields.email' | translate }} <span class="required">*</span>
+        </label>
+        <input id="enquiryEmail" name="email" class="input" type="email" autocomplete="email"
+          [(ngModel)]="formData.email" required #email="ngModel" [placeholder]="'enquiries.fields.email' | translate" />
+        @if (email.invalid && (email.dirty || email.touched)) {
+          <p class="fieldError" role="alert">{{ 'enquiries.errors.emailRequired' | translate }}</p>
+        }
+      </div>
+
+      <div class="field formGridFull">
+        <label class="fieldLabel" for="enquiryProduct">
+          {{ 'enquiries.fields.product' | translate }} <span class="required">*</span>
+        </label>
+        <select id="enquiryProduct" name="product" class="select" [(ngModel)]="formData.productId" required
+          #product="ngModel">
+          <option value="" disabled>{{ 'enquiries.fields.product' | translate }}</option>
+          @for (item of products; track item.id) {
+            <option [value]="item.id">{{ item.name }}</option>
+          }
+        </select>
+        @if (product.invalid && (product.dirty || product.touched)) {
+          <p class="fieldError" role="alert">{{ 'enquiries.errors.productRequired' | translate }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="dialogActions">
+      <button type="button" class="button buttonGhost" (click)="cancel()">
+        {{ 'enquiries.actions.close' | translate }}
+      </button>
+      <button type="submit" class="button buttonPrimary" [disabled]="f.invalid" (click)="submitForm(f)">
+        {{ 'enquiries.actions.submit' | translate }}<i class="ri-send-plane-line" aria-hidden="true"></i>
+      </button>
+    </div>
+  </form>
+</p-dialog>

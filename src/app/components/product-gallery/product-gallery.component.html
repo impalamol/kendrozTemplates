@@ -1,0 +1,84 @@
+@if (media.length) {
+  <div class="gallery gallery{{ layout }}">
+    @if (layout === 5) {
+      <!-- 5: every picture in a grid -->
+      @for (src of media; track $index; let i = $index) {
+        <div class="galleryCell">
+          <ng-container *ngTemplateOutlet="openable; context: { $implicit: src, index: i }"></ng-container>
+        </div>
+      }
+    } @else {
+      <div class="galleryMain">
+        <ng-container *ngTemplateOutlet="openable; context: { $implicit: active, index: activeIndex }"></ng-container>
+
+        @if (layout === 4 && media.length > 1) {
+          <button type="button" class="galleryArrow galleryArrowPrev" (click)="prev()"
+            [attr.aria-label]="'products.view.gallery.previousImage' | translate">
+            <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="galleryArrow galleryArrowNext" (click)="next()"
+            [attr.aria-label]="'products.view.gallery.nextImage' | translate">
+            <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="galleryDots">
+            @for (src of media; track $index; let i = $index) {
+              <button type="button" class="galleryDot" [class.isActive]="i === activeIndex" (click)="select(i)"
+                [attr.aria-label]="goToImageLabel(i)"></button>
+            }
+          </div>
+        }
+      </div>
+
+      @if (layout === 3) {
+        <!-- 3: the next four pictures in a 2×2 grid, the rest behind "+N" -->
+        @if (gridThumbs.length) {
+          <div class="galleryGrid">
+            @for (src of gridThumbs; track $index; let i = $index) {
+              <button type="button" class="galleryThumb" [class.isActive]="i + 1 === activeIndex"
+                (click)="select(i + 1)" [attr.aria-label]="viewPictureFullScreenLabel(i)">
+                <ng-container *ngTemplateOutlet="picture; context: { $implicit: src, index: i + 1, thumb: true }"></ng-container>
+                @if ($last && extraCount > 0) {
+                  <span class="galleryMore">+{{ extraCount }}</span>
+                }
+              </button>
+            }
+          </div>
+        }
+      } @else if (layout !== 4 && media.length > 1) {
+        <div class="galleryThumbs">
+          @for (src of media; track $index; let i = $index) {
+            <button type="button" class="galleryThumb" [class.isActive]="i === activeIndex" (click)="select(i)"
+              [attr.aria-label]="showPictureLabel(i)">
+              <ng-container *ngTemplateOutlet="picture; context: { $implicit: src, index: i, thumb: true }"></ng-container>
+            </button>
+          }
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <!-- No pictures yet: the product initial on a tinted stage -->
+  <div class="gallery gallery{{ layout }}">
+    <div class="galleryMain galleryEmpty">
+      <span class="galleryInitial">{{ name ? name.charAt(0) : '-' }}</span>
+    </div>
+  </div>
+}
+
+<!-- A picture that opens the full-screen viewer -->
+<ng-template #openable let-src let-index="index">
+  <button type="button" class="galleryOpen" (click)="open.emit(index)" [attr.aria-label]="openableLabel(src, index)">
+    <ng-container *ngTemplateOutlet="picture; context: { $implicit: src, index: index, thumb: false }"></ng-container>
+  </button>
+</ng-template>
+
+<!-- One picture or video (videos play muted in a loop, with a play badge) -->
+<ng-template #picture let-src let-index="index" let-thumb="thumb">
+  @if (isVideo(src)) {
+    <video [src]="thumb ? src + '#t=0.5' : src" [muted]="true" [autoplay]="!thumb" loop playsinline preload="metadata"
+      aria-hidden="true"></video>
+    <i class="ri-play-circle-fill galleryVideoBadge" aria-hidden="true"></i>
+  } @else {
+    <img [src]="src" [alt]="pictureAlt(index)" [attr.loading]="thumb ? 'lazy' : 'eager'" />
+  }
+</ng-template>

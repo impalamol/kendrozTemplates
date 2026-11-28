@@ -1,0 +1,144 @@
+<main class="page shopPage shopPage{{ variantStore.listLayout() }}">
+  <app-page-breadcrumb [links]="breadcrumbLinks.slice(1)" [scrollTrigger]="categorySlug"></app-page-breadcrumb>
+
+  <!-- Page header: a big gradient hero in layout 3, a compact title row in the others -->
+  <section class="shopHero">
+    <div class="container shopHeroInner">
+      <div class="shopHeroText">
+        <span class="shopHeroEyebrow"><i class="ri-store-2-line" aria-hidden="true"></i>{{ 'navbar.products' | translate }}</span>
+        <h1 class="shopHeroTitle">{{ currentCategory?.name || ('navbar.products' | translate) }}</h1>
+        <p class="shopHeroMeta">
+          <strong>{{ results.length }}</strong>
+          {{ (results.length === 1 ? 'products.toolbarProductSingular' : 'products.toolbarProductPlural') | translate }}
+        </p>
+      </div>
+      @if (categoryOptions.length) {
+        <nav class="shopChips" aria-label="Quick category filter">
+          @for (option of categoryOptions; track option.value) {
+            <button type="button" class="shopChip" [class.isActive]="selectedCategoryIds.includes(option.value)"
+              [attr.aria-pressed]="selectedCategoryIds.includes(option.value)" (click)="toggleCategory(option.value)">
+              {{ option.label }}
+            </button>
+          }
+        </nav>
+      }
+    </div>
+  </section>
+
+  <section class="shopSection">
+    <div class="container">
+      <div class="shopLayout" [class.isFilterOpen]="isFilterOpen">
+        <!-- Filters: sidebar on desktop, bottom sheet on phones/tablets -->
+        <div class="filterBackdrop" [class.isOpen]="isFilterOpen" (click)="closeFilterPanel()" aria-hidden="true"></div>
+        <aside class="filterPanel" [class.isOpen]="isFilterOpen" aria-label="Product filters">
+          <header class="filterPanelHead">
+            <h2 class="filterPanelTitle"><i class="ri-equalizer-line" aria-hidden="true"></i>{{ 'products.filters' | translate }}</h2>
+            @if (hasActiveFilters) {
+              <button type="button" class="textLink filterPanelClear" (click)="clearFilters()">
+                {{ 'products.clearAll' | translate }}
+              </button>
+            }
+            <button type="button" class="iconButton filterPanelClose" (click)="closeFilterPanel()"
+              [attr.aria-label]="'products.closeFilters' | translate">
+              <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+          </header>
+
+          <div class="filterPanelBody">
+            @if (categoryOptions.length) {
+              <app-filter-option-group id="filterCategory" [variant]="variantStore.filterOptionGroup() ?? 1"
+                [title]="'products.category' | translate" [options]="categoryOptions" [selected]="selectedCategoryIds"
+                [limit]="optionsShown" [expanded]="showAll.category" (expandedChange)="toggleShowAll('category')"
+                (toggle)="toggleCategory($event)" (reset)="resetCategories()"></app-filter-option-group>
+            }
+            @if (brandOptions.length) {
+              <app-filter-option-group id="filterBrand" [variant]="variantStore.filterOptionGroup() ?? 1"
+                [title]="'products.brand' | translate" [options]="brandOptions" [selected]="selectedBrandIds"
+                [limit]="optionsShown" [expanded]="showAll.brand" (expandedChange)="toggleShowAll('brand')"
+                (toggle)="toggleBrand($event)" (reset)="resetBrands()"></app-filter-option-group>
+            }
+            <app-filter-option-group id="filterRating" [variant]="variantStore.filterOptionGroup() ?? 1"
+              [title]="'products.rating' | translate" [options]="ratingFilterOptions" [selected]="selectedRatings"
+              (toggle)="toggleRating($event)" (reset)="resetRatings()"></app-filter-option-group>
+            <app-price-range-filter id="filterPrice" [variant]="variantStore.filterOptionGroup() ?? 1"
+              [title]="'products.price' | translate" [ceiling]="priceCeiling" [step]="priceSliderStep" [from]="priceFrom"
+              [to]="priceTo" [active]="minPrice != null || maxPrice != null" (fromChange)="onPriceFrom($event)"
+              (toChange)="onPriceTo($event)" (reset)="resetPrice()"></app-price-range-filter>
+          </div>
+
+          <footer class="filterPanelFoot">
+            <button type="button" class="button" (click)="clearFilters()">{{ 'products.clearAllCaps' | translate }}</button>
+            <button type="button" class="button buttonPrimary" (click)="closeFilterPanel()">
+              {{ (results.length === 1 ? 'products.showProduct' : 'products.showProducts') | translate: { count: results.length } }}
+            </button>
+          </footer>
+        </aside>
+
+        <div class="shopMain">
+          <!-- Layout 1 only: "Filters" toggle + category chips with picture and count (hidden by CSS elsewhere) -->
+          <div class="shopFilterBar">
+            <button type="button" class="shopFilterToggle" [class.isActive]="isFilterOpen" [attr.aria-expanded]="isFilterOpen"
+              (click)="toggleFilterPanel()">
+              <i [class]="isFilterOpen ? 'ri-arrow-left-line' : 'ri-equalizer-2-line'" aria-hidden="true"></i>
+              {{ 'products.filters' | translate }}
+              @if (activeChips.length) {
+                <span class="shopFilterToggleCount">{{ activeChips.length }}</span>
+              }
+            </button>
+            @if (categoryChips.length) {
+              <span class="shopFilterDivider" aria-hidden="true"></span>
+              <nav class="shopFilterChips" aria-label="Categories">
+                @for (chip of categoryChips; track chip.value) {
+                  <button type="button" class="shopFilterChip" [class.isActive]="selectedCategoryIds.includes(chip.value)"
+                    [attr.aria-pressed]="selectedCategoryIds.includes(chip.value)" (click)="toggleCategory(chip.value)">
+                    <span class="shopFilterChipMedia">
+                      @if (chip.image | showImg; as src) {
+                        <img [src]="src" alt="" loading="lazy" />
+                      } @else {
+                        {{ chip.label.charAt(0) }}
+                      }
+                    </span>
+                    <span class="shopFilterChipLabel">{{ chip.label }}</span>
+                    <span class="shopFilterChipCount">{{ chip.count }}</span>
+                  </button>
+                }
+              </nav>
+            }
+          </div>
+
+          <app-shop-toolbar [variant]="variantStore.shopToolbar() ?? 1" [count]="results.length" [query]="query"
+            [sortOption]="sortOption" [gridCols]="gridCols" [gridColOptions]="gridColOptions" [viewMode]="viewMode"
+            [filterOpen]="isFilterOpen" [activeFilterCount]="activeChips.length" (queryChange)="onQueryChange($event)"
+            (sortOptionChange)="onSortChange($event)" (gridColsChange)="setGridCols($event)"
+            (viewModeChange)="setViewMode($event)" (filterToggle)="toggleFilterPanel()"></app-shop-toolbar>
+
+          <app-filter-chips [variant]="variantStore.filterChips() ?? 1" [chips]="activeChips"
+            (clearAll)="clearFilters()"></app-filter-chips>
+
+          @if (results.length > 0) {
+            <div class="productGrid shopGrid" [style.--cols]="gridCols" [attr.data-cols]="gridCols" [class.productGridList]="viewMode === 'list'">
+              @for (product of pageItems; track product.id) {
+                <app-products-card [item]="product" [variant]="viewMode === 'list' ? 4 : (variantStore.productCard() ?? 1)"></app-products-card>
+              }
+            </div>
+            <app-list-pager [variant]="variantStore.listPager() ?? 1" [page]="page" [pageCount]="pageCount"
+              [from]="showingFrom" [to]="showingTo" [total]="results.length" (pageChange)="goToPage($event)"></app-list-pager>
+          } @else {
+            <app-empty-state [variant]="variantStore.emptyState() ?? 1" icon="ri-search-eye-line"
+              [title]="(categoryNotFound ? 'products.categoryNotFound' : brandNotFound ? 'products.brandNotFound' : collectionNotFound ? 'products.collectionNotFound' : 'products.noProductsFound') | translate"
+              [text]="(categoryNotFound ? 'products.categoryNotFoundText' : brandNotFound ? 'products.brandNotFoundText' : collectionNotFound ? 'products.collectionNotFoundText' : 'products.noProductsFoundText') | translate">
+              @if (categoryNotFound || brandNotFound || collectionNotFound) {
+                <a class="button buttonPrimary" routerLink="/product">{{ 'products.viewAllProducts' | translate }}</a>
+              }
+              @if (hasActiveFilters) {
+                <button type="button" class="button" (click)="clearFilters()">
+                  <i class="ri-filter-off-line" aria-hidden="true"></i>{{ 'products.clearFilters' | translate }}
+                </button>
+              }
+            </app-empty-state>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

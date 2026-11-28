@@ -1,0 +1,40 @@
+<div class="summary summary{{ variant }}">
+  <dl class="summaryRows">
+    <div class="summaryRow">
+      <dt>{{ 'cart.summary.subtotal' | translate }}</dt>
+      <dd>₹{{ subtotal | number: '1.2-2' }}</dd>
+    </div>
+    <div class="summaryRow">
+      <dt>{{ 'cart.summary.shipping' | translate }}</dt>
+      <dd>
+        @if (!shippingKnown) {
+          <span class="summaryPending">{{ 'cart.summary.pending' | translate }}</span>
+        } @else if (shipping > 0) {
+          ₹{{ shipping | number: '1.2-2' }}
+        } @else {
+          <span class="summaryFree">{{ 'cart.summary.free' | translate }}</span>
+        }
+      </dd>
+    </div>
+    <div class="summaryRow">
+      <dt>{{ 'cart.summary.tax' | translate }}</dt>
+      <dd>₹{{ gstTotal | number: '1.2-2' }}</dd>
+    </div>
+    @if (couponDiscount) {
+      <div class="summaryRow summaryRowDiscount">
+        <dt>{{ 'cart.summary.discount' | translate: { code: appliedCouponCode } }}</dt>
+        <dd>− ₹{{ couponDiscount | number: '1.2-2' }}</dd>
+      </div>
+    }
+    <div class="summaryRow summaryRowTotal">
+      <dt>{{ 'cart.summary.total' | translate }}</dt>
+      <dd>₹{{ total | number: '1.2-2' }}</dd>
+    </div>
+  </dl>
+  @if (showNote) {
+    <label class="check summaryNote">
+      <input type="checkbox" checked />
+      <span>{{ 'cart.summary.note' | translate }}</span>
+    </label>
+  }
+</div>

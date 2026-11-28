@@ -1,0 +1,50 @@
+<article class="wishCard wishCard{{ layout }}" [class.isBusy]="busy" [class.isSoldOut]="stock.soldOut">
+  <div class="wishCardMedia">
+    <a class="wishCardImage" [routerLink]="productLink" [attr.aria-label]="item?.name" tabindex="-1">
+      @if (item?.image) {
+        <img [src]="item.image | showImg" [alt]="item?.name || ''" loading="lazy" />
+      } @else {
+        <span class="placeholderInitial wishCardInitial" aria-hidden="true">
+          {{ item?.name ? (item.name | slice: 0 : 1) : '-' }}
+        </span>
+      }
+    </a>
+    <div class="wishCardBadges">
+      @if (discountPercent > 0) {
+        <span class="tag tagAccent wishCardDiscount">{{ discountPercent }}{{ 'wishlist.offSuffix' | translate }}</span>
+      }
+      @if (stock.soldOut) {
+        <span class="tag tagDark">{{ 'products.stock.outOfStock' | translate }}</span>
+      } @else if (stock.state === 'LowStock') {
+        <span class="tag tagWarning">{{ stock.label | translate: { qty: stock.available } }}</span>
+      }
+    </div>
+    <button type="button" class="wishCardRemove" [attr.aria-label]="removeAriaLabel(item?.name)"
+      [title]="'wishlist.removeTitle' | translate" [disabled]="busy" data-preview-action (click)="remove.emit()">
+      <i [class]="item?.__removing ? 'ri-loader-4-line spin' : 'ri-delete-bin-6-line'" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="wishCardBody">
+    <h3 class="wishCardName"><a [routerLink]="productLink">{{ item?.name }}</a></h3>
+    <div class="stars wishCardRating" [class.isEmpty]="!(item?.rating > 0)">
+      @if (item?.rating > 0) {
+        <i class="ri-star-fill" aria-hidden="true"></i>
+        <span class="starsCount">{{ item.rating | number: '1.0-1' }}</span>
+      }
+    </div>
+    <div class="price">
+      @if (price !== null) {
+        <span class="priceNow">₹{{ price | number: '1.0-2' }}</span>
+      }
+      @if (discountPercent > 0) {
+        <span class="priceOld wishCardPriceOld">₹{{ item.regularPrice | number: '1.0-2' }}</span>
+      }
+    </div>
+    <button type="button" class="button buttonPrimary buttonSm buttonBlock wishCardCart"
+      [disabled]="busy || stock.soldOut" data-preview-action (click)="addToCart.emit()">
+      <i [class]="item?.__addingToCart ? 'ri-loader-4-line spin' : 'ri-shopping-bag-3-line'" aria-hidden="true"></i>
+      {{ cartLabel | translate }}
+    </button>
+  </div>
+</article>

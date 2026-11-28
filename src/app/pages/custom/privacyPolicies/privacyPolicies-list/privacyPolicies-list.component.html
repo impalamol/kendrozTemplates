@@ -1,0 +1,5 @@
+<main class="page">
+  <app-legal-page [title]="'legal.privacy.title' | translate" [eyebrow]="'legal.legalLabel' | translate"
+    [variant]="variantStore.privacyPolicy() ?? 1" [sections]="sections"
+    [updated]="lastUpdated ? ('legal.lastUpdated' | translate: { date: lastUpdated }) : ''"></app-legal-page>
+</main>

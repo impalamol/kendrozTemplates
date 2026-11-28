@@ -1,0 +1,25 @@
+<div class="filterGroup filterGroup{{ variant }}" [class.isCollapsed]="collapsed">
+  <div class="filterGroupHead">
+    <button type="button" class="filterGroupTitle" (click)="collapsed = !collapsed" [attr.aria-expanded]="!collapsed">
+      <span>{{ title | translate }}</span>
+      <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+    </button>
+    @if (selected.length) {
+      <button type="button" class="filterGroupReset" (click)="reset.emit()">{{ 'products.reset' | translate }}</button>
+    }
+  </div>
+  <div class="filterGroupBody">
+    @for (option of visibleOptions; track option.value) {
+      <label class="filterOption" [class.isActive]="isSelected(option.value)">
+        <input type="checkbox" [checked]="isSelected(option.value)" (change)="toggle.emit(option.value)" />
+        <span class="filterOptionName">{{ option.label }}</span>
+      </label>
+    }
+    @if (hiddenCount > 0) {
+      <button type="button" class="filterGroupMore" (click)="expandedChange.emit(!expanded)"
+        [attr.aria-expanded]="expanded">
+        {{ expanded ? ('products.showLess' | translate) : ('products.moreCount' | translate: { count: hiddenCount }) }}
+      </button>
+    }
+  </div>
+</div>

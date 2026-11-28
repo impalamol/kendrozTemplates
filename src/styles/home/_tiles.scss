@@ -1,0 +1,211 @@
+// ============================================================================
+// TILE GRID — app-card-grid (brands / categories / collections, home + list pages)
+//   .tileGrid    base: responsive grid of image tiles with a name below
+//   .tileGrid1   bordered square cards
+//   .tileGrid2   round avatars
+//   .tileGrid3   image fills the tile, name over a gradient
+//   .tileGrid4   logo wall: greyscale logos that colour on hover
+//   .tileGrid5   horizontal pills (thumb + name)
+//   .tileGrid6   tall arched cards
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  @include up(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--heading);
+  text-align: center;
+
+  @include hover {
+    color: var(--primary);
+
+    .tileMedia img {
+      transform: scale(1.06);
+    }
+  }
+
+  &Media {
+    @extend %flex-center;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-alt);
+
+    img {
+      @include cover;
+      transition: transform 400ms var(--ease);
+    }
+  }
+
+  &Initial {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-black);
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+
+  &Name {
+    @include line-clamp(2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    transition: color var(--duration) var(--ease);
+  }
+}
+
+// 1 — bordered square cards.
+.tileGrid1 .tile {
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  @include surface;
+  @include lift;
+
+  .tileMedia {
+    border-radius: var(--radius-md);
+  }
+}
+
+// 2 — round avatars.
+.tileGrid2 .tileMedia {
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-sm);
+}
+
+// 3 — image tiles with the name overlaid.
+.tileGrid3 {
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .tileMedia {
+    aspect-ratio: 3 / 4;
+    border-radius: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 55%);
+    }
+  }
+
+  .tileName {
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-3);
+    z-index: 1;
+    color: #fff;
+  }
+}
+
+// 4 — logo wall.
+.tileGrid4 {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+
+  .tile {
+    padding: var(--space-6);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .tileMedia {
+    aspect-ratio: 3 / 2;
+    background: transparent;
+
+    img {
+      object-fit: contain;
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition:
+        filter var(--duration) var(--ease),
+        opacity var(--duration) var(--ease);
+    }
+  }
+
+  .tile:hover .tileMedia img {
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .tileName {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+}
+
+// 5 — horizontal pills.
+.tileGrid5 {
+  @include up(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tile {
+    flex-direction: row;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    text-align: left;
+    transition: border-color var(--duration) var(--ease);
+
+    @include hover {
+      border-color: var(--primary);
+    }
+  }
+
+  .tileMedia {
+    flex-shrink: 0;
+    width: 3rem;
+    border-radius: 50%;
+  }
+
+  .tileInitial {
+    font-size: var(--fs-h5);
+  }
+}
+
+// 6 — tall arched cards.
+.tileGrid6 {
+  .tileMedia {
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    background: var(--primary-50);
+  }
+
+  .tileName {
+    text-transform: uppercase;
+    letter-spacing: var(--ls-wide);
+    font-size: var(--fs-xs);
+  }
+}

@@ -1,0 +1,74 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page shopPage">
+    <app-page-breadcrumb [links]="breadcrumbLinks"></app-page-breadcrumb>
+
+    <section class="ordersPage">
+      <div class="container">
+        <header class="pageHeader shopPageHead ordersPageHead">
+          <div>
+            <h1 class="pageHeaderTitle">{{ 'buyOrder.list.heading' | translate }}</h1>
+            <p class="pageHeaderText">{{ 'buyOrder.list.subtitle' | translate }}</p>
+          </div>
+        </header>
+
+        @if (!loginStore.loginInfo.isUserLoggedIn()) {
+          <div class="emptyState emptyState2">
+            <span class="emptyStateIcon"><i class="ri-lock-2-line" aria-hidden="true"></i></span>
+            <h2 class="emptyStateTitle">{{ 'buyOrder.list.pleaseLogin' | translate }}</h2>
+            <div class="emptyStateActions">
+              <a class="button buttonPrimary" routerLink="/login">
+                <i class="ri-login-box-line" aria-hidden="true"></i>{{ 'buyOrder.list.login' | translate }}
+              </a>
+            </div>
+          </div>
+        } @else if (filteredRows && filteredRows.length > 0) {
+          <div class="orderGrid orderGrid{{ variantStore.account() ?? 1 }}">
+            @for (order of filteredRows | orderby: '!id'; track order.id) {
+              <article class="orderCard">
+                <header class="orderCardHead">
+                  <span class="orderCardIcon"><i class="ri-shopping-bag-3-line" aria-hidden="true"></i></span>
+                  <div class="orderCardId">
+                    <small>{{ 'buyOrder.list.orderId' | translate }}</small>
+                    <strong>{{ order.orderId || '#' + order.id }}</strong>
+                  </div>
+                  <span class="tag statusBadge statusBadge{{ statusClass(order.orderStatus) | titlecase }}">
+                    {{ statusText(order.orderStatus) | translate }}
+                  </span>
+                </header>
+                <dl class="orderCardMeta">
+                  <div>
+                    <dt>{{ 'buyOrder.list.orderDate' | translate }}</dt>
+                    <dd>{{ order.createDate | date: 'dd MMM, yyyy' }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ 'buyOrder.list.payment' | translate }}</dt>
+                    <dd>{{ order.paymentMethodLabel || order.paymentMethod || '-' }}</dd>
+                  </div>
+                  <div class="orderCardTotal">
+                    <dt>{{ 'buyOrder.list.totalAmount' | translate }}</dt>
+                    <dd>₹{{ (order.orderTotalAmt || 0) | number: '1.2-2' }}</dd>
+                  </div>
+                </dl>
+                <button type="button" class="button buttonOutline buttonBlock" (click)="goto('buyOrders/' + order.orderId)">
+                  {{ 'buyOrder.list.viewDetails' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </button>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="emptyState emptyState2">
+            <span class="emptyStateIcon"><i class="ri-inbox-2-line" aria-hidden="true"></i></span>
+            <h2 class="emptyStateTitle">{{ 'buyOrder.list.noOrdersYet' | translate }}</h2>
+            <div class="emptyStateActions">
+              <a class="button buttonPrimary" routerLink="/product">
+                {{ 'buyOrder.list.startShopping' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+}

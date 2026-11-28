@@ -1,0 +1,333 @@
+<section class="auth">
+  <aside class="authAside" aria-hidden="true">
+    <div class="authAsideInner">
+      <span class="authAsideBadge"><i class="ri-shield-check-line"></i>{{ brandName }}</span>
+      <h2 class="authAsideTitle">{{ 'auth.login.welcomeBack' | translate }}</h2>
+      <ul class="authAsidePerks">
+        <li><i class="ri-truck-line"></i>{{ 'home.newsletter.freeShippingTitle' | translate }}</li>
+        <li><i class="ri-secure-payment-line"></i>{{ 'home.newsletter.secureCheckoutTitle' | translate }}</li>
+        <li><i class="ri-arrow-go-back-line"></i>{{ 'home.newsletter.easyReturnsTitle' | translate }}</li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="authMain">
+    <div class="authCard">
+      <img src="images/kendroz-logo.svg" [alt]="brandName" class="authLogo" />
+
+      @switch (activeView()) {
+        @case ('login') {
+          <header class="authHead">
+            <h1 class="authTitle">{{ 'auth.login.welcomeBack' | translate }}</h1>
+            <p class="authSubtitle">{{ 'auth.login.subtitle' | translate: { brand: brandName } }}</p>
+          </header>
+          <form #itemform="ngForm" class="authForm" (ngSubmit)="pinLogin()">
+            <div class="field">
+              <label class="fieldLabel" for="email">{{ 'auth.login.emailLabel' | translate }}</label>
+              <div class="fieldControl">
+                <i class="ri-mail-line" aria-hidden="true"></i>
+                <input id="email" type="text" autocomplete="username" required [(ngModel)]="emailId" name="emailId"
+                  class="input" [placeholder]="'auth.login.emailPlaceholder' | translate" />
+              </div>
+            </div>
+            <ng-container *ngTemplateOutlet="passwordField; context: { id: 'password', name: 'password', label: 'auth.login.passwordLabel', placeholder: 'auth.login.passwordPlaceholder', auto: 'current-password' }"></ng-container>
+
+            @if (!isLoginSuccess) {
+              <div class="notice noticeDanger" role="alert">
+                <i class="ri-error-warning-line" aria-hidden="true"></i>{{ 'auth.login.invalidCredentials' | translate }}
+              </div>
+            }
+
+            <div class="authRow">
+              <label class="check">
+                <input type="checkbox" id="rememberMe" />
+                <span>{{ 'auth.login.rememberMe' | translate }}</span>
+              </label>
+              <button type="button" class="textLink" (click)="toggleForgetPass()">
+                {{ 'auth.login.forgotPassword' | translate }}
+              </button>
+            </div>
+
+            <button type="submit" class="button buttonPrimary buttonLg buttonBlock">
+              <i class="ri-login-circle-line" aria-hidden="true"></i>{{ 'auth.login.signIn' | translate }}
+            </button>
+            <div class="authDivider"><span>{{ 'auth.login.orContinueWith' | translate }}</span></div>
+            <app-googlesignup [clientId]="googleClientId" (onSigninSuccess)="onGoogleSigninSuccess($event)"></app-googlesignup>
+          </form>
+          <p class="authSwitch">
+            {{ 'auth.login.noAccount' | translate }}
+            <button type="button" class="textLink" (click)="toggleRegister()">{{ 'auth.login.signUp' | translate }}</button>
+          </p>
+        }
+
+        @case ('register') {
+          <header class="authHead">
+            <h1 class="authTitle">{{ 'auth.register.createAccount' | translate }}</h1>
+            <p class="authSubtitle">{{ 'auth.register.subtitle' | translate: { brand: brandName } }}</p>
+          </header>
+          <form #registerForm="ngForm" class="authForm" (ngSubmit)="registerUser(registerForm)">
+            <div class="formGrid">
+              <div class="field">
+                <label class="fieldLabel" for="firstName">{{ 'auth.register.firstNameLabel' | translate }}</label>
+                <div class="fieldControl">
+                  <i class="ri-user-line" aria-hidden="true"></i>
+                  <input id="firstName" type="text" autocomplete="given-name" required [(ngModel)]="firstName"
+                    name="firstName" class="input" [placeholder]="'auth.register.firstNamePlaceholder' | translate" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="fieldLabel" for="lastName">{{ 'auth.register.lastNameLabel' | translate }}</label>
+                <div class="fieldControl">
+                  <i class="ri-user-line" aria-hidden="true"></i>
+                  <input id="lastName" type="text" autocomplete="family-name" required [(ngModel)]="lastName"
+                    name="lastName" class="input" [placeholder]="'auth.register.lastNamePlaceholder' | translate" />
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="fieldLabel" for="regEmail">{{ 'auth.register.emailLabel' | translate }}</label>
+              <div class="fieldControl">
+                <i class="ri-mail-line" aria-hidden="true"></i>
+                <input id="regEmail" type="email" autocomplete="email" required [(ngModel)]="emailId" name="regEmail"
+                  class="input" [placeholder]="'auth.register.emailPlaceholder' | translate" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="fieldLabel" for="regMobile">{{ 'auth.register.mobileLabel' | translate }}</label>
+              <div class="fieldControl">
+                <i class="ri-phone-line" aria-hidden="true"></i>
+                <input id="regMobile" type="tel" inputmode="numeric" autocomplete="tel" required [(ngModel)]="mobileNo"
+                  name="regMobile" class="input" [placeholder]="'auth.register.mobilePlaceholder' | translate"
+                  pattern="[0-9]{10}" />
+              </div>
+            </div>
+            <ng-container *ngTemplateOutlet="passwordField; context: { id: 'regPassword', name: 'regPassword', label: 'auth.register.passwordLabel', placeholder: 'auth.register.passwordPlaceholder', auto: 'new-password' }"></ng-container>
+            <ng-container *ngTemplateOutlet="confirmField; context: { id: 'confirmPassword' }"></ng-container>
+            @if (password) {
+              <ng-container *ngTemplateOutlet="criteria"></ng-container>
+            }
+            @if (registerError()) {
+              <div class="notice noticeDanger" role="alert">
+                <i class="ri-error-warning-line" aria-hidden="true"></i>
+                {{ (registerError() === 'mismatch' ? 'auth.register.passwordMismatch' : 'auth.register.passwordWeak') | translate }}
+              </div>
+            }
+            <label class="check authTerms">
+              <input type="checkbox" id="agreeTerms" [(ngModel)]="agreeTerms" name="agreeTerms" required />
+              <span>
+                {{ 'auth.register.agreeTermsPrefix' | translate }}<a href="/terms-conditions">{{ 'auth.register.termsOfService' | translate }}</a>{{ 'auth.register.agreeTermsMiddle' | translate }}<a href="/privacy-policy">{{ 'auth.register.privacyPolicy' | translate }}</a>
+              </span>
+            </label>
+            <button type="submit" class="button buttonPrimary buttonLg buttonBlock"
+              [disabled]="registerForm.invalid || isLoading">
+              <i [class]="isLoading ? 'ri-loader-4-line spin' : 'ri-user-add-line'" aria-hidden="true"></i>
+              {{ 'auth.register.createAccountBtn' | translate }}
+            </button>
+            <div class="authDivider"><span>{{ 'auth.register.orContinueWith' | translate }}</span></div>
+            <div #googleRegisterBtn class="googleBtnContainer"></div>
+          </form>
+          <p class="authSwitch">
+            {{ 'auth.register.alreadyHaveAccount' | translate }}
+            <button type="button" class="textLink" (click)="toggleRegister()">{{ 'auth.register.signIn' | translate }}</button>
+          </p>
+        }
+
+        @case ('forgotPass') {
+          <header class="authHead">
+            <span class="authHeadIcon"><i class="ri-lock-unlock-line" aria-hidden="true"></i></span>
+            <h1 class="authTitle">{{ 'auth.forgotPass.title' | translate }}</h1>
+            <p class="authSubtitle">{{ 'auth.forgotPass.subtitle' | translate }}</p>
+          </header>
+          <form #forgotForm="ngForm" class="authForm" (ngSubmit)="sendResetCode(forgotForm)">
+            <div class="field">
+              <label class="fieldLabel" for="forgotEmail">{{ 'auth.login.emailLabel' | translate }}</label>
+              <div class="fieldControl">
+                <i class="ri-mail-line" aria-hidden="true"></i>
+                <input id="forgotEmail" type="email" autocomplete="email" required email [(ngModel)]="emailId"
+                  name="emailId" class="input" [placeholder]="'auth.login.emailPlaceholder' | translate" />
+              </div>
+            </div>
+            @if (resetError()) {
+              <div class="notice noticeDanger" role="alert">
+                <i class="ri-error-warning-line" aria-hidden="true"></i>{{ resetError() | translate }}
+              </div>
+            }
+            <div class="authButtons">
+              <button type="button" class="button" (click)="toggleForgetPass()">{{ 'auth.forgotPass.cancel' | translate }}</button>
+              <button type="submit" class="button buttonPrimary" [disabled]="forgotForm.invalid || isLoading">
+                <i [class]="isLoading ? 'ri-loader-4-line spin' : 'ri-mail-send-line'" aria-hidden="true"></i>
+                {{ 'auth.forgotPass.sendCode' | translate }}
+              </button>
+            </div>
+          </form>
+        }
+
+        @case ('resetPass') {
+          <header class="authHead">
+            <span class="authHeadIcon"><i class="ri-shield-keyhole-line" aria-hidden="true"></i></span>
+            <h1 class="authTitle">{{ 'auth.resetPass.title' | translate }}</h1>
+            <p class="authSubtitle">
+              @if (!isPasswordSet) {
+                {{ 'auth.resetPass.enterCode' | translate: { email: emailId } }}
+              } @else {
+                {{ 'auth.resetPass.enterNewPassword' | translate }}
+              }
+            </p>
+          </header>
+
+          @if (!isOtpVerified) {
+            <form class="authForm" (ngSubmit)="verifyResetCode()">
+              @if (isEmailSent && !resetError()) {
+                <div class="notice noticeSuccess" role="status">
+                  <i class="ri-check-line" aria-hidden="true"></i>{{ 'auth.forgotPass.otpSentSuccess' | translate }}
+                </div>
+              }
+              <div class="field">
+                <label class="fieldLabel" for="otp1">{{ 'auth.resetPass.otpLabel' | translate }}</label>
+                <div class="otpInputs">
+                  <input #otp1 id="otp1" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code"
+                    required [(ngModel)]="otpNum1" name="otp1" class="input" aria-label="Digit 1"
+                    (input)="onOtpInput($event, otp2)" />
+                  <input #otp2 type="text" inputmode="numeric" maxlength="1" required [(ngModel)]="otpNum2" name="otp2"
+                    class="input" aria-label="Digit 2" (input)="onOtpInput($event, otp3)" />
+                  <input #otp3 type="text" inputmode="numeric" maxlength="1" required [(ngModel)]="otpNum3" name="otp3"
+                    class="input" aria-label="Digit 3" (input)="onOtpInput($event, otp4)" />
+                  <input #otp4 type="text" inputmode="numeric" maxlength="1" required [(ngModel)]="otpNum4" name="otp4"
+                    class="input" aria-label="Digit 4" (input)="onOtpInput($event)" />
+                </div>
+              </div>
+              @if (resetError()) {
+                <div class="notice noticeDanger" role="alert">
+                  <i class="ri-error-warning-line" aria-hidden="true"></i>{{ resetError() | translate }}
+                </div>
+              }
+              <button type="button" class="textLink authResend" (click)="sendResetCode()">
+                <i class="ri-refresh-line" aria-hidden="true"></i>{{ 'auth.resetPass.resendCode' | translate }}
+              </button>
+              <div class="authButtons">
+                <button type="button" class="button" (click)="toggleResetPass()">{{ 'auth.forgotPass.cancel' | translate }}</button>
+                <button type="submit" class="button buttonPrimary" [disabled]="isLoading">
+                  <i class="ri-shield-check-line" aria-hidden="true"></i>{{ 'auth.resetPass.verifyCode' | translate }}
+                </button>
+              </div>
+            </form>
+          } @else {
+            <form #resetForm="ngForm" class="authForm" (ngSubmit)="resetPassword(resetForm)">
+              <div class="notice noticeSuccess" role="status">
+                <i class="ri-check-line" aria-hidden="true"></i>{{ 'auth.resetPass.otpVerified' | translate }}
+              </div>
+              <ng-container *ngTemplateOutlet="passwordField; context: { id: 'newPassword', name: 'password', label: 'auth.resetPass.newPasswordLabel', placeholder: 'auth.resetPass.newPasswordPlaceholder', auto: 'new-password' }"></ng-container>
+              <ng-container *ngTemplateOutlet="confirmField; context: { id: 'newConfirmPassword' }"></ng-container>
+              @if (password) {
+                <ng-container *ngTemplateOutlet="criteria"></ng-container>
+              }
+              @if (resetError()) {
+                <div class="notice noticeDanger" role="alert">
+                  <i class="ri-error-warning-line" aria-hidden="true"></i>{{ resetError() | translate }}
+                </div>
+              }
+              <div class="authButtons">
+                <button type="button" class="button" (click)="toggleResetPass()">{{ 'auth.forgotPass.cancel' | translate }}</button>
+                <button type="submit" class="button buttonPrimary" [disabled]="resetForm.invalid || isLoading">
+                  <i class="ri-lock-password-line" aria-hidden="true"></i>{{ 'auth.resetPass.savePassword' | translate }}
+                </button>
+              </div>
+            </form>
+          }
+        }
+      }
+
+      <p class="authCopyright">{{ 'auth.footer.copyright' | translate: { year: currentYear } }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Password input with show/hide toggle -->
+<ng-template #passwordField let-id="id" let-name="name" let-label="label" let-placeholder="placeholder" let-auto="auto">
+  <div class="field">
+    <label class="fieldLabel" [for]="id">{{ label | translate }}</label>
+    <div class="fieldControl">
+      <i class="ri-lock-line" aria-hidden="true"></i>
+      <input [id]="id" [type]="showPassword ? 'text' : 'password'" required [(ngModel)]="password" [name]="name"
+        class="input" [attr.autocomplete]="auto" [placeholder]="placeholder | translate" />
+      <button type="button" class="fieldToggle" (click)="togglePassword()"
+        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'" [attr.aria-pressed]="showPassword">
+        <i [class]="showPassword ? 'ri-eye-off-line' : 'ri-eye-line'" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #confirmField let-id="id">
+  <div class="field">
+    <label class="fieldLabel" [for]="id">{{ 'auth.register.confirmPasswordLabel' | translate }}</label>
+    <div class="fieldControl">
+      <i class="ri-lock-2-line" aria-hidden="true"></i>
+      <input [id]="id" [type]="showPassword ? 'text' : 'password'" required [(ngModel)]="confirmPassword"
+        name="confirmPassword" class="input" autocomplete="new-password"
+        [placeholder]="'auth.register.confirmPasswordPlaceholder' | translate" />
+    </div>
+  </div>
+</ng-template>
+
+<!-- Live password rules -->
+<ng-template #criteria>
+  <ul class="passwordRules" role="list">
+    <li [class.isMet]="hasLowerCase()"><i [class]="hasLowerCase() ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'" aria-hidden="true"></i>{{ 'auth.resetPass.criteriaLowercase' | translate }}</li>
+    <li [class.isMet]="hasUpperCase()"><i [class]="hasUpperCase() ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'" aria-hidden="true"></i>{{ 'auth.resetPass.criteriaUppercase' | translate }}</li>
+    <li [class.isMet]="hasNumber()"><i [class]="hasNumber() ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'" aria-hidden="true"></i>{{ 'auth.register.criteriaNumber' | translate }}</li>
+    <li [class.isMet]="hasSpecialChar()"><i [class]="hasSpecialChar() ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'" aria-hidden="true"></i>{{ 'auth.resetPass.criteriaSpecialChar' | translate }}</li>
+    <li [class.isMet]="isValidLength()"><i [class]="isValidLength() ? 'ri-checkbox-circle-fill' : 'ri-close-circle-line'" aria-hidden="true"></i>{{ 'auth.resetPass.criteriaLength' | translate }}</li>
+  </ul>
+</ng-template>
+
+<!-- Result dialogs -->
+<ng-template #statusDialog let-tone="tone" let-icon="icon" let-title="title" let-line1="line1" let-line2="line2"
+  let-action="action" let-actionIcon="actionIcon" let-close="close">
+  <div class="statusDialog statusDialog{{ tone }}">
+    <button type="button" class="iconButton statusDialogClose" (click)="closeStatus(close)" aria-label="Close">
+      <i class="ri-close-line" aria-hidden="true"></i>
+    </button>
+    <span class="statusDialogIcon"><i [class]="icon" aria-hidden="true"></i></span>
+    <h2 class="statusDialogTitle">{{ title | translate }}</h2>
+    <p class="statusDialogText">
+      {{ line1 | translate }}
+      @if (line2) {
+        <br />{{ line2 | translate }}
+      }
+    </p>
+    <button type="button" class="button buttonPrimary buttonBlock" (click)="closeStatus(close)">
+      <i [class]="actionIcon" aria-hidden="true"></i>{{ action | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<p-dialog [visible]="showSuccessDialog()" (onHide)="onSuccessDialogClose()" [modal]="true" [closable]="false"
+  [baseZIndex]="1050" styleClass="customModal noPadding" [showHeader]="false" [breakpoints]="{ '640px': '92vw' }"
+  [style]="{ width: '26rem' }">
+  <ng-container *ngTemplateOutlet="statusDialog; context: { tone: 'Success', icon: 'ri-check-line', title: 'auth.dialogs.registrationSuccessTitle', line1: 'auth.dialogs.registrationSuccessLine1', line2: 'auth.dialogs.registrationSuccessLine2', action: 'auth.dialogs.goToSignIn', actionIcon: 'ri-login-circle-line', close: 'success' }"></ng-container>
+</p-dialog>
+
+<p-dialog [visible]="isNotRegistered()" (onHide)="dismissNotRegistered()" [modal]="true" [closable]="false"
+  [baseZIndex]="1050" styleClass="customModal noPadding" [showHeader]="false" [breakpoints]="{ '640px': '92vw' }"
+  [style]="{ width: '26rem' }">
+  <ng-container *ngTemplateOutlet="statusDialog; context: { tone: 'Warning', icon: 'ri-user-forbid-line', title: 'auth.dialogs.accountNotFoundTitle', line1: 'auth.dialogs.accountNotFoundLine1', line2: 'auth.dialogs.accountNotFoundLine2', action: 'auth.dialogs.createAccount', actionIcon: 'ri-user-add-line', close: 'notRegistered' }"></ng-container>
+</p-dialog>
+
+<p-dialog [visible]="showUserExistsDialog()" (onHide)="dismissUserExists()" [modal]="true" [closable]="false"
+  [baseZIndex]="1050" styleClass="customModal noPadding" [showHeader]="false" [breakpoints]="{ '640px': '92vw' }"
+  [style]="{ width: '26rem' }">
+  <ng-container *ngTemplateOutlet="statusDialog; context: { tone: 'Info', icon: 'ri-user-shared-line', title: 'auth.dialogs.accountExistsTitle', line1: 'auth.dialogs.accountExistsLine1', line2: 'auth.dialogs.accountExistsLine2', action: 'auth.dialogs.goToSignIn', actionIcon: 'ri-login-circle-line', close: 'userExists' }"></ng-container>
+</p-dialog>
+
+<p-dialog [visible]="showRegistrationFailedDialog()" (onHide)="dismissRegistrationFailed()" [modal]="true"
+  [closable]="false" [baseZIndex]="1050" styleClass="customModal noPadding" [showHeader]="false"
+  [breakpoints]="{ '640px': '92vw' }" [style]="{ width: '26rem' }">
+  <ng-container *ngTemplateOutlet="statusDialog; context: { tone: 'Danger', icon: 'ri-error-warning-line', title: 'auth.dialogs.registrationFailedTitle', line1: 'auth.dialogs.registrationFailedLine1', line2: 'auth.dialogs.registrationFailedLine2', action: 'auth.dialogs.tryAgain', actionIcon: 'ri-refresh-line', close: 'registrationFailed' }"></ng-container>
+</p-dialog>
+
+<p-dialog [visible]="showPasswordResetDialog()" (onHide)="onPasswordResetDialogClose()" [modal]="true"
+  [closable]="false" [baseZIndex]="1050" styleClass="customModal noPadding" [showHeader]="false"
+  [breakpoints]="{ '640px': '92vw' }" [style]="{ width: '26rem' }">
+  <ng-container *ngTemplateOutlet="statusDialog; context: { tone: 'Success', icon: 'ri-check-line', title: 'auth.dialogs.passwordResetTitle', line1: 'auth.dialogs.passwordResetLine1', line2: '', action: 'auth.dialogs.goToSignIn', actionIcon: 'ri-login-circle-line', close: 'passwordReset' }"></ng-container>
+</p-dialog>

@@ -1,0 +1,131 @@
+<div class="editForm dataList download">
+  <div class="container">
+    <div class="sectionContainer">
+      <div class="tableHeader mb-4" (click)="goto('contacts')">
+        <div class="backBtn">
+          <app-svg></app-svg>
+        </div>
+        <span>{{ 'globals.backto' | translate}} {{'contacts.form_detail.fields.modelname'|translate}}</span>
+      </div>
+      <div class="downloadSection">
+        <div class="row">
+          <div class="col-md-12 col-lg-7 col-xl-8 col-xxl-8 mb-4">
+            @if (importAllow) {
+              <div class="imports">
+                @if (model) {
+                  <form autocomplete="off" #itemForm="ngForm">
+                    <div class="formLabel">
+                      <label for="importFile" class="form-label">{{ 'globals.importFile' | translate}}<span
+                      class="requiredRed">*</span></label>
+                      <div class="help">
+                        <button type="button" class="toolTipBtn" pTooltip="Click to proceed" tooltipEvent="focus" tooltipPosition="right" fitContent="true"><i
+                        class="ri-information-line"></i></button>
+                      </div>
+                    </div>
+                    <div class="flex-center-start gap-3">
+                      <div class="inputContainer flex-grow-1">
+                        <app-file-upload id='importFile' name='importFile' accept=".xlsx" #importFile='ngModel' required [service]='service' [editMode]='true' [maxFileNumber]='1' [(ngModel)]='model.importFile'></app-file-upload>
+                        <app-validator [controlHeader]="'Import File'" [control]="importFile"></app-validator>
+                      </div>
+                      @if (this.itemForm) {
+                        <div class="btnContainer">
+                          <button class="btn btn-primary" pRipple [disabled]="!itemForm.valid" (click)="getImporData()"><i class="ri-eye-fill"></i> {{ 'globals.preview' | translate}}</button>
+                        </div>
+                      }
+                    </div>
+                  </form>
+                }
+              </div>
+            }
+          </div>
+          <div class="col-md-12 col-lg-5 col-xl-4 col-xxl-4">
+            <h2 class="title">{{ 'globals.downloadFile' | translate}}</h2>
+            <div class="downloadBtns mb-4">
+              <button (click)="downloadImportTemplateFile('')" class="btn btn-success"><i
+              class="ri-file-download-fill"></i>
+            {{ 'globals.emptyTemplate' | translate}}</button>
+            <button (click)="downloadImportTemplateFile('sample')" class="btn btn-info"><i
+            class="ri-file-download-fill"></i> {{ 'globals.sampleTemplate' | translate}}</button>
+          </div>
+        </div>
+        @if (!importAllow && importCheckData) {
+          <div>
+            <div>Import is not available for this time. Please find more detail as below</div>
+            <div>User Name: {{importCheckData.userName}}</div>
+            <div>Create Date Time: {{importCheckData.createDate | date:'dd/MM/yyyy HH:mm'}}</div>
+          </div>
+        }
+      </div>
+    </div>
+    @if (importAllow && (loadingValidate || importValidateComplete)) {
+      <div class="tableSection">
+        <div class="container p-2">
+          <div>
+            <div class="content">
+              <div id="print-section">
+                <div class="responsive-table card pt-5">
+                  <p-table #dataTable breakpoint="400px" styleClass="p-datatable-customers" [value]="importDataList" [columns]="cols" dataKey="id" [paginator]="true" [rows]="10" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                    [rowsPerPageOptions]="[10,25,50]" [rowHover]="true">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th pSortableColumn="importAction" style="width:150px;"> {{'contacts.form_detail.fields.importAction' | translate}}
+                          <p-sortIcon field="importAction"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="importRemark" style="width:150px;">{{'contacts.form_detail.fields.importRemark' | translate}}
+                          <p-sortIcon field="importRemark"></p-sortIcon>
+                        </th>
+                      </tr>
+                      <tr>
+                        <th><input pInputText type="text" (input)="onFilterInput($event, 'importAction')" [(ngModel)]="searchRowFilter.importAction"  /></th>
+                        <th><input pInputText type="text" (input)="onFilterInput($event, 'importRemark')" [(ngModel)]="searchRowFilter.importRemark"  /></th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-item>
+                      <tr>
+                        <td>
+                          <p>{{ item.importAction }}</p>
+                        </td>
+                        <td>
+                          <p>{{ item.importRemark }}</p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  @if (loadingValidate) {
+                    <app-skeleton [cols]="cols"></app-skeleton>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        @if (importAllow &&  importValidateComplete) {
+          <div class="row">
+            <div class="col-md-12 col-lg-4">
+              <div class="btns">
+                <button class="btn btn-primary" pRipple [disabled]="!validFile" (click)="syncImporData()">{{'globals.syncData' | translate}}</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+</div>
+<p-dialog [(visible)]="importSyncComplete" [closeOnEscape]="false" [modal]="true" [breakpoints]="{'960px': '75vw'}" [baseZIndex]="10000" styleClass="customModal noPadding noHeader" showHeader="false">
+  <div class="popup">
+    <div class="imgContainer">
+      <img src="images/success.gif" alt="Onboarding form success">
+    </div>
+    <div class="textContainer">
+      @if (importSyncComplete) {
+        <h2>{{'globals.importDialogMsg' | translate}}</h2>
+      }
+      @if (loadingSync) {
+        <h2>{{'globals.importDialogProcessMsg' | translate}}</h2>
+      }
+    </div>
+  </div>
+
+</p-dialog>

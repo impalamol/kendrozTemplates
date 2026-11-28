@@ -1,0 +1,11 @@
+<div class="pageLoader" role="status" aria-live="polite">
+  <div class="pageLoaderMark" aria-hidden="true">
+    <span class="pageLoaderRing"></span>
+    <i class="ri-shopping-bag-3-line"></i>
+  </div>
+  <div class="pageLoaderBar" role="progressbar" aria-label="Loading" [attr.aria-valuenow]="progress"
+    aria-valuemin="0" aria-valuemax="100">
+    <span class="pageLoaderFill" [style.width.%]="progress"></span>
+  </div>
+  <span class="visually-hidden">Loading…</span>
+</div>

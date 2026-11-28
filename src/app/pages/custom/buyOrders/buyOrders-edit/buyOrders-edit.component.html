@@ -1,0 +1,671 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar"> {{ 'globals.backto' | translate}}
+        {{'buyOrders.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <form autocomplete="off" #itemForm="ngForm">
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="name">{{ 'buyOrders.columns.fields.name' | translate }} <span class="requiredMark">*</span> <i
+                    class='ri-information-line'
+                    [pTooltip]="'buyOrders.columns.fields.name'|translate" tooltipPosition='top'
+                  placeholder='Top'></i></label>
+                </div>
+                <input id='name' name='name' #name='ngModel' required minlength='2' maxlength='1000' class="formControl"
+                  type='text' pInputText [(ngModel)]='model.name' [placeholder]="'buyOrders.columns.fields.name'|translate">
+                  <app-validator [controlHeader]="'buyOrders.columns.fields.name'|translate" [control]="name"></app-validator>
+                </div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="orderId">{{ 'buyOrders.columns.fields.orderId' | translate }} <span
+                    class="requiredMark">*</span> <i class='ri-information-line'
+                    [pTooltip]="'buyOrders.columns.fields.orderId'|translate" tooltipPosition='top'
+                  placeholder='Top'></i></label>
+                </div>
+                <input id='orderId' name='orderId' #orderId='ngModel' required minlength='1' maxlength='100'
+                  class="formControl" type='text' pInputText [(ngModel)]='model.orderId'
+                  [placeholder]="'buyOrders.columns.fields.orderId'|translate">
+                  <app-validator [controlHeader]="'buyOrders.columns.fields.orderId'|translate"
+                  [control]="orderId"></app-validator>
+                </div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="orderStatus">{{ 'buyOrders.columns.fields.orderStatus' | translate }} <span
+                    class="requiredMark">*</span> <i class='ri-information-line'
+                    [pTooltip]="'buyOrders.columns.fields.orderStatus'|translate" tooltipPosition='top'
+                  placeholder='Top'></i></label>
+                </div>
+                <p-select id='orderStatus' name='orderStatus' #orderStatus='ngModel' required
+                  [emptyFilterMessage]="'globals.noResults' | translate" [options]='listOrderStatus'
+                  [(ngModel)]='selectedOrderStatus' class="common-input-style"
+                  (onChange)="selectDropdownEnum($event, 'orderStatus')" [filter]='true'
+                  [placeholder]="'buyOrders.columns.fields.orderStatus'|translate" optionLabel='name'
+                appendTo='body'></p-select>
+                <app-validator [controlHeader]="'buyOrders.columns.fields.orderStatus'|translate"
+                [control]="orderStatus"></app-validator>
+              </div>
+              <div class="formGroup">
+                <div class="formLabel">
+                  <label for="orderSubStatus">{{ 'buyOrders.columns.fields.orderSubStatus' | translate }} <span
+                  class="requiredMark">*</span> <i class='ri-information-line'
+                  [pTooltip]="'buyOrders.columns.fields.orderSubStatus'|translate" tooltipPosition='top'
+                placeholder='Top'></i></label>
+              </div>
+              <p-select id='orderSubStatus' name='orderSubStatus' #orderSubStatus='ngModel' required
+                [emptyFilterMessage]="'globals.noResults' | translate" [options]='listOrderSubStatus'
+                [(ngModel)]='selectedOrderSubStatus' class="common-input-style"
+                (onChange)="selectDropdownEnum($event, 'orderSubStatus')" [filter]='true'
+                [placeholder]="'buyOrders.columns.fields.orderSubStatus'|translate" optionLabel='name'
+              appendTo='body'></p-select>
+              <app-validator [controlHeader]="'buyOrders.columns.fields.orderSubStatus'|translate"
+              [control]="orderSubStatus"></app-validator>
+            </div>
+            <div class="formGroup">
+              <div class="formLabel">
+                <label for="appUserId">{{ 'buyOrders.columns.fields.appUserId' | translate }} <i
+                  class='ri-information-line'
+                  [pTooltip]="'buyOrders.columns.fields.appUserId'|translate" tooltipPosition='top'
+                placeholder='Top'></i></label>
+              </div>
+              <input id='appUserId' name='appUserId' #appUserId='ngModel' class="formControl" type='text' pInputText
+                [(ngModel)]='model.appUserId' [placeholder]="'buyOrders.columns.fields.appUserId'|translate">
+                <app-validator [controlHeader]="'buyOrders.columns.fields.appUserId'|translate"
+                [control]="appUserId"></app-validator>
+              </div>
+              <div class="formGroup">
+                <div class="formLabel">
+                  <label for="billingName">{{ 'buyOrders.columns.fields.billingName' | translate }} <i
+                    class='ri-information-line'
+                    [pTooltip]="'buyOrders.columns.fields.billingName'|translate" tooltipPosition='top'
+                  placeholder='Top'></i></label>
+                </div>
+                <input id='billingName' name='billingName' #billingName='ngModel' minlength='2'
+                  maxlength='100' class="formControl" type='text' pInputText [(ngModel)]='model.billingName'
+                  [placeholder]="'buyOrders.columns.fields.billingName'|translate">
+                  <app-validator [controlHeader]="'buyOrders.columns.fields.billingName'|translate"
+                  [control]="billingName"></app-validator>
+                </div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="billingLastName">{{ 'buyOrders.columns.fields.billingLastName' | translate }} <i
+                      class='ri-information-line'
+                      [pTooltip]="'buyOrders.columns.fields.billingLastName'|translate" tooltipPosition='top'
+                    placeholder='Top'></i></label>
+                  </div>
+                  <input id='billingLastName' name='billingLastName' #billingLastName='ngModel' minlength='2' maxlength='100'
+                    class="formControl" type='text' pInputText [(ngModel)]='model.billingName'
+                    [placeholder]="'buyOrders.columns.fields.billingLastName'|translate">
+                    <app-validator [controlHeader]="'buyOrders.columns.fields.billingLastName'|translate"
+                    [control]="billingLastName"></app-validator>
+                  </div>
+                  <div class="formGroup">
+                    <div class="formLabel">
+                      <label for="billingEmailId">{{ 'buyOrders.columns.fields.billingEmailId' | translate }} <i
+                        class='ri-information-line'
+                        [pTooltip]="'buyOrders.columns.fields.billingEmailId'|translate" tooltipPosition='top'
+                      placeholder='Top'></i></label>
+                    </div>
+                    <input id='billingEmailId' name='billingEmailId' #billingEmailId='ngModel' minlength='2' maxlength='100'
+                      class="formControl" type='text' pInputText [(ngModel)]='model.billingEmailId'
+                      [placeholder]="'buyOrders.columns.fields.billingEmailId'|translate">
+                      <app-validator [controlHeader]="'buyOrders.columns.fields.billingEmailId'|translate"
+                      [control]="billingEmailId"></app-validator>
+                    </div>
+                    <div class="formGroup">
+                      <div class="formLabel">
+                        <label for="billingMobile">{{ 'buyOrders.columns.fields.billingMobile' | translate }} <i
+                          class='ri-information-line'
+                          [pTooltip]="'buyOrders.columns.fields.billingMobile'|translate" tooltipPosition='top'
+                        placeholder='Top'></i></label>
+                      </div>
+                      <input id='billingMobile' name='billingMobile' #billingMobile='ngModel' minlength='2' maxlength='100'
+                        class="formControl" type='text' pInputText [(ngModel)]='model.billingMobile'
+                        [placeholder]="'buyOrders.columns.fields.billingMobile'|translate">
+                        <app-validator [controlHeader]="'buyOrders.columns.fields.billingMobile'|translate"
+                        [control]="billingMobile"></app-validator>
+                      </div>
+                      <div class="formGroup">
+                        <div class="formLabel">
+                          <label for="billingCountry">{{ 'buyOrders.columns.fields.billingCountry' | translate }} <i
+                            class='ri-information-line'
+                            [pTooltip]="'buyOrders.columns.fields.billingCountry'|translate" tooltipPosition='top'
+                          placeholder='Top'></i></label>
+                        </div>
+                        <p-select id='billingCountry' name='billingCountry' #billingCountry='ngModel'
+                          [emptyFilterMessage]="'globals.noResults' | translate" [options]='listBillingCountry'
+                          [(ngModel)]='selectedBillingCountry' class="common-input-style"
+                          (onChange)="selectDropdownEnum($event, 'billingCountry')" [filter]='true'
+                          [placeholder]="'buyOrders.columns.fields.billingCountry'|translate" optionLabel='name'
+                        appendTo='body'></p-select>
+                        <app-validator [controlHeader]="'buyOrders.columns.fields.billingCountry'|translate"
+                        [control]="billingCountry"></app-validator>
+                      </div>
+                      <div class="formGroup">
+                        <div class="formLabel">
+                          <label for="billingAddressLine1">{{ 'buyOrders.columns.fields.billingAddressLine1' | translate }} <i
+                            class='ri-information-line'
+                            [pTooltip]="'buyOrders.columns.fields.billingAddressLine1'|translate" tooltipPosition='top'
+                          placeholder='Top'></i></label>
+                        </div>
+                        <input id='billingAddressLine1' name='billingAddressLine1' #billingAddressLine1='ngModel' minlength='1'
+                          maxlength='200' class="formControl" type='text' pInputText [(ngModel)]='model.billingAddressLine1'
+                          [placeholder]="'buyOrders.columns.fields.billingAddressLine1'|translate">
+                          <app-validator [controlHeader]="'buyOrders.columns.fields.billingAddressLine1'|translate"
+                          [control]="billingAddressLine1"></app-validator>
+                        </div>
+                        <div class="formGroup">
+                          <div class="formLabel">
+                            <label for="billingAddressLine2">{{ 'buyOrders.columns.fields.billingAddressLine2' | translate }} <i
+                              class='ri-information-line'
+                              [pTooltip]="'buyOrders.columns.fields.billingAddressLine2'|translate" tooltipPosition='top'
+                            placeholder='Top'></i></label>
+                          </div>
+                          <input id='billingAddressLine2' name='billingAddressLine2' #billingAddressLine2='ngModel' minlength='2'
+                            maxlength='200' class="formControl" type='text' pInputText [(ngModel)]='model.billingAddressLine2'
+                            [placeholder]="'buyOrders.columns.fields.billingAddressLine2'|translate">
+                            <app-validator [controlHeader]="'buyOrders.columns.fields.billingAddressLine2'|translate"
+                            [control]="billingAddressLine2"></app-validator>
+                          </div>
+                          <div class="formGroup">
+                            <div class="formLabel">
+                              <label for="billingCity">{{ 'buyOrders.columns.fields.billingCity' | translate }} <i
+                                class='ri-information-line'
+                                [pTooltip]="'buyOrders.columns.fields.billingCity'|translate" tooltipPosition='top'
+                              placeholder='Top'></i></label>
+                            </div>
+                            <input id='billingCity' name='billingCity' #billingCity='ngModel' minlength='2' maxlength='100'
+                              class="formControl" type='text' pInputText [(ngModel)]='model.billingCity'
+                              [placeholder]="'buyOrders.columns.fields.billingCity'|translate">
+                              <app-validator [controlHeader]="'buyOrders.columns.fields.billingCity'|translate"
+                              [control]="billingCity"></app-validator>
+                            </div>
+                            <div class="formGroup">
+                              <div class="formLabel">
+                                <label for="billingState">{{ 'buyOrders.columns.fields.billingState' | translate }} <i
+                                  class='ri-information-line'
+                                  [pTooltip]="'buyOrders.columns.fields.billingState'|translate" tooltipPosition='top'
+                                placeholder='Top'></i></label>
+                              </div>
+                              <input id='billingState' name='billingState' #billingState='ngModel' minlength='1' maxlength='100'
+                                class="formControl" type='text' pInputText [(ngModel)]='model.billingState'
+                                [placeholder]="'buyOrders.columns.fields.billingState'|translate">
+                                <app-validator [controlHeader]="'buyOrders.columns.fields.billingState'|translate"
+                                [control]="billingState"></app-validator>
+                              </div>
+                              <div class="formGroup">
+                                <div class="formLabel">
+                                  <label for="billingPinCode">{{ 'buyOrders.columns.fields.billingPinCode' | translate }} <i
+                                    class='ri-information-line'
+                                    [pTooltip]="'buyOrders.columns.fields.billingPinCode'|translate" tooltipPosition='top'
+                                  placeholder='Top'></i></label>
+                                </div>
+                                <input id='billingPinCode' name='billingPinCode' #billingPinCode='ngModel' maxlength='100'
+                                  class="formControl" type='text' pInputText [(ngModel)]='model.billingPinCode'
+                                  [placeholder]="'buyOrders.columns.fields.billingPinCode'|translate">
+                                  <app-validator [controlHeader]="'buyOrders.columns.fields.billingPinCode'|translate"
+                                  [control]="billingPinCode"></app-validator>
+                                </div>
+                                <div class="formGroup">
+                                  <div class="formLabel">
+                                    <label for="paymentMethod">{{ 'buyOrders.columns.fields.paymentMethod' | translate }} <i
+                                      class='ri-information-line'
+                                      [pTooltip]="'buyOrders.columns.fields.paymentMethod'|translate" tooltipPosition='top'
+                                    placeholder='Top'></i></label>
+                                  </div>
+                                  <p-select id='paymentMethod' name='paymentMethod' #paymentMethod='ngModel'
+                                    [emptyFilterMessage]="'globals.noResults' | translate" [options]='listPaymentMethod'
+                                    [(ngModel)]='selectedPaymentMethod' class="common-input-style"
+                                    (onChange)="selectDropdownEnum($event, 'paymentMethod')" [filter]='true'
+                                    [placeholder]="'buyOrders.columns.fields.paymentMethod'|translate" optionLabel='name'
+                                  appendTo='body'></p-select>
+                                  <app-validator [controlHeader]="'buyOrders.columns.fields.paymentMethod'|translate"
+                                  [control]="paymentMethod"></app-validator>
+                                </div>
+                                <div class="formGroup">
+                                  <div class="formLabel">
+                                    <label for="transactionId">{{ 'buyOrders.columns.fields.transactionId' | translate }} <i
+                                      class='ri-information-line'
+                                      [pTooltip]="'buyOrders.columns.fields.transactionId'|translate" tooltipPosition='top'
+                                    placeholder='Top'></i></label>
+                                  </div>
+                                  <input id='transactionId' name='transactionId' #transactionId='ngModel' maxlength='50' class="formControl"
+                                    type='text' pInputText [(ngModel)]='model.transactionId'
+                                    [placeholder]="'buyOrders.columns.fields.transactionId'|translate">
+                                    <app-validator [controlHeader]="'buyOrders.columns.fields.transactionId'|translate"
+                                    [control]="transactionId"></app-validator>
+                                  </div>
+                                  <div class="formGroup">
+                                    <div class="formLabel">
+                                      <label for="shippingName">{{ 'buyOrders.columns.fields.shippingName' | translate }} <i
+                                        class='ri-information-line'
+                                        [pTooltip]="'buyOrders.columns.fields.shippingName'|translate" tooltipPosition='top'
+                                      placeholder='Top'></i></label>
+                                    </div>
+                                    <input id='shippingName' name='shippingName' #shippingName='ngModel' minlength='2'
+                                      maxlength='100' class="formControl" type='text' pInputText [(ngModel)]='model.shippingName'
+                                      [placeholder]="'buyOrders.columns.fields.shippingName'|translate">
+                                      <app-validator [controlHeader]="'buyOrders.columns.fields.shippingName'|translate"
+                                      [control]="shippingName"></app-validator>
+                                    </div>
+                                    <div class="formGroup">
+                                      <div class="formLabel">
+                                        <label for="shippingName">{{ 'buyOrders.columns.fields.shippingName' | translate }} <i
+                                          class='ri-information-line'
+                                          [pTooltip]="'buyOrders.columns.fields.shippingName'|translate" tooltipPosition='top'
+                                        placeholder='Top'></i></label>
+                                      </div>
+                                      <input id='shippingName' name='shippingName' #shippingName='ngModel' minlength='2'
+                                        maxlength='100' class="formControl" type='text' pInputText [(ngModel)]='model.shippingName'
+                                        [placeholder]="'buyOrders.columns.fields.shippingName'|translate">
+                                        <app-validator [controlHeader]="'buyOrders.columns.fields.shippingName'|translate"
+                                        [control]="shippingName"></app-validator>
+                                      </div>
+                                      <div class="formGroup">
+                                        <div class="formLabel">
+                                          <label for="shippingMobile">{{ 'buyOrders.columns.fields.shippingMobile' | translate }} <i
+                                            class='ri-information-line'
+                                            [pTooltip]="'buyOrders.columns.fields.shippingMobile'|translate" tooltipPosition='top'
+                                          placeholder='Top'></i></label>
+                                        </div>
+                                        <input id='shippingMobile' name='shippingMobile' #shippingMobile='ngModel' minlength='2' maxlength='100'
+                                          class="formControl" type='text' pInputText [(ngModel)]='model.shippingMobile'
+                                          [placeholder]="'buyOrders.columns.fields.shippingMobile'|translate">
+                                          <app-validator [controlHeader]="'buyOrders.columns.fields.shippingMobile'|translate"
+                                          [control]="shippingMobile"></app-validator>
+                                        </div>
+                                        <div class="formGroup">
+                                          <div class="formLabel">
+                                            <label for="shippingCountry">{{ 'buyOrders.columns.fields.shippingCountry' | translate }} <i
+                                              class='ri-information-line'
+                                              [pTooltip]="'buyOrders.columns.fields.shippingCountry'|translate" tooltipPosition='top'
+                                            placeholder='Top'></i></label>
+                                          </div>
+                                          <p-select id='shippingCountry' name='shippingCountry' #shippingCountry='ngModel'
+                                            [emptyFilterMessage]="'globals.noResults' | translate" [options]='listShippingCountry'
+                                            [(ngModel)]='selectedShippingCountry' class="common-input-style"
+                                            (onChange)="selectDropdownEnum($event, 'shippingCountry')" [filter]='true'
+                                            [placeholder]="'buyOrders.columns.fields.shippingCountry'|translate" optionLabel='name'
+                                          appendTo='body'></p-select>
+                                          <app-validator [controlHeader]="'buyOrders.columns.fields.shippingCountry'|translate"
+                                          [control]="shippingCountry"></app-validator>
+                                        </div>
+                                        <div class="formGroup">
+                                          <div class="formLabel">
+                                            <label for="shippingAddressLine1">{{ 'buyOrders.columns.fields.shippingAddressLine1' | translate }} <i
+                                              class='ri-information-line'
+                                              [pTooltip]="'buyOrders.columns.fields.shippingAddressLine1'|translate" tooltipPosition='top'
+                                            placeholder='Top'></i></label>
+                                          </div>
+                                          <input id='shippingAddressLine1' name='shippingAddressLine1' #shippingAddressLine1='ngModel' minlength='1'
+                                            maxlength='200' class="formControl" type='text' pInputText [(ngModel)]='model.shippingAddressLine1'
+                                            [placeholder]="'buyOrders.columns.fields.shippingAddressLine1'|translate">
+                                            <app-validator [controlHeader]="'buyOrders.columns.fields.shippingAddressLine1'|translate"
+                                            [control]="shippingAddressLine1"></app-validator>
+                                          </div>
+                                          <div class="formGroup">
+                                            <div class="formLabel">
+                                              <label for="shippingAddressLine2">{{ 'buyOrders.columns.fields.shippingAddressLine2' | translate }} <i
+                                                class='ri-information-line'
+                                                [pTooltip]="'buyOrders.columns.fields.shippingAddressLine2'|translate" tooltipPosition='top'
+                                              placeholder='Top'></i></label>
+                                            </div>
+                                            <input id='shippingAddressLine2' name='shippingAddressLine2' #shippingAddressLine2='ngModel' minlength='2'
+                                              maxlength='200' class="formControl" type='text' pInputText [(ngModel)]='model.shippingAddressLine2'
+                                              [placeholder]="'buyOrders.columns.fields.shippingAddressLine2'|translate">
+                                              <app-validator [controlHeader]="'buyOrders.columns.fields.shippingAddressLine2'|translate"
+                                              [control]="shippingAddressLine2"></app-validator>
+                                            </div>
+                                            <div class="formGroup">
+                                              <div class="formLabel">
+                                                <label for="shippingCity">{{ 'buyOrders.columns.fields.shippingCity' | translate }} <i
+                                                  class='ri-information-line'
+                                                  [pTooltip]="'buyOrders.columns.fields.shippingCity'|translate" tooltipPosition='top'
+                                                placeholder='Top'></i></label>
+                                              </div>
+                                              <input id='shippingCity' name='shippingCity' #shippingCity='ngModel' minlength='2' maxlength='100'
+                                                class="formControl" type='text' pInputText [(ngModel)]='model.shippingCity'
+                                                [placeholder]="'buyOrders.columns.fields.shippingCity'|translate">
+                                                <app-validator [controlHeader]="'buyOrders.columns.fields.shippingCity'|translate"
+                                                [control]="shippingCity"></app-validator>
+                                              </div>
+                                              <div class="formGroup">
+                                                <div class="formLabel">
+                                                  <label for="shippingState">{{ 'buyOrders.columns.fields.shippingState' | translate }} <i
+                                                    class='ri-information-line'
+                                                    [pTooltip]="'buyOrders.columns.fields.shippingState'|translate" tooltipPosition='top'
+                                                  placeholder='Top'></i></label>
+                                                </div>
+                                                <input id='shippingState' name='shippingState' #shippingState='ngModel' minlength='1' maxlength='100'
+                                                  class="formControl" type='text' pInputText [(ngModel)]='model.shippingState'
+                                                  [placeholder]="'buyOrders.columns.fields.shippingState'|translate">
+                                                  <app-validator [controlHeader]="'buyOrders.columns.fields.shippingState'|translate"
+                                                  [control]="shippingState"></app-validator>
+                                                </div>
+                                                <div class="formGroup">
+                                                  <div class="formLabel">
+                                                    <label for="shippingPinCode">{{ 'buyOrders.columns.fields.shippingPinCode' | translate }} <i
+                                                      class='ri-information-line'
+                                                      [pTooltip]="'buyOrders.columns.fields.shippingPinCode'|translate" tooltipPosition='top'
+                                                    placeholder='Top'></i></label>
+                                                  </div>
+                                                  <input id='shippingPinCode' name='shippingPinCode' #shippingPinCode='ngModel' maxlength='100'
+                                                    class="formControl" type='text' pInputText [(ngModel)]='model.shippingPinCode'
+                                                    [placeholder]="'buyOrders.columns.fields.shippingPinCode'|translate">
+                                                    <app-validator [controlHeader]="'buyOrders.columns.fields.shippingPinCode'|translate"
+                                                    [control]="shippingPinCode"></app-validator>
+                                                  </div>
+                                                  <div class="formGroup">
+                                                    <div class="formLabel">
+                                                      <label for="customerProvideNote">{{ 'buyOrders.columns.fields.customerProvideNote' | translate }} <i
+                                                        class='ri-information-line'
+                                                        [pTooltip]="'buyOrders.columns.fields.customerProvideNote'|translate" tooltipPosition='top'
+                                                      placeholder='Top'></i></label>
+                                                    </div>
+                                                    <input id='customerProvideNote' name='customerProvideNote' #customerProvideNote='ngModel' minlength='2'
+                                                      maxlength='200' class="formControl" type='text' pInputText [(ngModel)]='model.customerProvideNote'
+                                                      [placeholder]="'buyOrders.columns.fields.customerProvideNote'|translate">
+                                                      <app-validator [controlHeader]="'buyOrders.columns.fields.customerProvideNote'|translate"
+                                                      [control]="customerProvideNote"></app-validator>
+                                                    </div>
+                                                    <div class="formGroup">
+                                                      <div class="formLabel">
+                                                        <label for="subTotalAmount">{{ 'buyOrders.columns.fields.subTotalAmount' | translate }} <i
+                                                          class='ri-information-line'
+                                                          [pTooltip]="'buyOrders.columns.fields.subTotalAmount'|translate" tooltipPosition='top'
+                                                        placeholder='Top'></i></label>
+                                                      </div>
+                                                      <input id='subTotalAmount' name='subTotalAmount' #subTotalAmount='ngModel' class="formControl" type='text'
+                                                        pInputText [(ngModel)]='model.subTotalAmount'
+                                                        [placeholder]="'buyOrders.columns.fields.subTotalAmount'|translate">
+                                                        <app-validator [controlHeader]="'buyOrders.columns.fields.subTotalAmount'|translate"
+                                                        [control]="subTotalAmount"></app-validator>
+                                                      </div>
+                                                      <div class="formGroup">
+                                                        <div class="formLabel">
+                                                          <label for="couponAmount">{{ 'buyOrders.columns.fields.couponAmount' | translate }} <i
+                                                            class='ri-information-line'
+                                                            [pTooltip]="'buyOrders.columns.fields.couponAmount'|translate" tooltipPosition='top'
+                                                          placeholder='Top'></i></label>
+                                                        </div>
+                                                        <input id='couponAmount' name='couponAmount' #couponAmount='ngModel' class="formControl" type='text'
+                                                          pInputText [(ngModel)]='model.couponAmount'
+                                                          [placeholder]="'buyOrders.columns.fields.couponAmount'|translate">
+                                                          <app-validator [controlHeader]="'buyOrders.columns.fields.couponAmount'|translate"
+                                                          [control]="couponAmount"></app-validator>
+                                                        </div>
+                                                        <div class="formGroup">
+                                                          <div class="formLabel">
+                                                            <label for="shippingAmount">{{ 'buyOrders.columns.fields.shippingAmount' | translate }} <i
+                                                              class='ri-information-line'
+                                                              [pTooltip]="'buyOrders.columns.fields.shippingAmount'|translate" tooltipPosition='top'
+                                                            placeholder='Top'></i></label>
+                                                          </div>
+                                                          <input id='shippingAmount' name='shippingAmount' #shippingAmount='ngModel' class="formControl" type='text'
+                                                            pInputText [(ngModel)]='model.shippingAmount'
+                                                            [placeholder]="'buyOrders.columns.fields.shippingAmount'|translate">
+                                                            <app-validator [controlHeader]="'buyOrders.columns.fields.shippingAmount'|translate"
+                                                            [control]="shippingAmount"></app-validator>
+                                                          </div>
+                                                          <div class="formGroup">
+                                                            <div class="formLabel">
+                                                              <label for="totalGstAmount">{{ 'buyOrders.columns.fields.totalGstAmount' | translate }} <i
+                                                                class='ri-information-line'
+                                                                [pTooltip]="'buyOrders.columns.fields.totalGstAmount'|translate" tooltipPosition='top'
+                                                              placeholder='Top'></i></label>
+                                                            </div>
+                                                            <input id='totalGstAmount' name='totalGstAmount' #totalGstAmount='ngModel' class="formControl" type='text'
+                                                              pInputText [(ngModel)]='model.totalGstAmount'
+                                                              [placeholder]="'buyOrders.columns.fields.totalGstAmount'|translate">
+                                                              <app-validator [controlHeader]="'buyOrders.columns.fields.totalGstAmount'|translate"
+                                                              [control]="totalGstAmount"></app-validator>
+                                                            </div>
+                                                            <div class="formGroup">
+                                                              <div class="formLabel">
+                                                                <label for="orderTotalAmt">{{ 'buyOrders.columns.fields.orderTotalAmt' | translate }} <i
+                                                                  class='ri-information-line'
+                                                                  [pTooltip]="'buyOrders.columns.fields.orderTotalAmt'|translate" tooltipPosition='top'
+                                                                placeholder='Top'></i></label>
+                                                              </div>
+                                                              <input id='orderTotalAmt' name='orderTotalAmt' #orderTotalAmt='ngModel' class="formControl" type='text'
+                                                                pInputText [(ngModel)]='model.orderTotalAmt'
+                                                                [placeholder]="'buyOrders.columns.fields.orderTotalAmt'|translate">
+                                                                <app-validator [controlHeader]="'buyOrders.columns.fields.orderTotalAmt'|translate"
+                                                                [control]="orderTotalAmt"></app-validator>
+                                                              </div>
+                                                              <div class="formGroup">
+                                                                <div class="formLabel">
+                                                                  <label for="couponId">{{ 'buyOrders.columns.fields.couponId' | translate }} <i
+                                                                    class='ri-information-line'
+                                                                    [pTooltip]="'buyOrders.columns.fields.couponId'|translate" tooltipPosition='top'
+                                                                  placeholder='Top'></i></label>
+                                                                </div>
+                                                                <input id='couponId' name='couponId' #couponId='ngModel' class="formControl" type='text' pInputText
+                                                                  [(ngModel)]='model.couponId' [placeholder]="'buyOrders.columns.fields.couponId'|translate">
+                                                                  <app-validator [controlHeader]="'buyOrders.columns.fields.couponId'|translate"
+                                                                  [control]="couponId"></app-validator>
+                                                                </div>
+                                                                <div class="formGroup">
+                                                                  <div class="formLabel">
+                                                                    <label for="couponCode">{{ 'buyOrders.columns.fields.couponCode' | translate }} <i
+                                                                      class='ri-information-line'
+                                                                      [pTooltip]="'buyOrders.columns.fields.couponCode'|translate" tooltipPosition='top'
+                                                                    placeholder='Top'></i></label>
+                                                                  </div>
+                                                                  <input id='couponCode' name='couponCode' #couponCode='ngModel' maxlength='100' class="formControl"
+                                                                    type='text' pInputText [(ngModel)]='model.couponCode'
+                                                                    [placeholder]="'buyOrders.columns.fields.couponCode'|translate">
+                                                                    <app-validator [controlHeader]="'buyOrders.columns.fields.couponCode'|translate"
+                                                                    [control]="couponCode"></app-validator>
+                                                                  </div>
+                                                                  <div class="formGroup">
+                                                                    <div class="formLabel">
+                                                                      <label for="refundNotes">{{ 'buyOrders.columns.fields.refundNotes' | translate }} <i
+                                                                        class='ri-information-line'
+                                                                        [pTooltip]="'buyOrders.columns.fields.refundNotes'|translate" tooltipPosition='top'
+                                                                      placeholder='Top'></i></label>
+                                                                    </div>
+                                                                    <input id='refundNotes' name='refundNotes' #refundNotes='ngModel' maxlength='100' class="formControl"
+                                                                      type='text' pInputText [(ngModel)]='model.refundNotes'
+                                                                      [placeholder]="'buyOrders.columns.fields.refundNotes'|translate">
+                                                                      <app-validator [controlHeader]="'buyOrders.columns.fields.refundNotes'|translate"
+                                                                      [control]="refundNotes"></app-validator>
+                                                                    </div>
+                                                                    <div class="formGroup">
+                                                                      <div class="formLabel">
+                                                                        <label for="refundAmount">{{ 'buyOrders.columns.fields.refundAmount' | translate }} <i
+                                                                          class='ri-information-line'
+                                                                          [pTooltip]="'buyOrders.columns.fields.refundAmount'|translate" tooltipPosition='top'
+                                                                        placeholder='Top'></i></label>
+                                                                      </div>
+                                                                      <input id='refundAmount' name='refundAmount' #refundAmount='ngModel' class="formControl" type='text'
+                                                                        pInputText [(ngModel)]='model.refundAmount'
+                                                                        [placeholder]="'buyOrders.columns.fields.refundAmount'|translate">
+                                                                        <app-validator [controlHeader]="'buyOrders.columns.fields.refundAmount'|translate"
+                                                                        [control]="refundAmount"></app-validator>
+                                                                      </div>
+                                                                      <div class="formGroup">
+                                                                        <div class="formLabel">
+                                                                          <label for="refundStatus">{{ 'buyOrders.columns.fields.refundStatus' | translate }} <i
+                                                                            class='ri-information-line'
+                                                                            [pTooltip]="'buyOrders.columns.fields.refundStatus'|translate" tooltipPosition='top'
+                                                                          placeholder='Top'></i></label>
+                                                                        </div>
+                                                                        <input id='refundStatus' name='refundStatus' #refundStatus='ngModel' maxlength='100' class="formControl"
+                                                                          type='text' pInputText [(ngModel)]='model.refundStatus'
+                                                                          [placeholder]="'buyOrders.columns.fields.refundStatus'|translate">
+                                                                          <app-validator [controlHeader]="'buyOrders.columns.fields.refundStatus'|translate"
+                                                                          [control]="refundStatus"></app-validator>
+                                                                        </div>
+                                                                          <div class="formGroup">
+                                                                            <div class="formLabel">
+                                                                              <label for="shippingDiscountAmount">{{ 'buyOrders.columns.fields.shippingDiscountAmount' | translate }} <i
+                                                                                class='ri-information-line'
+                                                                                [pTooltip]="'buyOrders.columns.fields.shippingDiscountAmount'|translate" tooltipPosition='top'
+                                                                              placeholder='Top'></i></label>
+                                                                            </div>
+                                                                            <input id='shippingDiscountAmount' name='shippingDiscountAmount' #shippingDiscountAmount='ngModel'
+                                                                              class="formControl" type='text' pInputText [(ngModel)]='model.shippingDiscountAmount'
+                                                                              [placeholder]="'buyOrders.columns.fields.shippingDiscountAmount'|translate">
+                                                                              <app-validator [controlHeader]="'buyOrders.columns.fields.shippingDiscountAmount'|translate"
+                                                                              [control]="shippingDiscountAmount"></app-validator>
+                                                                            </div>
+
+
+                                                                            <div class="formGroup">
+                                                                              <div class="formLabel">
+                                                                                <label for="paymentId">{{ 'buyOrders.columns.fields.paymentId' | translate }} <i
+                                                                                  class='ri-information-line'
+                                                                                  [pTooltip]="'buyOrders.columns.fields.paymentId'|translate" tooltipPosition='top'
+                                                                                placeholder='Top'></i></label>
+                                                                              </div>
+                                                                              <input id='paymentId' name='paymentId' #paymentId='ngModel' maxlength='200' class="formControl" type='text'
+                                                                                pInputText [(ngModel)]='model.paymentId' [placeholder]="'buyOrders.columns.fields.paymentId'|translate">
+                                                                                <app-validator [controlHeader]="'buyOrders.columns.fields.paymentId'|translate"
+                                                                                [control]="paymentId"></app-validator>
+                                                                              </div>
+                                                                              <div class="formGroup">
+                                                                                <div class="formLabel">
+                                                                                  <label for="paymentSignature">{{ 'buyOrders.columns.fields.paymentSignature' | translate }} <i
+                                                                                    class='ri-information-line'
+                                                                                    [pTooltip]="'buyOrders.columns.fields.paymentSignature'|translate" tooltipPosition='top'
+                                                                                  placeholder='Top'></i></label>
+                                                                                </div>
+                                                                                <input id='paymentSignature' name='paymentSignature' #paymentSignature='ngModel' maxlength='500'
+                                                                                  class="formControl" type='text' pInputText [(ngModel)]='model.paymentSignature'
+                                                                                  [placeholder]="'buyOrders.columns.fields.paymentSignature'|translate">
+                                                                                  <app-validator [controlHeader]="'buyOrders.columns.fields.paymentSignature'|translate"
+                                                                                  [control]="paymentSignature"></app-validator>
+                                                                                </div>
+                                                                                <div class="formGroup">
+                                                                                  <div class="formLabel">
+                                                                                    <label for="paymentStatus">{{ 'buyOrders.columns.fields.paymentStatus' | translate }} <i
+                                                                                      class='ri-information-line'
+                                                                                      [pTooltip]="'buyOrders.columns.fields.paymentStatus'|translate" tooltipPosition='top'
+                                                                                    placeholder='Top'></i></label>
+                                                                                  </div>
+                                                                                  <p-select id='paymentStatus' name='paymentStatus' #paymentStatus='ngModel'
+                                                                                    [emptyFilterMessage]="'globals.noResults' | translate" [options]='listPaymentStatus'
+                                                                                    [(ngModel)]='selectedPaymentStatus' class="common-input-style"
+                                                                                    (onChange)="selectDropdownEnum($event, 'paymentStatus')" [filter]='true'
+                                                                                    [placeholder]="'buyOrders.columns.fields.paymentStatus'|translate" optionLabel='name'
+                                                                                  appendTo='body'></p-select>
+                                                                                  <app-validator [controlHeader]="'buyOrders.columns.fields.paymentStatus'|translate"
+                                                                                  [control]="paymentStatus"></app-validator>
+                                                                                </div>
+                                                                                <div class="formGroup">
+                                                                                  <div class="formLabel">
+                                                                                    <label for="igst">{{ 'buyOrders.columns.fields.igst' | translate }} <i
+                                                                                      class='ri-information-line'
+                                                                                      [pTooltip]="'buyOrders.columns.fields.igst'|translate" tooltipPosition='top'
+                                                                                    placeholder='Top'></i></label>
+                                                                                  </div>
+                                                                                  <input id='igst' name='igst' #igst='ngModel' class="formControl" type='text' pInputText
+                                                                                    [(ngModel)]='model.igst' [placeholder]="'buyOrders.columns.fields.igst'|translate">
+                                                                                    <app-validator [controlHeader]="'buyOrders.columns.fields.igst'|translate" [control]="igst"></app-validator>
+                                                                                  </div>
+                                                                                  <div class="formGroup">
+                                                                                    <div class="formLabel">
+                                                                                      <label for="sgst">{{ 'buyOrders.columns.fields.sgst' | translate }} <i
+                                                                                        class='ri-information-line'
+                                                                                        [pTooltip]="'buyOrders.columns.fields.sgst'|translate" tooltipPosition='top'
+                                                                                      placeholder='Top'></i></label>
+                                                                                    </div>
+                                                                                    <input id='sgst' name='sgst' #sgst='ngModel' class="formControl" type='text' pInputText
+                                                                                      [(ngModel)]='model.sgst' [placeholder]="'buyOrders.columns.fields.sgst'|translate">
+                                                                                      <app-validator [controlHeader]="'buyOrders.columns.fields.sgst'|translate" [control]="sgst"></app-validator>
+                                                                                    </div>
+                                                                                    <div class="formGroup">
+                                                                                      <div class="formLabel">
+                                                                                        <label for="cgst">{{ 'buyOrders.columns.fields.cgst' | translate }} <i
+                                                                                          class='ri-information-line'
+                                                                                          [pTooltip]="'buyOrders.columns.fields.cgst'|translate" tooltipPosition='top'
+                                                                                        placeholder='Top'></i></label>
+                                                                                      </div>
+                                                                                      <input id='cgst' name='cgst' #cgst='ngModel' class="formControl" type='text' pInputText
+                                                                                        [(ngModel)]='model.cgst' [placeholder]="'buyOrders.columns.fields.cgst'|translate">
+                                                                                        <app-validator [controlHeader]="'buyOrders.columns.fields.cgst'|translate" [control]="cgst"></app-validator>
+                                                                                      </div>
+                                                                                      <div class="formGroup">
+                                                                                        <div class="formLabel">
+                                                                                          <label for="reamrk">{{ 'buyOrders.columns.fields.reamrk' | translate }} <i
+                                                                                            class='ri-information-line'
+                                                                                            [pTooltip]="'buyOrders.columns.fields.reamrk'|translate" tooltipPosition='top'
+                                                                                          placeholder='Top'></i></label>
+                                                                                        </div>
+                                                                                        <input id='reamrk' name='reamrk' #reamrk='ngModel' minlength='2' maxlength='500' class="formControl"
+                                                                                          type='text' pInputText [(ngModel)]='model.reamrk'
+                                                                                          [placeholder]="'buyOrders.columns.fields.reamrk'|translate">
+                                                                                          <app-validator [controlHeader]="'buyOrders.columns.fields.reamrk'|translate"
+                                                                                          [control]="reamrk"></app-validator>
+                                                                                        </div>
+                                                                                      </div>
+                                                                                    }
+                                                                                  }
+                                                                                </form>
+                                                                              }
+                                                                            </div>
+                                                                          </div>
+                                                                          <div class="formNavigation">
+                                                                            <div class="container">
+                                                                              <div class="formNavigationBtns">
+                                                                                <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+                                                                                  {{ 'globals.previous' | translate }}
+                                                                                </button>
+                                                                                @if (stepNo < itemsStep.length) {
+                                                                                  <button class="btn btn-primary" pRipple (click)="validateNext() && next()">
+                                                                                    {{ 'globals.next' | translate }}
+                                                                                  </button>
+                                                                                }
+                                                                                @if (stepNo >= itemsStep.length) {
+                                                                                  <button class="btn btn-primary" pRipple [disabled]="!itemForm.valid"
+                                                                                    (click)="submit()">
+                                                                                    {{ 'globals.save' | translate }}
+                                                                                  </button>
+                                                                                }
+                                                                              </div>
+                                                                            </div>
+                                                                          </div>
+
+
+                                                                          <p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+                                                                            styleClass="customModal noPadding w-full max-w-xs sm:max-w-md md:max-w-lg" [showHeader]="false">
+                                                                            <div class="close" (click)="showSuccessDialog = false; navigateHome()">
+                                                                              <i class="ri-close-fill"></i>
+                                                                            </div>
+                                                                            <div id="imgContainer" class="mb-5">
+                                                                              <img src="images/success.gif" alt="Update success" class="mx-auto" />
+                                                                            </div>
+                                                                            <div class="textContainer">
+                                                                              @if (item && item.id) {
+                                                                                <p> {{ 'globals.updateDialogMsg' | translate:{ model: "BuyOrder"} }}</p>
+                                                                              }
+                                                                              @if (!(item && item.id)) {
+                                                                                <p>{{ 'globals.addDialogMsg' | translate:{ model: "BuyOrder" } }}</p>
+                                                                              }
+                                                                              <h2>{{ 'globals.successfully' | translate }}</h2>
+                                                                            </div>
+                                                                          </p-dialog>

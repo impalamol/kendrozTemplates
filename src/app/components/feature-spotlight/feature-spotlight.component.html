@@ -1,0 +1,45 @@
+<section class="section spotlight">
+  <div class="container">
+    <header class="sectionHead">
+      <h2 class="sectionTitle">{{ data.title | translate }}</h2>
+      <a class="sectionLink" [routerLink]="data.viewAllLink">
+        {{ data.viewAllText | translate }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <div class="spotlightGrid">
+      <div class="spotlightCol">
+        @for (item of data.leftItems; track $index) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: item }"></ng-container>
+        }
+      </div>
+
+      <a class="spotlightFeature" [routerLink]="data.featureLink">
+        <img [src]="data.featureImage | showImg" [alt]="data.featureAlt || ''" loading="lazy" />
+      </a>
+
+      <div class="spotlightCol">
+        @for (item of data.rightItems; track $index) {
+          <ng-container *ngTemplateOutlet="card; context: { $implicit: item }"></ng-container>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #card let-item>
+  <a class="spotlightCard" [routerLink]="item.link">
+    <span class="spotlightMedia">
+      @if (item.badge) {
+        <span class="tag tagAccent spotlightBadge">{{ item.badge }}</span>
+      }
+      <img [src]="item.image | showImg" [alt]="item.name || ''" loading="lazy" />
+    </span>
+    <span class="spotlightInfo">
+      <span class="spotlightName">{{ item.name }}</span>
+      @if (item.price != null) {
+        <span class="spotlightPrice">₹{{ item.price | number: '1.0-2' }}</span>
+      }
+    </span>
+  </a>
+</ng-template>

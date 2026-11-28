@@ -1,0 +1,1175 @@
+// ============================================================================
+// CART, CHECKOUT & WISHLIST PARTS
+//   .cartLine16     app-cart-item (cart.cartItem)
+//   .summary16       app-order-summary (cart.orderSummary)
+//   .voucher16       app-voucher-form (cart.voucherForm)
+//   .stepper16       app-checkout-stepper (cart.checkoutStepper)
+//   .choiceList16   app-address-list / app-payment-options (cart.addressList / paymentOptions)
+//   .wishCard16     app-wishlist-card (wishlist.wishlistCard)
+//   .wishEmpty16    app-wishlist-empty (wishlist.wishlistEmpty)
+//   .sheet / .coupon  app-coupon-sheet
+//   .formGrid        two-column form layout
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ---- cart line -------------------------------------------------------------------
+.cartLine {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  @include surface;
+  transition: opacity var(--duration) var(--ease);
+
+  @include up(md) {
+    grid-template-columns: 6.5rem 1fr auto;
+    align-items: center;
+  }
+
+  &.isBusy {
+    opacity: 0.6;
+  }
+
+  &Media {
+    aspect-ratio: 1;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--surface-alt);
+
+    img {
+      @include cover;
+    }
+
+    .placeholderInitial {
+      font-size: var(--fs-h4);
+    }
+  }
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  &Name {
+    @include line-clamp(2);
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    letter-spacing: 0;
+  }
+
+  &Warning {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--danger);
+  }
+
+  &Controls {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+
+    @include up(md) {
+      grid-column: auto;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+  }
+
+  &Remove {
+    font-size: var(--fs-xs);
+  }
+}
+
+.cartLine2 {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-inline: 0;
+}
+
+.cartLine3 {
+  border: 0;
+  background: var(--surface-alt);
+}
+
+.cartLine4 {
+  box-shadow: var(--shadow-sm);
+  border-color: transparent;
+}
+
+.cartLine5 .cartLineMedia {
+  border-radius: 50%;
+}
+
+.cartLine6 {
+  border-left: 4px solid var(--primary);
+}
+
+// ---- order summary --------------------------------------------------------------
+.summary {
+  &Rows {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  &Row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-size: var(--fs-sm);
+
+    dt {
+      font-weight: var(--fw-medium);
+      color: var(--muted);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: var(--fw-bold);
+      color: var(--heading);
+      text-align: right;
+    }
+
+    &Discount dd {
+      color: var(--success);
+    }
+
+    &Total {
+      margin-top: var(--space-2);
+      padding-top: var(--space-4);
+      border-top: 1px dashed var(--border-strong);
+
+      dt,
+      dd {
+        font-family: var(--font-heading);
+        font-size: var(--fs-h5);
+        color: var(--heading);
+      }
+    }
+  }
+
+  &Pending {
+    font-weight: var(--fw-semibold);
+    color: var(--warning-700);
+  }
+
+  &Free {
+    color: var(--success);
+  }
+
+  &Note {
+    margin-top: var(--space-4);
+    font-size: var(--fs-xs);
+  }
+}
+
+.summary2 .summaryRows {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.summary3 .summaryRowTotal {
+  border-top-style: solid;
+}
+
+.summary4 .summaryRowTotal {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--primary-50);
+
+  dd {
+    color: var(--primary);
+  }
+}
+
+.summary5 .summaryRowTotal {
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+
+  dt,
+  dd {
+    color: #fff;
+  }
+}
+
+.summary6 .summaryRow:not(.summaryRowTotal) {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+// ---- voucher --------------------------------------------------------------------
+.voucher {
+  &Input {
+    flex: 1;
+  }
+
+  &Applied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--success);
+    border-radius: var(--radius-md);
+    background: var(--success-50);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--success-800);
+  }
+
+  &Browse {
+    margin-top: var(--space-3);
+  }
+}
+
+.voucher4 {
+  .input,
+  .button {
+    border-radius: var(--radius-pill);
+  }
+}
+
+.voucher5 .voucherApplied {
+  border-style: solid;
+}
+
+// ---- checkout stepper -------------------------------------------------------------
+.stepper {
+  @include reset-list;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: 12.5%;
+    height: 2px;
+    background: var(--border);
+  }
+
+  &::before {
+    right: 12.5%;
+  }
+
+  &::after {
+    // The track spans the middle 75% (centre of first step to centre of last).
+    width: calc(var(--progress, 0%) * 0.75);
+    background: var(--primary);
+    transition: width 400ms var(--ease);
+  }
+
+  &Step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  &Marker {
+    @extend %flex-center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--muted);
+    transition: var(--duration) var(--ease);
+  }
+
+  &Icon {
+    display: none;
+  }
+
+  &Label {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+
+  &Step.isCurrent,
+  &Step.isDone {
+    .stepperMarker {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .stepperLabel {
+      color: var(--heading);
+    }
+  }
+
+  &Step.isCurrent .stepperMarker {
+    box-shadow: 0 0 0 4px var(--primary-100);
+  }
+}
+
+.stepper2 {
+  .stepperIcon {
+    display: inline;
+  }
+
+  .stepperNum {
+    display: none;
+  }
+}
+
+.stepper3 {
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  .stepperStep {
+    flex-direction: row;
+    justify-content: center;
+    padding: var(--space-3);
+    border-bottom: 3px solid var(--border);
+  }
+
+  .stepperStep.isCurrent,
+  .stepperStep.isDone {
+    border-color: var(--primary);
+  }
+}
+
+.stepper4 .stepperMarker {
+  border-radius: var(--radius-sm);
+}
+
+.stepper5 {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+
+  &::before,
+  &::after {
+    top: calc(var(--space-4) + 1.25rem);
+  }
+
+  &::before {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .stepperMarker {
+    background: var(--ink);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .stepperLabel {
+    color: var(--on-ink-muted);
+  }
+
+  .stepperStep.isCurrent .stepperLabel,
+  .stepperStep.isDone .stepperLabel {
+    color: #fff;
+  }
+}
+
+.stepper6 {
+  .stepperIcon {
+    display: inline;
+  }
+
+  .stepperNum {
+    display: none;
+  }
+
+  .stepperMarker {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.25rem;
+  }
+
+  &::before,
+  &::after {
+    top: 1.5rem;
+  }
+}
+
+@include down(sm) {
+  .stepperLabel {
+    font-size: var(--fs-2xs);
+  }
+}
+
+// ---- address & payment choices ---------------------------------------------------
+.choiceList {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+
+  &Add {
+    margin-bottom: var(--space-4);
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  @include surface(var(--radius-md));
+  cursor: pointer;
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+
+  @include hover {
+    border-color: var(--primary-300);
+  }
+
+  &.isSelected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+
+  &Radio {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.2rem;
+    accent-color: var(--primary);
+  }
+
+  &Icon {
+    @extend %flex-center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--primary-50);
+    color: var(--primary);
+    font-size: 1.25rem;
+  }
+
+  &Body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  &Title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+
+  &Text {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  &Action {
+    flex-shrink: 0;
+    font-size: var(--fs-xs);
+  }
+}
+
+.choiceList2 .choice {
+  border: 0;
+  background: var(--surface-alt);
+
+  &.isSelected {
+    background: var(--primary-50);
+    box-shadow: none;
+  }
+}
+
+.choiceList3 {
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choiceList4 .choice {
+  border-radius: var(--radius-pill);
+  padding-inline: var(--space-5);
+}
+
+.choiceList5 .choice.isSelected {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+
+  .choiceTitle {
+    color: #fff;
+  }
+
+  .choiceText {
+    color: var(--on-ink-muted);
+  }
+}
+
+.choiceList6 .choice {
+  border-radius: 0;
+  border-left-width: 4px;
+}
+
+.formGrid {
+  display: grid;
+  gap: 0 var(--space-4);
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &Full {
+    grid-column: 1 / -1;
+  }
+
+  .field .input + .input {
+    margin-top: var(--space-2);
+  }
+}
+
+// ---- coupon sheet ----------------------------------------------------------------
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+  animation: fade-in var(--duration) var(--ease);
+
+  @include up(md) {
+    align-items: center;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 85vh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  animation: fade-up 300ms var(--ease);
+
+  @include up(md) {
+    border-radius: var(--radius-xl);
+  }
+
+  &Head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h5);
+  }
+
+  &Subtitle {
+    color: var(--muted);
+  }
+
+  &Body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    overflow-y: auto;
+  }
+}
+
+.coupon {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  &.isLocked {
+    opacity: 0.6;
+  }
+
+  &.isApplied {
+    border-color: var(--success);
+  }
+
+  &Offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--primary);
+    color: #fff;
+    text-align: center;
+    font-size: var(--fs-xs);
+
+    i {
+      font-size: 1.5rem;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: -1px;
+      border-right: 2px dashed var(--surface);
+    }
+  }
+
+  &Main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  &Head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &Code {
+    padding: 0.125rem 0.5rem;
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius-xs);
+    font-family: ui-monospace, monospace;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+
+  &Name {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+
+  &Terms,
+  &Hint,
+  &Save {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  &Hint {
+    color: var(--warning-700);
+  }
+
+  &Save {
+    font-weight: var(--fw-bold);
+    color: var(--success);
+  }
+
+  &Foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-size: var(--fs-2xs);
+    color: var(--muted);
+  }
+}
+
+// ---- wishlist card -------------------------------------------------------------------
+.wishCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  @include surface;
+  transition: box-shadow var(--duration) var(--ease);
+
+  @include hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  &.isBusy {
+    opacity: 0.6;
+  }
+
+  &Media {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--surface-alt);
+  }
+
+  &Image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    img {
+      @include cover;
+    }
+  }
+
+  &Badges {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  &Remove {
+    @include icon-button(2.25rem);
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 1rem;
+    box-shadow: var(--shadow-sm);
+
+    @include hover {
+      color: var(--danger);
+    }
+  }
+
+  &Body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  &Name {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    letter-spacing: 0;
+
+    a {
+      @include line-clamp(2);
+      color: var(--heading);
+    }
+  }
+
+  &Rating {
+    min-height: 1rem;
+    font-size: var(--fs-xs);
+
+    &.isEmpty {
+      visibility: hidden;
+    }
+  }
+
+  &Cart {
+    margin-top: auto;
+  }
+}
+
+.wishCard2 {
+  border: 0;
+  background: var(--surface-alt);
+
+  .wishCardMedia {
+    margin: var(--space-2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+}
+
+.wishCard3 {
+  flex-direction: row;
+
+  .wishCardMedia {
+    flex: 0 0 40%;
+    aspect-ratio: auto;
+  }
+}
+
+.wishCard4 {
+  text-align: center;
+
+  .wishCardBody {
+    align-items: center;
+  }
+}
+
+.wishCard5 {
+  background: var(--ink);
+  border-color: var(--ink);
+
+  .wishCardName a,
+  .priceNow {
+    color: #fff;
+  }
+
+  .wishCardMedia {
+    background: var(--ink-700);
+  }
+}
+
+.wishCard6 {
+  border-radius: 0;
+
+  .wishCardCart {
+    border-radius: var(--radius-xs);
+  }
+}
+
+.wishEmpty2 {
+  max-width: none;
+  border-radius: var(--radius-xl);
+  background: var(--surface-alt);
+}
+
+.wishEmpty3 .wishEmptyIcon {
+  background: var(--danger-50);
+  color: var(--danger);
+}
+
+.wishEmpty4 {
+  max-width: none;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+
+.wishEmpty5 .wishEmptyIcon {
+  background: var(--ink);
+  color: #fff;
+}
+
+.wishEmpty6 .wishEmptyIcon {
+  width: 7rem;
+  height: 7rem;
+  font-size: 3rem;
+}
+
+// ============================================================================
+// Cart line designs — distinct layouts (cart.cartItem)
+//   1 card row · 2 compact table · 3 product tiles grid · 4 showcase (big image)
+//   5 pill rows · 6 receipt
+// ============================================================================
+
+// 2 — compact table: small thumbs, hairline rows, controls in one line.
+.cartList:has(.cartLine2) {
+  gap: 0;
+  padding: var(--space-2) var(--space-5);
+  @include surface(var(--radius-xl));
+}
+
+.cartLine2 {
+  grid-template-columns: 3.5rem 1fr;
+  padding: var(--space-4) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+
+  @include up(md) {
+    grid-template-columns: 3.5rem 1fr auto;
+  }
+
+  .cartLineControls {
+    @include up(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .cartLineName {
+    font-size: var(--fs-sm);
+  }
+}
+
+// 3 — product tiles: items become cards in a 2-up grid.
+.cartList:has(.cartLine3) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  .cartCouponShare {
+    grid-column: 1 / -1;
+  }
+}
+
+.cartLine3 {
+  grid-template-columns: 1fr !important;
+  align-content: start;
+  padding: var(--space-3);
+  border: 0;
+  background: var(--surface-alt);
+  box-shadow: none;
+
+  .cartLineMedia {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+
+    img {
+      object-fit: contain;
+      padding: 6%;
+    }
+  }
+
+  .cartLineControls {
+    grid-column: auto;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between;
+  }
+}
+
+// 4 — showcase: large image, roomy card with shadow.
+.cartLine4 {
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+
+  @include up(md) {
+    grid-template-columns: 9.5rem 1fr auto;
+  }
+
+  .cartLineMedia {
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, var(--surface-alt), var(--primary-50));
+
+    img {
+      object-fit: contain;
+      padding: 8%;
+    }
+  }
+
+  .cartLineName {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h5);
+  }
+
+  .price .priceNow {
+    font-size: var(--fs-h5);
+    color: var(--primary);
+  }
+}
+
+// 5 — pill rows: rounded capsules with circular thumbs.
+.cartLine5 {
+  grid-template-columns: 3.75rem 1fr;
+  align-items: center;
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-2);
+  border-radius: var(--radius-pill);
+
+  @include up(md) {
+    grid-template-columns: 3.75rem 1fr auto;
+  }
+
+  .cartLineMedia {
+    border-radius: 50%;
+  }
+
+  .cartLineControls {
+    @include up(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @include down(md) {
+    border-radius: var(--radius-xl);
+  }
+}
+
+// 6 — receipt: one ticket, dashed rules, tabular prices.
+.cartList:has(.cartLine6) {
+  position: relative;
+  gap: 0;
+  padding: var(--space-6);
+  @include surface(var(--radius-md));
+
+  // Perforated top edge.
+  &::before {
+    content: '';
+    position: absolute;
+    left: var(--space-4);
+    right: var(--space-4);
+    top: -6px;
+    height: 12px;
+    background: radial-gradient(circle at 6px 6px, var(--surface-alt) 5px, transparent 5.5px) 0 0 / 18px 12px repeat-x;
+  }
+}
+
+.cartLine6 {
+  grid-template-columns: 3rem 1fr;
+  padding: var(--space-4) 0;
+  border: 0;
+  border-bottom: 1px dashed var(--border-strong);
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  @include up(md) {
+    grid-template-columns: 3rem 1fr auto;
+  }
+
+  .cartLineMedia {
+    border-radius: var(--radius-sm);
+    filter: grayscale(0.2);
+  }
+
+  .price .priceNow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cartLineName {
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+@include down(sm) {
+  .cartList:has(.cartLine3) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ============================================================================
+// Order summary designs — the cart panel changes character (cart.orderSummary)
+//   1 clean rows · 2 tinted rows box · 3 receipt · 4 gradient total band
+//   5 midnight panel · 6 icon list
+// ============================================================================
+.summary3 {
+  .summaryRows {
+    padding: var(--space-4);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .summaryRow dt,
+  .summaryRow dd {
+    font-family: inherit;
+  }
+}
+
+.summary4 .summaryRowTotal {
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand);
+
+  dt,
+  dd {
+    color: #fff !important;
+  }
+
+  dd {
+    font-size: var(--fs-h4);
+  }
+}
+
+// 5 — the whole order panel turns dark.
+.orderPanel:has(.summary5) {
+  border-color: transparent;
+  background: var(--gradient-ink);
+  color: var(--on-ink-muted);
+
+  .orderPanelTitle,
+  .summaryRow dd {
+    color: #fff;
+  }
+
+  .summaryRow dt,
+  .orderPanelSecure,
+  .checkBar small {
+    color: var(--on-ink-muted);
+  }
+
+  .summaryRowTotal {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: transparent;
+  }
+
+  .pinCheck,
+  .voucherApplied {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .pinCheckTitle {
+    color: #fff;
+  }
+}
+
+.summary6 .summaryRow {
+  align-items: center;
+  padding: var(--space-3);
+  border: 0 !important;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+
+  dt::before {
+    font-family: 'remixicon';
+    margin-right: var(--space-2);
+    color: var(--primary);
+  }
+
+  &:nth-child(1) dt::before {
+    content: '\f116'; // ri-shopping-bag-3-line
+  }
+
+  &:nth-child(2) dt::before {
+    content: '\f231'; // ri-truck-line
+  }
+
+  &:nth-child(3) dt::before {
+    content: '\efe6'; // ri-percent-line
+  }
+
+  &Total {
+    background: var(--primary-50) !important;
+  }
+}

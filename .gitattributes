@@ -1,0 +1,17 @@
+# Normalise text line endings; never touch binary assets (the old project's fonts were corrupted as "text").
+* text=auto
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.pdf binary

@@ -1,0 +1,3567 @@
+{
+  "validators": {
+    "required": "{{field}} আবশ্যক!",
+    "email": "ইমেল সঠিক নয়!",
+    "minlength": "{{field}}-এ কমপক্ষে {{length}}টি অক্ষর থাকতে হবে!",
+    "maxlength": "{{field}}-এ সর্বাধিক {{length}}টি অক্ষর থাকতে পারে!",
+    "min": "{{field}}-এর সর্বনিম্ন মান {{value}}!",
+    "max": "{{field}}-এর সর্বোচ্চ মান {{value}}!",
+    "pattern": "{{field}}-এর ফরম্যাট সঠিক নয়!",
+    "uniqueNameExists": "{{field}} আগে থেকেই আছে!",
+    "customValidation": "এখানে আপনার কাস্টম ভ্যালিডেশনের জন্য কাস্টম মেসেজ দেখানো হবে।",
+    "sum100": "মোট মান 100 হতে হবে",
+    "compare": "অ্যাকাউন্ট নম্বর মেলেনি"
+  },
+  "globals": {
+    "emptyMessage": "কোনো রেকর্ড পাওয়া যায়নি",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{totalRecords}টির মধ্যে {first} থেকে {last} দেখানো হচ্ছে",
+    "rowsPerPage": "প্রতি পৃষ্ঠায় সারি",
+    "headerActions": "অ্যাকশন",
+    "backto": "ফিরে যান",
+    "homes": "হোম",
+    "startDate": "শুরুর তারিখ",
+    "endDate": "শেষের তারিখ",
+    "apply": "প্রয়োগ করুন",
+    "clear": "মুছুন",
+    "english": "ইংরেজি",
+    "hindi": "হিন্দি",
+    "marathi": "মারাঠি",
+    "next": "পরবর্তী",
+    "add": "যোগ করুন",
+    "download": "ডাউনলোড",
+    "import": "ইমপোর্ট",
+    "reload": "রিফ্রেশ",
+    "save": "সেভ করুন",
+    "yes": "হ্যাঁ",
+    "no": "না",
+    "edit": "এডিট",
+    "previous": "পূর্ববর্তী",
+    "globalSearch": "খুঁজুন...",
+    "view": "দেখুন",
+    "allModel": "সব {{model}}",
+    "panel": "প্যানেল",
+    "resultsfor": "{{model}}-এর জন্য {{total}}টি ফলাফল",
+    "searchfor": "{{model}} খুঁজুন",
+    "addItem": "{{model}} যোগ করুন",
+    "nofound": "কোনো {{model}} পাওয়া যায়নি",
+    "viewAll": "সব দেখুন",
+    "total": "মোট",
+    "average": "গড়",
+    "maxNo": "সর্বোচ্চ সংখ্যা",
+    "minNo": "সর্বনিম্ন সংখ্যা",
+    "createdByMe": "আমার তৈরি",
+    "topUsers": "শীর্ষ {{length}} জন ইউজার",
+    "addDialogMsg": "{{model}} যোগ করা হয়েছে",
+    "updateDialogMsg": "{{model}} আপডেট হয়েছে",
+    "successfully": "সফলভাবে!",
+    "importDialogMsg": "রেকর্ড সফলভাবে ইমপোর্ট হয়েছে",
+    "importDialogProcessMsg": "রেকর্ড ইমপোর্ট চলছে...",
+    "importFile": " ফাইল ইমপোর্ট করুন",
+    "preview": "প্রিভিউ",
+    "downloadTemplates": "টেমপ্লেট ডাউনলোড করুন",
+    "emptyTemplate": "খালি টেমপ্লেট",
+    "sampleTemplate": "নমুনা টেমপ্লেট",
+    "syncData": "ডেটা সিঙ্ক করুন",
+    "browseFileToUpload": "আপলোড করতে ফাইল বেছে নিন",
+    "downloadFile": "ফাইল ডাউনলোড করুন",
+    "confirmDelete": "আপনি কি নিশ্চিত যে এই রেকর্ডটি মুছতে চান?",
+    "deleteWarning": "এই কাজটি আর ফেরানো যাবে না।",
+    "noKeepIt": "না, রেখে দিন",
+    "yesDelete": "হ্যাঁ, মুছুন",
+    "recordDeleted": "রেকর্ড সফলভাবে মুছে ফেলা হয়েছে",
+    "home": "হোম",
+    "list": "তালিকা",
+    "cart": "কার্ট",
+    "profile": "প্রোফাইল",
+    "settings": "সেটিংস",
+    "theme": "থিম",
+    "language": "ভাষা",
+    "deleteAccount": "অ্যাকাউন্ট মুছুন",
+    "logout": "লগআউট",
+    "choose": "বেছে নিন",
+    "noResults": "কোনো ফলাফল পাওয়া যায়নি",
+    "noAttachedFiles": "কোনো সংযুক্ত ফাইল নেই"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "নাম",
+        "password": "পাসওয়ার্ড",
+        "baseClient": "বেস ক্লায়েন্ট",
+        "id": "আইডি",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মোছার তারিখ",
+        "createById": "তৈরি করেছেন",
+        "updateById": "আপডেট করেছেন",
+        "deleteById": "মুছেছেন",
+        "isDelete": "মুছে ফেলা"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "answer": "উত্তর",
+        "type": "ধরন",
+        "subType": "উপ-ধরন",
+        "isActive": "সক্রিয় কি",
+        "orderNo": "ক্রম নম্বর",
+        "info": "তথ্য",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মোছার তারিখ",
+        "createById": "তৈরি করেছেন",
+        "updateById": "আপডেট করেছেন",
+        "deleteById": "মুছেছেন",
+        "isDelete": "মুছে ফেলা",
+        "faqType": "FAQ-এর ধরন",
+        "faqTypeLabel": "FAQ-এর ধরন",
+        "sortOrder": "সাজানোর ক্রম",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "FAQ প্রশ্ন",
+        "Step1": "FAQ বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "mobileNo": "মোবাইল নম্বর",
+        "emailId": "ইমেল আইডি",
+        "otpNo": "OTP নম্বর",
+        "expiryDate": "মেয়াদ শেষের তারিখ",
+        "calendarExpiryDate": "মেয়াদ শেষের তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "email": "ইমেল",
+        "expiryDateCalendar": "মেয়াদ শেষের তারিখ",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "OTP",
+        "Step1": "OTP বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "firstName": "নামের প্রথম অংশ",
+        "lastName": "পদবি",
+        "emailId": "ইমেল আইডি",
+        "emailVerified": "ইমেল ভেরিফায়েড",
+        "mobile": "মোবাইল",
+        "mobileVerified": "মোবাইল ভেরিফায়েড",
+        "password": "পাসওয়ার্ড",
+        "isActive": "সক্রিয়",
+        "birthDate": "জন্ম তারিখ",
+        "gender": "লিঙ্গ",
+        "isAdmin": "অ্যাডমিন কি",
+        "hasImpersonateAccess": "ইমপার্সোনেট অ্যাক্সেস আছে",
+        "photoAttachment": "ছবি",
+        "photo": "ছবি",
+        "role": "রোল",
+        "roleLabel": "রোল",
+        "publish": "প্রকাশ করুন",
+        "publishLabel": "প্রকাশ করুন",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "lastLogin": "শেষ লগইন",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "script": "স্ক্রিপ্ট",
+        "scriptType": "স্ক্রিপ্টের ধরন",
+        "scriptTypeLabel": "স্ক্রিপ্টের ধরন",
+        "pageType": "পৃষ্ঠার ধরন",
+        "roleType": "ভূমিকার ধরন",
+        "roleTypeLabel": "ভূমিকার ধরন",
+        "isCache": "ক্যাশ কি",
+        "isCommonData": "সাধারণ ডেটা কি",
+        "tableNames": "টেবিলের নাম",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "script": "স্ক্রিপ্ট",
+        "scriptType": "স্ক্রিপ্টের ধরন",
+        "scriptTypeLabel": "স্ক্রিপ্টের ধরন",
+        "pageType": "পৃষ্ঠার ধরন",
+        "roleType": "ভূমিকার ধরন",
+        "roleTypeLabel": "ভূমিকার ধরন",
+        "isCache": "ক্যাশ কি",
+        "isCommonData": "সাধারণ ডেটা কি",
+        "tableNames": "টেবিলের নাম",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "value": "মান",
+        "value2": "অতিরিক্ত তথ্য",
+        "value3": "অতিরিক্ত তথ্য 2",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "কনফিগারেশন",
+        "Step1": "হোমের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "roleType": "ভূমিকার ধরন",
+        "roleTypeLabel": "ভূমিকার ধরন",
+        "pageType": "পৃষ্ঠার ধরন",
+        "html_en": "HTML ইংরেজি",
+        "html_hi": "HTML হিন্দি",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "roleType": "ভূমিকার ধরন",
+        "roleTypeLabel": "ভূমিকার ধরন",
+        "pageType": "পৃষ্ঠার ধরন",
+        "html_en": "HTML ইংরেজি",
+        "html_hi": "HTML হিন্দি",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "fileName": "ফাইলের নাম",
+        "type": "ধরন",
+        "status": "স্ট্যাটাস",
+        "userId": "ইউজার ID",
+        "userName": "ইউজারের নাম",
+        "remark": "মন্তব্য",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "expiryDate": "মেয়াদ শেষের তারিখ",
+        "secretCode": "গোপন কোড ",
+        "emailId": "ইমেল আইডি",
+        "isActive": "সক্রিয়",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "expiryDateCalendar": "মেয়াদ শেষের তারিখ",
+        "secretCode ": "গোপন কোড ",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "পাসওয়ার্ড ভুলে গেছেন",
+        "Step1": "পাসওয়ার্ড ভুলে গেছেন"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "home": "হোম",
+        "title": "শিরোনাম",
+        "detail": "বিবরণ",
+        "description": "বিবরণ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "বিষয়",
+        "token": "টোকেন",
+        "appUserId": "ইউজার ID",
+        "lastUsedDate": "শেষ ব্যবহারের তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "lastUsedDateCalendar": "শেষ ব্যবহারের তারিখ",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "পুশ বিজ্ঞপ্তি ম্যাপার",
+        "Step1": "বিজ্ঞপ্তি"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "firstName": "নামের প্রথম অংশ",
+        "lastName": "পদবি",
+        "emailId": "ইমেল আইডি",
+        "mobile": "মোবাইল",
+        "address": "ঠিকানা",
+        "addressLine2": "ঠিকানার লাইন 2",
+        "city": "শহর",
+        "state": "রাজ্য",
+        "district": "জেলা",
+        "pinCode": "পিনকোড",
+        "isDefaultAddress": "ডিফল্ট ঠিকানা কি",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "বিলিং ঠিকানা",
+        "Step1": "বিলিংয়ের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম (ইংরেজি)",
+        "question": "প্রশ্ন",
+        "answer": "উত্তর",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "প্রোডাক্ট FAQ",
+        "Step1": "প্রোডাক্ট FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "body": "মূল অংশ",
+        "imageUrl": "ছবির লিংক",
+        "jsonData": "JSON ডেটা",
+        "sentUserIds": "পাঠানো ইউজার",
+        "failUserIds": "ব্যর্থ ইউজার",
+        "isRead": "পড়া হয়েছে",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "পুশ বিজ্ঞপ্তি বার্তা",
+        "Step1": "পুশ বিজ্ঞপ্তি"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "startDate": "শুরুর তারিখ",
+        "endDate": "শেষ তারিখ",
+        "sku": "এসকেইউ",
+        "regularPrice": "নিয়মিত মূল্য",
+        "salePrice": "বিক্রয় মূল্য",
+        "salePriceFarmer": "কৃষকের জন্য বিক্রয়মূল্য",
+        "upToDiscount": "সর্বোচ্চ ছাড়",
+        "minQty": "ন্যূনতম পরিমাণ",
+        "minQtyFarmer": "কৃষকের জন্য ন্যূনতম পরিমাণ",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "startDateCalendar": "শুরুর তারিখ",
+        "endDateCalendar": "শেষ তারিখ",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "সীমিত সময়ের সেল",
+        "Step1": "সীমিত সময়ের সেল"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "couponCode": "কুপন কোড",
+        "discountType": "ছাড়ের ধরন",
+        "discountTypeLabel": "ছাড়ের ধরন",
+        "discount": "ডিসকাউন্ট",
+        "minBill": "ন্যূনতম বিল",
+        "maxDiscount": "সর্বোচ্চ ছাড়ের পরিমাণ",
+        "validFrom": "বৈধতার শুরুর তারিখ",
+        "validTill": "বৈধতার শেষ তারিখ",
+        "usageLimit": "ব্যবহারের সীমা",
+        "isActive": "সক্রিয়",
+        "productLiveId": "সম্পর্কিত প্রোডাক্ট",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "validFromCalendar": "বৈধতার শুরুর তারিখ",
+        "validTillCalendar": "বৈধতার শেষ তারিখ",
+        "productId": "সম্পর্কিত প্রোডাক্ট",
+        "productName": "সম্পর্কিত প্রোডাক্ট",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "কুপন",
+        "Step1": "কুপনের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম (ইংরেজি)",
+        "url": "লিংক (URL)",
+        "validFrom": "বৈধতার শুরুর তারিখ",
+        "image": "ছবি",
+        "validTill": "বৈধতার শেষ তারিখ",
+        "shortDescription": "সংক্ষিপ্ত বিবরণ",
+        "description": "বিবরণ",
+        "isActive": "সক্রিয়",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "validFromCalendar": "বৈধতার শুরুর তারিখ",
+        "validTillCalendar": "বৈধতার শেষ তারিখ",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "বিজ্ঞপ্তি",
+        "Step1": "বিজ্ঞপ্তির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "slug": "স্লাগ",
+        "icon": "আইকন",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "isShowHome": "হোম পেজে দেখান",
+        "categoryId": "মূল ক্যাটাগরি",
+        "categoryName": "মূল ক্যাটাগরি",
+        "isParent": "মূল ক্যাটাগরি কি",
+        "isActive": "সক্রিয় কি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ক্যাটাগরি",
+        "Step1": "ক্যাটাগরির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "ক্যাটাগরি",
+      "pageTitle": "ক্যাটাগরি অনুযায়ী কিনুন",
+      "subtitle": "দেখার জন্য {{count}}টি ক্যাটাগরি",
+      "subcategories": "{{count}}টি উপ-ক্যাটাগরি",
+      "viewProducts": "প্রোডাক্ট দেখুন",
+      "emptyTitle": "এখনও কোনো ক্যাটাগরি নেই",
+      "emptyText": "শীঘ্রই আবার দেখুন - নতুন ক্যাটাগরি আসছে।"
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "রোল",
+        "Step1": "রোল"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "roleId": "ভূমিকা ID",
+        "action": "অ্যাকশন",
+        "hideColumn": "কলাম লুকান",
+        "status": "স্ট্যাটাস",
+        "dbStatus": "DB অবস্থা",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "actionName": "অ্যাকশন",
+        "hideColumnName": "কলাম লুকান",
+        "statusName": "স্ট্যাটাস",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "createById": "তৈরিকারীর আইডি"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ভূমিকার বিবরণ",
+        "Step1": "ভূমিকার বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "title": "শিরোনাম",
+        "description": "বিবরণ",
+        "keyWords": "কীওয়ার্ড",
+        "imageUrl": "ছবির URL",
+        "url": "লিংক (URL)",
+        "mainUrl": "মূল URL",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "SEO",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "তৈরির তারিখ",
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "subTitle": "উপশিরোনাম",
+        "shortDescription": "সংক্ষিপ্ত বিবরণ",
+        "isActive": "সক্রিয়",
+        "image": "ছবি",
+        "description": "বিবরণ",
+        "url": "লিংক (URL)",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "buttonText": "বাটনের লেখা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ব্যানার",
+        "Step1": "ব্যানারের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "slug": "স্লাগ",
+        "image": "ছবি",
+        "blogDate": "ব্লগের তারিখ",
+        "blogDateCalendar": "ব্লগের তারিখ",
+        "isActive": "সক্রিয়",
+        "shortDescription": "সংক্ষিপ্ত বিবরণ",
+        "longDescription": "বিস্তারিত বিবরণ",
+        "blogCategoryId": "ব্লগ ক্যাটাগরি",
+        "blogCategoryIdName": "ব্লগ ক্যাটাগরি",
+        "tags": "ট্যাগ",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "blogCategoryName": "ব্লগ ক্যাটাগরি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ব্লগ",
+        "Step1": "ব্লগের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "slug": "স্লাগ",
+        "icon": "আইকন",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ব্লগ ক্যাটাগরি",
+        "Step1": "ক্যাটাগরির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "isActive": "সক্রিয়",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ক্লায়েন্ট ক্যাটাগরি",
+        "Step1": "ক্লায়েন্ট ক্যাটাগরির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "email": "ইমেল",
+        "message": "বার্তা",
+        "mobile": "মোবাইল",
+        "state": "রাজ্য",
+        "city": "শহর",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "যোগাযোগ",
+        "Step1": "যোগাযোগের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "email": "ইমেল",
+        "mobile": "মোবাইল",
+        "location": "লোকেশন",
+        "company": "কোম্পানির নাম",
+        "role": "রোল",
+        "industrieId": "শিল্প বেছে নিন",
+        "industrieIdName": "শিল্প বেছে নিন",
+        "otherIndusrtri": "অন্য শিল্প",
+        "productId": "প্রোডাক্ট বেছে নিন",
+        "productIdName": "প্রোডাক্ট বেছে নিন",
+        "description": "বিবরণ",
+        "enquiryType": "জিজ্ঞাসার ধরন",
+        "enquiryTypeLabel": "জিজ্ঞাসার ধরন",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "industrieName": "শিল্প বেছে নিন",
+        "productName": "প্রোডাক্ট বেছে নিন",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "জিজ্ঞাসা",
+        "Step1": "জিজ্ঞাসার বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "uniqueName": "অনন্য নাম",
+        "name": "নাম",
+        "value": "মান",
+        "section": "বিভাগ",
+        "isActive": "সক্রিয়",
+        "orderNo": "ক্রম নম্বর",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "Enum বিবরণ",
+        "Step1": "বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "photo": "ছবি",
+        "isActive": "সক্রিয়",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "বৈশিষ্ট্য ও সুবিধা",
+        "Step1": "বৈশিষ্ট্য ও সুবিধা"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "photo": "ছবি",
+        "isActive": "সক্রিয়",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "গ্যালারি",
+        "Step1": "গ্যালারি"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "model": "মডেল",
+        "i18nType": "ভাষার ধরন",
+        "i18nTypeLabel": "ভাষার ধরন",
+        "propName": "প্রপার্টির নাম",
+        "value": "মান",
+        "value_Hi": "হিন্দি মান",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ভাষা অনুবাদ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "image": "ছবি",
+        "isActive": "সক্রিয়",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "clientCategoryId": "ক্লায়েন্ট ক্যাটাগরি",
+        "clientCategoryName": "ক্লায়েন্ট ক্যাটাগরি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "আমাদের ক্লায়েন্ট",
+        "Step1": "আমাদের ক্লায়েন্ট"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "videoLink": "ভিডিও লিংক",
+        "isActive": "সক্রিয়",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "আমাদের ভিডিও",
+        "Step1": "আমাদের ভিডিও"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "email": "ইমেল",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "সাবস্ক্রাইবার",
+        "Step1": "সাবস্ক্রাইবার"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "title": "শিরোনাম",
+        "description": "বিবরণ",
+        "uploadPhoto": "ছবি আপলোড করুন",
+        "rating": "রেটিং",
+        "designation": "পদবি",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "প্রশংসাপত্র",
+        "Step1": "প্রশংসাপত্রের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "তৈরির তারিখ",
+        "id": "আইডি",
+        "name": "নাম",
+        "firstName": "নামের প্রথম অংশ",
+        "lastName": "পদবি",
+        "mobile": "মোবাইল",
+        "mobileVerified": "মোবাইল ভেরিফায়েড",
+        "emailId": "ইমেল আইডি",
+        "emailVerified": "ইমেল ভেরিফায়েড",
+        "password": "পাসওয়ার্ড",
+        "isActive": "সক্রিয়",
+        "isAdmin": "অ্যাডমিন কি",
+        "hasImpersonateAccess": "ইমপার্সোনেট অ্যাক্সেস আছে",
+        "photoAttachment": "ছবি",
+        "role": "রোল",
+        "roleLabel": "রোল",
+        "publish": "প্রকাশ করুন",
+        "publishLabel": "প্রকাশ করুন",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "lastLogin": "শেষ লগইন",
+        "lastLoginCalendar": "শেষ লগইন",
+        "defaultLanguage": "ডিফল্ট ভাষা",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "email": "ইমেল",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "photo": "ছবি",
+        "gender": "লিঙ্গ",
+        "genderLabel": "লিঙ্গ",
+        "birthDate": "জন্ম তারিখ",
+        "birthDateCalendar": "জন্ম তারিখ",
+        "roleId": "রোল",
+        "roleName": "রোল"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "অ্যাপ ইউজার",
+        "Step1": "অ্যাক্সেসের বিবরণ",
+        "Step2": "গ্রাহকের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "জিনিসের নাম ",
+        "productId": "প্রোডাক্ট ID",
+        "qty": "পরিমাণ",
+        "regularPrice": "নিয়মিত মূল্য",
+        "salePrice": "বিক্রয় মূল্য",
+        "couponDiscount": "কুপন ছাড়",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "মোট GST",
+        "totalAmount": "মোট পরিমাণ",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "image": "ছবি",
+        "slug": "স্লাগ",
+        "minQty": "ন্যূনতম পরিমাণ",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "কার্ট",
+        "Step1": "কার্টের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "productId": "প্রোডাক্ট ID",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "slug": "স্লাগ",
+        "image": "ছবি",
+        "regularPrice": "নিয়মিত মূল্য",
+        "salePrice": "বিক্রয় মূল্য",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "উইশলিস্ট",
+        "Step1": "উইশলিস্টের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "জিনিসের নাম ",
+        "orderId": "অর্ডার ID",
+        "productId": "প্রোডাক্ট ID",
+        "isRefund": "রিফান্ড হয়েছে",
+        "qty": "পরিমাণ",
+        "regularPrice": "নিয়মিত মূল্য",
+        "salePrice": "বিক্রয় মূল্য",
+        "actualSalePrice": "প্রকৃত বিক্রয়মূল্য",
+        "wogActualSalePrice": "GST ছাড়া প্রকৃত বিক্রয়মূল্য",
+        "regularShippingAmount": "শিপিং চার্জ",
+        "actualShippingAmount": "প্রকৃত শিপিং খরচ",
+        "couponDiscount": "কুপন ছাড়",
+        "refundedAmount": "ফেরত দেওয়া পরিমাণ",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "মোট GST",
+        "totalAmount": "মোট পরিমাণ",
+        "image": "ছবি",
+        "slug": "স্লাগ",
+        "minQty": "ন্যূনতম পরিমাণ",
+        "orderStatus": "অর্ডারের অবস্থা",
+        "orderStatusLabel": "অর্ডারের অবস্থা",
+        "parentSku": "প্যারেন্ট SKU",
+        "igstAmount": "IGST পরিমাণ",
+        "sgstAmount": "SGST পরিমাণ",
+        "cgstAmount": "CGST পরিমাণ",
+        "totalGstPer": "মোট GST %",
+        "gstType": "GST ধরন",
+        "gstTypeLabel": "GST ধরন",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "returnRequestDate": "ফেরতের অনুরোধের তারিখ",
+        "returnRequestDateCalendar": "ফেরতের অনুরোধের তারিখ",
+        "returnReason": "ফেরতের কারণ",
+        "returnComment": "ফেরতের মন্তব্য",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "অর্ডারের বিবরণ",
+        "Step1": "অর্ডারের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "orderId": "অর্ডার ID",
+        "orderStatus": "অর্ডারের অবস্থা",
+        "orderStatusLabel": "অর্ডারের অবস্থা",
+        "orderSubStatus": "অর্ডারের উপ-অবস্থা",
+        "orderSubStatusLabel": "অর্ডারের উপ-অবস্থা",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "billingName": "বিলিং নাম",
+        "billingLastName": "বিলিং পদবি",
+        "billingEmailId": "বিলিং ইমেল",
+        "billingMobile": "বিলিং মোবাইল",
+        "billingCountry": "বিলিং দেশ",
+        "billingCountryLabel": "বিলিং দেশ",
+        "billingAddressLine1": "বিলিং ঠিকানা",
+        "billingAddressLine2": "বিলিং ঠিকানার লাইন 2",
+        "billingCity": "বিলিং শহর",
+        "billingState": "বিলিং রাজ্য",
+        "billingPinCode": "বিলিং পিনকোড",
+        "paymentMethod": "পেমেন্ট পদ্ধতি",
+        "paymentMethodLabel": "পেমেন্ট পদ্ধতি",
+        "transactionId": "ট্রানজ্যাকশন আইডি",
+        "shippingName": "শিপিং নাম",
+        "shippingMobile": "শিপিং মোবাইল",
+        "shippingCountry": "শিপিং দেশ",
+        "shippingCountryLabel": "শিপিং দেশ",
+        "shippingAddressLine1": "শিপিং ঠিকানা",
+        "shippingAddressLine2": "শিপিং ঠিকানার লাইন 2",
+        "shippingCity": "শিপিং শহর",
+        "shippingState": "শিপিং রাজ্য",
+        "shippingPinCode": "শিপিং পিনকোড",
+        "customerProvideNote": "গ্রাহকের নোট",
+        "subTotalAmount": "জিনিসের উপমোট",
+        "couponAmount": "কুপনের পরিমাণ",
+        "shippingAmount": "শিপিং চার্জ",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "অর্ডারের মোট পরিমাণ",
+        "couponId": "কুপন ID",
+        "couponCode": "কুপন কোড",
+        "refundNotes": "রিফান্ড নোট",
+        "refundAmount": "রিফান্ডের পরিমাণ",
+        "refundStatus": "রিফান্ড স্ট্যাটাস",
+        "isShipToDiffAddr": "অন্য ঠিকানায় পাঠানো হবে",
+        "adminDiscountAmount": "অ্যাডমিন ছাড়ের পরিমাণ",
+        "shippingDiscountAmount": "শিপিং ছাড়ের পরিমাণ",
+        "registerUser": "নিবন্ধিত ইউজার",
+        "paymentId": "পেমেন্ট ID",
+        "paymentSignature": "পেমেন্ট সিগনেচার",
+        "paymentStatus": "পেমেন্টের অবস্থা",
+        "paymentStatusLabel": "পেমেন্টের অবস্থা",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "SGST",
+        "reamrk": "মন্তব্য",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ক্রয় অর্ডার",
+        "Step1": "অর্ডারের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "slug": "স্লাগ",
+        "image": "ছবি",
+        "mainContent": "মূল বিষয়বস্তু",
+        "featureBenifit": "বৈশিষ্ট্য ও সুবিধা",
+        "specifiaction": "স্পেসিফিকেশন",
+        "industrieId": "সম্পর্কিত শিল্প",
+        "industrieIdName": "সম্পর্কিত শিল্প",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "productId": "একই ধরনের প্রোডাক্ট",
+        "productIdName": "একই ধরনের প্রোডাক্ট",
+        "isActive": "সক্রিয়",
+        "brochure": "ব্রোশিওর",
+        "isParent": "প্যারেন্ট প্রোডাক্ট কি না",
+        "variantProductId": "ভ্যারিয়েন্ট প্রোডাক্ট",
+        "variantProductIdName": "ভ্যারিয়েন্ট প্রোডাক্ট",
+        "productFaqId": "FAQ বেছে নিন",
+        "productFaqIdName": "FAQ বেছে নিন",
+        "bannerImage": "ব্যানার ছবি",
+        "orderNo": "ক্রম নম্বর",
+        "regularPrice": "নিয়মিত মূল্য",
+        "salePrice": "বিক্রয় মূল্য",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "sku": "এসকেইউ",
+        "videos": "ভিডিও",
+        "size": "সাইজ",
+        "specifications": "স্পেসিফিকেশন",
+        "shippingAmount": "শিপিং চার্জ",
+        "sgst": "SGST",
+        "igst": "IGST",
+        "cgst": "CGST",
+        "popularity": "জনপ্রিয়তা",
+        "rating": "রেটিং",
+        "categoryId": "ক্যাটাগরি আইডি",
+        "productStatus": "প্রোডাক্টের স্ট্যাটাস",
+        "productStatusLabel": "প্রোডাক্টের স্ট্যাটাস",
+        "relatedProduct": "সম্পর্কিত প্রোডাক্ট",
+        "minQty": "ন্যূনতম পরিমাণ",
+        "productFaqName": "প্রোডাক্ট FAQ",
+        "deliveredData": "ডেলিভারির তথ্য",
+        "totalDeliverProduct": "মোট ডেলিভার হওয়া প্রোডাক্ট",
+        "variableLabel": "ভ্যারিয়েবল লেবেল",
+        "variableValue": "ভ্যারিয়েবল ভ্যালু",
+        "parentSku": "প্যারেন্ট SKU",
+        "comment": "মন্তব্য",
+        "isLimitedSale": "সীমিত বিক্রি",
+        "endDate": "শেষ তারিখ",
+        "endDateCalendar": "শেষ তারিখ",
+        "brandId": "ব্র্যান্ড",
+        "isShowHome": "হোম পেজে দেখান",
+        "categoryName": "ক্যাটাগরি আইডি",
+        "brandName": "ব্র্যান্ড",
+        "collectionId": "কালেকশন",
+        "collectionName": "কালেকশন",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "delegate_AppUser_Id": "প্রতিনিধি ইউজার",
+        "delegate_AppUser_Name": "প্রতিনিধি ইউজার",
+        "approver_VendorId": "অনুমোদনকারী (বিক্রেতা)",
+        "approver_VendorName": "অনুমোদনকারী (বিক্রেতা)",
+        "approver_SystemId": "অনুমোদনকারী (সিস্টেম)",
+        "trackStock": "স্টক ট্র্যাক করুন",
+        "stockQty": "স্টকের পরিমাণ",
+        "lowStockThreshold": "কম স্টকের সীমা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "প্রোডাক্ট",
+        "Step1": "প্রোডাক্টের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "যোগ করা হচ্ছে...",
+    "outOfStock": "স্টকে নেই",
+    "addToCart": "কার্টে যোগ করুন",
+    "buyNow": "এখনই কিনুন",
+    "viewProduct": "প্রোডাক্ট দেখুন",
+    "addedToCart": "কার্টে যোগ হয়েছে",
+    "addedToCartDetail": "{{name}} আপনার কার্টে যোগ হয়েছে।",
+    "failed": "ব্যর্থ",
+    "failedToAddToCart": "কার্টে যোগ করা যায়নি।",
+    "failedToProceed": "এগোনো যায়নি। আবার চেষ্টা করুন।",
+    "stockLimit": "স্টক সীমা",
+    "stockLimitDetail": "{{name}} স্টকে মাত্র {{qty}}টি বাকি।",
+    "stock": {
+      "outOfStock": "স্টকে নেই",
+      "lowStock": "মাত্র {{qty}}টি বাকি",
+      "inStock": "স্টকে আছে"
+    },
+    "sale": "সেল",
+    "offSuffix": "% ছাড়",
+    "filters": "ফিল্টার",
+    "clearAll": "সব মুছুন",
+    "clearAllCaps": "সব মুছুন",
+    "closeFilters": "ফিল্টার বন্ধ করুন",
+    "category": "ক্যাটাগরি",
+    "brand": "ব্র্যান্ড",
+    "rating": "রেটিং",
+    "price": "দাম",
+    "showProduct": "{{count}}টি প্রোডাক্ট দেখান",
+    "showProducts": "{{count}}টি প্রোডাক্ট দেখান",
+    "categoryNotFound": "ক্যাটাগরি পাওয়া যায়নি",
+    "categoryNotFoundText": "এই ক্যাটাগরির নাম বদলানো বা সরানো হয়ে থাকতে পারে।",
+    "brandNotFound": "ব্র্যান্ড পাওয়া যায়নি",
+    "brandNotFoundText": "এই ব্র্যান্ডের নাম হয়তো বদলানো হয়েছে বা এটি সরিয়ে দেওয়া হয়েছে।",
+    "collectionNotFound": "কালেকশন পাওয়া যায়নি",
+    "collectionNotFoundText": "এই কালেকশনের নাম হয়তো বদলানো হয়েছে বা এটি সরিয়ে দেওয়া হয়েছে।",
+    "viewAllProducts": "সব প্রোডাক্ট দেখুন",
+    "clearFilters": "ফিল্টার মুছুন",
+    "noProductsFound": "কোনো প্রোডাক্ট পাওয়া যায়নি",
+    "noProductsFoundText": "ফিল্টার বা খোঁজার শব্দ বদলে দেখুন।",
+    "reset": "রিসেট",
+    "showLess": "কম দেখান",
+    "moreCount": "+{{count}}টি আরও",
+    "selectedFilters": "বাছাই করা ফিল্টার:",
+    "filtersColon": "ফিল্টার:",
+    "activeFilters": "চালু ফিল্টার",
+    "removeFilter": "{{label}} ফিল্টার সরান",
+    "searchProducts": "প্রোডাক্ট খুঁজুন",
+    "sortBy": "সাজান",
+    "productsPerRow": "প্রতি সারিতে প্রোডাক্ট",
+    "perRow": "প্রতি সারিতে {{cols}}",
+    "listView": "লিস্ট ভিউ",
+    "openFilters": "ফিল্টার খুলুন",
+    "toolbarProductSingular": "টি প্রোডাক্ট পাওয়া গেছে",
+    "toolbarProductPlural": "টি প্রোডাক্ট পাওয়া গেছে",
+    "toolbarProductSingularShort": "প্রোডাক্ট",
+    "toolbarProductPluralShort": "প্রোডাক্ট",
+    "toolbarResultSingular": "ফলাফল",
+    "toolbarResultPlural": "ফলাফল",
+    "sortFeatured": "বিশেষ",
+    "sortPriceLowHigh": "দাম: কম থেকে বেশি",
+    "sortPriceHighLow": "দাম: বেশি থেকে কম",
+    "sortNameAsc": "নাম: A থেকে Z",
+    "previous": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "prev": "আগে",
+    "previousPage": "আগের পৃষ্ঠা",
+    "nextPage": "পরের পৃষ্ঠা",
+    "page": "পৃষ্ঠা {{p}}",
+    "pageOf": "পৃষ্ঠা {{page}} / {{pageCount}}",
+    "showing": "{{total}}টির মধ্যে {{from}}–{{to}} দেখানো হচ্ছে",
+    "ratingAndAbove": "{{stars}}★ ও তার বেশি",
+    "productsFallback": "প্রোডাক্ট",
+    "seoDescription": "{{brand}}-এ {{name}} কিনুন। পুরো সম্ভার দেখুন ও অনলাইনে অর্ডার করুন।",
+    "view": {
+      "loadingVariant": "লোড হচ্ছে...",
+      "inStock": "স্টকে আছে",
+      "limitedTimeOffer": "সীমিত সময়ের অফার",
+      "inclusiveTaxes": "সমস্ত কর সহ",
+      "discountOffSuffix": "% ছাড়",
+      "selectAttr": "{{attr}} বেছে নিন",
+      "enquireProducts": "প্রোডাক্ট নিয়ে জিজ্ঞাসা করুন",
+      "minQtyFull": "সর্বনিম্ন অর্ডার পরিমাণ: ",
+      "shippingPrefix": "শিপিং: ₹",
+      "shippingShortPrefix": "শিপিং ₹",
+      "minOrderShort": "ন্যূনতম অর্ডার ",
+      "freeShipping": "ফ্রি শিপিং",
+      "contactNote": "কোনো প্রশ্ন? নির্দ্বিধায় যোগাযোগ করুন:",
+      "skuLabel": "এসকেইউ: {{sku}}",
+      "productFallback": "প্রোডাক্ট",
+      "imagesAriaLabel": "{{name}}-এর ছবি",
+      "close": "বন্ধ করুন",
+      "imageAlt": "{{name}} - ছবি {{index}}",
+      "mediaTypeVideo": "ভিডিও",
+      "mediaTypeImage": "ছবি",
+      "showMediaThumb": "{{type}} {{index}} দেখান",
+      "description": "বিবরণ",
+      "videoTab": "ভিডিও",
+      "frequentlyBoughtTogether": "প্রায়ই একসঙ্গে কেনা হয়",
+      "featuresAndBenefits": "বৈশিষ্ট্য ও সুবিধা",
+      "specification": "স্পেসিফিকেশন",
+      "otherProducts": "অন্যান্য প্রোডাক্ট",
+      "contactUs": "যোগাযোগ করুন",
+      "whatsapp": "WhatsApp",
+      "callUs": "আমাদের কল করুন",
+      "faqs": "সাধারণ জিজ্ঞাসা",
+      "gallery": {
+        "showPicture": "ছবি {{index}} দেখান",
+        "viewPictureFullScreen": "ছবি {{index}} পূর্ণ স্ক্রিনে দেখুন",
+        "goToImage": "ছবি {{index}}-এ যান",
+        "previousImage": "আগের ছবি",
+        "nextImage": "পরের ছবি",
+        "viewFullScreen": "{{total}}-এর মধ্যে {{type}} {{index}} পূর্ণ স্ক্রিনে দেখুন"
+      },
+      "reviews": {
+        "title": "রেটিং ও রিভিউ",
+        "ratedOutOf5": "5-এর মধ্যে {{rating}} রেটিং",
+        "basedOn": "ভিত্তিতে ",
+        "review": "রিভিউ",
+        "reviewsPlural": "রিভিউ",
+        "starBreakdown": "{{star}} স্টার: {{count}}টি রিভিউ",
+        "verifiedPurchase": "যাচাইকৃত কেনাকাটা",
+        "openMedia": "{{fileName}} খুলুন",
+        "showMoreReviews": "আরও রিভিউ দেখান",
+        "loadingReviews": "লোড হচ্ছে...",
+        "couldNotLoad": "এই মুহূর্তে রিভিউ লোড করা যায়নি।",
+        "loadingReviewsText": "রিভিউ লোড হচ্ছে..."
+      },
+      "share": {
+        "share": "শেয়ার করুন",
+        "copied": "কপি হয়েছে",
+        "copyLink": "লিংক কপি করুন",
+        "linkCopied": "লিংক কপি হয়েছে",
+        "linkCopiedDetail": "এই প্রোডাক্ট শেয়ার করতে যেকোনো জায়গায় পেস্ট করুন।",
+        "couldNotCopy": "কপি করা যায়নি"
+      },
+      "videoCard": {
+        "thumbnailAlt": "ভিডিও থাম্বনেইল",
+        "playVideo": "ভিডিও চালান",
+        "videoPlayer": "ভিডিও প্লেয়ার"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "উইশলিস্টে যোগ করুন",
+      "removeFromWishlist": "উইশলিস্ট থেকে সরান",
+      "added": "উইশলিস্টে যোগ হয়েছে",
+      "removed": "উইশলিস্ট থেকে সরানো হয়েছে",
+      "failedToAdd": "উইশলিস্টে যোগ করা যায়নি",
+      "failedToRemove": "উইশলিস্ট থেকে সরানো যায়নি"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "slug": "স্লাগ",
+        "image": "ছবি",
+        "blogDate": "ব্লগের তারিখ",
+        "blogDateCalendar": "ব্লগের তারিখ",
+        "isActive": "সক্রিয়",
+        "shortDescription": "সংক্ষিপ্ত বিবরণ",
+        "longDescription": "বিস্তারিত বিবরণ",
+        "blogCategoryId": "ব্লগ ক্যাটাগরি",
+        "blogCategoryName": "ব্লগ ক্যাটাগরি",
+        "tags": "ট্যাগ",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ব্লগ টেস্ট",
+        "Step1": "ব্লগের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "designation": "পদবি",
+        "description": "বিবরণ",
+        "uploadPhoto": "ছবি আপলোড করুন",
+        "isActive": "সক্রিয়",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "নেতৃত্ব",
+        "Step1": "নেতৃত্ব"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "slug": "স্লাগ",
+        "icon": "আইকন",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "isShowHome": "হোম পেজে দেখান",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ব্র্যান্ড",
+        "Step1": "ব্র্যান্ডের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "ব্র্যান্ড",
+      "pageTitle": "ব্র্যান্ড অনুযায়ী কেনাকাটা করুন",
+      "subtitle": "{{count}}টি ব্র্যান্ড দেখুন",
+      "emptyTitle": "এখনও কোনো ব্র্যান্ড নেই",
+      "emptyText": "শীঘ্রই আবার দেখুন - নতুন ব্র্যান্ড আসছে।"
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "slug": "স্লাগ",
+        "icon": "আইকন",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "isShowHome": "হোম পেজে দেখান",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "কালেকশন",
+        "Step1": "কালেকশনের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "কালেকশন",
+      "pageTitle": "কালেকশন অনুযায়ী কেনাকাটা করুন",
+      "subtitle": "{{count}}টি কালেকশন দেখুন",
+      "emptyTitle": "এখনও কোনো কালেকশন নেই",
+      "emptyText": "শীঘ্রই আবার দেখুন - নতুন কালেকশন আসছে।"
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "productId": "প্রোডাক্ট",
+        "appUserId": "অ্যাপ ইউজার ID",
+        "rating": "রেটিং",
+        "comment": "মন্তব্য",
+        "isApproved": "অনুমোদিত",
+        "isReject": "প্রত্যাখ্যাত",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "buyOrderId": "ক্রয় অর্ডার ID",
+        "orderSubId": "অর্ডার সাব ID",
+        "image": "সংযুক্তি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "প্রোডাক্ট রিভিউ",
+        "Step1": "রিভিউয়ের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "বিক্রেতার নাম",
+        "vendorCode": "বিক্রেতা কোড",
+        "businessType": "ব্যবসার ধরন",
+        "slug": "স্লাগ",
+        "domain": "ডোমেইন",
+        "email": "ইমেল",
+        "mobile": "মোবাইল",
+        "addressLine": "ঠিকানার লাইন",
+        "city": "শহর",
+        "state": "রাজ্য",
+        "country": "দেশ",
+        "pincode": "পিনকোড",
+        "gstNumber": "GST নম্বর",
+        "commissionPercent": "কমিশন শতাংশ",
+        "subscriptionPlan": "সাবস্ক্রিপশন প্ল্যান",
+        "subscriptionExpiryDate": "সাবস্ক্রিপশনের মেয়াদ শেষের তারিখ",
+        "subscriptionExpiryDateCalendar": "সাবস্ক্রিপশনের মেয়াদ শেষের তারিখ",
+        "isApproved": "অনুমোদিত",
+        "isActive": "সক্রিয় কি",
+        "importDataId": "ইমপোর্ট ডেটা আইডি",
+        "password": "পাসওয়ার্ড হ্যাশ",
+        "photo": "ছবি",
+        "roleId": "রোল",
+        "roleName": "রোল",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "বিক্রেতা",
+        "Step1": "বিক্রেতার বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "title": "শিরোনাম",
+        "description": "বিবরণ",
+        "schemaId": "স্কিমা ID",
+        "type": "ধরন",
+        "imageUrl": "ছবির URL",
+        "url": "লিংক (URL)",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "স্কিমার বিবরণ",
+        "Step1": "স্কিমার বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "subTitle": "সাবটাইটেল",
+        "description": "বিবরণ",
+        "image": "ছবি",
+        "foundedYear": "প্রতিষ্ঠার বছর",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে",
+        "address": "ঠিকানা",
+        "locationUrl": "লোকেশন লিঙ্ক",
+        "mobile": "মোবাইল"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "আমাদের সম্পর্কে",
+        "Step1": "পরিচিতির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "subTitle": "সাবটাইটেল",
+        "description": "বিবরণ",
+        "image": "ছবি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "শর্তাবলি",
+        "Step1": "শর্তাবলির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "subTitle": "সাবটাইটেল",
+        "description": "বিবরণ",
+        "image": "ছবি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "গোপনীয়তা নীতি",
+        "Step1": "গোপনীয়তা নীতির বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "নাম",
+        "slug": "স্লাগ",
+        "images": "ছবি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ছবির নথি",
+        "Step1": "ছবির নথি"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "এখনই কিনুন",
+    "helpCenter": "সহায়তা কেন্দ্র",
+    "trackOrder": "অর্ডার ট্র্যাক করুন",
+    "allCategories": "সব ক্যাটাগরি",
+    "dealHelp": "বেছে নিতে সাহায্য দরকার? বিশেষজ্ঞের সঙ্গে কথা বলুন",
+    "cart": "কার্ট",
+    "myOrders": "আমার অর্ডার",
+    "wishlist": "উইশলিস্ট",
+    "logout": "লগআউট",
+    "login": "লগইন",
+    "account": "অ্যাকাউন্ট",
+    "searchPlaceholder": "প্রোডাক্ট খুঁজুন...",
+    "searchDialogTitle": "আপনি কী সম্পর্কে জানতে চান?",
+    "searchDialogPlaceholder": "এখানে আরও প্রোডাক্ট দেখুন",
+    "searchDialogButton": "আরও দেখুন",
+    "searchDialogMinChars": "খোঁজার জন্য কমপক্ষে 2টি অক্ষর লিখুন।",
+    "viewAllResults": "সব ফলাফল দেখুন",
+    "home": "হোম",
+    "products": "প্রোডাক্ট",
+    "about": "আমাদের সম্পর্কে",
+    "contact": "যোগাযোগ",
+    "blogs": "ব্লগ",
+    "faqs": "সাধারণ প্রশ্নাবলি"
+  },
+  "footer": {
+    "description": "{{brand}} খাদ্য ও পানীয় এবং ফার্মাসিউটিক্যাল শিল্পের জন্য উন্নত ফিল্ট্রেশন সমাধান দেওয়া একটি বিশেষায়িত ব্র্যান্ড, যা গুণমান, নিরাপত্তা ও কার্যক্ষমতার সর্বোচ্চ মান পূরণের জন্য তৈরি।",
+    "whyUs": "কেন আমরা?",
+    "followUs": "আমাদের ফলো করুন",
+    "shopHeading": "শপ",
+    "companyHeading": "কোম্পানি",
+    "quickLinksHeading": "দ্রুত লিঙ্ক",
+    "supportHeading": "সাপোর্ট",
+    "home": "হোম",
+    "products": "প্রোডাক্ট",
+    "blogs": "ব্লগ",
+    "aboutUs": "আমাদের সম্পর্কে",
+    "contactUs": "যোগাযোগ করুন",
+    "faqs": "সাধারণ প্রশ্নাবলি",
+    "myOrders": "আমার অর্ডার",
+    "wishlist": "উইশলিস্ট",
+    "login": "লগইন",
+    "privacyPolicy": "প্রাইভেসি পলিসি",
+    "termsConditions": "শর্তাবলি",
+    "headOffice": "প্রধান কার্যালয়",
+    "headOfficeAddress": "2972 Westheimer Rd, Santa Ana, Illinois 85486",
+    "newsletterTitle": "নিউজলেটার",
+    "newsletterText": "আপনি যেকোনো সময় পছন্দ বদলাতে ও সাবস্ক্রাইব করতে পারেন।",
+    "newsletterPlaceholder": "আপনার ইমেল লিখুন",
+    "subscribe": "সাবস্ক্রাইব করুন",
+    "tagline": "উন্নত ফিল্ট্রেশন সমাধান",
+    "copyright": "© {{year}} {{brand}} সর্বস্বত্ব সংরক্ষিত।"
+  },
+  "home": {
+    "shopNow": "এখনই কিনুন",
+    "contactUs": "যোগাযোগ করুন",
+    "viewAll": "সব দেখুন",
+    "trust": {
+      "shippingTitle": "ফ্রি শিপিং",
+      "shippingText": "₹500-এর বেশি অর্ডারে",
+      "paymentsTitle": "নিরাপদ পেমেন্ট",
+      "paymentsText": "Razorpay-তে অনলাইনে পেমেন্ট করুন বা ক্যাশ অন ডেলিভারি",
+      "ordersTitle": "আপনার অর্ডার ট্র্যাক করুন",
+      "ordersText": "আমার অর্ডার থেকে প্রতিটি অর্ডার দেখুন",
+      "supportTitle": "গ্রাহক সহায়তা",
+      "supportText": "প্রশ্ন আছে? যোগাযোগ পৃষ্ঠা থেকে আমাদের জানান"
+    },
+    "gridShowcase": {
+      "title": "বিশেষ প্রোডাক্ট"
+    },
+    "featureSpotlight": {
+      "title": "বিশেষ বাছাই"
+    },
+    "promo": {
+      "specialOffer": "বিশেষ অফার",
+      "orderToday": "স্টক থাকতে থাকতে আজই অর্ডার করুন।",
+      "bestPrice": "সেরা দাম",
+      "offSuffix": "{{discount}}% ছাড়",
+      "orderTodayWithBrand": "{{brand}}-এর পক্ষ থেকে। স্টক থাকতে থাকতে আজই অর্ডার করুন।"
+    },
+    "collection": {
+      "title": "ক্যাটাগরি"
+    },
+    "brands": {
+      "title": "ব্র্যান্ড"
+    },
+    "collections": {
+      "title": "কালেকশন"
+    },
+    "newArrivals": {
+      "title": "নতুন প্রোডাক্ট"
+    },
+    "about": {
+      "eyebrow": "আমাদের কোম্পানি সম্পর্কে",
+      "heading": "ভরসার গুণমান, নির্ভরযোগ্য পরিষেবা",
+      "moreAboutUs": "আমাদের সম্পর্কে আরও",
+      "highlight1": "আমরা গুণমানের মান নির্ধারণ করি",
+      "highlight2": "আপনার প্রত্যাশা ছাড়িয়ে যাওয়াই আমাদের লক্ষ্য",
+      "pillShort1": "মান নির্ধারণ",
+      "pillShort2": "প্রত্যাশার চেয়েও বেশি",
+      "pillShorter1": "বিশ্বস্ত মান",
+      "pillShorter2": "গ্রাহক সবার আগে",
+      "establishedLabel": "প্রতিষ্ঠা",
+      "clientSatisfaction": "গ্রাহক সন্তুষ্টি",
+      "happyClients": "সন্তুষ্ট গ্রাহক",
+      "aboutUsAlt": "আমাদের সম্পর্কে",
+      "about1Alt": "আমাদের সম্পর্কে 1",
+      "about2Alt": "আমাদের সম্পর্কে 2",
+      "client1Alt": "গ্রাহক 1",
+      "client2Alt": "গ্রাহক 2",
+      "client3Alt": "গ্রাহক 3",
+      "joinClients": "বিশ্বজুড়ে আমাদের 60000+ সন্তুষ্ট গ্রাহকের সঙ্গে যোগ দিন",
+      "paragraph1": "{{brand}} খাদ্য ও পানীয় এবং ফার্মাসিউটিক্যাল শিল্পের জন্য উন্নত ফিল্ট্রেশন সমাধান দেওয়া একটি বিশেষায়িত ব্র্যান্ড, যা গুণমান, নিরাপত্তা ও কার্যক্ষমতার সর্বোচ্চ মান পূরণের জন্য তৈরি।",
+      "paragraph2": "উদ্ভাবন ও বিজ্ঞানভিত্তিক ইঞ্জিনিয়ারিংয়ের ওপর জোর দিয়ে প্রতিষ্ঠিত {{brand}} গুরুত্বপূর্ণ ফিল্ট্রেশন প্রয়োজনে একটি বিশ্বস্ত অংশীদার হিসেবে ক্রমাগত এগিয়ে চলেছে।"
+    },
+    "strengths": {
+      "eyebrow": "কেন আমাদের বেছে নেবেন",
+      "heading": "আমাদের শক্তি",
+      "paragraph": "দীর্ঘ অভিজ্ঞতা, উন্নত R&D, সার্টিফিকেশন এবং গ্রাহককেন্দ্রিক সমাধান আমাদের ফিল্ট্রেশনে নেতৃত্ব দেয়।",
+      "alt": "আমাদের শক্তি",
+      "performanceTitle": "অসাধারণ ফিল্ট্রেশন পারফরম্যান্স",
+      "performanceText": "বিভিন্ন কাজে পরিষ্কার, বিশুদ্ধ ফলাফল",
+      "complianceTitle": "নিয়ম মেনে চলা",
+      "complianceText": "শিল্পের সর্বোচ্চ মান পূরণকারী সমাধান",
+      "customTitle": "কাস্টমাইজড সমাধান",
+      "customText": "আপনার নির্দিষ্ট প্রয়োজন অনুযায়ী",
+      "reliableTitle": "নির্ভরযোগ্য প্রযুক্তি",
+      "reliableText": "প্রোডাক্টের বিশুদ্ধতা বজায় রাখে ও দূষণ রোধ করে"
+    },
+    "brandFeatures": {
+      "eyebrow": "আস্থা ও উদ্ভাবনের ওপর গড়া",
+      "heading": "ব্র্যান্ড ফিচার",
+      "paragraph": "আমাদের ব্র্যান্ড দীর্ঘ অভিজ্ঞতা, আধুনিক প্রযুক্তি এবং ফিল্ট্রেশনে শ্রেষ্ঠত্বের নিরন্তর প্রচেষ্টার প্রতীক।",
+      "yearsTitle": "35+ বছর, ফিল্ট্রেশনে অগ্রণী",
+      "yearsText": "ধারাবাহিক ও প্রমাণিত ফিল্ট্রেশন ফলাফল দেওয়া বিশ্বস্ত দক্ষতা।",
+      "rdTitle": "নিজস্ব R&D সক্ষমতা",
+      "rdText": "আরও ভালো ফিল্ট্রেশন সমাধানের জন্য নিরন্তর উদ্ভাবন।",
+      "deliveryTitle": "সময়মতো ডেলিভারি",
+      "deliveryText": "প্রতিশ্রুতি অনুযায়ী সবসময় নির্ভরযোগ্য ডেলিভারি।",
+      "rangeTitle": "বিস্তৃত সম্ভার",
+      "rangeText": "বিভিন্ন কাজ ও প্রয়োজনের জন্য ফিল্ট্রেশনের বিকল্প।",
+      "serviceTitle": "বিক্রয়-পরবর্তী পরিষেবা",
+      "serviceText": "কেনার পর প্রতিটি প্রোডাক্টের জন্য নিবেদিত সহায়তা।",
+      "reachTitle": "বিশ্বব্যাপী উপস্থিতি",
+      "reachText": "বিশ্বস্ত ফিল্ট্রেশন সমাধান নিয়ে বিশ্বজুড়ে গ্রাহকদের পরিষেবা।"
+    },
+    "blogs": {
+      "eyebrow": "অন্তর্দৃষ্টি ও উদ্ভাবন",
+      "heading": "আমাদের ব্লগের সর্বশেষ",
+      "paragraph": "প্রতিটি শিল্পের জন্য ফিল্ট্রেশনের ট্রেন্ড, টিপস ও বিশেষজ্ঞ মতামত জানুন।"
+    },
+    "newsletter": {
+      "eyebrow": "খবর রাখুন",
+      "heading": "আমাদের নিউজলেটারে যোগ দিন",
+      "paragraph": "নতুন প্রোডাক্ট, বিশেষ অফার ও ছাড়ের সর্বশেষ খবর প্রতি সপ্তাহে সরাসরি আপনার ইনবক্সে পান।",
+      "paragraphShort": "নতুন প্রোডাক্ট ও অফার, সরাসরি আপনার ইনবক্সে।",
+      "emailLabel": "ইমেল ঠিকানা",
+      "placeholder": "আপনার ইমেল ঠিকানা লিখুন",
+      "clearEmail": "ইমেল মুছুন",
+      "subscribe": "সাবস্ক্রাইব করুন",
+      "privacy": "আমরা আপনার গোপনীয়তাকে সম্মান করি। যেকোনো সময় আনসাবস্ক্রাইব করুন।",
+      "subscribeAlt": "নিউজলেটার সাবস্ক্রাইব করুন",
+      "cardHeading": "আমাদের স্টোরে যোগ দিন",
+      "offBadge": "সেল",
+      "visualCaption": "প্রতি সপ্তাহে নতুন ডিল",
+      "freeShippingTitle": "ফ্রি শিপিং",
+      "freeShippingText": "প্রতিটি অর্ডারে ফ্রি ডেলিভারি, কোনো ন্যূনতম সীমা নেই।",
+      "secureCheckoutTitle": "নিরাপদ চেকআউট",
+      "secureCheckoutText": "আপনার পেমেন্ট এনক্রিপ্ট করা ও সুরক্ষিত।",
+      "easyReturnsTitle": "সহজ রিটার্ন",
+      "easyReturnsText": "৩০ দিনের মধ্যে ঝামেলাহীন রিটার্ন।",
+      "exclusiveDiscountsTitle": "এক্সক্লুসিভ ছাড়",
+      "exclusiveDiscountsText": "শুধু সাবস্ক্রাইবারদের জন্য কুপন কোড এবং সেলে আগে প্রবেশের সুযোগ।",
+      "sending": "সাবস্ক্রাইব হচ্ছে...",
+      "success": "ধন্যবাদ! আপনি এখন আমাদের নিউজলেটারে সাবস্ক্রাইব করেছেন।",
+      "already": "আপনি আগে থেকেই আমাদের নিউজলেটারে সাবস্ক্রাইব করেছেন।",
+      "invalid": "অনুগ্রহ করে একটি সঠিক ইমেল ঠিকানা লিখুন।",
+      "failed": "এই মুহূর্তে সাবস্ক্রাইব করা গেল না। অনুগ্রহ করে আবার চেষ্টা করুন।"
+    },
+    "clients": {
+      "eyebrow": "শীর্ষ ব্র্যান্ডগুলোর আস্থা",
+      "heading": "আমাদের গ্রাহক",
+      "paragraph": "NIRAN খাদ্য, ফার্মা, জল এবং আরও নানা ক্ষেত্রের শীর্ষ প্রতিষ্ঠানের সঙ্গে কাজ করে— সাফল্য ও দীর্ঘস্থায়ী সম্পর্ক গড়ে তোলা প্রমাণিত ফিল্ট্রেশন সমাধান দেয়।",
+      "logoAlt": "গ্রাহকের লোগো"
+    },
+    "testimonials": {
+      "eyebrow": "গ্রাহকের কথা",
+      "heading": "আমাদের অংশীদাররা কী বলেন",
+      "paragraph": "বাস্তব সাফল্য, বিশ্বস্ত ফলাফল—যাঁদের আমরা পরিষেবা দিই তাঁদের কাছ থেকে শুনুন।",
+      "viewAll": "সব দেখুন"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "কার্ট",
+      "orderSummary": "অর্ডারের সারাংশ",
+      "proceedToCheckout": "চেকআউটে এগিয়ে যান",
+      "emptyTitle": "আপনার কার্ট খালি",
+      "viewProducts": "প্রোডাক্ট দেখুন"
+    },
+    "item": {
+      "remove": "সরান",
+      "removing": "সরানো হচ্ছে...",
+      "removeItem": "জিনিস সরান"
+    },
+    "voucher": {
+      "placeholderDiscount": "ছাড়ের ভাউচার",
+      "placeholderEnter": "ভাউচার কোড দিন",
+      "placeholderCode": "ছাড়ের ভাউচার কোড",
+      "haveVoucher": "ভাউচার আছে?",
+      "apply": "প্রয়োগ করুন",
+      "applyVoucher": "ভাউচার প্রয়োগ করুন",
+      "checking": "যাচাই হচ্ছে...",
+      "viewAvailableCoupons": "উপলব্ধ কুপন দেখুন",
+      "applied": "কুপন {{code}} প্রয়োগ করা হয়েছে",
+      "remove": "সরান",
+      "clear": "মুছুন"
+    },
+    "summary": {
+      "subtotal": "উপমোট",
+      "shipping": "শিপিং",
+      "free": "ফ্রি",
+      "tax": "ট্যাক্স",
+      "discount": "ছাড় ({{code}})",
+      "total": "মোট",
+      "note": "শিপিং ও ট্যাক্স চেকআউটে হিসাব হবে",
+      "pending": "চেকআউটে গণনা করা হবে"
+    },
+    "delivery": {
+      "checkLabel": "ডেলিভারি ও GST দেখুন",
+      "placeholderPincode": "পিনকোড দিন",
+      "placeholderCheckPincode": "ডেলিভারি পিনকোড দেখুন",
+      "deliveryPincodeLabel": "ডেলিভারি পিনকোড",
+      "checking": "যাচাই হচ্ছে...",
+      "check": "দেখুন",
+      "deliversTo": "{{pinCode}}-এ ডেলিভারি হয়",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " প্রায় {{days}} দিনে",
+      "intraNote": "CGST + SGST প্রযোজ্য (দোকানের একই রাজ্য)।",
+      "interNote": "IGST প্রযোজ্য (অন্য রাজ্য)।",
+      "exportNote": "GST নেই (ভারতের বাইরে ডেলিভারি)।",
+      "defaultNote": "GST ভাগ (CGST + SGST বা IGST) চেকআউটের সময় আপনার ঠিকানা থেকে নিশ্চিত হয়।",
+      "invalidPincode": "একটি বৈধ 6-সংখ্যার পিনকোড দিন।",
+      "checkFailed": "এখন ডেলিভারি যাচাই করা গেল না। আবার চেষ্টা করুন।",
+      "notDeliverable": "এই পিনকোডে ডেলিভারি হয় না।",
+      "cannotDeliverHere": "এখানে ডেলিভারি সম্ভব নয়",
+      "genericBlocked": "কিছু জিনিস এই ঠিকানায় ডেলিভারি করা যাবে না।"
+    },
+    "address": {
+      "firstName": "নামের প্রথম অংশ",
+      "lastName": "পদবি",
+      "streetAddress": "রাস্তার ঠিকানা",
+      "houseStreetPlaceholder": "বাড়ির নম্বর ও রাস্তার নাম",
+      "aptPlaceholder": "অ্যাপার্টমেন্ট, স্যুট, ইউনিট ইত্যাদি।",
+      "townCity": "শহর / নগর",
+      "stateCounty": "রাজ্য / জেলা",
+      "postcodeZip": "পিনকোড / ZIP",
+      "phone": "ফোন",
+      "emailAddress": "ইমেল ঠিকানা",
+      "default": "ডিফল্ট",
+      "cancel": "বাতিল",
+      "addNewAddress": "নতুন ঠিকানা যোগ করুন",
+      "addNewAddressShort": "+ নতুন ঠিকানা যোগ করুন",
+      "required": "আবশ্যক",
+      "edit": "সম্পাদনা করুন"
+    },
+    "payment": {
+      "cod": "ক্যাশ অন ডেলিভারি",
+      "codSub": "অর্ডার পৌঁছালে পেমেন্ট করুন।",
+      "online": "অনলাইনে পেমেন্ট",
+      "onlineSub": "Razorpay-এর মাধ্যমে UPI, কার্ড, নেটব্যাংকিং ও ওয়ালেট।"
+    },
+    "couponSheet": {
+      "title": "কুপন প্রয়োগ করুন",
+      "cartTotal": "কার্টের মোট ",
+      "addMore": "এই কুপন ব্যবহার করতে আরও ₹{{amount}} যোগ করুন",
+      "youSave": "এই অর্ডারে আপনি ₹{{amount}} বাঁচাচ্ছেন",
+      "validTill": "{{date}} পর্যন্ত বৈধ",
+      "applied": "প্রয়োগ হয়েছে",
+      "apply": "প্রয়োগ করুন",
+      "noCoupons": "এখন কোনো কুপন নেই।",
+      "close": "বন্ধ করুন",
+      "minOrder": "ন্যূনতম অর্ডার ₹{{amount}}",
+      "maxDiscount": "সর্বোচ্চ ছাড় ₹{{amount}}",
+      "percentOff": "{{value}}% ছাড়",
+      "amountOff": "₹{{value}} ছাড়"
+    },
+    "checkout": {
+      "title": "চেকআউট",
+      "stepShipping": "শিপিং",
+      "stepPayment": "পেমেন্ট",
+      "stepReview": "পর্যালোচনা",
+      "stepComplete": "সম্পূর্ণ",
+      "stepOf": "ধাপ {{current}} / {{total}} · ",
+      "step1Title": "01. শিপিং ঠিকানা",
+      "step2Title": "02. পেমেন্ট পদ্ধতি",
+      "step3Title": "03. অর্ডার পর্যালোচনা",
+      "backToCart": "কার্টে ফিরে যান",
+      "saving": "সংরক্ষণ হচ্ছে...",
+      "continue": "চালিয়ে যান",
+      "back": "পেছনে",
+      "qty": "পরিমাণ: {{qty}}",
+      "processing": "প্রক্রিয়া চলছে...",
+      "retryPayment": "আবার পেমেন্ট করুন",
+      "placingOrder": "অর্ডার দেওয়া হচ্ছে...",
+      "placeOrder": "অর্ডার দিন",
+      "orderPlacedSuccess": "অর্ডার সফলভাবে দেওয়া হয়েছে 🎉",
+      "orderConfirmedText": "আপনার অর্ডার নিশ্চিত হয়েছে এবং শীঘ্রই ডেলিভারি হবে।",
+      "orderIdLabel": "অর্ডার ID",
+      "totalPaidLabel": "মোট পরিশোধিত",
+      "estimatedDeliveryLabel": "আনুমানিক ডেলিভারি",
+      "estimatedDeliveryValue": "3 - 5 দিন",
+      "downloadInvoice": "ইনভয়েস ডাউনলোড করুন",
+      "continueShopping": "কেনাকাটা চালিয়ে যান",
+      "addressRequired": "ঠিকানা আবশ্যক",
+      "fillAllAddressFields": "চালিয়ে যেতে ঠিকানার সব আবশ্যক ঘর পূরণ করুন।",
+      "selectOrAddAddress": "একটি শিপিং ঠিকানা বেছে নিন বা যোগ করুন।",
+      "selectAddress": "একটি শিপিং ঠিকানা বেছে নিন।"
+    },
+    "errors": {
+      "couldNotUpdateQty": "পরিমাণ আপডেট করা যায়নি",
+      "couldNotRemoveItem": "জিনিসটি সরানো যায়নি",
+      "tryAgain": "আবার চেষ্টা করুন।",
+      "couldNotSaveAddress": "ঠিকানা সংরক্ষণ করা যায়নি",
+      "couldNotAddAddress": "ঠিকানা যোগ করা যায়নি। আবার চেষ্টা করুন।",
+      "couponRemoved": "কুপন সরানো হয়েছে",
+      "couponRemovedMinBill": "কুপন সরানো হয়েছে - কার্টের মোট এখন ন্যূনতম বিলের নিচে।",
+      "orderFailed": "অর্ডার ব্যর্থ",
+      "orderNotPlaced": "অর্ডার দেওয়া হয়নি। আবার চেষ্টা করুন।",
+      "paymentCancelled": "পেমেন্ট বাতিল",
+      "paymentCancelledDetail": "আপনার অর্ডার দেওয়া হয়েছে, পেমেন্টের অপেক্ষায়। অর্ডারের বিবরণে নিয়ে যাওয়া হচ্ছে।",
+      "paymentFailed": "পেমেন্ট ব্যর্থ। আবার চেষ্টা করুন।",
+      "couldNotLoadGateway": "পেমেন্ট গেটওয়ে লোড হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+      "couldNotStartPayment": "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।",
+      "paymentVerificationFailed": "পেমেন্ট যাচাই ব্যর্থ। টাকা কাটা গেলে সাপোর্টে যোগাযোগ করুন।"
+    },
+    "coupon": {
+      "enterCode": "একটি কুপন কোড দিন।",
+      "notFound": "কুপন কোড পাওয়া যায়নি।",
+      "notActiveYet": "এই কুপনটি এখনও চালু হয়নি।",
+      "expired": "এই কুপনের মেয়াদ শেষ।",
+      "addMoreToUse": "এই কুপন ব্যবহার করতে ₹{{minBill}} বা বেশি মূল্যের জিনিস যোগ করুন।",
+      "validateFailed": "কুপন যাচাই করা যায়নি। আবার চেষ্টা করুন।",
+      "cannotBeUsed": "এই কুপনটি এই অর্ডারে ব্যবহার করা যাবে না।",
+      "notApplicable": "এই কুপনটি আপনার কার্টের আইটেমগুলিতে প্রযোজ্য নয়।"
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "ক্রয় অর্ডার",
+    "status": {
+      "placed": "দেওয়া হয়েছে",
+      "orderPlaced": "অর্ডার দেওয়া হয়েছে",
+      "processing": "প্রক্রিয়াধীন",
+      "shipped": "পাঠানো হয়েছে",
+      "outForDelivery": "ডেলিভারির পথে",
+      "delivered": "ডেলিভারি হয়েছে",
+      "cancelled": "বাতিল",
+      "returnRequested": "রিটার্নের অনুরোধ",
+      "returnApproved": "রিটার্ন অনুমোদিত",
+      "returnRejected": "রিটার্ন প্রত্যাখ্যাত",
+      "returned": "ফেরত দেওয়া হয়েছে",
+      "refund": "রিফান্ড",
+      "pending": "বাকি",
+      "failed": "ব্যর্থ",
+      "completed": "সম্পন্ন"
+    },
+    "list": {
+      "title": "আমার অর্ডার",
+      "heading": "ক্রয় অর্ডার",
+      "subtitle": "আমাদের কাছে দেওয়া সব অর্ডার ট্র্যাক ও রিভিউ করুন।",
+      "pleaseLogin": "আপনার অর্ডার দেখতে লগইন করুন",
+      "login": "লগইন",
+      "orderId": "অর্ডার ID",
+      "orderDate": "অর্ডারের তারিখ",
+      "payment": "পেমেন্ট",
+      "totalAmount": "মোট পরিমাণ",
+      "viewDetails": "বিস্তারিত দেখুন",
+      "noOrdersYet": "আপনি এখনও কোনো অর্ডার দেননি",
+      "startShopping": "কেনাকাটা শুরু করুন"
+    },
+    "view": {
+      "orderPrefix": "অর্ডার {{orderId}}",
+      "orderDetailsTitle": "অর্ডারের বিবরণ",
+      "placedOn": "{{date}}-এ অর্ডার করা",
+      "orderTrackingTitle": "অর্ডার ট্র্যাকিং",
+      "orderProgress": "অর্ডারের অগ্রগতি",
+      "itemsOrderedTitle": "অর্ডার করা জিনিস",
+      "qty": "পরিমাণ: {{qty}}",
+      "returnReasonPrefix": "ফেরতের কারণ: ",
+      "requestedOn": "· {{date}}-এ অনুরোধ করা হয়েছে",
+      "returnItem": "জিনিস ফেরত দিন",
+      "leftSuffix": " ({{qty}}টি বাকি)",
+      "rateAndReviewShort": "রেটিং ও রিভিউ",
+      "editReview": "রিভিউ সম্পাদনা",
+      "youRatedOutOf5": "আপনি 5-এর মধ্যে {{rating}} দিয়েছেন",
+      "mediaAttached": "{{count}}টি ছবি বা ভিডিও সংযুক্ত",
+      "photosVideosWithReturn": "রিটার্নের সঙ্গে পাঠানো ছবি ও ভিডিও",
+      "openFile": "{{fileName}} খুলুন",
+      "shippingAddressTitle": "শিপিং ঠিকানা",
+      "billingAddressTitle": "বিলিং ঠিকানা",
+      "paymentInfoTitle": "পেমেন্টের তথ্য",
+      "paymentMethod": "পেমেন্ট পদ্ধতি",
+      "paymentStatus": "পেমেন্টের অবস্থা",
+      "notChargedCancelled": "চার্জ করা হয়নি (অর্ডার বাতিল)",
+      "transactionId": "ট্রানজ্যাকশন আইডি",
+      "trackingTitle": "শিপমেন্ট ট্র্যাকিং",
+      "trackingNumber": "ট্র্যাকিং নম্বর",
+      "courier": "কুরিয়ার",
+      "estimatedDelivery": "আনুমানিক ডেলিভারি",
+      "viewLabel": "শিপিং লেবেল দেখুন",
+      "orderNotesTitle": "অর্ডার নোট",
+      "refundInfoTitle": "রিফান্ডের তথ্য",
+      "refundStatus": "রিফান্ড স্ট্যাটাস",
+      "refundAmount": "রিফান্ডের পরিমাণ",
+      "refundForCancelled": "বাতিল অর্ডারের রিফান্ড",
+      "refundForReturned": "ফেরত দেওয়া জিনিসের রিফান্ড",
+      "itemsTotal": "জিনিসের মোট",
+      "shippingChargeRefunded": "শিপিং চার্জ ফেরত দেওয়া হয়েছে",
+      "amountBeforeDeductions": "কাটার আগের পরিমাণ",
+      "lessPrefix": "বাদ: ",
+      "totalDeductions": "মোট কাটা",
+      "finalRefundableAmount": "চূড়ান্ত ফেরতযোগ্য পরিমাণ",
+      "amountRefunded": "ফেরত দেওয়া পরিমাণ",
+      "amountKeptBack": "আটকে রাখা পরিমাণ",
+      "refundReference": "রিফান্ড রেফারেন্স",
+      "orderTotal": "অর্ডারের মোট",
+      "totalRefunded": "মোট ফেরত",
+      "notRefundedFromTotal": "অর্ডারের মোট থেকে ফেরত হয়নি",
+      "detailsSuffix": " বিবরণ",
+      "cancellationLabel": "বাতিলকরণ",
+      "noPaymentReceived": "এই অর্ডারে কোনো পেমেন্ট পাওয়া যায়নি, তাই ফেরত দেওয়ার কিছু নেই।",
+      "needHelpTitle": "এই অর্ডারে সাহায্য দরকার?",
+      "paymentNotCompleted": "এই অর্ডারের পেমেন্ট সম্পন্ন হয়নি।",
+      "processing": "প্রক্রিয়া চলছে...",
+      "retryPayment": "আবার পেমেন্ট করুন",
+      "canCancelText": "পাঠানোর আগ পর্যন্ত এই অর্ডার বাতিল করতে পারেন।",
+      "cancelOrder": "অর্ডার বাতিল করুন",
+      "canReturnText": "{{date}} পর্যন্ত এই অর্ডারের জিনিস ফেরত দিতে পারেন।",
+      "returnItems": "জিনিস ফেরত দিন",
+      "returnWindowClosedText": "এই অর্ডারের ফেরতের সময়সীমা {{date}}-এ শেষ হয়েছে।",
+      "returnInReviewText": "আপনার রিটার্নের অনুরোধ পর্যালোচনা হচ্ছে। সিদ্ধান্ত হলে এই পৃষ্ঠা আপডেট হবে।",
+      "orderSummaryTitle": "অর্ডারের সারাংশ",
+      "subtotal": "উপমোট",
+      "shipping": "শিপিং",
+      "discount": "ডিসকাউন্ট",
+      "taxableValue": "করযোগ্য মূল্য (ছাড়ের পর)",
+      "gst": "GST",
+      "total": "মোট",
+      "preparingInvoice": "ইনভয়েস তৈরি হচ্ছে...",
+      "downloadInvoice": "ইনভয়েস ডাউনলোড করুন",
+      "backToMyOrders": "আমার অর্ডারে ফিরে যান",
+      "pricePart": "দাম ₹{{price}}",
+      "couponSharePart": " − কুপন ₹{{amount}}",
+      "taxPart": " + ট্যাক্স ₹{{amount}}",
+      "selectReason": "একটি কারণ বেছে নিন",
+      "dialogs": {
+        "cancelHeader": "অর্ডার বাতিল করুন",
+        "willBeCancelled": "অর্ডার {{orderId}} বাতিল হবে। এটি আর ফেরানো যাবে না।",
+        "whyCancelling": "কেন বাতিল করছেন?",
+        "anythingElse": "আর কিছু জানানোর আছে? (ঐচ্ছিক)",
+        "paidOnlineRefundPrefix": "আপনি অনলাইনে পেমেন্ট করেছেন, তাই ",
+        "paidOnlineRefundSuffix": " রিফান্ড এই অর্ডারের জন্য শুরু হবে।",
+        "noPaymentNoRefund": "এই অর্ডারে কোনো পেমেন্ট হয়নি, তাই রিফান্ডের দরকার নেই।",
+        "keepOrder": "অর্ডার রাখুন",
+        "cancelling": "বাতিল করা হচ্ছে...",
+        "returnHeader": "জিনিস ফেরত দিন",
+        "itemToReturn": "ফেরত দেওয়ার জিনিস",
+        "availableSuffix": " ({{qty}}টি উপলব্ধ)",
+        "orderLabelSmall": "অর্ডার {{orderId}}",
+        "ordered": "অর্ডার করা",
+        "alreadyReturnedInReturn": "আগেই ফেরত / ফেরতের প্রক্রিয়ায়",
+        "availableToReturn": "ফেরতযোগ্য",
+        "quantityToReturn": "ফেরত দেওয়ার পরিমাণ",
+        "reasonForReturn": "ফেরতের কারণ",
+        "pleaseDescribeProblem": "সমস্যাটি বর্ণনা করুন",
+        "commentOptional": "মন্তব্য (ঐচ্ছিক)",
+        "photosVideosOfItem": "জিনিসের ছবি ও ভিডিও (ঐচ্ছিক)",
+        "add": "যোগ করুন",
+        "uploading": "আপলোড হচ্ছে",
+        "showingDamageHelps": "ক্ষতি বা ভুল জিনিস দেখালে আমরা দ্রুত রিটার্ন অনুমোদন করতে পারি। সর্বোচ্চ {{max}}টি ফাইল; ছবি 5 MB পর্যন্ত, ভিডিও 25 MB পর্যন্ত।",
+        "estimatedRefund": "আনুমানিক রিফান্ড:",
+        "estimatedRefundNote": "(জিনিসের দাম ও ট্যাক্স, কুপনের অংশ বাদে; শিপিং ফেরত হয় না)। রিটার্ন অনুমোদনের সময় চূড়ান্ত পরিমাণ নিশ্চিত হয়।",
+        "close": "বন্ধ করুন",
+        "submitting": "জমা দেওয়া হচ্ছে...",
+        "requestReturn": "রিটার্নের অনুরোধ করুন",
+        "editYourReview": "আপনার রিভিউ সম্পাদনা করুন",
+        "rateAndReview": "রেটিং ও রিভিউ",
+        "yourRating": "আপনার রেটিং",
+        "starSingular": "{{n}} স্টার",
+        "starPlural": "{{n}} স্টার",
+        "titleOptional": "শিরোনাম (ঐচ্ছিক)",
+        "sumItUp": "কয়েকটি শব্দে লিখুন",
+        "yourReviewOptional": "আপনার রিভিউ (ঐচ্ছিক)",
+        "whatDidYouLike": "কী ভালো বা খারাপ লেগেছে?",
+        "photosVideosOptional": "ছবি ও ভিডিও (ঐচ্ছিক)",
+        "upToFilesNote": "সর্বোচ্চ {{max}}টি ফাইল। ছবি 5 MB পর্যন্ত, ভিডিও 25 MB পর্যন্ত।",
+        "reviewsCheckedNote": "প্রকাশের আগে রিভিউ যাচাই করা হয়।",
+        "editingSendsApproval": "সম্পাদনা করলে রিভিউ আবার অনুমোদনের জন্য যাবে।",
+        "saving": "সংরক্ষণ হচ্ছে...",
+        "submitReview": "রিভিউ জমা দিন",
+        "removeFile": "{{fileName}} সরান"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "ভুল করে অর্ডার হয়েছে",
+      "betterPrice": "অন্য কোথাও ভালো দাম পেয়েছি",
+      "tooLong": "ডেলিভারিতে অনেক সময় লাগছে",
+      "changeAddress": "ঠিকানা বা পেমেন্ট পদ্ধতি বদলাতে চাই",
+      "noLongerNeed": "আর জিনিসটির দরকার নেই",
+      "other": "অন্যান্য"
+    },
+    "returnReasons": {
+      "damaged": "জিনিসটি ক্ষতিগ্রস্ত বা ত্রুটিপূর্ণ",
+      "wrongItem": "ভুল জিনিস এসেছে",
+      "notAsDescribed": "জিনিসটি বর্ণনার সঙ্গে মেলে না",
+      "arrivedLate": "জিনিসটি দেরিতে এসেছে",
+      "qualityNotExpected": "গুণমান প্রত্যাশামতো নয়",
+      "other": "অন্যান্য"
+    },
+    "reviewState": {
+      "notPublished": "প্রকাশিত নয়",
+      "published": "প্রকাশিত",
+      "awaitingApproval": "অনুমোদনের অপেক্ষায়"
+    },
+    "ratingWords": {
+      "poor": "খারাপ",
+      "fair": "মোটামুটি",
+      "good": "ভালো",
+      "veryGood": "খুব ভালো",
+      "excellent": "চমৎকার"
+    },
+    "errors": {
+      "downloadFailed": "ডাউনলোড ব্যর্থ",
+      "couldNotDownloadInvoice": "ইনভয়েস ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।",
+      "reasonNeeded": "কারণ দরকার",
+      "selectCancelReason": "অর্ডার বাতিলের একটি কারণ বেছে নিন।",
+      "paymentCancelled": "পেমেন্ট বাতিল হয়েছে। নিচে আবার চেষ্টা করতে পারেন।",
+      "paymentFailed": "পেমেন্ট ব্যর্থ। আবার চেষ্টা করুন।",
+      "couldNotLoadGateway": "পেমেন্ট গেটওয়ে লোড হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+      "couldNotStartPayment": "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।",
+      "paymentSuccessful": "পেমেন্ট সফল",
+      "paymentCompletedDetail": "অর্ডার {{orderId}}-এর পেমেন্ট সম্পন্ন হয়েছে।",
+      "paymentVerificationFailed": "পেমেন্ট যাচাই ব্যর্থ। টাকা কাটা গেলে সাপোর্টে যোগাযোগ করুন।",
+      "orderCancelled": "অর্ডার বাতিল হয়েছে",
+      "orderCancelledDetail": "অর্ডার {{orderId}} বাতিল করা হয়েছে।",
+      "couldNotCancel": "বাতিল করা যায়নি",
+      "couldNotCancelOrder": "অর্ডার বাতিল করা যায়নি। আবার চেষ্টা করুন।",
+      "checkQuantity": "পরিমাণ দেখুন",
+      "returnQtyRange": "আপনি এই জিনিসটির 1 থেকে {{max}}টি ফেরত দিতে পারেন।",
+      "selectReturnReason": "রিটার্নের একটি কারণ বেছে নিন।",
+      "commentNeeded": "মন্তব্য দরকার",
+      "tellUsMore": "এই জিনিসটি কেন ফেরত দিচ্ছেন, আরেকটু বলুন।",
+      "stillUploading": "এখনও আপলোড হচ্ছে",
+      "waitForUploads": "আপনার ছবি/ভিডিও আপলোড শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+      "returnRequested": "রিটার্নের অনুরোধ হয়েছে",
+      "returnRequestedDetail": "{{qty}} × {{name}}-এর জন্য রিটার্নের অনুরোধ হয়েছে। আমরা শীঘ্রই এটি দেখব।",
+      "couldNotRequestReturn": "রিটার্নের অনুরোধ করা যায়নি",
+      "couldNotRequestReturnDetail": "রিটার্নের অনুরোধ করা যায়নি। আবার চেষ্টা করুন।",
+      "ratingNeeded": "রেটিং দরকার",
+      "chooseStarRating": "একটি স্টার রেটিং বেছে নিন।",
+      "reviewUpdated": "রিভিউ আপডেট হয়েছে",
+      "thanksForReview": "আপনার রিভিউয়ের জন্য ধন্যবাদ",
+      "reviewApprovalNote": "অনুমোদনের পর আপনার রিভিউ প্রোডাক্ট পৃষ্ঠায় দেখা যাবে।",
+      "couldNotSaveReview": "রিভিউ সংরক্ষণ করা যায়নি",
+      "couldNotSaveReviewDetail": "আপনার রিভিউ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+      "tooManyFiles": "অনেক বেশি ফাইল",
+      "maxFilesDetail": "আপনি সর্বোচ্চ {{max}}টি ছবি বা ভিডিও যোগ করতে পারেন।",
+      "fileNotSupported": "ফাইলটি সমর্থিত নয়",
+      "fileNotSupportedDetail": "{{fileName}}: শুধু ছবি (JPG, PNG, WEBP, GIF) ও ভিডিও (MP4, WEBM, MOV) যোগ করা যায়।",
+      "fileTooLarge": "ফাইলটি খুব বড়",
+      "fileTooLargeVideo": "{{fileName}}: ভিডিও সর্বোচ্চ 25 MB হতে পারে।",
+      "fileTooLargeImage": "{{fileName}}: ছবি সর্বোচ্চ 5 MB হতে পারে।",
+      "uploadFailed": "আপলোড ব্যর্থ",
+      "couldNotUploadFile": "{{fileName}} আপলোড করা যায়নি। আবার চেষ্টা করুন।"
+    }
+  },
+  "about": {
+    "pageTitle": "আমাদের সম্পর্কে",
+    "breadcrumbLabel": "আমাদের সম্পর্কে",
+    "paragraph1": "{{brand}} খাদ্য ও পানীয় এবং ফার্মাসিউটিক্যাল শিল্পের জন্য উন্নত ফিল্ট্রেশন সমাধান দেওয়া একটি বিশেষায়িত ব্র্যান্ড, যা গুণমান, নিরাপত্তা ও কার্যক্ষমতার সর্বোচ্চ মান পূরণের জন্য তৈরি।",
+    "paragraph2": "1987 সাল থেকে ফিল্ট্রেশনে অগ্রণী Fleetguard Filters Private Limited (FFPL)-এর শক্তিশালী ঐতিহ্যের ওপর ভর করে NIRAN অত্যাধুনিক ফিল্ট্রেশন প্রযুক্তি তৈরিতে তিন দশকেরও বেশি অভিজ্ঞতা কাজে লাগায়।",
+    "paragraph3": "পুনে, মহারাষ্ট্রে সদর দপ্তর থাকা FFPL, Atmus Filtration Technologies (আগে Cummins Filtration U.S.A)-এর সঙ্গে অংশীদারিত্বে অন-হাইওয়ে ও অফ-হাইওয়ে উভয় ক্ষেত্রে OEMs ও ব্যবহারকারীদের নানা চাহিদার জন্য বিশ্বমানের সমাধান দেয়।",
+    "paragraph4": "এখন NIRAN-এর মাধ্যমে এই প্রমাণিত অভিজ্ঞতা ও শ্রেষ্ঠত্বের প্রতিশ্রুতি নতুন শিল্পে ছড়িয়ে পড়ছে, গুরুত্বপূর্ণ ক্ষেত্রগুলোতে বিশ্বস্ত ফিল্ট্রেশন সমাধান নিশ্চিত করছে।",
+    "section": {
+      "eyebrow": "আমাদের কোম্পানি সম্পর্কে",
+      "heading": "স্মার্ট ফিল্ট্রেশন, প্রমাণিত গুণমান ও নির্ভরযোগ্য পরিষেবা",
+      "highlight1": "NIRAN ফিল্ট্রেশনে শিল্পের মান নির্ধারণ করে",
+      "highlight2": "আপনার অগ্রগতি সুরক্ষিত রাখাই আমাদের লক্ষ্য",
+      "about1Alt": "আমাদের সম্পর্কে 1",
+      "about2Alt": "আমাদের সম্পর্কে 2",
+      "clientSatisfaction": "গ্রাহক সন্তুষ্টি",
+      "ctaMoreAboutUs": "আমাদের সম্পর্কে আরও",
+      "ctaJoinClients": "বিশ্বজুড়ে আমাদের 60000+ সন্তুষ্ট গ্রাহকের সঙ্গে যোগ দিন",
+      "client1Alt": "গ্রাহক 1",
+      "client2Alt": "গ্রাহক 2",
+      "client3Alt": "গ্রাহক 3"
+    },
+    "mission": {
+      "eyebrow": "আমাদের পথনির্দেশক নীতি",
+      "heading": "লক্ষ্য, দৃষ্টিভঙ্গি ও মূল্যবোধ",
+      "intro": "উদ্দেশ্য ও নীতির পথে চলে আমরা এমন ফিল্ট্রেশন সমাধান তৈরি করি যা গুণমান বাড়ায়, আস্থা জাগায় এবং আরও নিরাপদ, টেকসই বিশ্ব গড়ে।",
+      "missionTitle": "আমাদের লক্ষ্য",
+      "missionBullets": [
+        "সেরা ফলাফলের জন্য কর্মীদের কাজকে অগ্রাধিকার দেওয়া।",
+        "সেরা মানের উৎপাদনশীলতা নিশ্চিত করা।",
+        "সব বাজারে সবসময় প্রোডাক্ট পাওয়া নিশ্চিত করা।",
+        "চাহিদার আগে থাকা ও বাজার-উপযোগী প্রযুক্তি।",
+        "প্রতিষ্ঠান পরিচালনায় TOC নীতি অনুসরণ।"
+      ],
+      "visionTitle": "আমাদের দৃষ্টিভঙ্গি",
+      "visionText": "বিশ্বমানের ফিল্ট্রেশন সমাধান নিয়ে লাভজনকভাবে বেড়ে উঠে অংশীদারদের জন্য মূল্য তৈরি করা।",
+      "valuesTitle": "আমাদের মূল্যবোধ",
+      "valueIntegrityLabel": "সততা:",
+      "valueIntegrityText": "যা বলেন তা করুন।",
+      "valueEthicalLabel": "নৈতিক আচরণ:",
+      "valueEthicalText": "কোনো ঘুষ নয়।",
+      "valueRespectLabel": "সম্মান:",
+      "valueRespectText": "অন্যদের সঙ্গে ভালো ব্যবহার করুন।"
+    },
+    "why": {
+      "eyebrow": "আমাদের আলাদা কী করে",
+      "heading": "NIRAN-এর সুবিধা জানুন",
+      "intro": "নির্ভরযোগ্য ফিল্ট্রেশন, ব্যক্তিগতকৃত সমাধান ও বিশেষজ্ঞ সহায়তার অভিজ্ঞতা নিন — গুণমান, নিয়ম মেনে চলা ও দীর্ঘমেয়াদি অংশীদারিত্বের জন্য শিল্পের শীর্ষস্থানীয়দের আস্থা।",
+      "reasons": [
+        {
+          "title": "প্রমাণিত দক্ষতা",
+          "text": "অত্যাধুনিক উৎপাদন প্রতিটি যন্ত্রকে নির্ভুলতার মানদণ্ড করে তোলে।"
+        },
+        {
+          "title": "কাস্টম-মেড সমাধান",
+          "text": "আপনার নির্দিষ্ট চাহিদা অনুযায়ী তৈরি সিস্টেম।"
+        },
+        {
+          "title": "আপসহীন গুণমান",
+          "text": "বিশুদ্ধতা, কার্যক্ষমতা ও নিয়ন্ত্রক মানের জন্য কঠোরভাবে পরীক্ষিত।"
+        },
+        {
+          "title": "নিরন্তর উদ্ভাবন",
+          "text": "আপনার প্রয়োজনের সঙ্গে বদলানো উন্নত ফিল্ট্রেশন সমাধান দিতে আমরা R&D-তে বিনিয়োগ করি।"
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "স্বপ্নের পেছনের মানুষেরা",
+      "heading": "উদ্দেশ্য ও নিষ্ঠার মেলবন্ধন",
+      "intro": "শ্রেষ্ঠত্বে নিবেদিত উদ্ভাবকদের এক সহযোগী পরিবার—আমরা দক্ষতা ও আন্তরিকতা মিলিয়ে KENDROZ-এর স্বপ্নকে বাস্তব করি।",
+      "photoAlt": "নেতৃত্ব"
+    },
+    "video": {
+      "kicker": "আমাদের সমাধান কাজে দেখুন",
+      "heading": "আমাদের ফিল্ট্রেশন দক্ষতা দেখুন",
+      "text": "জানুন কীভাবে NIRAN প্রোডাক্ট বাস্তব ব্যবহারে গুণমান, নিরাপত্তা ও দক্ষতা বাড়ায়।",
+      "playVideo": "ভিডিও চালান",
+      "close": "বন্ধ করুন"
+    },
+    "hero": {
+      "breadcrumbHome": "হোম",
+      "breadcrumbAbout": "আমাদের সম্পর্কে",
+      "title": "{{brand}} সম্পর্কে",
+      "badgeLabel": "বিশ্বস্ত",
+      "ratingText": "বিশ্বজুড়ে 60,000+ গ্রাহকের রেটিং",
+      "sectionTitle": "ফিল্ট্রেশনে শ্রেষ্ঠত্বের ইঞ্জিনিয়ারিং",
+      "establishedLabel": "প্রতিষ্ঠা",
+      "viewOnMap": "ম্যাপে দেখুন",
+      "infoTitle": "কোম্পানির বিবরণ",
+      "statsYears": "বছরের অভিজ্ঞতা",
+      "statsClients": "সন্তুষ্ট গ্রাহক",
+      "statsQuality": "গুণমানের নিশ্চয়তা",
+      "statsProducts": "ফিল্ট্রেশন প্রোডাক্ট"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "হোম",
+    "breadcrumbContact": "যোগাযোগ করুন",
+    "breadcrumbAria": "ব্রেডক্রাম্ব",
+    "title": "{{brand}}-এর সঙ্গে যোগাযোগ করুন",
+    "subtitle": "অর্ডার বা আমাদের ফিল্টার নিয়ে প্রশ্ন আছে? যোগাযোগ করুন, আমাদের দল শীঘ্রই উত্তর দেবে।",
+    "formTitle": "আমাদের বার্তা পাঠান",
+    "buttonText": "বার্তা পাঠান",
+    "sending": "পাঠানো হচ্ছে...",
+    "infoTitle": "আমরা সাহায্যের জন্য আছি",
+    "addressLabel": "ঠিকানা",
+    "contactNoLabel": "যোগাযোগ নম্বর",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "ইমেল",
+    "locationLabel": "লোকেশন",
+    "viewOnMap": "ম্যাপে দেখুন",
+    "businessHours": "কাজের সময়",
+    "dayMonFri": "সোম - শুক্র",
+    "daySaturday": "শনিবার",
+    "daySunday": "রবিবার",
+    "closed": "বন্ধ",
+    "storeLocation": "দোকানের অবস্থান",
+    "namePlaceholder": "আপনার নাম",
+    "emailPlaceholder": "ইমেল ঠিকানা",
+    "phonePlaceholder": "ফোন নম্বর",
+    "cityPlaceholder": "শহর",
+    "statePlaceholder": "রাজ্য",
+    "messagePlaceholder": "বার্তা",
+    "nameLabel": "আপনার নাম",
+    "emailFieldLabel": "ইমেল",
+    "phoneLabel": "ফোন নম্বর",
+    "cityLabel": "শহর",
+    "stateLabel": "রাজ্য",
+    "messageLabel": "বার্তা",
+    "johnDoePlaceholder": "রাহুল দাস",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10-সংখ্যার মোবাইল",
+    "howCanWeHelpPlaceholder": "আমরা কীভাবে সাহায্য করতে পারি?",
+    "somethingWentWrong": "কিছু ভুল হয়েছে",
+    "messageSent": "বার্তা পাঠানো হয়েছে",
+    "thankYouText": "যোগাযোগের জন্য ধন্যবাদ। আমাদের দল শীঘ্রই উত্তর দেবে।",
+    "ok": "ঠিক আছে",
+    "failedToSend": "বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।",
+    "fields": {
+      "name": "নাম",
+      "email": "ইমেল",
+      "mobile": "ফোন নম্বর",
+      "city": "শহর",
+      "state": "রাজ্য",
+      "message": "বার্তা"
+    },
+    "errors": {
+      "required": "{{label}} আবশ্যক।",
+      "invalidEmail": "একটি বৈধ ইমেল ঠিকানা দিন।",
+      "invalidPhone": "একটি বৈধ 10-সংখ্যার ফোন নম্বর দিন।",
+      "minLength": "{{label}} কমপক্ষে {{length}} অক্ষরের হতে হবে।",
+      "invalid": "{{label}} সঠিক নয়।"
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "আবার স্বাগতম",
+      "subtitle": "আপনার {{brand}}-এ চালিয়ে যেতে ও সবকিছু এক জায়গায় পরিচালনা করতে সাইন ইন করুন।",
+      "emailLabel": "ইমেল ঠিকানা",
+      "emailPlaceholder": "আপনার ইমেল বা ইউজারনেম দিন",
+      "passwordLabel": "পাসওয়ার্ড",
+      "passwordPlaceholder": "আপনার পাসওয়ার্ড দিন",
+      "invalidCredentials": "ভুল ইমেল বা পাসওয়ার্ড। আবার চেষ্টা করুন।",
+      "rememberMe": "আমাকে মনে রাখুন",
+      "forgotPassword": "পাসওয়ার্ড ভুলে গেছেন?",
+      "signIn": "সাইন ইন",
+      "orContinueWith": "অথবা এভাবে চালিয়ে যান",
+      "noAccount": "অ্যাকাউন্ট নেই? ",
+      "signUp": "সাইন আপ"
+    },
+    "register": {
+      "createAccount": "অ্যাকাউন্ট তৈরি করুন",
+      "subtitle": "আজই {{brand}}-এ যোগ দিন ও সবকিছু এক জায়গায় পরিচালনা করুন।",
+      "firstNameLabel": "নামের প্রথম অংশ",
+      "firstNamePlaceholder": "নামের প্রথম অংশ",
+      "lastNameLabel": "পদবি",
+      "lastNamePlaceholder": "পদবি",
+      "emailLabel": "ইমেল ঠিকানা",
+      "emailPlaceholder": "আপনার ইমেল ঠিকানা দিন",
+      "mobileLabel": "মোবাইল নম্বর",
+      "mobilePlaceholder": "আপনার মোবাইল নম্বর দিন",
+      "passwordLabel": "পাসওয়ার্ড",
+      "passwordPlaceholder": "একটি পাসওয়ার্ড তৈরি করুন",
+      "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
+      "confirmPasswordPlaceholder": "আপনার পাসওয়ার্ড নিশ্চিত করুন",
+      "passwordMismatch": "পাসওয়ার্ড মিলছে না। আবার চেষ্টা করুন।",
+      "passwordWeak": "পাসওয়ার্ড সব শর্ত পূরণ করছে না।",
+      "criteriaNumber": "অন্তত একটি সংখ্যা",
+      "agreeTermsPrefix": "আমি সম্মত: ",
+      "termsOfService": "পরিষেবার শর্তাবলি",
+      "agreeTermsMiddle": " এবং ",
+      "privacyPolicy": "প্রাইভেসি পলিসি",
+      "createAccountBtn": "অ্যাকাউন্ট তৈরি করুন",
+      "orContinueWith": "অথবা এভাবে চালিয়ে যান",
+      "signUpWithGoogle": "Google দিয়ে সাইন আপ করুন",
+      "alreadyHaveAccount": "আগে থেকেই অ্যাকাউন্ট আছে? ",
+      "signIn": "সাইন ইন"
+    },
+    "forgotPass": {
+      "sendCode": "কোড পাঠান",
+      "waitBeforeResend": "আরেকটি কোড চাওয়ার আগে এক মিনিট অপেক্ষা করুন।",
+      "sendFailed": "ইমেল পাঠানো যায়নি। পরে আবার চেষ্টা করুন।",
+      "genericError": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",
+      "title": "পাসওয়ার্ড ভুলে গেছেন",
+      "subtitle": "আপনার ইমেল দিন, পাসওয়ার্ড রিসেট করার জন্য আমরা একটি কোড পাঠাব",
+      "otpSentSuccess": "আপনার নিবন্ধিত ইমেলে সফলভাবে একটি OTP পাঠানো হয়েছে।",
+      "cancel": "বাতিল",
+      "recoverPassword": "আমার পাসওয়ার্ড পুনরুদ্ধার করুন"
+    },
+    "resetPass": {
+      "codeExpired": "এই কোডের মেয়াদ শেষ। নতুন কোড চান।",
+      "tooManyAttempts": "অনেকবার ভুল চেষ্টা হয়েছে। নতুন কোড চান।",
+      "resendCode": "কোড আবার পাঠান",
+      "verifyCode": "কোড যাচাই করুন",
+      "savePassword": "পাসওয়ার্ড রিসেট করুন",
+      "title": "পাসওয়ার্ড রিসেট করুন",
+      "enterCode": "পাসওয়ার্ড রিসেট করতে {{email}}-এ পাঠানো কোডটি দিন।",
+      "enterNewPassword": "আপনার নতুন পাসওয়ার্ড দিন।",
+      "otpLabel": "OTP",
+      "otpInvalid": "ভুল OTP। আবার চেষ্টা করুন।",
+      "otpVerified": "OTP সফলভাবে যাচাই হয়েছে।",
+      "newPasswordLabel": "নতুন পাসওয়ার্ড",
+      "newPasswordPlaceholder": "আপনার নতুন পাসওয়ার্ড দিন",
+      "criteriaLowercase": "অন্তত একটি ছোট হাতের অক্ষর",
+      "criteriaUppercase": "অন্তত একটি বড় হাতের অক্ষর",
+      "criteriaSpecialChar": "অন্তত একটি বিশেষ চিহ্ন",
+      "criteriaLength": "অন্তত 8টি অক্ষর"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. সর্বস্বত্ব সংরক্ষিত।"
+    },
+    "dialogs": {
+      "passwordResetTitle": "পাসওয়ার্ড রিসেট",
+      "passwordResetLine1": "আপনার পাসওয়ার্ড বদলানো হয়েছে। নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।",
+      "registrationSuccessTitle": "নিবন্ধন সফল!",
+      "registrationSuccessLine1": "আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।",
+      "registrationSuccessLine2": "এখন আপনি আপনার তথ্য দিয়ে সাইন ইন করতে পারেন।",
+      "goToSignIn": "সাইন ইনে যান",
+      "accountNotFoundTitle": "অ্যাকাউন্ট পাওয়া যায়নি",
+      "accountNotFoundLine1": "এই ইমেলটি এখনও নিবন্ধিত নয়।",
+      "accountNotFoundLine2": "অ্যাকাউন্ট তৈরি করে শুরু করতে সাইন আপ করুন।",
+      "createAccount": "অ্যাকাউন্ট তৈরি করুন",
+      "accountExistsTitle": "অ্যাকাউন্ট আগে থেকেই আছে",
+      "accountExistsLine1": "এই ইমেল বা মোবাইল নম্বরে আগেই একটি অ্যাকাউন্ট আছে।",
+      "accountExistsLine2": "চালিয়ে যেতে সাইন ইন করুন।",
+      "registrationFailedTitle": "নিবন্ধন ব্যর্থ",
+      "registrationFailedLine1": "নিবন্ধনের সময় কিছু ভুল হয়েছে।",
+      "registrationFailedLine2": "আবার চেষ্টা করুন।",
+      "tryAgain": "আবার চেষ্টা করুন"
+    },
+    "google": {
+      "signInWithGoogle": "Google দিয়ে সাইন ইন করুন"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "উইশলিস্ট",
+    "sale": "সেল",
+    "offSuffix": "% ছাড়",
+    "removing": "সরানো হচ্ছে...",
+    "removeFromWishlist": "উইশলিস্ট থেকে সরান",
+    "remove": "সরান",
+    "removeAriaLabel": "{{name}} উইশলিস্ট থেকে সরান",
+    "removeTitle": "উইশলিস্ট থেকে সরান",
+    "ratedOutOf5": "5-এর মধ্যে {{rating}} রেটিং",
+    "adding": "যোগ করা হচ্ছে...",
+    "addToCart": "কার্টে যোগ করুন",
+    "empty": {
+      "title": "আপনার উইশলিস্ট খালি",
+      "message": "আপনি এখনও কিছু সেভ করেননি।",
+      "continueShopping": "কেনাকাটা চালিয়ে যান"
+    },
+    "addedToCart": "কার্টে যোগ হয়েছে",
+    "addedToCartDetail": "{{name}} আপনার কার্টে যোগ হয়েছে।",
+    "failed": "ব্যর্থ",
+    "failedToAddToCart": "কার্টে যোগ করা যায়নি।",
+    "success": "সফল",
+    "removedFromWishlist": "উইশলিস্ট থেকে সরানো হয়েছে।",
+    "error": "ত্রুটি",
+    "failedToRemove": "উইশলিস্ট থেকে জিনিস সরানো যায়নি।"
+  },
+  "legal": {
+    "lastUpdated": "শেষ আপডেট: {{date}}",
+    "onThisPage": "এই পৃষ্ঠায়",
+    "legalLabel": "আইনি",
+    "faqs": {
+      "title": "সাধারণ জিজ্ঞাসা",
+      "sections": [
+        {
+          "heading": "এই প্ল্যাটফর্মটি কী?",
+          "blocks": {
+            "0": "আমাদের প্ল্যাটফর্ম একটি ই-কমার্স সমাধান, যেখানে অনলাইনে প্রোডাক্ট দেখা, খোঁজা ও কেনা যায়। নিরাপদ পেমেন্ট ও নির্ভরযোগ্য ডেলিভারি সহ ঝামেলাহীন কেনাকাটার অভিজ্ঞতা দিতে আমরা চেষ্টা করি।"
+          }
+        },
+        {
+          "heading": "আমি কীভাবে অ্যাকাউন্ট তৈরি করব?",
+          "blocks": {
+            "0": "যেকোনো পৃষ্ঠার উপরে ডানদিকের \"Sign Up\" বাটনে ক্লিক করে অ্যাকাউন্ট তৈরি করতে পারেন। আপনার নাম, ইমেল ঠিকানা ও একটি নিরাপদ পাসওয়ার্ড দিতে হবে। নিবন্ধনের পর লগইন করে অর্ডার, উইশলিস্ট ও প্রোফাইল পরিচালনা করতে পারবেন।"
+          }
+        },
+        {
+          "heading": "আমি কীভাবে অর্ডার দেব?",
+          "blocks": {
+            "0": "অর্ডার দিতে:",
+            "1": {
+              "items": {
+                "0": "যে প্রোডাক্ট কিনতে চান তা দেখুন বা খুঁজুন",
+                "1": "\"Add to Cart\" বা \"Buy Now\" ক্লিক করুন",
+                "2": "কার্ট দেখে চেকআউটে এগিয়ে যান",
+                "3": "শিপিং ঠিকানা ও পেমেন্টের বিবরণ দিন",
+                "4": "অর্ডার নিশ্চিত করুন — ইমেলে নিশ্চিতকরণ পাবেন"
+              }
+            }
+          }
+        },
+        {
+          "heading": "কোন কোন পেমেন্ট পদ্ধতি গ্রহণযোগ্য?",
+          "blocks": {
+            "0": "আমরা নিচের পেমেন্ট পদ্ধতিগুলো গ্রহণ করি:",
+            "1": {
+              "items": {
+                "0": "ক্রেডিট ও ডেবিট কার্ড (Visa, MasterCard, RuPay)",
+                "1": "নেট ব্যাংকিং",
+                "2": "UPI (Google Pay, PhonePe, Paytm) মাধ্যমে",
+                "3": "ওয়ালেট (Paytm, Amazon Pay)",
+                "4": "ক্যাশ অন ডেলিভারি (নির্দিষ্ট অর্ডারে উপলব্ধ)"
+              }
+            },
+            "2": "সমস্ত পেমেন্ট বিশ্বস্ত তৃতীয় পক্ষের পেমেন্ট গেটওয়ের মাধ্যমে নিরাপদে প্রক্রিয়া করা হয়।"
+          }
+        },
+        {
+          "heading": "আমি কীভাবে অর্ডার ট্র্যাক করব?",
+          "blocks": {
+            "0": "অর্ডার পাঠানো হলে ইমেল ও SMS-এ একটি ট্র্যাকিং নম্বর পাবেন। এই নম্বর দিয়ে আমাদের \"Track Order\" পৃষ্ঠায় বা কুরিয়ারের ওয়েবসাইটে ডেলিভারির অবস্থা সরাসরি দেখতে পারবেন।"
+          }
+        },
+        {
+          "heading": "আপনাদের ফেরত ও রিফান্ড নীতি কী?",
+          "blocks": {
+            "0": "যোগ্য জিনিসের জন্য ডেলিভারির 7 দিনের মধ্যে ঝামেলাহীন ফেরত নীতি আছে। ফেরত শুরু করতে:",
+            "1": {
+              "items": {
+                "0": "অ্যাকাউন্টে লগইন করে \"My Orders\"-এ যান",
+                "1": "যে জিনিস ফেরত দিতে চান তা বেছে কারণ নির্বাচন করুন",
+                "2": "পিকআপ নির্ধারণ করুন বা নিকটতম কুরিয়ার কেন্দ্রে জমা দিন",
+                "3": "জিনিস পাওয়া ও যাচাইয়ের পর 5–7 কর্মদিবসের মধ্যে রিফান্ড হয়"
+              }
+            }
+          }
+        },
+        {
+          "heading": "আমার ব্যক্তিগত তথ্য কি নিরাপদ?",
+          "blocks": {
+            "0": "হ্যাঁ। আমরা তথ্যের গোপনীয়তাকে গুরুত্ব দিই। আপনার ব্যক্তিগত তথ্য এনক্রিপ্ট করে নিরাপদে রাখা হয়। আমরা বিপণনের জন্য আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি বা শেয়ার করি না। বিস্তারিত জানতে আমাদের <a href=\"/privacy-policy\">গোপনীয়তা নীতি</a> দেখুন।"
+          }
+        },
+        {
+          "heading": "আমি কীভাবে অর্ডার বাতিল করব?",
+          "blocks": {
+            "0": "অর্ডার পাঠানোর আগে অ্যাকাউন্টের \"My Orders\"-এ গিয়ে বাতিল করতে পারেন। অর্ডার পাঠানো হয়ে গেলে ডেলিভারির পর ফেরত শুরু করতে হতে পারে। বাতিল অর্ডারের রিফান্ড 3–5 কর্মদিবসে হয়।"
+          }
+        },
+        {
+          "heading": "আমি কীভাবে গ্রাহক সহায়তায় যোগাযোগ করব?",
+          "blocks": {
+            "0": "আমাদের সাপোর্ট টিম সোমবার থেকে শনিবার, সকাল 9টা – সন্ধ্যা 6টা পর্যন্ত উপলব্ধ। যোগাযোগ করতে পারেন:",
+            "1": {
+              "items": {
+                "0": "ইমেল: support@yourstore.com",
+                "1": "ফোন: +91-XXXXXXXXXX",
+                "2": "লাইভ চ্যাট: আমাদের ওয়েবসাইটে উপলব্ধ",
+                "3": "যোগাযোগ ফর্ম: <a href=\"/contacts\">আমাদের যোগাযোগ পৃষ্ঠা দেখুন</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "আপনারা কি ছাড় বা কুপন কোড দেন?",
+          "blocks": {
+            "0": "হ্যাঁ! আমরা নিবন্ধিত ইউজারদের নিয়মিত মৌসুমি ছাড়, উৎসবের সেল ও বিশেষ কুপন কোড দিই। সর্বশেষ অফার জানতে আমাদের নিউজলেটার সাবস্ক্রাইব করুন বা সোশ্যাল মিডিয়ায় ফলো করুন।"
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "প্রাইভেসি পলিসি",
+      "sections": [
+        {
+          "heading": "ভূমিকা",
+          "blocks": {
+            "0": "[Your Store Name]-এ (\"আমরা\", \"আমাদের\") স্বাগতম। আমরা আপনার গোপনীয়তাকে সম্মান করি এবং আপনার ব্যক্তিগত তথ্য রক্ষায় প্রতিশ্রুতিবদ্ধ। আপনি আমাদের ওয়েবসাইট [yourstore.com] দেখলে, পরিষেবা ব্যবহার করলে বা কেনাকাটা করলে (একত্রে, \"পরিষেবা\") আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার, প্রকাশ ও সুরক্ষা করি, এই গোপনীয়তা নীতি তা ব্যাখ্যা করে।",
+            "1": "আমাদের পরিষেবা ব্যবহার করে আপনি এই নীতি অনুযায়ী তথ্য সংগ্রহ ও ব্যবহারে সম্মত হচ্ছেন। সম্মত না হলে অনুগ্রহ করে আমাদের পরিষেবা ব্যবহার করবেন না।"
+          }
+        },
+        {
+          "heading": "আমরা যে তথ্য সংগ্রহ করি",
+          "blocks": {
+            "0": "আপনাকে পরিষেবা দিতে ও উন্নত করতে আমরা বিভিন্ন উদ্দেশ্যে নানা ধরনের তথ্য সংগ্রহ করি।",
+            "1": "ব্যক্তিগত তথ্য",
+            "2": "পরিষেবা ব্যবহারের সময় আমরা আপনাকে এমন কিছু ব্যক্তিগত শনাক্তযোগ্য তথ্য দিতে বলতে পারি যা দিয়ে আপনার সঙ্গে যোগাযোগ বা আপনাকে শনাক্ত করা যায় (\"ব্যক্তিগত তথ্য\")। এর মধ্যে থাকতে পারে, তবে সীমাবদ্ধ নয়:",
+            "3": {
+              "items": {
+                "0": "ইমেল ঠিকানা",
+                "1": "নাম ও পদবি",
+                "2": "ফোন নম্বর",
+                "3": "ঠিকানা, রাজ্য, প্রদেশ, ZIP/পিন কোড, শহর",
+                "4": "কুকিজ ও ব্যবহারের তথ্য",
+                "5": "পেমেন্টের তথ্য (তৃতীয় পক্ষের মাধ্যমে নিরাপদে প্রক্রিয়াকৃত)"
+              }
+            },
+            "4": "ব্যবহারের তথ্য",
+            "5": "আপনি ওয়েবসাইট দেখলে বা মোবাইল ডিভাইসের মাধ্যমে পরিষেবা ব্যবহার করলে আপনার ব্রাউজার যে তথ্য পাঠায়, তাও আমরা সংগ্রহ করতে পারি (\"ব্যবহারের তথ্য\")।"
+          }
+        },
+        {
+          "heading": "আমরা আপনার তথ্য কীভাবে ব্যবহার করি",
+          "blocks": {
+            "0": "সংগৃহীত তথ্য আমরা বিভিন্ন উদ্দেশ্যে ব্যবহার করি:",
+            "1": {
+              "items": {
+                "0": "আমাদের পরিষেবা দিতে ও বজায় রাখতে",
+                "1": "পরিষেবায় পরিবর্তনের বিষয়ে আপনাকে জানাতে",
+                "2": "আপনাকে ইন্টারঅ্যাকটিভ ফিচারে অংশ নিতে দিতে",
+                "3": "গ্রাহক সহায়তা দিতে",
+                "4": "পরিষেবা উন্নত করতে বিশ্লেষণ বা মূল্যবান তথ্য সংগ্রহ করতে",
+                "5": "পরিষেবার ব্যবহার পর্যবেক্ষণ করতে",
+                "6": "কারিগরি সমস্যা শনাক্ত, প্রতিরোধ ও সমাধান করতে",
+                "7": "পেমেন্ট প্রক্রিয়া ও অর্ডার পূরণ করতে"
+              }
+            }
+          }
+        },
+        {
+          "heading": "প্রক্রিয়াকরণের আইনি ভিত্তি (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "আপনি যদি ইউরোপীয় ইউনিয়ন / ভারত / ক্যালিফোর্নিয়ার হন, তবে এই গোপনীয়তা নীতিতে বর্ণিত ব্যক্তিগত তথ্য সংগ্রহ ও ব্যবহারের আইনি ভিত্তি নির্ভর করে আমরা কোন তথ্য সংগ্রহ করি ও কোন প্রেক্ষাপটে করি তার ওপর।",
+            "1": "আমরা আপনার ব্যক্তিগত তথ্য প্রক্রিয়া করতে পারি কারণ:",
+            "2": {
+              "items": {
+                "0": "আপনার সঙ্গে চুক্তি পালন করতে হয় (যেমন প্রোডাক্ট পৌঁছে দেওয়া)",
+                "1": "আপনি আমাদের সেই অনুমতি দিয়েছেন",
+                "2": "এই প্রক্রিয়াকরণ আমাদের বৈধ স্বার্থে এবং তা আপনার অধিকারের পরিপন্থী নয়",
+                "3": "আইন মেনে চলতে"
+              }
+            }
+          }
+        },
+        {
+          "heading": "আপনার অধিকার",
+          "blocks": {
+            "0": "আপনার অধিকার আছে:",
+            "1": {
+              "items": {
+                "0": "আপনার সম্পর্কে আমাদের কাছে থাকা তথ্য দেখা, আপডেট বা মুছে ফেলার",
+                "1": "প্রক্রিয়াকরণে আপত্তি জানানোর",
+                "2": "প্রক্রিয়াকরণ সীমিত করার অনুরোধের",
+                "3": "তথ্য স্থানান্তরযোগ্যতার অনুরোধের",
+                "4": "যেকোনো সময় সম্মতি প্রত্যাহারের"
+              }
+            },
+            "2": "এই অধিকারগুলো প্রয়োগ করতে [privacy@yourstore.com]-এ যোগাযোগ করুন।"
+          }
+        },
+        {
+          "heading": "তথ্য সংরক্ষণ",
+          "blocks": {
+            "0": "এই গোপনীয়তা নীতিতে উল্লিখিত উদ্দেশ্যে যতদিন প্রয়োজন, কেবল ততদিনই আমরা আপনার ব্যক্তিগত তথ্য রাখব। আইনি বাধ্যবাধকতা মেনে চলতে যতটুকু প্রয়োজন, ততটুকু রাখব ও ব্যবহার করব।"
+          }
+        },
+        {
+          "heading": "শিশুদের গোপনীয়তা",
+          "blocks": {
+            "0": "আমাদের পরিষেবা 18 বছরের কম বয়সী কারও জন্য নয় (\"শিশু\")। আমরা জেনেশুনে 18 বছরের কম বয়সী কারও ব্যক্তিগত শনাক্তযোগ্য তথ্য সংগ্রহ করি না।"
+          }
+        },
+        {
+          "heading": "এই গোপনীয়তা নীতির পরিবর্তন",
+          "blocks": {
+            "0": "আমরা সময়ে সময়ে গোপনীয়তা নীতি আপডেট করতে পারি। এই পৃষ্ঠায় নতুন নীতি প্রকাশ করে ও \"শেষ আপডেট\" তারিখ বদলে আমরা পরিবর্তনের কথা জানাব।"
+          }
+        },
+        {
+          "heading": "যোগাযোগ করুন",
+          "blocks": {
+            "0": "এই গোপনীয়তা নীতি নিয়ে কোনো প্রশ্ন থাকলে আমাদের সঙ্গে যোগাযোগ করুন:",
+            "1": {
+              "items": {
+                "0": "ইমেলে: privacy@yourstore.com",
+                "1": "এই পৃষ্ঠায় গিয়ে: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "শর্তাবলি",
+      "sections": [
+        {
+          "heading": "ভূমিকা",
+          "blocks": {
+            "0": "[Your Store Name]-এ (\"আমরা\", \"আমাদের\") স্বাগতম। আমাদের ওয়েবসাইট [yourstore.com] ও সংশ্লিষ্ট পরিষেবা (একত্রে, \"পরিষেবা\") ব্যবহার করে আপনি এই শর্তাবলি মেনে চলতে সম্মত হচ্ছেন। প্ল্যাটফর্ম ব্যবহারের আগে মনোযোগ দিয়ে পড়ুন।",
+            "1": "এই শর্তাবলির কোনো অংশে সম্মত না হলে আপনি আমাদের পরিষেবা ব্যবহার করবেন না।"
+          }
+        },
+        {
+          "heading": "যোগ্যতা",
+          "blocks": {
+            "0": "আমাদের পরিষেবা ব্যবহার করতে আপনাকে অবশ্যই:",
+            "1": {
+              "items": {
+                "0": "কমপক্ষে 18 বছর বয়সী হতে হবে, বা অভিভাবকের সম্মতি থাকতে হবে",
+                "1": "সঠিক ও সম্পূর্ণ নিবন্ধন তথ্য দিতে হবে",
+                "2": "প্রযোজ্য আইনে আমাদের পরিষেবা ব্যবহারে নিষেধাজ্ঞা থাকা চলবে না"
+              }
+            },
+            "2": "আমাদের পরিষেবা ব্যবহার করে আপনি নিশ্চিত করছেন যে আপনি সব যোগ্যতার শর্ত পূরণ করেন।"
+          }
+        },
+        {
+          "heading": "অ্যাকাউন্টের দায়িত্ব",
+          "blocks": {
+            "0": "আমাদের সঙ্গে অ্যাকাউন্ট তৈরি করলে আপনি দায়ী থাকবেন:",
+            "1": {
+              "items": {
+                "0": "অ্যাকাউন্টের লগইন তথ্য গোপন রাখা",
+                "1": "আপনার অ্যাকাউন্টে ঘটা সব কার্যকলাপ",
+                "2": "অননুমোদিত প্রবেশ বা লঙ্ঘনের কথা তখনই আমাদের জানানো",
+                "3": "অ্যাকাউন্টের তথ্য সঠিক ও হালনাগাদ রাখা"
+              }
+            },
+            "2": "এই শর্তাবলি লঙ্ঘনকারী অ্যাকাউন্ট স্থগিত বা বন্ধ করার অধিকার আমরা রাখি।"
+          }
+        },
+        {
+          "heading": "প্রোডাক্ট ও দাম",
+          "blocks": {
+            "0": "সমস্ত প্রোডাক্টের বিবরণ, ছবি ও দাম বিনা নোটিসে বদলাতে পারে। আমরা সঠিক তথ্য দেখানোর সর্বোচ্চ চেষ্টা করি, তবে:",
+            "1": {
+              "items": {
+                "0": "ডিসপ্লে সেটিংসের কারণে রং ও চেহারা ভিন্ন হতে পারে",
+                "1": "দাম ভারতীয় রুপিতে (INR) দেওয়া এবং অন্যথা উল্লেখ না থাকলে প্রযোজ্য কর অন্তর্ভুক্ত",
+                "2": "টাইপের ভুলে ভুল দামে দেওয়া অর্ডার বাতিলের অধিকার আমরা রাখি",
+                "3": "প্রোডাক্টের প্রাপ্যতার নিশ্চয়তা নেই এবং বিনা নোটিসে বদলাতে পারে"
+              }
+            }
+          }
+        },
+        {
+          "heading": "অর্ডার ও পেমেন্ট",
+          "blocks": {
+            "0": "অর্ডার দিয়ে আপনি সম্মত হচ্ছেন যে:",
+            "1": {
+              "items": {
+                "0": "আপনি নির্বাচিত পেমেন্ট পদ্ধতিতে মোট অর্ডারের অর্থ কাটার অনুমতি দিচ্ছেন",
+                "1": "দেওয়া সমস্ত পেমেন্ট তথ্য সঠিক এবং আপনার নিজের",
+                "2": "আমরা নিজেদের বিবেচনায় যেকোনো অর্ডার বাতিল বা প্রত্যাখ্যান করতে পারি",
+                "3": "অর্ডার নিশ্চিতকরণ প্রোডাক্টের প্রাপ্যতার নিশ্চয়তা দেয় না"
+              }
+            },
+            "2": "পেমেন্ট তৃতীয় পক্ষের পেমেন্ট গেটওয়ের মাধ্যমে নিরাপদে প্রক্রিয়া করা হয়। আমরা আপনার কার্ডের তথ্য আমাদের সার্ভারে রাখি না।"
+          }
+        },
+        {
+          "heading": "শিপিং ও ডেলিভারি",
+          "blocks": {
+            "0": "আমরা আনুমানিক সময়ের মধ্যে অর্ডার পৌঁছে দেওয়ার চেষ্টা করি। তবে:",
+            "1": {
+              "items": {
+                "0": "ডেলিভারির সময় আনুমানিক, নিশ্চিত নয়",
+                "1": "অপ্রত্যাশিত পরিস্থিতির (আবহাওয়া, ধর্মঘট ইত্যাদি) কারণে দেরি আমাদের নিয়ন্ত্রণের বাইরে",
+                "2": "শিপিং ক্যারিয়ারের কাছে হস্তান্তরের সঙ্গে সঙ্গে ক্ষতির ঝুঁকি ও মালিকানা আপনার কাছে যায়",
+                "3": "সঠিক শিপিং তথ্য দেওয়ার দায়িত্ব আপনার"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ফেরত ও রিফান্ড",
+          "blocks": {
+            "0": "আমাদের ফেরত ও রিফান্ড নীতি নির্দিষ্ট ফেরতের সময়ের মধ্যে যোগ্য জিনিসের ক্ষেত্রে প্রযোজ্য। বিস্তারিত জানতে ফেরত নীতি দেখুন। মূল বিষয়:",
+            "1": {
+              "items": {
+                "0": "জিনিস ট্যাগসহ আসল অবস্থায় থাকতে হবে",
+                "1": "কিছু প্রোডাক্ট ক্যাটাগরি (যেমন পচনশীল, ডিজিটাল পণ্য) ফেরতযোগ্য নয়",
+                "2": "রিফান্ড মূল পেমেন্ট পদ্ধতিতে জমা হয়",
+                "3": "রিফান্ড প্রক্রিয়ার সময় 5–7 কর্মদিবস"
+              }
+            }
+          }
+        },
+        {
+          "heading": "মেধাস্বত্ব",
+          "blocks": {
+            "0": "এই ওয়েবসাইটের সমস্ত কনটেন্ট — টেক্সট, গ্রাফিক্স, লোগো, আইকন, ছবি, অডিও ক্লিপ ও সফটওয়্যারসহ (তবে সীমাবদ্ধ নয়) — [Your Store Name] বা এর কনটেন্ট সরবরাহকারীদের সম্পত্তি এবং প্রযোজ্য মেধাস্বত্ব আইনে সুরক্ষিত।",
+            "1": "আমাদের লিখিত অনুমতি ছাড়া আপনি আমাদের কনটেন্ট পুনরুৎপাদন, বিতরণ বা তা থেকে নতুন কাজ তৈরি করতে পারবেন না।"
+          }
+        },
+        {
+          "heading": "দায়বদ্ধতার সীমা",
+          "blocks": {
+            "0": "আইনে অনুমোদিত সর্বোচ্চ সীমা পর্যন্ত, [Your Store Name] নিচের বিষয়ের জন্য দায়ী থাকবে না:",
+            "1": {
+              "items": {
+                "0": "যেকোনো পরোক্ষ, আনুষঙ্গিক বা পরিণামগত ক্ষতি",
+                "1": "লাভ, তথ্য বা ব্যবসায়িক সুযোগের ক্ষতি",
+                "2": "আপনার তথ্যে অননুমোদিত প্রবেশ বা পরিবর্তনের ফলে ক্ষতি",
+                "3": "আমাদের প্ল্যাটফর্মে লিংক করা যেকোনো তৃতীয় পক্ষের কনটেন্ট বা পরিষেবা"
+              }
+            }
+          }
+        },
+        {
+          "heading": "প্রযোজ্য আইন",
+          "blocks": {
+            "0": "এই শর্তাবলি ভারতের আইন অনুযায়ী পরিচালিত ও ব্যাখ্যা করা হয়। এই শর্তাবলি থেকে উদ্ভূত যেকোনো বিরোধ [Your City], ভারতের আদালতের একচেটিয়া এখতিয়ারাধীন থাকবে।"
+          }
+        },
+        {
+          "heading": "এই শর্তাবলির পরিবর্তন",
+          "blocks": {
+            "0": "আমরা যেকোনো সময় এই শর্তাবলি আপডেট বা পরিবর্তনের অধিকার রাখি। এই পৃষ্ঠায় প্রকাশের সঙ্গে সঙ্গে পরিবর্তন কার্যকর হবে। পরিবর্তনের পরও পরিষেবা ব্যবহার চালিয়ে গেলে তা সংশোধিত শর্তাবলির স্বীকৃতি বলে গণ্য হবে।"
+          }
+        },
+        {
+          "heading": "যোগাযোগ করুন",
+          "blocks": {
+            "0": "এই শর্তাবলি নিয়ে কোনো প্রশ্ন থাকলে আমাদের সঙ্গে যোগাযোগ করুন:",
+            "1": {
+              "items": {
+                "0": "ইমেলে: legal@yourstore.com",
+                "1": "এই পৃষ্ঠায় গিয়ে: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "আমাদের ব্লগ",
+    "allCategories": "সব",
+    "breadcrumbHome": "হোম",
+    "breadcrumbBlog": "ব্লগ",
+    "readFullArticle": "পুরো নিবন্ধ পড়ুন",
+    "recentPosts": "সাম্প্রতিক পোস্ট",
+    "relatedPosts": "সম্পর্কিত পোস্ট",
+    "keywords": "কীওয়ার্ড",
+    "nextArticle": "পরের নিবন্ধ"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "প্রশংসাপত্র",
+    "eyebrow": "গ্রাহকের কথা",
+    "heading": "আমাদের গ্রাহকরা কী বলেন",
+    "paragraph": "যাঁরা আমাদের থেকে কেনাকাটা করেন, তাঁদের সত্যিকারের গল্প।",
+    "emptyTitle": "এখনও কোনো প্রশংসাপত্র নেই",
+    "emptyText": "শীঘ্রই আবার দেখুন - আমরা সবসময় আমাদের গ্রাহকদের কাছ থেকে নতুন গল্প সংগ্রহ করছি।"
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "tempDetail": "বিবরণ",
+        "logoImage": "লোগো ছবি",
+        "faviconImage": "ফেভিকন ছবি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "status": "স্ট্যাটাস",
+        "statusLabel": "স্ট্যাটাস",
+        "sellerState": "বিক্রেতার রাজ্য",
+        "allowCodPayment": "ক্যাশ অন ডেলিভারি অনুমতি",
+        "paymentDetail": "পেমেন্টের বিবরণ",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "বিক্রেতার সেটিং",
+        "Step1": "ওয়েব টেমপ্লেটের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "শিরোনাম",
+        "tempDetail": "বিবরণ",
+        "logoImage": "লোগো ছবি",
+        "faviconImage": "ফেভিকন ছবি",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "status": "স্ট্যাটাস",
+        "statusLabel": "স্ট্যাটাস",
+        "sellerState": "বিক্রেতার রাজ্য",
+        "allowCodPayment": "ক্যাশ অন ডেলিভারি অনুমতি",
+        "paymentDetail": "পেমেন্টের বিবরণ",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মুছে ফেলার তারিখ",
+        "createById": "তৈরিকারীর আইডি",
+        "updateById": "আপডেটকারীর আইডি",
+        "deleteById": "মুছে ফেলার ব্যক্তির আইডি",
+        "isDelete": "মুছে ফেলা হয়েছে"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "বিক্রেতার ডিজাইন সেটিং",
+        "Step1": "ওয়েব টেমপ্লেটের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "আইডি",
+        "name": "ফিচার",
+        "description": "বিবরণ",
+        "icon": "আইকন",
+        "sortOrder": "সাজানোর ক্রম",
+        "isActive": "সক্রিয়",
+        "vendorId": "বিক্রেতা",
+        "vendorName": "বিক্রেতা",
+        "createDate": "তৈরির তারিখ",
+        "updateDate": "আপডেটের তারিখ",
+        "deleteDate": "মোছার তারিখ",
+        "createById": "তৈরি করেছেন",
+        "updateById": "আপডেট করেছেন",
+        "deleteById": "মুছেছেন",
+        "isDelete": "মুছে ফেলা"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ইমপোর্ট অ্যাকশন",
+        "importRemark": "ইমপোর্ট মন্তব্য",
+        "modelname": "ব্র্যান্ড ফিচার",
+        "Step1": "ব্র্যান্ড ফিচারের বিবরণ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "ডেলিভারি খরচ পরীক্ষা করুন",
+    "placeholder": "পিনকোড লিখুন",
+    "checkButton": "পরীক্ষা করুন",
+    "checking": "পরীক্ষা করা হচ্ছে...",
+    "invalidPinCode": "অনুগ্রহ করে একটি বৈধ ৬-সংখ্যার পিনকোড লিখুন।",
+    "resultAvailable": "আনুমানিক ডেলিভারি খরচ: ₹{{amount}}",
+    "unavailable": "এই পণ্যের জন্য এখন ডেলিভারি খরচের অনুমান উপলব্ধ নেই।",
+    "noSavedAddress": "আপনার এখনও কোনো সংরক্ষিত ঠিকানা নেই।",
+    "addAddressLink": "একটি ঠিকানা যোগ করুন",
+    "addAddressDialogTitle": "ঠিকানা যোগ করুন",
+    "nameLabel": "পুরো নাম",
+    "mobileLabel": "মোবাইল নম্বর",
+    "addressLabel": "ঠিকানা",
+    "cityLabel": "শহর",
+    "stateLabel": "রাজ্য",
+    "pinCodeLabel": "পিনকোড",
+    "addAddressError": "ঠিকানা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+    "saving": "সংরক্ষণ করা হচ্ছে...",
+    "saveAddress": "ঠিকানা সংরক্ষণ করুন",
+    "cancel": "বাতিল করুন",
+    "checkNowButton": "এখনই পরীক্ষা করুন",
+    "loadingAddresses": "আপনার ঠিকানাগুলো লোড হচ্ছে...",
+    "defaultAddress": "ডিফল্ট",
+    "addNewAddressOption": "নতুন ঠিকানা যোগ করুন",
+    "changeAddress": "ঠিকানা পরিবর্তন করুন",
+    "orEnterPinCode": "অথবা একটি পিনকোড লিখুন"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  }
+}

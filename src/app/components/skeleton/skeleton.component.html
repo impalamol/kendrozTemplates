@@ -1,0 +1,18 @@
+<p-table [responsiveLayout]="'stack'" styleClass="p-datatable-customers" [value]="[0,1,2,3,4,5,6,7,8,9]" [showCurrentPageReport]="true">
+    <ng-template pTemplate="header">
+        <tr>
+            @for (item of cols; track item) {
+              <th style="width:200px">{{ item.header }}</th>
+            }
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body">
+        <tr>
+            @for (item of cols; track item) {
+              <td style="width:200px">
+                <p-skeleton></p-skeleton>
+              </td>
+            }
+        </tr>
+    </ng-template>
+</p-table>

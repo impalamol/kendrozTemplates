@@ -1,0 +1,16 @@
+<ol class="stepper stepper{{ variant }}" [style.--progress]="progressPercent + '%'">
+  @for (label of labels; track label; let i = $index) {
+    <li class="stepperStep" [class.isDone]="currentStep > i + 1" [class.isCurrent]="currentStep === i + 1"
+      [attr.aria-current]="currentStep === i + 1 ? 'step' : null">
+      <span class="stepperMarker">
+        @if (currentStep > i + 1) {
+          <i class="ri-check-line" aria-hidden="true"></i>
+        } @else {
+          <i class="stepperIcon" [class]="icons[i]" aria-hidden="true"></i>
+          <span class="stepperNum">{{ i + 1 }}</span>
+        }
+      </span>
+      <span class="stepperLabel">{{ label | translate }}</span>
+    </li>
+  }
+</ol>

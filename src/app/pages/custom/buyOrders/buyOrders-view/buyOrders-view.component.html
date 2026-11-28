@@ -1,0 +1,628 @@
+<app-page-breadcrumb [scrollTrigger]="viewId"
+  [links]="[{ label: 'buyOrder.breadcrumbLabel' | translate, link: '/buyOrders' }, { label: item.orderId }]"></app-page-breadcrumb>
+
+@if (item) {
+  <section class="orderDetails">
+    <div class="container">
+      <div class="row">
+        <div class="pgHeader">
+          <div class="pgTitle">
+            <h2>{{ 'buyOrder.view.orderDetailsTitle' | translate }}</h2>
+            @if (item.createDate) {
+              @let placedOnDate = item.createDate | date:'dd MMM, yyyy';
+              <p>{{ 'buyOrder.view.placedOn' | translate:{date: placedOnDate} }}</p>
+            }
+          </div>
+          <span class="tag statusBadge statusBadge{{ statusClass(item.orderStatus) | titlecase }}">
+            {{ statusText(item.orderStatus) | translate }}
+          </span>
+        </div>
+        <div class="col-lg-8 col-xl-8 col-xxl-8 mb-3">
+          <div class="orderInfoCard">
+            <h4>{{ 'buyOrder.view.orderTrackingTitle' | translate }}</h4>
+            <ol class="trackSteps" [attr.aria-label]="'buyOrder.view.orderProgress' | translate">
+              @for (step of trackSteps; track step.label) {
+                <li class="trackStep trackStep{{ step.state | titlecase }}" [attr.aria-current]="step.state === 'current' ? 'step' : null">
+                  <span class="trackDot" aria-hidden="true"></span>
+                  <span class="trackLabel">{{ step.label | translate }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+          @if (orderItems.length) {
+            <div class="orderInfoCard">
+              <h4>{{ 'buyOrder.view.itemsOrderedTitle' | translate }}</h4>
+              <div class="orderItemsList">
+                @for (group of itemGroups; track group.key) {
+                  @let lineItem = group.first;
+                  <div class="orderLineItem">
+                    <figure>
+                      @if (lineItem.image) {
+                        <img [src]="lineItem.image | showImg" [alt]="lineItem.name" />
+                      } @else {
+                        <span class="placeholderInitial">{{ lineItem.name ? (lineItem.name | slice:0:1) : '-' }}</span>
+                      }
+                    </figure>
+                    <div class="lineItemInfo">
+                      <h5>{{ lineItem.name }}</h5>
+                      <span>{{ 'buyOrder.view.qty' | translate:{qty: group.orderedQty} }}</span>
+                      @if (group.gst && group.gstAmount > 0) {
+                        <span class="lineGst">+ {{ group.gst.label }}:
+                          ₹{{ group.gstAmount | number: '1.2-2' }}</span>
+                      }
+                      @if (group.couponAmount > 0) {
+                        <span class="lineCoupon">Coupon discount: -₹{{ group.couponAmount | number: '1.2-2' }}</span>
+                      }
+                      @if (group.hasReturn) {
+                        <div class="lineStatuses">
+                          @for (count of group.statusCounts; track count.status) {
+                            <span class="lineTag lineTag{{ statusClass(count.status) | titlecase }}">{{ count.qty }} × {{ statusText(count.status) | translate }}</span>
+                          }
+                        </div>
+                        @if (group.lastReturn; as ret) {
+                          <p class="lineReturnInfo">
+                            {{ 'buyOrder.view.returnReasonPrefix' | translate }}{{ ret.returnReason || '-' }}
+                            @if (ret.returnRequestDate) {
+                              @let requestedOnDate = ret.returnRequestDate | date:'dd MMM, yyyy';
+                              <span>{{ 'buyOrder.view.requestedOn' | translate:{date: requestedOnDate} }}</span>
+                            }
+                            @if (ret.returnComment) {
+                              <br /><span class="mutedText">"{{ ret.returnComment }}"</span>
+                            }
+                          </p>
+                          @if (returnMediaOf(ret); as returnFiles) {
+                            @if (returnFiles.length) {
+                              <div class="returnMediaThumbs" [attr.aria-label]="'buyOrder.view.photosVideosWithReturn' | translate">
+                                @for (file of returnFiles; track file.filePath) {
+                                  <a [href]="mediaUrl(file)" target="_blank" rel="noopener" [attr.aria-label]="'buyOrder.view.openFile' | translate:{fileName: file.fileName}">
+                                    @if (isVideo(file)) {
+                                      <video [src]="mediaUrl(file)" muted preload="metadata"></video>
+                                      <i class="ri-play-circle-fill mediaBadge" aria-hidden="true"></i>
+                                    } @else {
+                                      <img [src]="mediaUrl(file)" [alt]="file.fileName" loading="lazy" />
+                                    }
+                                  </a>
+                                }
+                              </div>
+                            }
+                          }
+                        }
+                      }
+                      @if (canReturnGroup(group)) {
+                        <button type="button" class="button buttonOutline buttonSm lineReturnBtn" data-preview-action (click)="openReturn(group)">
+                          <i class="ri-arrow-go-back-line" aria-hidden="true"></i>
+                          {{ 'buyOrder.view.returnItem' | translate }}{{ group.returnableQty < group.orderedQty ? (('buyOrder.view.leftSuffix' | translate:{qty: group.returnableQty})) : '' }}
+                        </button>
+                      }
+                      @if (canReview && lineItem.productId) {
+                        @if (reviewFor(lineItem); as review) {
+                          <div class="lineReview">
+                            <span class="reviewStars" [attr.aria-label]="'buyOrder.view.youRatedOutOf5' | translate:{rating: review.rating}">
+                              @for (star of starIcons(review.rating); track $index) {
+                                <i [class]="star" aria-hidden="true"></i>
+                              }
+                            </span>
+                            @if (reviewMediaOf(review).length; as mediaCount) {
+                              <span class="mutedText" [attr.aria-label]="'buyOrder.view.mediaAttached' | translate:{count: mediaCount}">
+                                <i class="ri-attachment-2" aria-hidden="true"></i> {{ mediaCount }}
+                              </span>
+                            }
+                            <span class="lineTag lineTag{{ reviewState(review).css | titlecase }}">{{ reviewState(review).text | translate }}</span>
+                            <button type="button" class="linkBtn" (click)="openReview(lineItem)">{{ 'buyOrder.view.editReview' | translate }}</button>
+                          </div>
+                        } @else {
+                          <button type="button" class="linkBtn lineReview" (click)="openReview(lineItem)">
+                            <i class="ri-star-line" aria-hidden="true"></i> {{ 'buyOrder.view.rateAndReviewShort' | translate }}
+                          </button>
+                        }
+                      }
+                    </div>
+                    <span class="lineItemPrice">
+                      ₹
+                      {{ group.totalAmount | number: '1.2-2' }}
+                    </span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <div class="orderInfoCard">
+            <h4>{{ 'buyOrder.view.shippingAddressTitle' | translate }}</h4>
+            <p class="addressText">
+              @if (item.shippingName) {
+                <strong>{{ item.shippingName }}</strong>
+              }
+              @if (item.shippingName) {
+                <span><br /></span>
+              }
+              @if (item.shippingAddressLine1) {
+                <span>{{ item.shippingAddressLine1 }}@if (item.shippingAddressLine2) {
+                  <span>, {{ item.shippingAddressLine2 }}</span>
+                }<br /></span>
+              }
+              @if (item.shippingCity || item.shippingState || item.shippingPinCode) {
+                <span>{{ item.shippingCity }}@if (item.shippingState) {
+                  <span>, {{ item.shippingState }}</span>
+                } {{ item.shippingPinCode }}<br /></span>
+              }
+              @if (item.shippingCountryLabel || item.shippingCountry) {
+                <span>{{ item.shippingCountryLabel || item.shippingCountry }}<br /></span>
+              }
+              @if (item.shippingMobile) {
+                <span><i class="ri-phone-line"></i> {{ item.shippingMobile }}</span>
+              }
+              @if (!item.shippingName && !item.shippingAddressLine1 && !item.shippingCity) {
+                <span>-</span>
+              }
+            </p>
+          </div>
+          <div class="orderInfoCard">
+            <h4>{{ 'buyOrder.view.billingAddressTitle' | translate }}</h4>
+            <p class="addressText">
+              @if (item.billingName) {
+                <strong>{{ item.billingName }}</strong>
+              }
+              @if (item.billingName) {
+                <span><br /></span>
+              }
+              @if (item.billingAddressLine1) {
+                <span>{{ item.billingAddressLine1 }}@if (item.billingAddressLine2) {
+                  <span>, {{ item.billingAddressLine2 }}</span>
+                }<br /></span>
+              }
+              @if (item.billingCity || item.billingState || item.billingPinCode) {
+                <span>{{ item.billingCity }}@if (item.billingState) {
+                  <span>, {{ item.billingState }}</span>
+                } {{ item.billingPinCode }}<br /></span>
+              }
+              @if (item.billingCountryLabel || item.billingCountry) {
+                <span>{{ item.billingCountryLabel || item.billingCountry }}<br /></span>
+              }
+              @if (item.billingEmailId) {
+                <span><i class="ri-mail-line"></i> {{ item.billingEmailId }}<br /></span>
+              }
+              @if (item.billingMobile) {
+                <span><i class="ri-phone-line"></i> {{ item.billingMobile }}</span>
+              }
+              @if (!item.billingName && !item.billingAddressLine1 && !item.billingCity) {
+                <span>-</span>
+              }
+            </p>
+          </div>
+          <div class="orderInfoCard">
+            <h4>{{ 'buyOrder.view.paymentInfoTitle' | translate }}</h4>
+            <div class="orderMeta">
+              <span class="metaLabel">{{ 'buyOrder.view.paymentMethod' | translate }}</span>
+              <span class="metaValue">{{ item.paymentMethodLabel || item.paymentMethod || '-' }}</span>
+            </div>
+            <div class="orderMeta">
+              <span class="metaLabel">{{ 'buyOrder.view.paymentStatus' | translate }}</span>
+              <span class="metaValue">{{ isCancelledUnpaid ? ('buyOrder.view.notChargedCancelled' | translate) : (item.paymentStatusLabel || item.paymentStatus || '-') }}</span>
+            </div>
+            @if (item.transactionId) {
+              <div class="orderMeta">
+                <span class="metaLabel">{{ 'buyOrder.view.transactionId' | translate }}</span>
+                <span class="metaValue">{{ item.transactionId }}</span>
+              </div>
+            }
+          </div>
+          @if (shipment?.trackingNumber) {
+            <div class="orderInfoCard">
+              <h4>{{ 'buyOrder.view.trackingTitle' | translate }}</h4>
+              <div class="orderMeta">
+                <span class="metaLabel">{{ 'buyOrder.view.trackingNumber' | translate }}</span>
+                <span class="metaValue">{{ shipment?.trackingNumber }}</span>
+              </div>
+              <div class="orderMeta">
+                <span class="metaLabel">{{ 'buyOrder.view.courier' | translate }}</span>
+                <span class="metaValue">{{ shipment?.carrier }}</span>
+              </div>
+              @if (shipment?.estimatedDeliveryDate) {
+                <div class="orderMeta">
+                  <span class="metaLabel">{{ 'buyOrder.view.estimatedDelivery' | translate }}</span>
+                  <span class="metaValue">{{ shipment?.estimatedDeliveryDate | date:'dd/MM/yyyy' }}</span>
+                </div>
+              }
+              @if (shipment?.labelUrl) {
+                <a [href]="shipment?.labelUrl" target="_blank">
+                  {{ 'buyOrder.view.viewLabel' | translate }}
+                </a>
+              }
+            </div>
+          }
+          @if (item.customerProvideNote) {
+            <div class="orderInfoCard">
+              <h4>{{ 'buyOrder.view.orderNotesTitle' | translate }}</h4>
+              <p class="addressText">{{ item.customerProvideNote }}</p>
+            </div>
+          }
+          @if (showRefundInfo) {
+            <div class="orderInfoCard">
+              <h4>{{ 'buyOrder.view.refundInfoTitle' | translate }}</h4>
+              <div class="orderMeta">
+                <span class="metaLabel">{{ 'buyOrder.view.refundStatus' | translate }}</span>
+                <span class="metaValue">{{ item.refundStatus }}</span>
+              </div>
+              @if (item.refundAmount) {
+                <div class="orderMeta">
+                  <span class="metaLabel">{{ 'buyOrder.view.refundAmount' | translate }}</span>
+                  <span class="metaValue">
+                    ₹
+                    {{ item.refundAmount | number: '1.2-2' }}
+                  </span>
+                </div>
+              }
+              @for (refund of refunds; track refund.id) {
+                <div class="refundBreakdown">
+                  <p class="addressText"><strong>{{ (refund.kind === 'Cancellation' ? 'buyOrder.view.refundForCancelled' : 'buyOrder.view.refundForReturned') | translate }}</strong>
+                    · {{ refund.date | date:'dd MMM, yyyy' }}</p>
+                  @for (line of refund.items; track $index) {
+                    <div class="orderMeta">
+                      <span class="metaLabel">{{ line.qty }} × {{ line.name }}
+                        @if (line.itemAmount != null) {
+                          @let itemAmountFmt = line.itemAmount | number:'1.2-2';
+                          @let couponShareFmt = line.couponShare | number:'1.2-2';
+                          @let taxFmt = line.tax | number:'1.2-2';
+                          <small class="refundLineParts">({{ 'buyOrder.view.pricePart' | translate:{price: itemAmountFmt} }}@if (line.couponShare) {{{ 'buyOrder.view.couponSharePart' | translate:{amount: couponShareFmt} }}}@if (line.tax) {{{ 'buyOrder.view.taxPart' | translate:{amount: taxFmt} }}})</small>
+                        }
+                      </span>
+                      <span class="metaValue">&#8377;{{ line.refundable | number:'1.2-2' }}</span>
+                    </div>
+                  }
+                  <div class="orderMeta">
+                    <span class="metaLabel">{{ 'buyOrder.view.itemsTotal' | translate }}</span>
+                    <span class="metaValue">&#8377;{{ refund.itemsAmount | number:'1.2-2' }}</span>
+                  </div>
+                  <div class="orderMeta">
+                    <span class="metaLabel">{{ 'buyOrder.view.shippingChargeRefunded' | translate }}</span>
+                    <span class="metaValue">+ &#8377;{{ refund.shippingRefund | number:'1.2-2' }}</span>
+                  </div>
+                  <div class="orderMeta">
+                    <span class="metaLabel">{{ 'buyOrder.view.amountBeforeDeductions' | translate }}</span>
+                    <span class="metaValue">&#8377;{{ refund.grossAmount | number:'1.2-2' }}</span>
+                  </div>
+                  @for (d of refund.deductions; track $index) {
+                    <div class="orderMeta">
+                      <span class="metaLabel">{{ 'buyOrder.view.lessPrefix' | translate }}{{ d.type }}{{ d.note ? ' (' + d.note + ')' : '' }}</span>
+                      <span class="metaValue">− &#8377;{{ d.amount | number:'1.2-2' }}</span>
+                    </div>
+                  }
+                  @if (refund.deductions.length) {
+                    <div class="orderMeta">
+                      <span class="metaLabel">{{ 'buyOrder.view.totalDeductions' | translate }}</span>
+                      <span class="metaValue">− &#8377;{{ refund.totalDeductions | number:'1.2-2' }}</span>
+                    </div>
+                  }
+                  <div class="orderMeta">
+                    <span class="metaLabel">{{ 'buyOrder.view.finalRefundableAmount' | translate }}</span>
+                    <span class="metaValue">&#8377;{{ refund.refundableAmount | number:'1.2-2' }}</span>
+                  </div>
+                  <div class="orderMeta">
+                    <span class="metaLabel"><strong>{{ 'buyOrder.view.amountRefunded' | translate }}</strong></span>
+                    <span class="metaValue"><strong>&#8377;{{ refund.actualAmount | number:'1.2-2' }}</strong></span>
+                  </div>
+                  @if (refund.retainedAmount > 0) {
+                    <div class="orderMeta">
+                      <span class="metaLabel">{{ 'buyOrder.view.amountKeptBack' | translate }}</span>
+                      <span class="metaValue">&#8377;{{ refund.retainedAmount | number:'1.2-2' }}</span>
+                    </div>
+                  }
+                  @if (refund.reference) {
+                    <div class="orderMeta">
+                      <span class="metaLabel">{{ 'buyOrder.view.refundReference' | translate }}</span>
+                      <span class="metaValue">{{ refund.reference }}</span>
+                    </div>
+                  }
+                </div>
+              }
+              @if (refunds.length) {
+                <div class="refundBreakdown refundSummary">
+                  <div class="orderMeta">
+                    <span class="metaLabel">{{ 'buyOrder.view.orderTotal' | translate }}</span>
+                    <span class="metaValue">&#8377;{{ (item.orderTotalAmt || 0) | number:'1.2-2' }}</span>
+                  </div>
+                  <div class="orderMeta">
+                    <span class="metaLabel"><strong>{{ 'buyOrder.view.totalRefunded' | translate }}</strong></span>
+                    <span class="metaValue"><strong>&#8377;{{ totalRefunded | number:'1.2-2' }}</strong></span>
+                  </div>
+                  <div class="orderMeta">
+                    <span class="metaLabel">{{ 'buyOrder.view.notRefundedFromTotal' | translate }}</span>
+                    <span class="metaValue">&#8377;{{ (item.orderTotalAmt || 0) - totalRefunded | number:'1.2-2' }}</span>
+                  </div>
+                </div>
+              }
+              @if (item.refundNotes) {
+                <p class="addressText">{{ item.refundNotes }}</p>
+              }
+            </div>
+          } @else if (item.refundNotes || isCancelledUnpaid) {
+            <div class="orderInfoCard">
+              <h4>{{ (isCancelledUnpaid ? 'buyOrder.view.cancellationLabel' : statusText(item.orderStatus)) | translate }}{{ 'buyOrder.view.detailsSuffix' | translate }}</h4>
+              @if (item.refundNotes) {
+                <p class="addressText">{{ item.refundNotes }}</p>
+              }
+              @if (isCancelledUnpaid) {
+                <p class="addressText">{{ 'buyOrder.view.noPaymentReceived' | translate }}</p>
+              }
+            </div>
+          }
+        </div>
+        <div class="col-lg-4 col-xl-4 col-xxl-4">
+          @if (canRetryPayment || canCancel || canReturn || returnWindowClosed || returnInReview) {
+            <div class="orderInfoCard orderActions">
+              <h4>{{ 'buyOrder.view.needHelpTitle' | translate }}</h4>
+              @if (canRetryPayment) {
+                <p>{{ 'buyOrder.view.paymentNotCompleted' | translate }}</p>
+                @if (paymentError) {
+                  <p class="paymentErrorText">{{ paymentError }}</p>
+                }
+                <button type="button" class="button buttonPrimary buttonBlock" [disabled]="isProcessingPayment" data-preview-action (click)="retryPayment()">
+                  {{ (isProcessingPayment ? 'buyOrder.view.processing' : 'buyOrder.view.retryPayment') | translate }}
+                </button>
+              }
+              @if (canCancel) {
+                <p>{{ 'buyOrder.view.canCancelText' | translate }}</p>
+                <button type="button" class="button buttonBlock cancelOrderBtn" data-preview-action (click)="openCancel()">{{ 'buyOrder.view.cancelOrder' | translate }}</button>
+              }
+              @if (canReturn) {
+                @let returnDeadlineDate = returnDeadline | date:'dd MMM, yyyy';
+                <p>{{ 'buyOrder.view.canReturnText' | translate:{date: returnDeadlineDate} }}</p>
+                <button type="button" class="button buttonOutline buttonBlock" data-preview-action (click)="openReturn()">{{ 'buyOrder.view.returnItems' | translate }}</button>
+              }
+              @if (returnWindowClosed) {
+                @let returnDeadlineClosedDate = returnDeadline | date:'dd MMM, yyyy';
+                <p class="mutedText">{{ 'buyOrder.view.returnWindowClosedText' | translate:{date: returnDeadlineClosedDate} }}</p>
+              }
+              @if (returnInReview) {
+                <p class="mutedText">{{ 'buyOrder.view.returnInReviewText' | translate }}</p>
+              }
+            </div>
+          }
+          <div class="orderSummary">
+            <h4>{{ 'buyOrder.view.orderSummaryTitle' | translate }}</h4>
+            <div class="orderTotals">
+              <div class="orderTotalsRows">
+                <div class="orderTotalsRow">
+                  <span class="orderTotalsLabel">{{ 'buyOrder.view.subtotal' | translate }}</span>
+                  <span class="orderTotalsValue">
+                    ₹
+                    {{ (item.subTotalAmount || 0) | number: '1.2-2' }}
+                  </span>
+                </div>
+                <div class="orderTotalsRow">
+                  <span class="orderTotalsLabel">{{ 'buyOrder.view.shipping' | translate }}</span>
+                  <span class="orderTotalsValue">
+                    ₹
+                    {{ (item.shippingAmount || 0) | number: '1.2-2' }}
+                  </span>
+                </div>
+                @if (item.couponAmount) {
+                  <div class="orderTotalsRow">
+                    <span class="orderTotalsLabel">{{ 'buyOrder.view.discount' | translate }} {{ item.couponCode ? '(' + item.couponCode + ')' : '' }}</span>
+                    <span class="orderTotalsValue isDiscount">
+                      − ₹
+                      {{ item.couponAmount | number: '1.2-2' }}
+                    </span>
+                  </div>
+                }
+                @if (item.couponAmount) {
+                  <div class="orderTotalsRow">
+                    <span class="orderTotalsLabel">{{ 'buyOrder.view.taxableValue' | translate }}</span>
+                    <span class="orderTotalsValue">
+                      ₹
+                      {{ taxableAmount | number: '1.2-2' }}
+                    </span>
+                  </div>
+                }
+                @for (g of gstRows; track g.label) {
+                  <div class="orderTotalsRow">
+                    <span class="orderTotalsLabel">{{ g.label }}</span>
+                    <span class="orderTotalsValue">
+                      ₹
+                      {{ g.amount | number: '1.2-2' }}
+                    </span>
+                  </div>
+                } @empty {
+                  @if (item.totalGstAmount) {
+                    <div class="orderTotalsRow">
+                      <span class="orderTotalsLabel">{{ 'buyOrder.view.gst' | translate }}</span>
+                      <span class="orderTotalsValue">
+                        ₹
+                        {{ item.totalGstAmount | number: '1.2-2' }}
+                      </span>
+                    </div>
+                  }
+                }
+                <div class="orderTotalsRow orderTotalsRowTotal">
+                  <span class="orderTotalsLabel">{{ 'buyOrder.view.total' | translate }}</span>
+                  <span class="orderTotalsValue">
+                    ₹
+                    {{ (item.orderTotalAmt || 0) | number: '1.2-2' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            @if (!isCancelledUnpaid) {
+              <button type="button" class="button buttonOutline buttonBlock invoiceBtn" [disabled]="invoiceBusy" (click)="downloadInvoice()">
+                <i class="ri-file-download-line"></i> {{ (invoiceBusy ? 'buyOrder.view.preparingInvoice' : 'buyOrder.view.downloadInvoice') | translate }}
+              </button>
+            }
+            <button type="button" class="button buttonPrimary buttonBlock" (click)="navigateHome()">{{ 'buyOrder.view.backToMyOrders' | translate }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p-dialog [header]="'buyOrder.view.dialogs.cancelHeader' | translate" [(visible)]="cancelOpen" [modal]="true" [closable]="!actionBusy" [baseZIndex]="1050" appendTo="body" [blockScroll]="true" styleClass="orderDialog"
+    [breakpoints]="{'640px': '92vw'}" [style]="{width: '460px'}">
+    <div class="orderActionForm">
+      <p>{{ 'buyOrder.view.dialogs.willBeCancelled' | translate:{orderId: item.orderId} }}</p>
+      <label for="cancelReason">{{ 'buyOrder.view.dialogs.whyCancelling' | translate }}</label>
+      <p-select inputId="cancelReason" name="cancelReason" styleClass="orderSelect" panelStyleClass="orderSelectPanel" appendTo="body"
+        [options]="cancelReasonOptions" optionLabel="label" optionValue="value" [(ngModel)]="cancelReason" [placeholder]="'buyOrder.view.selectReason' | translate"></p-select>
+      <label for="cancelNote">{{ 'buyOrder.view.dialogs.anythingElse' | translate }}</label>
+      <textarea id="cancelNote" name="cancelNote" class="input" rows="3" maxlength="300" [(ngModel)]="cancelNote"></textarea>
+      @if (isPaidOnline) {
+        <p class="mutedText">{{ 'buyOrder.view.dialogs.paidOnlineRefundPrefix' | translate }}
+          ₹{{ (item.orderTotalAmt || 0) | number: '1.2-2' }}
+          {{ 'buyOrder.view.dialogs.paidOnlineRefundSuffix' | translate }}</p>
+      } @else {
+        <p class="mutedText">{{ 'buyOrder.view.dialogs.noPaymentNoRefund' | translate }}</p>
+      }
+      <div class="orderActionButtons">
+        <button type="button" class="button buttonOutline" [disabled]="actionBusy" (click)="cancelOpen = false">{{ 'buyOrder.view.dialogs.keepOrder' | translate }}</button>
+        <button type="button" class="button cancelOrderBtn" [disabled]="actionBusy" (click)="submitCancel()">
+          {{ (actionBusy ? 'buyOrder.view.dialogs.cancelling' : 'buyOrder.view.cancelOrder') | translate }}
+        </button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <p-dialog [header]="'buyOrder.view.dialogs.returnHeader' | translate" [(visible)]="returnOpen" [modal]="true" [closable]="!actionBusy" [baseZIndex]="1050" appendTo="body" [blockScroll]="true" styleClass="orderDialog"
+    [breakpoints]="{'640px': '92vw'}" [style]="{width: '520px'}">
+    @if (returnGroup; as group) {
+      <div class="orderActionForm">
+        @if (returnableGroups.length > 1) {
+          <label for="returnProductPick">{{ 'buyOrder.view.dialogs.itemToReturn' | translate }}</label>
+          <p-select inputId="returnProductPick" name="returnProductPick" styleClass="orderSelect" panelStyleClass="orderSelectPanel" appendTo="body"
+            [options]="returnableGroupOptions" optionLabel="label" optionValue="key" [ngModel]="group.key" (ngModelChange)="selectReturnGroup($event)"></p-select>
+        }
+        <div class="returnProduct">
+          <figure>
+            @if (group.first.image) {
+              <img [src]="group.first.image | showImg" [alt]="group.name" />
+            } @else {
+              <span class="placeholderInitial">{{ group.name | slice:0:1 }}</span>
+            }
+          </figure>
+          <div>
+            <h5>{{ group.name }}</h5>
+            <span class="mutedText">{{ 'buyOrder.view.dialogs.orderLabelSmall' | translate:{orderId: item.orderId} }}</span>
+          </div>
+        </div>
+        <dl class="returnQtyInfo">
+          <div><dt>{{ 'buyOrder.view.dialogs.ordered' | translate }}</dt><dd>{{ group.orderedQty }}</dd></div>
+          @if (group.inReturnQty) {
+            <div><dt>{{ 'buyOrder.view.dialogs.alreadyReturnedInReturn' | translate }}</dt><dd>{{ group.inReturnQty }}</dd></div>
+          }
+          <div><dt>{{ 'buyOrder.view.dialogs.availableToReturn' | translate }}</dt><dd>{{ group.returnableQty }}</dd></div>
+        </dl>
+        <label for="returnQty">{{ 'buyOrder.view.dialogs.quantityToReturn' | translate }}</label>
+        @if (group.returnableQty > 1) {
+          <p-select inputId="returnQty" name="returnQty" styleClass="orderSelect" panelStyleClass="orderSelectPanel" appendTo="body"
+            [options]="returnQtyOptions" [(ngModel)]="returnQty"></p-select>
+        } @else {
+          <p id="returnQty" class="returnQtyFixed">1</p>
+        }
+        <label for="returnReason">{{ 'buyOrder.view.dialogs.reasonForReturn' | translate }}</label>
+        <p-select inputId="returnReason" name="returnReason" styleClass="orderSelect" panelStyleClass="orderSelectPanel" appendTo="body"
+          [options]="returnReasonOptions" optionLabel="label" optionValue="value" [(ngModel)]="returnReason" [placeholder]="'buyOrder.view.selectReason' | translate"></p-select>
+        <label for="returnNote">{{ (returnNoteRequired ? 'buyOrder.view.dialogs.pleaseDescribeProblem' : 'buyOrder.view.dialogs.commentOptional') | translate }}</label>
+        <textarea id="returnNote" name="returnNote" class="input" rows="3" maxlength="300" [(ngModel)]="returnNote"
+          [attr.aria-required]="returnNoteRequired"></textarea>
+        <label for="returnMediaInput">{{ 'buyOrder.view.dialogs.photosVideosOfItem' | translate }}</label>
+        <div class="reviewMediaGrid">
+          @for (file of returnMedia; track file.filePath) {
+            <div class="reviewMediaItem">
+              @if (isVideo(file)) {
+                <video [src]="mediaUrl(file)" muted preload="metadata" [attr.aria-label]="file.fileName"></video>
+                <i class="ri-play-circle-fill mediaBadge" aria-hidden="true"></i>
+              } @else {
+                <img [src]="mediaUrl(file)" [alt]="file.fileName" />
+              }
+              <button type="button" class="mediaRemove" [disabled]="actionBusy" (click)="removeReturnMedia(file)"
+                [attr.aria-label]="'buyOrder.view.dialogs.removeFile' | translate:{fileName: file.fileName}">
+                <i class="ri-close-line" aria-hidden="true"></i>
+              </button>
+            </div>
+          }
+          @for (n of returnUploadingSlots; track $index) {
+            <div class="reviewMediaItem uploading" [attr.aria-label]="'buyOrder.view.dialogs.uploading' | translate"><i class="ri-loader-4-line spin" aria-hidden="true"></i></div>
+          }
+          @if (returnMedia.length + returnUploading < mediaLimits.maxFiles) {
+            <label class="reviewMediaItem mediaAdd" for="returnMediaInput">
+              <i class="ri-image-add-line" aria-hidden="true"></i>
+              <span>{{ 'buyOrder.view.dialogs.add' | translate }}</span>
+            </label>
+          }
+        </div>
+        <input id="returnMediaInput" #returnMediaInput type="file" class="visually-hidden" multiple [accept]="mediaAccept"
+          (change)="addReturnMedia(returnMediaInput)" />
+        <p class="mutedText">{{ 'buyOrder.view.dialogs.showingDamageHelps' | translate:{max: mediaLimits.maxFiles} }}</p>
+        <p class="mutedText">
+          {{ 'buyOrder.view.dialogs.estimatedRefund' | translate }}
+          <strong>₹{{ returnRefundEstimate | number: '1.2-2' }}</strong>
+          {{ 'buyOrder.view.dialogs.estimatedRefundNote' | translate }}
+        </p>
+        <div class="orderActionButtons">
+          <button type="button" class="button buttonOutline" [disabled]="actionBusy" (click)="returnOpen = false">{{ 'buyOrder.view.dialogs.close' | translate }}</button>
+          <button type="button" class="button buttonPrimary" [disabled]="actionBusy || !returnReason || returnUploading > 0" (click)="submitReturn()">
+            {{ (actionBusy ? 'buyOrder.view.dialogs.submitting' : returnUploading > 0 ? 'buyOrder.view.dialogs.uploading' : 'buyOrder.view.dialogs.requestReturn') | translate }}
+          </button>
+        </div>
+      </div>
+    }
+  </p-dialog>
+
+  <p-dialog [header]="(reviewLine && reviewFor(reviewLine) ? 'buyOrder.view.dialogs.editYourReview' : 'buyOrder.view.dialogs.rateAndReview') | translate" [(visible)]="reviewOpen"
+    [modal]="true" [closable]="!actionBusy" [baseZIndex]="1050" appendTo="body" [blockScroll]="true" styleClass="orderDialog" [breakpoints]="{'640px': '92vw'}" [style]="{width: '480px'}">
+    <div class="orderActionForm">
+      <p><strong>{{ reviewLine?.name }}</strong></p>
+      <label id="reviewRatingLabel">{{ 'buyOrder.view.dialogs.yourRating' | translate }}</label>
+      <div class="starPicker" role="radiogroup" aria-labelledby="reviewRatingLabel" (mouseleave)="reviewHover = 0">
+        @for (n of [1, 2, 3, 4, 5]; track n) {
+          <button type="button" role="radio" class="starBtn" [attr.aria-checked]="reviewRating === n"
+            [attr.aria-label]="(n === 1 ? 'buyOrder.view.dialogs.starSingular' : 'buyOrder.view.dialogs.starPlural') | translate:{n: n}" (mouseenter)="reviewHover = n" (click)="reviewRating = n">
+            <i [class]="(reviewHover || reviewRating) >= n ? 'ri-star-fill' : 'ri-star-line'" aria-hidden="true"></i>
+          </button>
+        }
+        <span class="ratingWord">{{ ratingWords[reviewHover || reviewRating] | translate }}</span>
+      </div>
+      <label for="reviewTitle">{{ 'buyOrder.view.dialogs.titleOptional' | translate }}</label>
+      <input id="reviewTitle" name="reviewTitle" type="text" class="input" maxlength="200"
+        [placeholder]="'buyOrder.view.dialogs.sumItUp' | translate" [(ngModel)]="reviewTitle" />
+      <label for="reviewComment">{{ 'buyOrder.view.dialogs.yourReviewOptional' | translate }}</label>
+      <textarea id="reviewComment" name="reviewComment" class="input" rows="4" maxlength="1000"
+        [placeholder]="'buyOrder.view.dialogs.whatDidYouLike' | translate" [(ngModel)]="reviewComment"></textarea>
+      <label for="reviewMedia">{{ 'buyOrder.view.dialogs.photosVideosOptional' | translate }}</label>
+      <div class="reviewMediaGrid">
+        @for (file of reviewMedia; track file.filePath) {
+          <div class="reviewMediaItem">
+            @if (isVideo(file)) {
+              <video [src]="mediaUrl(file)" muted preload="metadata" [attr.aria-label]="file.fileName"></video>
+              <i class="ri-play-circle-fill mediaBadge" aria-hidden="true"></i>
+            } @else {
+              <img [src]="mediaUrl(file)" [alt]="file.fileName" />
+            }
+            <button type="button" class="mediaRemove" [disabled]="actionBusy" (click)="removeReviewMedia(file)"
+              [attr.aria-label]="'buyOrder.view.dialogs.removeFile' | translate:{fileName: file.fileName}">
+              <i class="ri-close-line" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+        @for (n of uploadingSlots; track $index) {
+          <div class="reviewMediaItem uploading" [attr.aria-label]="'buyOrder.view.dialogs.uploading' | translate"><i class="ri-loader-4-line spin" aria-hidden="true"></i></div>
+        }
+        @if (reviewMedia.length + mediaUploading < mediaLimits.maxFiles) {
+          <label class="reviewMediaItem mediaAdd" for="reviewMedia">
+            <i class="ri-image-add-line" aria-hidden="true"></i>
+            <span>{{ 'buyOrder.view.dialogs.add' | translate }}</span>
+          </label>
+        }
+      </div>
+      <input id="reviewMedia" #mediaInput type="file" class="visually-hidden" multiple [accept]="mediaAccept"
+        (change)="addReviewMedia(mediaInput)" />
+      <p class="mutedText">{{ 'buyOrder.view.dialogs.upToFilesNote' | translate:{max: mediaLimits.maxFiles} }}</p>
+      <p class="mutedText">{{ 'buyOrder.view.dialogs.reviewsCheckedNote' | translate }}
+        @if (reviewLine && reviewFor(reviewLine)) { {{ 'buyOrder.view.dialogs.editingSendsApproval' | translate }} }
+      </p>
+      <div class="orderActionButtons">
+        <button type="button" class="button buttonOutline" [disabled]="actionBusy" (click)="reviewOpen = false">{{ 'buyOrder.view.dialogs.close' | translate }}</button>
+        <button type="button" class="button buttonPrimary" [disabled]="actionBusy || reviewRating < 1 || mediaUploading > 0" (click)="submitReview()">
+          {{ (actionBusy ? 'buyOrder.view.dialogs.saving' : mediaUploading > 0 ? 'buyOrder.view.dialogs.uploading' : 'buyOrder.view.dialogs.submitReview') | translate }}
+        </button>
+      </div>
+    </div>
+  </p-dialog>
+}

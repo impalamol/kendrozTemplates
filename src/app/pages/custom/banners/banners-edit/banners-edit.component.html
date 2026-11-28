@@ -1,0 +1,118 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar"> {{ 'globals.backto' | translate}}  {{'banners.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <form autocomplete="off" #itemForm="ngForm">
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="name">{{ 'banners.columns.fields.name' | translate }} <span class="requiredMark">*</span>  <i class='ri-information-line' [pTooltip]="'banners.columns.fields.name'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                  </div>
+                  <input id='name' name='name' #name='ngModel' required minlength='2' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.name' [placeholder]="'banners.columns.fields.name'|translate">
+                  <app-validator [controlHeader]="'banners.columns.fields.name'|translate" [control]="name" ></app-validator>
+                </div><div class="formGroup">
+                <div class="formLabel">
+                  <label for="subTitle">{{ 'banners.columns.fields.subTitle' | translate }}   <i class='ri-information-line' [pTooltip]="'banners.columns.fields.subTitle'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                </div>
+                <input id='subTitle' name='subTitle' #subTitle='ngModel' maxlength='500' class="formControl"  type='text' pInputText  [(ngModel)]='model.subTitle' [placeholder]="'banners.columns.fields.subTitle'|translate">
+                <app-validator [controlHeader]="'banners.columns.fields.subTitle'|translate" [control]="subTitle" ></app-validator>
+              </div><div class="formGroup">
+              <div class="formLabel">
+                <label for="shortDescription">{{ 'banners.columns.fields.shortDescription' | translate }}   <i class='ri-information-line' [pTooltip]="'banners.columns.fields.shortDescription'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+              </div>
+              <input id='shortDescription' name='shortDescription' #shortDescription='ngModel' maxlength='500' class="formControl"  type='text' pInputText  [(ngModel)]='model.shortDescription' [placeholder]="'banners.columns.fields.shortDescription'|translate">
+              <app-validator [controlHeader]="'banners.columns.fields.shortDescription'|translate" [control]="shortDescription" ></app-validator>
+            </div><div class="formGroup">
+            <div class="formLabel">
+              <label for="isActive">{{ 'banners.columns.fields.isActive' | translate }} <span class="requiredMark">*</span>  <i class='ri-information-line' [pTooltip]="'banners.columns.fields.isActive'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+            </div>
+            <p-checkbox id='isActive' name='isActive' #isActive='ngModel' required [binary]="true" [(ngModel)]='model.isActive' placeholder ="Is Active" ></p-checkbox>
+            <app-validator [controlHeader]="'banners.columns.fields.isActive'|translate" [control]="isActive" ></app-validator>
+          </div><div class="formGroup">
+          <div class="formLabel">
+            <label for="image">{{ 'banners.columns.fields.image' | translate }} <span class="requiredMark">*</span>  <i class='ri-information-line' [pTooltip]="'banners.columns.fields.image'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <app-file-upload id='image' name='image' #image='ngModel' required [service]='service' [showImage]="true" [editMode]='true'  [(ngModel)]='model.image' ></app-file-upload>
+          <app-validator [controlHeader]="'banners.columns.fields.image'|translate" [control]="image" ></app-validator>
+        </div><div class="formGroup">
+        <div class="formLabel">
+          <label for="description">{{ 'banners.columns.fields.description' | translate }}   <i class='ri-information-line' [pTooltip]="'banners.columns.fields.description'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+        </div>
+        <textarea id='description' name='description' #description='ngModel' minlength='2' maxlength='10000' class="formControl" [rows]='3' pInputTextarea  [(ngModel)]='model.description' [placeholder]="'banners.columns.fields.description'|translate"></textarea>
+        <app-validator [controlHeader]="'banners.columns.fields.description'|translate" [control]="description" ></app-validator>
+      </div><div class="formGroup">
+      <div class="formLabel">
+        <label for="url">{{ 'banners.columns.fields.url' | translate }}   <i class='ri-information-line' [pTooltip]="'banners.columns.fields.url'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+      </div>
+      <input id='url' name='url' #url='ngModel' minlength='2' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.url' [placeholder]="'banners.columns.fields.url'|translate">
+      <app-validator [controlHeader]="'banners.columns.fields.url'|translate" [control]="url" ></app-validator>
+    </div>
+  </div>
+}
+}
+</form>
+}
+</div>
+</div>
+<div class="formNavigation">
+  <div class="container">
+    <div class="formNavigationBtns">
+      <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+        {{ 'globals.previous' | translate }}
+      </button>
+      @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }}
+        </button>
+      }
+      @if (stepNo >= itemsStep.length) {
+        <button class="btn btn-primary" pRipple [disabled]="!itemForm.valid" (click)="submit()">
+          {{ 'globals.save' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="customModal noPadding w-full max-w-xs sm:max-w-md md:max-w-lg" [showHeader]="false">
+  <div class="close" (click)="showSuccessDialog = false; navigateHome()">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div id="imgContainer" class="mb-5">
+    <img src="images/success.gif" alt="Update success" class="mx-auto" />
+  </div>
+  <div class="textContainer">
+    @if (item && item.id) {
+      <p> {{ 'globals.updateDialogMsg' | translate:{ model: "Banner"} }}</p>
+    }
+    @if (!(item && item.id)) {
+      <p>{{ 'globals.addDialogMsg' | translate:{ model: "Banner" } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

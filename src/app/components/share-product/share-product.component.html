@@ -1,0 +1,24 @@
+<div class="share">
+  <button type="button" class="button buttonGhost buttonSm shareToggle" (click)="share()" aria-haspopup="true"
+    [attr.aria-expanded]="menuOpen" [attr.aria-label]="'products.view.share.share' | translate"
+    [title]="'products.view.share.share' | translate">
+    <i class="ri-share-line" aria-hidden="true"></i>
+    <span>{{ 'products.view.share.share' | translate }}</span>
+  </button>
+
+  @if (menuOpen) {
+    <div class="shareMenu" role="menu" [attr.aria-label]="'products.view.share.share' | translate">
+      @for (target of targets; track target.key) {
+        <a class="shareItem" [attr.data-network]="target.key" role="menuitem" [href]="target.href" target="_blank"
+          rel="noopener noreferrer" (click)="closeMenu()">
+          <i [class]="target.icon" aria-hidden="true"></i>
+          <span>{{ target.label }}</span>
+        </a>
+      }
+      <button type="button" class="shareItem shareItemCopy" role="menuitem" (click)="copyLink()">
+        <i [class]="copied ? 'ri-check-line' : 'ri-link'" aria-hidden="true"></i>
+        <span>{{ (copied ? 'products.view.share.copied' : 'products.view.share.copyLink') | translate }}</span>
+      </button>
+    </div>
+  }
+</div>

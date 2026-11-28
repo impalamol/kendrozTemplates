@@ -1,0 +1,19 @@
+@if (chips.length) {
+  <div class="filterChips filterChips{{ variant }}" aria-label="Active filters">
+    <span class="filterChipsLabel">{{ 'products.selectedFilters' | translate }}</span>
+    <div class="filterChipsList">
+      @for (chip of chips; track chip.key) {
+        <span class="filterChip">
+          {{ chip.label }}
+          <button type="button" (click)="chip.remove()"
+            [attr.aria-label]="'products.removeFilter' | translate: { label: chip.label }">
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+        </span>
+      }
+    </div>
+    <button type="button" class="textLink filterChipsClear" (click)="clearAll.emit()">
+      {{ 'products.clearAllCaps' | translate }}
+    </button>
+  </div>
+}

@@ -1,0 +1,37 @@
+<div class="voucher voucher{{ variant }}">
+  @if (appliedCouponCode) {
+    <div class="voucherApplied">
+      <span><i class="ri-coupon-3-line" aria-hidden="true"></i>
+        {{ 'cart.voucher.applied' | translate: { code: appliedCouponCode } }}</span>
+      <button type="button" class="textLink textLinkDanger" (click)="remove.emit()">
+        {{ 'cart.voucher.remove' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="inlineForm">
+      <div class="fieldControl voucherInput">
+        <i class="ri-coupon-3-line" aria-hidden="true"></i>
+        <input type="text" class="input" [placeholder]="'cart.voucher.placeholderDiscount' | translate"
+          [ngModel]="couponInput" (ngModelChange)="couponInputChange.emit($event)" (keyup.enter)="apply.emit()" />
+        @if (couponInput) {
+          <button type="button" class="fieldToggle" (click)="couponInputChange.emit('')"
+            [attr.aria-label]="'cart.voucher.clear' | translate">
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+        }
+      </div>
+      <button type="button" class="button buttonPrimary buttonSquare" [disabled]="couponLoading"
+        (click)="apply.emit()">
+        {{ (couponLoading ? 'cart.voucher.checking' : 'cart.voucher.apply') | translate }}
+      </button>
+    </div>
+    @if (couponError) {
+      <p class="formStatus formStatusError">{{ couponError }}</p>
+    }
+    @if (hasCoupons) {
+      <button type="button" class="textLink voucherBrowse" (click)="viewCoupons.emit()">
+        <i class="ri-price-tag-3-line" aria-hidden="true"></i>{{ 'cart.voucher.viewAvailableCoupons' | translate }}
+      </button>
+    }
+  }
+</div>

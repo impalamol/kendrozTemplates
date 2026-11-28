@@ -1,0 +1,466 @@
+// ============================================================================
+// ALERTS — toasts, inline notices, status dialogs
+//   .toast + .toastSuccess | toastInfo | toastWarn | toastError   (app.html p-toast template)
+//   .notice + .noticeSuccess | noticeWarning | noticeDanger          (inline, inside forms/pages)
+//   .statusDialog + .statusDialogSuccess | Warning | Danger | Info   (result pop-ups)
+// Every alert = icon + title + message, colour is never the only signal, and
+// each one animates in (slide/pop) and respects reduced motion.
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes icon-pop {
+  0% {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.15) rotate(6deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--tone-rgb), 0.35);
+  }
+
+  100% {
+    box-shadow: 0 0 0 1.25rem rgba(var(--tone-rgb), 0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+// Tone tokens shared by every alert type.
+@mixin tone($name) {
+  --tone: var(--#{$name});
+  --tone-rgb: var(--#{$name}-rgb);
+  --tone-soft: var(--#{$name}-50);
+  --tone-text: var(--#{$name}-800);
+}
+
+// ---- toasts (PrimeNG p-toast with our template) --------------------------------
+.p-toast {
+  .p-toast-message {
+    overflow: hidden;
+    margin-bottom: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    box-shadow: var(--shadow-xl);
+    animation: toast-in 380ms var(--ease-out, ease) both;
+  }
+
+  .p-toast-message-content {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .p-toast-close-button {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    z-index: 1;
+    width: 2rem;
+    height: 2rem;
+    color: var(--muted);
+  }
+}
+
+.toast {
+  @include tone(info);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 18rem;
+  padding: var(--space-4) var(--space-10) var(--space-4) var(--space-4);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--tone);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+
+  &Success {
+    @include tone(success);
+  }
+
+  &Warn {
+    @include tone(warning);
+  }
+
+  &Error {
+    @include tone(danger);
+  }
+
+  &Icon {
+    @extend %flex-center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--tone-soft);
+    color: var(--tone);
+    font-size: 1.25rem;
+    animation: icon-pop 500ms var(--ease-spring, ease) 120ms both;
+  }
+
+  &Body {
+    min-width: 0;
+  }
+
+  &Title {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--heading);
+  }
+
+  &Text {
+    margin: 0.125rem 0 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  // Auto-dismiss timer bar (matches [life] on p-toast).
+  &Progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--tone);
+    opacity: 0.5;
+    transform-origin: left;
+    animation: toast-progress 4500ms linear forwards;
+  }
+
+  &:hover &Progress {
+    animation-play-state: paused;
+  }
+
+  &Error &Icon {
+    animation:
+      icon-pop 500ms var(--ease-spring, ease) 120ms both,
+      shake 400ms ease 620ms;
+  }
+}
+
+// ---- inline notices -------------------------------------------------------------
+.notice {
+  @include tone(info);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(var(--tone-rgb), 0.3);
+  border-radius: var(--radius-md);
+  background: var(--tone-soft);
+  color: var(--tone-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  animation: fade-up 300ms var(--ease-out, ease) both;
+
+  > i {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    font-size: 1.15rem;
+    color: var(--tone);
+  }
+
+  &Success {
+    @include tone(success);
+  }
+
+  &Warning {
+    @include tone(warning);
+  }
+
+  &Danger {
+    @include tone(danger);
+    animation:
+      fade-up 300ms var(--ease-out, ease) both,
+      shake 400ms ease 300ms;
+  }
+}
+
+.fieldError,
+.formStatusError {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  animation: fade-up 220ms var(--ease-out, ease) both;
+
+  &::before {
+    content: '\eca1'; // ri-error-warning-line
+    font-family: 'remixicon';
+    font-weight: normal;
+  }
+}
+
+// ---- status dialogs ----------------------------------------------------------------
+.statusDialog {
+  @include tone(success);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-8) var(--space-8);
+  text-align: center;
+
+  &Warning {
+    @include tone(warning);
+  }
+
+  &Danger {
+    @include tone(danger);
+  }
+
+  &Info {
+    @include tone(info);
+  }
+
+  &Close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+
+  &Icon {
+    @extend %flex-center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: var(--space-2);
+    border-radius: 50%;
+    background: var(--tone);
+    color: #fff;
+    font-size: 2.25rem;
+    box-shadow: 0 0 0 0.6rem var(--tone-soft);
+    animation:
+      icon-pop 600ms var(--ease-spring, ease) both,
+      ring-pulse 1.6s ease-out 600ms 2;
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h4);
+  }
+
+  &Text {
+    margin: 0 0 var(--space-3);
+    color: var(--muted);
+  }
+}
+
+// Older pages still open PrimeNG dialogs with styleClass="successDialog".
+.p-dialog.successDialog .p-dialog-content {
+  text-align: center;
+
+  img {
+    max-width: 8rem;
+    margin: 0 auto var(--space-4);
+  }
+}
+
+// PrimeNG confirm dialogs (admin screens).
+.p-confirmdialog {
+  .p-confirmdialog-icon {
+    color: var(--warning);
+    font-size: 1.75rem;
+    animation: icon-pop 500ms var(--ease-spring, ease) both;
+  }
+}
+
+.p-dialog {
+  animation: fade-up 280ms var(--ease-out, ease) both;
+}
+
+// ---- customModal: every PrimeNG dialog opened with styleClass="customModal" --------------
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.p-dialog-mask:has(.customModal) {
+  background: rgba(2, 6, 23, 0.55) !important;
+  backdrop-filter: blur(4px);
+  animation: fade-in 200ms var(--ease) both;
+}
+
+.p-dialog.customModal {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xl);
+  animation: modal-in 320ms var(--ease-out, ease) both;
+
+  // Header: icon badge + title + round close button.
+  .p-dialog-header {
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+
+    &::before {
+      content: '\ee59'; // ri-information-line
+      font-family: 'remixicon';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-md);
+      background: var(--primary-50);
+      color: var(--primary);
+      font-size: 1.25rem;
+      animation: icon-pop 450ms var(--ease-spring, ease) 120ms both;
+    }
+  }
+
+  .p-dialog-title {
+    flex: 1;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h5);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+
+  .p-dialog-header-actions .p-button,
+  .p-dialog-close-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: var(--muted);
+    transition: background-color var(--duration) var(--ease), transform var(--duration) var(--ease);
+
+    &:hover {
+      background: var(--surface-alt);
+      color: var(--heading);
+      transform: rotate(90deg);
+    }
+  }
+
+  .p-dialog-content {
+    padding: var(--space-6);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .p-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  // Content blocks used inside older dialogs: close link, illustration, text, actions.
+  .closeBtn,
+  .dialogCloseBtn {
+    @include icon-button(2.5rem);
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 1;
+    color: var(--muted);
+
+    @include hover {
+      background: var(--surface-alt);
+      color: var(--heading);
+    }
+  }
+
+  .popup,
+  .textContainer {
+    text-align: center;
+  }
+
+  .textContainer h4 {
+    margin-bottom: var(--space-4);
+  }
+
+  &.noPadding .p-dialog-content {
+    padding: 0;
+  }
+
+  &.noHeader .p-dialog-header {
+    display: none;
+  }
+
+  @include down(sm) {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+}
+
+// Phones: centred dialogs become bottom sheets.
+@include down(sm) {
+  .p-dialog-mask:has(.customModal) {
+    align-items: flex-end !important;
+  }
+
+  .p-dialog.customModal {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    animation-name: slide-up;
+  }
+}

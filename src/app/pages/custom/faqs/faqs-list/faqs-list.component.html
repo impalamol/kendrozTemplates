@@ -1,0 +1,66 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page faqPage faqPage{{ variantStore.faq() ?? 1 }}" libScrollIntoView="top">
+    <section class="faqHero">
+      <div class="container">
+        <header class="pageHeader pageHeaderCenter">
+          <span class="pageHeaderEyebrow">{{ 'navbar.faqs' | translate }}</span>
+          <h1 class="pageHeaderTitle">{{ 'legal.faqs.title' | translate }}</h1>
+          @if (lastUpdated) {
+            <p class="pageHeaderText">{{ 'legal.lastUpdated' | translate: { date: lastUpdated } }}</p>
+          }
+        </header>
+        <label class="faqSearch">
+          <i class="ri-search-line" aria-hidden="true"></i>
+          <input type="search" [(ngModel)]="faqQuery" [placeholder]="'navbar.searchPlaceholder' | translate"
+            aria-label="Search questions" />
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container containerNarrow">
+        <div class="faqList">
+          @for (row of visibleSections; track row.index) {
+            <div class="faqItem" [class.isOpen]="openIndex === row.index">
+              <h2 class="faqItemHeading">
+                <button type="button" class="faqQuestion" (click)="toggle(row.index)"
+                  [attr.aria-expanded]="openIndex === row.index" [attr.aria-controls]="'faqAnswer' + row.index">
+                  <span class="faqQuestionNum">{{ row.index + 1 < 10 ? '0' + (row.index + 1) : row.index + 1 }}</span>
+                  <span class="faqQuestionText">{{ row.section.heading }}</span>
+                  <i class="ri-add-line faqQuestionIcon" aria-hidden="true"></i>
+                </button>
+              </h2>
+              @if (openIndex === row.index) {
+                <div class="faqAnswer" [id]="'faqAnswer' + row.index">
+                  @for (block of row.section.content; track $index) {
+                    @if (block.type === 'p') {
+                      <p [innerHTML]="block.text"></p>
+                    }
+                  }
+                </div>
+              }
+            </div>
+          } @empty {
+            <div class="emptyState">
+              <span class="emptyStateIcon"><i class="ri-question-line" aria-hidden="true"></i></span>
+              <h2 class="emptyStateTitle">{{ 'globals.noResults' | translate }}</h2>
+            </div>
+          }
+        </div>
+
+        <aside class="faqContact">
+          <span class="faqContactIcon"><i class="ri-customer-service-2-line" aria-hidden="true"></i></span>
+          <div>
+            <h2 class="faqContactTitle">{{ 'navbar.helpCenter' | translate }}</h2>
+            <p>{{ 'products.view.contactNote' | translate }}</p>
+          </div>
+          <a class="button buttonPrimary" routerLink="/contacts">
+            {{ 'navbar.contact' | translate }}<i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+}

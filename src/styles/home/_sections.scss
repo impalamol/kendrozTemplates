@@ -1,0 +1,942 @@
+// ============================================================================
+// HOME SECTIONS — promo, about, reviews (testimonials), clients, newsletter
+// Each block: base class + numbered design class (promo2, about-block3, …).
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ============================================================================
+// PROMO — app-promo-banner (home.promoBanner)
+//   1 split cards · 2 image-left cards · 3 dark cards · 4 stacked image-top
+//   5 outlined minimal · 6 full-image overlay
+// ============================================================================
+.promo {
+  &Grid {
+    display: grid;
+    gap: var(--space-6);
+
+    @include up(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &Card {
+    --promo-bg: var(--accent-50);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 15rem;
+    overflow: hidden;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--promo-bg);
+    color: var(--heading);
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+
+    @include hover {
+      color: var(--heading);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+
+      .promoMedia img {
+        transform: scale(1.06);
+      }
+
+      .promoCta {
+        gap: var(--space-3);
+      }
+    }
+
+    &Blue {
+      --promo-bg: var(--primary-50);
+    }
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  &Eyebrow {
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  &Title {
+    @include line-clamp(2);
+    margin: 0;
+    font-size: var(--fs-h4);
+  }
+
+  &Text {
+    @include line-clamp(2);
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+
+  &Offer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-top: var(--space-1);
+  }
+
+  &OfferName {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+
+  &Cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+    transition: gap var(--duration) var(--ease);
+  }
+
+  &Media {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      max-height: 12rem;
+      width: auto;
+      object-fit: contain;
+      transition: transform 500ms var(--ease);
+    }
+  }
+}
+
+.promo2 .promoCard {
+  grid-template-columns: 1fr 1.2fr;
+
+  .promoMedia {
+    order: -1;
+  }
+}
+
+.promo3 .promoCard {
+  --promo-bg: var(--ink);
+
+  color: var(--on-ink);
+
+  &.promoCardBlue {
+    --promo-bg: var(--primary-900);
+  }
+
+  .promoTitle,
+  .priceNow {
+    color: #fff;
+  }
+
+  .promoText,
+  .promoOfferName,
+  .priceOld {
+    color: var(--on-ink-muted);
+  }
+
+  .promoEyebrow,
+  .promoCta {
+    color: var(--accent);
+  }
+
+  @include hover {
+    color: var(--on-ink);
+  }
+}
+
+.promo4 .promoCard {
+  grid-template-columns: 1fr;
+
+  .promoMedia {
+    order: -1;
+    height: 12rem;
+  }
+}
+
+.promo5 .promoCard {
+  --promo-bg: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.promo6 .promoCard {
+  grid-template-columns: 1fr;
+  min-height: 18rem;
+  align-items: end;
+  color: #fff;
+
+  .promoMedia {
+    @include overlay;
+
+    img {
+      @include cover;
+      max-height: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 80%);
+    }
+  }
+
+  .promoContent {
+    position: relative;
+    z-index: 1;
+    max-width: 22rem;
+  }
+
+  .promoTitle,
+  .priceNow,
+  .promoCta {
+    color: #fff;
+  }
+
+  .promoText,
+  .promoOfferName,
+  .priceOld {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  @include hover {
+    color: #fff;
+  }
+}
+
+// ============================================================================
+// ABOUT — app-home-about (home.aboutSection)
+//   1 image left · 2 image right · 3 tinted panel · 4 centered stack
+//   5 dark band · 6 overlapping card
+// ============================================================================
+.aboutBlock {
+  &Grid {
+    display: grid;
+    align-items: center;
+    gap: var(--space-10);
+
+    @include up(lg) {
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--space-16);
+    }
+  }
+
+  &Media {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-alt);
+
+    img {
+      @include cover;
+    }
+  }
+
+  &Fallback {
+    @extend %flex-center;
+    width: 100%;
+    height: 100%;
+    font-size: 4rem;
+    color: var(--primary-300);
+  }
+
+  &Badge {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    line-height: 1.2;
+
+    strong {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h3);
+      color: var(--primary);
+    }
+
+    span {
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+  }
+
+  &Content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  &Text {
+    margin: var(--space-3) 0 var(--space-6);
+    color: var(--muted);
+    font-size: var(--fs-md);
+  }
+}
+
+.aboutBlock2 .aboutBlockMedia {
+  @include up(lg) {
+    order: 2;
+  }
+}
+
+.aboutBlock3 {
+  background: var(--surface-alt);
+}
+
+.aboutBlock4 {
+  .aboutBlockGrid {
+    grid-template-columns: 1fr;
+    max-width: 52rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .aboutBlockContent {
+    align-items: center;
+    order: -1;
+  }
+
+  .aboutBlockMedia {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+.aboutBlock5 {
+  background: var(--gradient-ink);
+  color: var(--on-ink-muted);
+
+  .sectionTitle {
+    color: #fff;
+  }
+
+  .sectionEyebrow {
+    color: var(--accent);
+  }
+
+  .aboutBlockText {
+    color: var(--on-ink-muted);
+  }
+}
+
+.aboutBlock6 {
+  .aboutBlockGrid {
+    @include up(lg) {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+    }
+  }
+
+  .aboutBlockContent {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-8);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    box-shadow: var(--shadow-xl);
+
+    @include up(lg) {
+      margin-left: -5rem;
+    }
+  }
+}
+
+// ============================================================================
+// REVIEWS — app-testimonials-section (home.testimonials)
+//   1 one large quote · 2 cards · 3 tinted section · 4 dark section
+//   5 bordered minimal · 6 accent quote cards
+// ============================================================================
+.reviews {
+  overflow: hidden;
+
+  &HeadActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  &Slider {
+    display: block;
+  }
+
+  swiper-slide {
+    height: auto;
+  }
+}
+
+.reviewCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-8);
+  @include surface(var(--radius-xl));
+
+  &Quote {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-6);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--primary-100);
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h5);
+  }
+
+  &Text {
+    flex: 1;
+    margin: 0;
+    color: var(--text);
+  }
+
+  &Author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+
+  &Avatar {
+    @extend %flex-center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--primary-50);
+    color: var(--primary);
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+
+    img {
+      @include cover;
+    }
+  }
+
+  &Name {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--heading);
+  }
+
+  &Role {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+}
+
+.reviews1 .reviewCard {
+  align-items: center;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+  text-align: center;
+
+  .reviewCardText {
+    font-size: var(--fs-lg);
+  }
+
+  .reviewCardQuote {
+    position: static;
+  }
+}
+
+.reviews3 {
+  background: var(--surface-alt);
+
+  .reviewCard {
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.reviews4 {
+  background: var(--ink);
+
+  .sectionTitle {
+    color: #fff;
+  }
+
+  .sectionSubtitle {
+    color: var(--on-ink-muted);
+  }
+
+  .reviewCard {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--on-ink-muted);
+  }
+
+  .reviewCardTitle,
+  .reviewCardName {
+    color: #fff;
+  }
+
+  .reviewCardText {
+    color: var(--on-ink-muted);
+  }
+
+  .reviewCardAuthor {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .reviewCardQuote {
+    color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.reviews5 .reviewCard {
+  border-radius: var(--radius-sm);
+  border-width: 0 0 0 4px;
+  border-color: var(--primary);
+  background: var(--surface-alt);
+}
+
+.reviews6 .reviewCard {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: rgba(255, 255, 255, 0.85);
+
+  .stars,
+  .stars .ri-star-line {
+    color: #fff;
+  }
+
+  .reviewCardTitle,
+  .reviewCardName {
+    color: #fff;
+  }
+
+  .reviewCardText,
+  .reviewCardRole {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .reviewCardAuthor {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .reviewCardQuote {
+    color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+// ============================================================================
+// CLIENTS — app-clients-section (home.clients)
+//   1 marquee · 2 grid · 3 dark marquee · 4 cards with names · 5 compact marquee · 6 bordered grid
+// ============================================================================
+.clients {
+  &Viewport {
+    overflow: hidden;
+
+    &Marquee {
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+
+      .clientsTrack {
+        flex-wrap: nowrap;
+        width: max-content;
+        animation: marquee 40s linear infinite;
+
+        &:hover {
+          animation-play-state: paused;
+        }
+      }
+
+      .clientsLogo {
+        width: 10rem;
+      }
+    }
+  }
+
+  &Track {
+    @include reset-list;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-6);
+  }
+
+  &Logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: calc(50% - var(--space-6));
+    min-height: 5rem;
+    padding: var(--space-3);
+
+    @include up(md) {
+      width: 10rem;
+    }
+
+    img {
+      max-height: 3.5rem;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition: filter var(--duration) var(--ease), opacity var(--duration) var(--ease);
+    }
+
+    &:hover img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  &Name {
+    display: none;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    text-align: center;
+  }
+}
+
+.clients3 {
+  background: var(--ink);
+
+  .sectionTitle {
+    color: #fff;
+  }
+
+  .sectionSubtitle {
+    color: var(--on-ink-muted);
+  }
+
+  .clientsLogo img {
+    filter: grayscale(1) brightness(0) invert(1);
+    opacity: 0.6;
+  }
+
+  .clientsLogo:hover img {
+    filter: grayscale(1) brightness(0) invert(1);
+    opacity: 1;
+  }
+}
+
+.clients4 {
+  .clientsLogo {
+    @include surface;
+    @include lift;
+    padding: var(--space-5);
+  }
+
+  .clientsName {
+    display: block;
+  }
+}
+
+.clients5 {
+  padding-block: var(--space-10);
+
+  .sectionHead {
+    margin-bottom: var(--space-6);
+  }
+
+  .sectionSubtitle {
+    display: none;
+  }
+
+  .sectionTitle {
+    font-size: var(--fs-h4);
+  }
+}
+
+.clients6 {
+  .clientsTrack {
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+
+  .clientsLogo {
+    min-height: 7rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    @include up(md) {
+      width: 25%;
+    }
+
+    @include up(lg) {
+      width: calc(100% / 6);
+    }
+  }
+}
+
+// ============================================================================
+// NEWSLETTER — app-newsletter-section (home.newsletter)
+//   1 card with image · 2 brand gradient · 3 dark · 4 centered, no image
+//   5 split with perks beside · 6 outlined
+// ============================================================================
+.newsletter {
+  &Card {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-alt);
+
+    @include up(lg) {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  &Visual {
+    position: relative;
+    min-height: 14rem;
+
+    img {
+      @include overlay;
+      @include cover;
+    }
+  }
+
+  &Badge {
+    position: absolute;
+    top: var(--space-5);
+    left: var(--space-5);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    box-shadow: var(--shadow-md);
+  }
+
+  &Body {
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  &Title {
+    font-size: var(--fs-h2);
+  }
+
+  &Text {
+    color: var(--muted);
+  }
+
+  &Form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  &Input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 16rem;
+    min-height: 3rem;
+    padding: 0 var(--space-3) 0 var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+
+    &:focus-within {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    > i {
+      color: var(--muted);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 var(--space-3);
+      border: 0;
+      background: transparent;
+      outline: none;
+    }
+  }
+
+  &Clear {
+    @include reset-button;
+    color: var(--muted);
+  }
+
+  &Form .button {
+    min-height: 3rem;
+  }
+
+  &Privacy {
+    display: block;
+    margin-top: var(--space-3);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  &Perks {
+    @include reset-list;
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+
+    @include up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &Perk {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+
+    strong {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--heading);
+    }
+
+    small {
+      display: block;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+  }
+
+  &PerkIcon {
+    @extend %flex-center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: var(--primary-50);
+    color: var(--primary);
+    font-size: 1.25rem;
+  }
+}
+
+.newsletter2 .newsletterCard {
+  background: var(--gradient-brand);
+  color: rgba(255, 255, 255, 0.85);
+
+  .newsletterTitle,
+  .sectionEyebrow {
+    color: #fff;
+  }
+
+  .newsletterText,
+  .newsletterPrivacy {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .buttonPrimary {
+    --button-bg: var(--ink);
+    --button-border: var(--ink);
+    --button-hover-bg: #000;
+  }
+
+  .formStatus {
+    color: #fff;
+  }
+}
+
+.newsletter3 .newsletterCard {
+  background: var(--ink);
+
+  .newsletterTitle {
+    color: #fff;
+  }
+
+  .newsletterText,
+  .newsletterPrivacy {
+    color: var(--on-ink-muted);
+  }
+
+  .sectionEyebrow {
+    color: var(--accent);
+  }
+}
+
+.newsletter4 {
+  .newsletterCard {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .newsletterVisual {
+    display: none;
+  }
+
+  .newsletterBody {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+
+  .newsletterForm {
+    justify-content: center;
+  }
+}
+
+.newsletter5 {
+  .newsletterVisual {
+    display: none;
+  }
+
+  .newsletterCard {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    @include up(lg) {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: var(--space-10);
+    }
+  }
+
+  .newsletterPerks {
+    @include up(lg) {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 0;
+    }
+  }
+}
+
+.newsletter6 .newsletterCard {
+  background: var(--surface);
+  border: 2px dashed var(--primary-200);
+}

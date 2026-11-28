@@ -1,0 +1,387 @@
+<main class="page productPage productPage{{ variantStore.detailLayout() }}">
+  <app-page-breadcrumb [links]="breadcrumbLinks" [scrollTrigger]="scrollKey"></app-page-breadcrumb>
+
+  <!-- Gallery + buy box -->
+  <section class="productHero" [class.isSwitching]="switchingVariant()" [attr.aria-busy]="switchingVariant()">
+    @if (switchingVariant()) {
+      <div class="variantLoadingOverlay" role="status">
+        <span class="variantLoadingBox">
+          <i class="ri-loader-4-line spin" aria-hidden="true"></i>{{ 'products.view.loadingVariant' | translate }}
+        </span>
+      </div>
+    }
+    <div class="container">
+      <div class="productHeroGrid">
+        <div class="productHeroMedia">
+          <div class="productShowcase">
+            @if (item.id) {
+              <app-wishlist-button class="productShowcaseWishlist" [item]="item"></app-wishlist-button>
+            }
+            <app-product-gallery [media]="media" [name]="item.name || ''" [variant]="variantStore.productGallery() ?? 1"
+              (open)="openViewer($event)"></app-product-gallery>
+          </div>
+        </div>
+
+        <div class="productHeroInfo">
+          <div class="productInfo productInfo{{ productInfoLayout }}">
+            <div class="productInfoTop">
+              @if (item.brandName) {
+                <span class="tag">{{ item.brandName }}</span>
+              }
+              @if (shareData) {
+                <app-share-product class="productInfoShare" [data]="shareData"></app-share-product>
+              }
+            </div>
+
+            <h1 class="productInfoTitle">{{ item.name }}</h1>
+
+            <div class="productInfoMeta">
+              @if (item.sku) {
+                <span class="productInfoSku">{{ 'products.view.skuLabel' | translate: { sku: item.sku } }}</span>
+              }
+              @if (stock.soldOut) {
+                <span class="tag tagDanger"><i class="ri-close-circle-line" aria-hidden="true"></i>{{ 'products.outOfStock' | translate }}</span>
+              } @else if (stock.state === 'LowStock') {
+                <span class="tag tagWarning"><i class="ri-error-warning-line" aria-hidden="true"></i>{{ stock.label | translate: { qty: stock.available } }}</span>
+              } @else {
+                <span class="tag tagSuccess"><i class="ri-checkbox-circle-line" aria-hidden="true"></i>{{ 'products.view.inStock' | translate }}</span>
+              }
+              @if (item.isLimitedSale) {
+                <span class="tag tagAccent"><i class="ri-flashlight-line" aria-hidden="true"></i>{{ 'products.view.limitedTimeOffer' | translate }}</span>
+              }
+            </div>
+
+            <!-- Grouped so design 6 can frame it as a buy box; the other designs flatten it (display: contents). -->
+            <div class="productBuyBox">
+              @if (item.salePrice || item.regularPrice) {
+                <div class="price priceLg productInfoPrice">
+                  @if (item.salePrice) {
+                    <span class="priceNow">₹{{ item.salePrice | number: '1.2-2' }}</span>
+                  }
+                  @if (item.regularPrice && item.salePrice && item.regularPrice > item.salePrice) {
+                    <span class="priceOld">₹{{ item.regularPrice | number: '1.2-2' }}</span>
+                    <span class="tag tagAccent">
+                      {{ ((item.regularPrice - item.salePrice) / item.regularPrice) * 100 | number: '1.0-0' }}{{ 'products.view.discountOffSuffix' | translate }}
+                    </span>
+                  } @else if (!item.salePrice && item.regularPrice) {
+                    <span class="priceNow">₹{{ item.regularPrice | number: '1.2-2' }}</span>
+                  }
+                </div>
+              }
+
+              @if (hasVariantMatrix || commentList.length) {
+                <div class="productOptions">
+                  @if (hasVariantMatrix) {
+                    @for (attr of variantAttributes; track attr.label) {
+                      <div class="productOption">
+                        <span class="productOptionLabel">{{ 'products.view.selectAttr' | translate: { attr: attr.label } }}</span>
+                        <div class="productOptionValues" role="radiogroup" [attr.aria-label]="attr.label">
+                          @for (val of attr.values; track val) {
+                            <button type="button" class="optionChip" role="radio" [class.optionSwatch]="isColorAttribute(attr.label)"
+                              [style.--swatch]="isColorAttribute(attr.label) ? val : null"
+                              [class.isActive]="isAttributeSelected(attr.label, val)"
+                              [attr.aria-checked]="isAttributeSelected(attr.label, val)"
+                              [disabled]="isOptionDisabled(attr.label, val)" [attr.title]="val"
+                              [attr.aria-label]="val" (click)="selectAttribute(attr.label, val)">
+                              @if (!isColorAttribute(attr.label)) {
+                                {{ val }}
+                              }
+                            </button>
+                          }
+                        </div>
+                      </div>
+                    }
+                  }
+                  @if (commentList.length) {
+                    <dl class="productHighlights">
+                      @for (c of commentList; track c) {
+                        <div>
+                          <dt>{{ getTextBeforeColon(c) }}</dt>
+                          @if (hasColon(c)) {
+                            <dd>{{ getTextAfterColon(c) }}</dd>
+                          }
+                        </div>
+                      }
+                    </dl>
+                  }
+                </div>
+              }
+
+              <div class="productCta">
+                <app-addcart [productData]="item"></app-addcart>
+              </div>
+
+              <ul class="productFacts" role="list">
+                @if (item.minQty) {
+                  <li><i class="ri-box-3-line" aria-hidden="true"></i>{{ 'products.view.minQtyFull' | translate }}{{ item.minQty }}</li>
+                }
+                <li>
+                  <i class="ri-truck-line" aria-hidden="true"></i>
+                  @if (item.shippingAmount) {
+                    {{ 'products.view.shippingShortPrefix' | translate }}{{ item.shippingAmount | number: '1.2-2' }}
+                  } @else {
+                    {{ 'products.view.freeShipping' | translate }}
+                  }
+                </li>
+                <li><i class="ri-shield-check-line" aria-hidden="true"></i>{{ 'home.newsletter.secureCheckoutTitle' | translate }}</li>
+                <li><i class="ri-arrow-go-back-line" aria-hidden="true"></i>{{ 'home.newsletter.easyReturnsTitle' | translate }}</li>
+              </ul>
+            </div>
+
+            @if (item.id) {
+              <app-delivery-cost-check class="productInfoDelivery" [productId]="item.id"></app-delivery-cost-check>
+            }
+
+            <p class="productInfoContact">
+              <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+              <span>{{ 'products.view.contactNote' | translate }} <a [href]="contactMobileHref">{{ contactMobile }}</a></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky in-page section nav (app-style) -->
+  <nav class="productNav" aria-label="Product sections">
+    <div class="container productNavInner">
+      @if (item.specifications || productVideos.length) {
+        <button type="button" class="productNavLink" (click)="scrollToSection('productOverview')">
+          <i class="ri-file-text-line" aria-hidden="true"></i>{{ 'products.view.description' | translate }}
+        </button>
+      }
+      @if (specificationList.length) {
+        <button type="button" class="productNavLink" (click)="scrollToSection('productSpecs')">
+          <i class="ri-list-check-3" aria-hidden="true"></i>{{ 'products.view.specification' | translate }}
+        </button>
+      }
+      @if (item.id && variantStore.productReviews()) {
+        <button type="button" class="productNavLink" (click)="scrollToSection('productReviews')">
+          <i class="ri-star-smile-line" aria-hidden="true"></i>{{ 'products.view.reviews.title' | translate }}
+        </button>
+      }
+      @if (faqsList.length) {
+        <button type="button" class="productNavLink" (click)="scrollToSection('productFaqs')">
+          <i class="ri-question-answer-line" aria-hidden="true"></i>{{ 'products.view.faqs' | translate }}
+        </button>
+      }
+    </div>
+  </nav>
+
+  <!-- Description / videos -->
+  @if (item.specifications || productVideos.length) {
+    <section class="section productDetailsTabs" id="productOverview">
+      <div class="container">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tabsItem" role="tab" [class.isActive]="switchTab === 'description'"
+            [attr.aria-selected]="switchTab === 'description'" (click)="switchTab = 'description'">
+            <i class="ri-file-text-line" aria-hidden="true"></i>{{ 'products.view.description' | translate }}
+          </button>
+          @if (productVideos.length) {
+            <button type="button" class="tabsItem" role="tab" [class.isActive]="switchTab === 'videos'"
+              [attr.aria-selected]="switchTab === 'videos'" (click)="switchTab = 'videos'">
+              <i class="ri-video-line" aria-hidden="true"></i>{{ 'products.view.videoTab' | translate }}
+            </button>
+          }
+        </div>
+        <div class="tabsPanel" role="tabpanel">
+          @if (switchTab === 'description') {
+            <div class="richText" [innerHTML]="item.specifications"></div>
+          }
+          @if (switchTab === 'videos' && productVideos.length) {
+            <app-video-card [videos]="productVideos"></app-video-card>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- Features & specification -->
+  @if (featureBenefits.length || specificationList.length) {
+    <section class="section sectionAlt">
+      <div class="container">
+        @if (!hasVariantMatrix && variantProducts.length > 1) {
+          <div class="tabs tabsCenter" role="tablist">
+            @for (variant of variantProducts; track variant) {
+              <button type="button" class="tabsItem" role="tab" [class.isActive]="activeVariant?.id === variant.id"
+                [attr.aria-selected]="activeVariant?.id === variant.id" (click)="setActiveVariant(variant)">
+                {{ variant.name }}
+              </button>
+            }
+          </div>
+        }
+        @if (featureBenefits.length) {
+          <header class="sectionHead sectionHeadCenter">
+            <h2 class="sectionTitle">{{ 'products.view.featuresAndBenefits' | translate }}</h2>
+          </header>
+          <div class="benefitGrid">
+            @for (benefit of featureBenefits; track benefit) {
+              <article class="benefit">
+                <span class="benefitIcon">
+                  @if (benefit.photo) {
+                    <img [src]="benefit.photo | showImg" [alt]="benefit.name || ''" loading="lazy" />
+                  } @else {
+                    <i class="ri-star-smile-line" aria-hidden="true"></i>
+                  }
+                </span>
+                <h3 class="benefitTitle">{{ benefit.name }}</h3>
+              </article>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  @if (specificationList.length) {
+    <section class="section" id="productSpecs">
+      <div class="container">
+        <header class="sectionHead sectionHeadCenter">
+          <h2 class="sectionTitle">{{ 'products.view.specification' | translate }}</h2>
+        </header>
+        <dl class="specTable">
+          @for (spec of specificationList; track spec) {
+            @for (row of spec | keyvalue; track row) {
+              <div class="specTableRow">
+                <dt>{{ row.key }}</dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+            }
+          }
+        </dl>
+      </div>
+    </section>
+  }
+
+  @if (item.id && variantStore.productReviews(); as v) {
+    <app-product-reviews id="productReviews" [productId]="item.id" [variant]="v"></app-product-reviews>
+  }
+
+  @if (relatedProductData.length) {
+    <section class="section sectionAlt">
+      <div class="container">
+        <header class="sectionHead">
+          <h2 class="sectionTitle">{{ 'products.view.frequentlyBoughtTogether' | translate }}</h2>
+        </header>
+        <div class="miniGrid">
+          @for (relatedItem of relatedProductData; track relatedItem.id) {
+            <div class="bundleCard">
+              <app-other-products-card [product]="relatedItem" [variant]="variantStore.otherProductsCard() ?? 1"></app-other-products-card>
+              <app-addcart class="bundleCardCart" [productData]="relatedItem"></app-addcart>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (otherProductsList.length) {
+    <section class="section">
+      <div class="container">
+        <header class="sectionHead">
+          <h2 class="sectionTitle">{{ 'products.view.otherProducts' | translate }}</h2>
+        </header>
+        <div class="miniGrid">
+          @for (otherProductItem of otherProductsList; track otherProductItem) {
+            <app-other-products-card [product]="otherProductItem" [variant]="variantStore.otherProductsCard() ?? 1"></app-other-products-card>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (faqsList.length) {
+    <section class="section sectionAlt" id="productFaqs">
+      <div class="container containerNarrow">
+        <header class="sectionHead sectionHeadCenter">
+          <h2 class="sectionTitle">{{ 'products.view.faqs' | translate }}</h2>
+        </header>
+        <div class="accordion faqList" id="productFaq">
+          @for (faq of faqsList; track faq; let i = $index) {
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" [class.collapsed]="i !== 0" type="button" data-bs-toggle="collapse"
+                  [attr.data-bs-target]="'#productFaq' + i" [attr.aria-expanded]="i === 0">{{ faq.name }}</button>
+              </h3>
+              <div [id]="'productFaq' + i" class="accordion-collapse collapse" [class.show]="i === 0"
+                data-bs-parent="#productFaq">
+                <div class="accordion-body">{{ faq.answer }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+</main>
+
+<!-- Full-screen media viewer -->
+@if (viewerOpen && media.length) {
+  <div class="mediaViewer" role="dialog" aria-modal="true"
+    [attr.aria-label]="'products.view.imagesAriaLabel' | translate: { name: item.name }">
+    <div class="mediaViewerTop">
+      <span class="mediaViewerCount">{{ viewerIndex + 1 }} / {{ media.length }}</span>
+      <button #viewerClose type="button" class="mediaViewerBtn" (click)="closeViewer()"
+        [attr.aria-label]="'products.view.close' | translate">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="mediaViewerStage" (touchstart)="swipeStart($event)" (touchend)="swipeEnd($event)">
+      @if (media.length > 1) {
+        <button type="button" class="mediaViewerBtn mediaViewerPrev" (click)="showInViewer(viewerIndex - 1)"
+          [attr.aria-label]="'products.previous' | translate">
+          <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+        </button>
+      }
+      @if (isVideo(viewerItem)) {
+        <video class="mediaViewerMedia" [src]="viewerItem" controls autoplay playsinline></video>
+      } @else {
+        <div class="mediaViewerZoom" [class.isZoomed]="viewerZoomed" (click)="toggleZoom($event)" (mousemove)="moveZoom($event)">
+          <img class="mediaViewerMedia" [src]="viewerItem"
+            [alt]="'products.view.imageAlt' | translate: { name: item.name, index: viewerIndex + 1 }"
+            [style.transform-origin]="zoomOrigin" />
+        </div>
+      }
+      @if (media.length > 1) {
+        <button type="button" class="mediaViewerBtn mediaViewerNext" (click)="showInViewer(viewerIndex + 1)"
+          [attr.aria-label]="'products.next' | translate">
+          <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+    @if (media.length > 1) {
+      <div class="mediaViewerThumbs">
+        @for (src of media; track src; let idx = $index) {
+          <button type="button" class="viewerThumb" [class.isActive]="idx === viewerIndex" (click)="showInViewer(idx)"
+            [attr.aria-label]="thumbAriaLabel(src, idx)" [attr.aria-current]="idx === viewerIndex">
+            @if (isVideo(src)) {
+              <video [src]="src + '#t=0.5'" [muted]="true" playsinline preload="metadata" aria-hidden="true"></video>
+              <i class="ri-play-circle-fill" aria-hidden="true"></i>
+            } @else {
+              <img [src]="src" alt="" loading="lazy" />
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+}
+
+<!-- Quick help bubble -->
+<div class="helpBubble" [class.isOpen]="showHelpMenu">
+  @if (showHelpMenu) {
+    <div class="helpBubbleMenu">
+      <a class="helpBubbleOption helpBubbleWhatsapp" href="https://wa.me/918340036004" target="_blank" rel="noopener"
+        [attr.aria-label]="'products.view.whatsapp' | translate">
+        <i class="ri-whatsapp-fill" aria-hidden="true"></i>
+      </a>
+      <a class="helpBubbleOption" href="tel:+912265568555" [attr.aria-label]="'products.view.callUs' | translate">
+        <i class="ri-phone-fill" aria-hidden="true"></i>
+      </a>
+    </div>
+  }
+  <button type="button" class="helpBubbleToggle" (click)="showHelpMenu = !showHelpMenu" [attr.aria-expanded]="showHelpMenu"
+    [attr.aria-label]="'products.view.contactUs' | translate">
+    <i [class]="showHelpMenu ? 'ri-close-line' : 'ri-customer-service-2-fill'" aria-hidden="true"></i>
+  </button>
+</div>

@@ -1,0 +1,63 @@
+<article class="productCard productCard{{ layout }}" [class.isSoldOut]="stock.soldOut">
+  <div class="productCardMedia">
+    <a class="productCardImage" [routerLink]="['/product', item?.slug]" [attr.aria-label]="item?.name" tabindex="-1">
+      @if (item?.image) {
+        <img [src]="item.image | showImg" [alt]="item?.name || ''" loading="lazy" />
+      } @else {
+        <span class="placeholderInitial">{{ item?.name ? (item.name | slice: 0 : 1) : '-' }}</span>
+      }
+    </a>
+
+    <div class="productCardBadges">
+      @if (discountPercent > 0) {
+        <span class="tag tagAccent">{{ discountPercent }}{{ 'products.offSuffix' | translate }}</span>
+      }
+      @if (stock.soldOut) {
+        <span class="tag tagDark">{{ 'products.stock.outOfStock' | translate }}</span>
+      } @else if (stock.state === 'LowStock') {
+        <span class="tag tagWarning">{{ stock.label | translate: { qty: stock.available } }}</span>
+      }
+    </div>
+
+    <app-wishlist-button class="productCardWishlist" [item]="item"></app-wishlist-button>
+  </div>
+
+  <div class="productCardBody">
+    @if (item?.categoryName) {
+      <span class="productCardCategory">{{ item.categoryName }}</span>
+    }
+    <h3 class="productCardTitle">
+      <a [routerLink]="['/product', item?.slug]" [title]="item?.name">{{ item?.name }}</a>
+    </h3>
+
+    @if (rating > 0) {
+      <div class="stars productCardRating" [attr.aria-label]="'Rated ' + rating + ' out of 5'">
+        @for (star of stars; track $index) {
+          <i [class]="star" aria-hidden="true"></i>
+        }
+        <span class="starsCount">{{ rating | number: '1.0-1' }}</span>
+      </div>
+    }
+
+    @if (price !== null) {
+      <div class="price productCardPrice">
+        <span class="priceNow">₹{{ price | number: '1.2-2' }}</span>
+        @if (discountPercent > 0) {
+          <span class="priceOld">₹{{ item.regularPrice | number: '1.2-2' }}</span>
+        }
+      </div>
+    }
+
+    <div class="productCardActions">
+      <button type="button" class="button buttonSm productCardCart" [disabled]="loading || stock.soldOut"
+        data-preview-action (click)="addToCart(item)">
+        <i [class]="loading ? 'ri-loader-4-line spin' : 'ri-shopping-bag-3-line'" aria-hidden="true"></i>
+        <span class="productCardCartLabel">{{ cartLabel | translate }}</span>
+      </button>
+      <a class="iconButton productCardView" [routerLink]="['/product', item?.slug]"
+        [attr.aria-label]="'products.viewProduct' | translate" [title]="'products.viewProduct' | translate">
+        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</article>

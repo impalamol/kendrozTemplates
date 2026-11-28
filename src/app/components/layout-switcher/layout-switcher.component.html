@@ -1,0 +1,84 @@
+<button type="button" class="layoutFab" (click)="open.set(!open())" [attr.aria-expanded]="open()"
+  aria-controls="layoutPanel" aria-label="Switch layouts" title="Switch layouts">
+  <i [class]="open() ? 'ri-close-line' : 'ri-layout-masonry-line'" aria-hidden="true"></i>
+</button>
+
+@if (open()) {
+  <aside class="layoutPanel" id="layoutPanel" role="dialog" aria-modal="false" aria-labelledby="layoutPanelTitle">
+    <header class="layoutPanelHead">
+      <div>
+        <h2 class="layoutPanelTitle" id="layoutPanelTitle">Layout switcher</h2>
+        <p class="layoutPanelHint">Preview only — reload restores the published design.</p>
+      </div>
+      <button type="button" class="iconButton" (click)="close()" aria-label="Close">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="layoutPanelBody">
+      <div class="layoutMode" role="group" aria-label="Appearance">
+        <button type="button" class="layoutModeBtn" [class.isActive]="colorMode.mode() === 'light'"
+          (click)="colorMode.set('light')" [attr.aria-pressed]="colorMode.mode() === 'light'">
+          <i class="ri-sun-line" aria-hidden="true"></i>Light
+        </button>
+        <button type="button" class="layoutModeBtn" [class.isActive]="colorMode.mode() === 'dark'"
+          (click)="colorMode.set('dark')" [attr.aria-pressed]="colorMode.mode() === 'dark'">
+          <i class="ri-moon-clear-line" aria-hidden="true"></i>Dark
+        </button>
+      </div>
+
+      <div class="layoutLooks" role="radiogroup" aria-label="Site look">
+        @for (look of looks; track look.name) {
+          <button type="button" class="layoutLook" role="radio"
+            [class.isActive]="lookService.look() === look.name" [attr.aria-checked]="lookService.look() === look.name"
+            (click)="lookService.setPreview(look.name)">
+            <i [class]="look.icon" aria-hidden="true"></i>{{ look.label }}
+          </button>
+        }
+      </div>
+
+      <div class="layoutOverall">
+        <label class="fieldLabel" for="layoutOverall">
+          <i class="ri-magic-line" aria-hidden="true"></i>Overall layout
+        </label>
+        <select id="layoutOverall" class="select" [value]="overall()" (change)="applyAll($any($event.target).value)">
+          <option value="0" disabled [selected]="overall() === 0">Mixed — pick a design for every section</option>
+          @for (n of overallOptions; track n) {
+            <option [value]="n" [selected]="overall() === n">Design {{ n }} — all sections</option>
+          }
+        </select>
+        <p class="layoutPanelHint">Sections with fewer designs use their last one. The colour theme stays as set below.</p>
+        <button type="button" class="button buttonSm layoutReset" (click)="resetPreview()">
+          <i class="ri-restart-line" aria-hidden="true"></i>Reset to published design
+        </button>
+      </div>
+
+      @for (group of groups; track group.group) {
+        <section class="layoutGroup">
+          <h3 class="layoutGroupTitle">{{ group.label }}</h3>
+          @for (field of group.fields; track field.key) {
+            <div class="layoutField">
+              <span class="layoutFieldLabel">{{ field.label }}</span>
+              <div class="layoutOptions" role="radiogroup" [attr.aria-label]="field.label">
+                @for (value of field.options; track value) {
+                  <button type="button" class="layoutOption" role="radio"
+                    [class.isActive]="current(group.group, field.key) === value"
+                    [attr.aria-checked]="current(group.group, field.key) === value"
+                    (click)="choose(group.group, field.key, value)">
+                    {{ optionLabel(group.group, field.key, value) }}
+                  </button>
+                }
+                @if (!(group.group === 'common' && field.key === 'theme')) {
+                  <button type="button" class="layoutOption layoutOptionOff" role="radio"
+                    [class.isActive]="current(group.group, field.key) === null"
+                    [attr.aria-checked]="current(group.group, field.key) === null"
+                    (click)="choose(group.group, field.key, null)" title="Hide this section">Off</button>
+                }
+              </div>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </aside>
+}

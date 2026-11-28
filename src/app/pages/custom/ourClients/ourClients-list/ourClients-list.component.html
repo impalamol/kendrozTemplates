@@ -1,0 +1,87 @@
+@if(store.list.loading()){
+  <app-loader></app-loader>
+} @else{
+  @if (filteredRows) {
+    <section class="appUserListSection">
+      <div class="container">
+        <div class="userLists">
+          <div class="userListNavbar">
+            <div class="userListBox">
+              <div class="userListLogo">
+                <i class="ri-rocket-2-line"></i>
+              </div>
+              <div class="userListLogoContent">
+                <strong>{{ 'globals.allModel' | translate:{ model: 'OurClient' } }}</strong>
+                <span>{{ 'globals.panel' | translate}}</span>
+              </div>
+            </div>
+            <button class="btn btn-primary shadow" (click)="goto('/ourClients/add')"><i class="ri-add-line"></i> {{ 'globals.addItem' | translate:{ model: 'OurClient' } }}</button>
+          </div>
+          <div class="appUserList">
+            <div class="appUserListHeading">
+              <div class="changeView">
+                <button class="gridIcon" (click)="changeView('grid')" [class.active]="viewMode=='grid'">
+                  <i class="ri-layout-grid-line"></i>
+                </button>
+                <button class="listIcon" (click)="changeView('list')" [class.active]="viewMode=='list'">
+                  <i class="ri-list-check"></i>
+                </button>
+                <hr>
+                  <h2 class="appUserListTitle"> {{ 'globals.resultsfor' | translate:{ total: filteredRows.length, model: 'OurClient' } }}</h2>
+                </div>
+                <div class="searchContainer">
+                  <input type="text" name="search" id="search" [(ngModel)]="query" class="searchBox"
+                    [placeholder]="'globals.searchfor' | translate:{ model: 'OurClient' }" (ngModelChange)="pageNo = 1">
+                  <button class="searchButton"><i class="ri-search-line"></i></button>
+                </div>
+              </div>
+              <div
+                [class]="viewMode=='grid'? 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6':'grid grid-cols-1 gap-6'">
+                @for (item of filteredRows | orderby:'!id' | search:'name':query  | paginate: { itemsPerPage: 10, currentPage: pageNo }; track item) {
+                  <div class="appUserCard {{viewMode}}"
+                    >
+                    <div class="editIcon" (click)="goto('ourClients/edit/'+item?.id)">
+                      <i class="ri-pencil-line"></i>
+                    </div>
+                    <div class="appUserImg">
+                      <div class="appUserNameCard">
+                        <span>{{ item?.image ? (item?.image | titlecase | slice:0:1) : '-' }}</span>
+                      </div>
+                    </div>
+                    <div class="appUserTextContent">
+                      <h2 class="appUserName">
+                        {{ item?.name | titlecase}}
+                      </h2>
+                      <span class="appUserEmailId"><strong>{{'ourClients.columns.fields.image' | translate}}:</strong> {{item.image || '-'}}</span>
+                     <span class="appUserRole"><strong>{{'ourClients.columns.fields.isActive' | translate}}:</strong> {{item.isActive || '-'}}</span>
+                    </div>
+                    <div class="appUserBtns">
+                      <button class="btn btn-primary-outline"  (click)="goto('ourClients/'+item?.id)">
+                        {{ 'globals.view' | translate }}
+                      </button>
+                      <hr>
+                        <button  class="btn btn-primary"  (click)="goto('ourClients/edit/'+item?.id)">
+                          {{ 'globals.edit' | translate }}
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="addUserBtn" (click)="goto('ourClients/add')">
+                <i class="ri-add-line"></i>
+              </div>
+              @if ((filteredRows | search:'name':query)?.length<1) {
+                <div class="noDataFound">
+                  <h2>{{ 'globals.noResults' | translate }}</h2>
+                </div>
+              }
+              @if ((filteredRows | search:'name':query)?.length>0) {
+                <pagination-controls
+                (pageChange)="onPageChange($event)"></pagination-controls>
+              }
+            </div>
+          </div>
+        </section>
+      }
+    }

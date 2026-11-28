@@ -1,0 +1,103 @@
+<footer class="footer footer{{ variant }}">
+  <div class="container">
+    <!-- Help + newsletter band -->
+    <section class="footerBand" aria-label="Help and newsletter">
+      <div class="footerBandHelp">
+        <span class="footerBandIcon"><i class="ri-customer-service-2-line" aria-hidden="true"></i></span>
+        <div>
+          <h2 class="footerBandTitle">{{ 'navbar.helpCenter' | translate }}</h2>
+          <div class="footerBandChips">
+            <a class="footerChip" [href]="contactMobileHref"><i class="ri-phone-line" aria-hidden="true"></i>{{ contactMobile }}</a>
+            @if (contactEmail) {
+              <a class="footerChip" [href]="contactEmailHref"><i class="ri-mail-line" aria-hidden="true"></i>{{ contactEmail }}</a>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="footerBandNews">
+        <h2 class="footerBandTitle">{{ 'footer.newsletterTitle' | translate }}</h2>
+        <p class="footerBandText">{{ 'footer.newsletterText' | translate }}</p>
+        <form class="footerNewsletterForm" (ngSubmit)="newsletter.submit()" novalidate>
+          <i class="ri-mail-send-line" aria-hidden="true"></i>
+          <input type="email" name="footerNewsletterEmail" autocomplete="email" [(ngModel)]="newsletter.email"
+            [placeholder]="'footer.newsletterPlaceholder' | translate"
+            [attr.aria-label]="'home.newsletter.emailLabel' | translate" />
+          <button type="submit" [disabled]="newsletter.sending()">
+            {{ (newsletter.sending() ? 'home.newsletter.sending' : 'footer.subscribe') | translate }}
+          </button>
+        </form>
+        @if (newsletter.message()) {
+          <small class="formStatus" [class.formStatusError]="newsletter.isError()" role="status">
+            {{ newsletter.message() | translate }}
+          </small>
+        }
+      </div>
+    </section>
+
+    <!-- Brand + links -->
+    <div class="footerMain" [class.footerMainCompact]="isCompact">
+      <div class="footerAbout">
+        <a class="footerBrand" routerLink="/home">
+          @if (logoSrc()) {
+            <img class="footerLogo" [src]="logoSrc()" [alt]="logoAlt() || ''" />
+          } @else {
+            <span class="footerBrandText">{{ logoAlt() }}</span>
+          }
+        </a>
+        <p class="footerText">{{ 'footer.description' | translate: { brand: logoAlt() } }}</p>
+        @if (contactAddress) {
+          <p class="footerAddress"><i class="ri-map-pin-2-line" aria-hidden="true"></i>{{ contactAddress }}</p>
+        }
+        @if (socialLinks().length) {
+          <div class="footerSocial" [attr.aria-label]="'footer.followUs' | translate">
+            @for (link of socialLinks(); track link.key) {
+              <a class="footerSocialIcon" [attr.data-network]="link.key" [href]="link.url" target="_blank"
+                rel="noopener noreferrer" [attr.aria-label]="link.label">
+                <i [class]="link.icon" aria-hidden="true"></i>
+              </a>
+            }
+          </div>
+        }
+      </div>
+
+      @if (isCompact) {
+        <nav class="footerNav" aria-label="Footer">
+          @for (link of compactLinks; track link.href) {
+            <a [routerLink]="link.href">{{ link.label | translate }}</a>
+          }
+        </nav>
+      } @else {
+        @for (column of columns; track column.heading) {
+          <nav class="footerCol" [attr.aria-label]="column.heading | translate">
+            <h3 class="footerHeading">{{ column.heading | translate }}</h3>
+            <ul class="footerLinks" role="list">
+              @for (link of column.links; track link.href) {
+                <li><a [routerLink]="link.href">{{ link.label | translate }}</a></li>
+              }
+            </ul>
+          </nav>
+        }
+      }
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footerBottom">
+      <span>{{ 'footer.copyright' | translate: { year: currentYear, brand: logoAlt() } }}</span>
+      <nav class="footerLegal" aria-label="Legal">
+        @for (link of legalLinks; track link.href) {
+          <a [routerLink]="link.href">{{ link.label | translate }}</a>
+        }
+      </nav>
+      <div class="footerPay" aria-label="Payment methods">
+        <span title="Visa"><i class="ri-visa-line" aria-hidden="true"></i></span>
+        <span title="Mastercard"><i class="ri-mastercard-line" aria-hidden="true"></i></span>
+        <span title="UPI"><i class="ri-qr-code-line" aria-hidden="true"></i></span>
+        <span title="Net banking"><i class="ri-bank-line" aria-hidden="true"></i></span>
+        <span title="Cash on delivery"><i class="ri-hand-coin-line" aria-hidden="true"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Oversized brand watermark -->
+  <div class="footerWatermark" aria-hidden="true">{{ logoAlt() }}</div>
+</footer>

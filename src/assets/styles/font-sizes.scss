@@ -1,0 +1,57 @@
+// ============================================================================
+// FONT SIZES — type families and a fluid type scale
+// ----------------------------------------------------------------------------
+// Headings scale between a mobile and a desktop size with clamp(), so no
+// per-breakpoint font overrides are needed anywhere else.
+// ============================================================================
+
+:root {
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', var(--font-body);
+
+  // Display & headings (mobile → desktop)
+  --fs-display: clamp(2.25rem, 1.4rem + 3.6vw, 4rem); // 36 → 64
+  --fs-h1: clamp(1.875rem, 1.45rem + 1.8vw, 3rem); // 30 → 48
+  --fs-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem); // 24 → 36
+  --fs-h3: clamp(1.3125rem, 1.18rem + 0.6vw, 1.75rem); // 21 → 28
+  --fs-h4: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem); // 19 → 22
+  --fs-h5: 1.125rem; // 18
+  --fs-h6: 1rem; // 16
+
+  // Body
+  --fs-lg: 1.125rem; // 18
+  --fs-md: 1rem; // 16
+  --fs-sm: 0.875rem; // 14
+  --fs-xs: 0.8125rem; // 13
+  --fs-2xs: 0.75rem; // 12
+
+  // Weights
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  // Line heights
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-base: 1.65;
+
+  // Tracking
+  --ls-tight: -0.02em;
+  --ls-wide: 0.08em;
+}
+
+// Sass aliases, for stylesheets that prefer $fs-h2 over var(--fs-h2).
+$fs-display: var(--fs-display);
+$fs-h1: var(--fs-h1);
+$fs-h2: var(--fs-h2);
+$fs-h3: var(--fs-h3);
+$fs-h4: var(--fs-h4);
+$fs-h5: var(--fs-h5);
+$fs-h6: var(--fs-h6);
+$fs-lg: var(--fs-lg);
+$fs-md: var(--fs-md);
+$fs-sm: var(--fs-sm);
+$fs-xs: var(--fs-xs);
+$fs-2xs: var(--fs-2xs);

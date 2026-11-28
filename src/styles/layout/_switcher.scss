@@ -1,0 +1,239 @@
+// ============================================================================
+// LAYOUT SWITCHER — app-layout-switcher (temporary design-review tool)
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.layoutFab {
+  @include icon-button(3.5rem);
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: calc(var(--z-modal) + 1);
+  background: var(--gradient-brand);
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-xl);
+  transition: transform var(--motion-base, 200ms) var(--ease-spring, ease);
+
+  @include hover {
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
+
+// Floating card on the right (no backdrop: the page stays visible and usable while you switch).
+.layoutPanel {
+  position: fixed;
+  right: var(--space-5);
+  bottom: calc(var(--space-5) + 4.25rem);
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100vw - 2 * var(--space-5)), 24rem);
+  max-height: min(800px, calc(100dvh - var(--space-5) * 2 - 5.5rem));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  transform-origin: bottom right;
+  animation: layoutPanelIn 260ms var(--ease-out, ease) both;
+
+  @include down(sm) {
+    right: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+    bottom: calc(var(--space-3) + 4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  &Head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h5);
+  }
+
+  &Hint {
+    margin: var(--space-1) 0 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  &Body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-5) var(--space-10);
+    overscroll-behavior: contain;
+  }
+}
+
+.layoutMode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+
+  &Btn {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--muted);
+    transition:
+      background-color var(--motion-base, 200ms) var(--ease),
+      color var(--motion-base, 200ms) var(--ease);
+
+    &.isActive {
+      background: var(--surface);
+      color: var(--heading);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+}
+
+.layoutGroup {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+
+  &Title {
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+}
+
+.layoutField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+
+  &Label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--heading);
+  }
+}
+
+.layoutOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.layoutOption {
+  @include reset-button;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+  text-transform: capitalize;
+  transition:
+    background-color var(--motion-fast, 150ms) var(--ease),
+    border-color var(--motion-fast, 150ms) var(--ease),
+    color var(--motion-fast, 150ms) var(--ease);
+
+  @include hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  &.isActive {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  &Off.isActive {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #fff;
+  }
+}
+
+.layoutOverall {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--primary-200);
+  border-radius: var(--radius-lg);
+  background: var(--primary-50);
+
+  .fieldLabel i {
+    color: var(--primary);
+  }
+
+  .layoutPanelHint {
+    margin: 0;
+  }
+}
+
+.layoutLooks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.layoutLook {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--heading);
+  transition:
+    border-color var(--motion-fast, 150ms) var(--ease),
+    background-color var(--motion-fast, 150ms) var(--ease);
+
+  @include hover {
+    border-color: var(--primary);
+  }
+
+  &.isActive {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+@keyframes layoutPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layoutPanel {
+    animation: none;
+  }
+}

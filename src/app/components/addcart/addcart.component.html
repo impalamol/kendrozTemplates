@@ -1,0 +1,32 @@
+@if (productData) {
+  @if (stock.state === 'LowStock') {
+    <p class="buyBoxStock" data-testid="stock-line">
+      <i class="ri-error-warning-line" aria-hidden="true"></i>
+      {{ stock.label | translate: { qty: stock.available } }}
+    </p>
+  }
+  <div class="buyBox">
+    <div class="qtyStepper">
+      <button type="button" class="qtyStepperBtn" [disabled]="loading || stock.soldOut"
+        (click)="addToCart(productData, 'remove')" aria-label="Decrease quantity">
+        <i class="ri-subtract-line" aria-hidden="true"></i>
+      </button>
+      <input id="qty" name="qty" class="qtyStepperValue" type="text" [(ngModel)]="productData.qty"
+        (change)="addToCart(productData, '')" readonly aria-label="Quantity" />
+      <button type="button" class="qtyStepperBtn" [disabled]="loading || stock.soldOut || atStockLimit"
+        (click)="addToCart(productData, 'add')" aria-label="Increase quantity">
+        <i class="ri-add-line" aria-hidden="true"></i>
+      </button>
+    </div>
+    <button type="button" class="button buttonDark buttonLg buyBoxCart" [disabled]="loading || stock.soldOut"
+      (click)="addToCart(productData, 'submit')">
+      <i [class]="loading ? 'ri-loader-4-line spin' : 'ri-shopping-bag-3-line'" aria-hidden="true"></i>
+      {{ (loading ? 'products.adding' : stock.soldOut ? 'products.outOfStock' : 'products.addToCart') | translate }}
+    </button>
+    <button type="button" class="button buttonPrimary buttonLg buyBoxNow" [disabled]="loading || stock.soldOut"
+      (click)="buyNow(productData)">
+      <i class="ri-flashlight-line" aria-hidden="true"></i>
+      {{ 'products.buyNow' | translate }}
+    </button>
+  </div>
+}

@@ -1,0 +1,17 @@
+@if (blogs.length) {
+  <section class="section sectionAlt blogRail">
+    <div class="container">
+      <header class="sectionHead">
+        <h2 class="sectionTitle">{{ 'home.blogs.heading' | translate }}</h2>
+        <a class="sectionLink" routerLink="/blogs">
+          {{ 'home.viewAll' | translate }}<i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+        </a>
+      </header>
+      <div class="blogRailTrack">
+        @for (blog of blogs | slice: 0 : limit; track $index) {
+          <app-blogs-cards class="blogRailItem" [blog]="blog"></app-blogs-cards>
+        }
+      </div>
+    </div>
+  </section>
+}

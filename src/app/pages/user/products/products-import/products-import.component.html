@@ -1,0 +1,355 @@
+<div class="formEdit dataList download" data-testid="products-import-page">
+  <header class="formHeader">
+    <a class="backBtn" (click)="goto('products')" (keyup.enter)="goto('products')" tabindex="0">
+      <i class="ri-arrow-left-line"></i>
+      {{ 'globals.backto' | translate}}
+      {{'products.form_detail.fields.modelname'|translate}}
+    </a>
+  </header>
+  <div class="container-fluid mt-2">
+    <div class="row g-3">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body py-3 px-3">
+            @if (model) {
+            <form autocomplete="off" #itemForm="ngForm"> <label for="importFile" class="form-label fw-semibold">
+                {{ 'globals.importFile' | translate }} <span class="text-danger">*</span>
+              </label>
+              <div class="row mt-1 g-1">
+                <div class="col-md-9">
+                  <div class="file-upload-wrapper">
+                    <app-file-upload id="importFile" name="importFile" accept=".xlsx" #importFile="ngModel" required
+                      [service]="service" [editMode]="true" [maxFileNumber]="1" [(ngModel)]="model.importFile">
+                    </app-file-upload>
+                  </div>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-center">
+                  <button type="button" class="btn btn-primary" [disabled]="!itemForm.valid"
+                    (click)="getImporData()">
+                    {{ 'globals.preview' | translate }}
+                  </button>
+                </div>
+              </div>
+              <app-validator class="text-danger small mt-2" [controlHeader]="'Import File'" [control]="importFile">
+              </app-validator>
+            </form>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body d-flex justify-content-between">
+            <div>
+              <h2 class="h6 fw-semibold mb-3">{{ 'globals.downloadFile' | translate }}</h2>
+              <div class="row g-3">
+                <div class="col-md-6"> <button type="button" class="btn btn-success"
+                    (click)="downloadImportTemplateFile('')"> <i class="ri-file-download-fill me-2"></i> {{
+                    'globals.emptyTemplate' | translate }} </button> </div>
+                <div class="col-md-6"> <button type="button" class="btn btn-primary"
+                    (click)="downloadImportTemplateFile(true)"> <i class="ri-file-download-fill me-2"></i> {{
+                    'globals.sampleTemplate' | translate }} </button> </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @if (importAllow && (loadingValidate || importValidateComplete)) {
+    <div class="tableSection py-4">
+      <div class="container-fluid">
+        <div id="print-section" class="tableContainer">
+          <div class="table-responsive importTable">
+            <p-table #dataTable breakpoint="400px" styleClass="p-datatable-customers" [value]="importDataList"
+              [columns]="cols" dataKey="id" [paginator]="true" [rows]="10" [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+              [rowsPerPageOptions]="[10,25,50]" [rowHover]="true">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="importAction" class="colMin">
+                    {{'products.form_detail.fields.importAction' | translate}}
+                    <p-sortIcon field="importAction"></p-sortIcon>
+                  </th>
+                  <th pSortableColumn="importRemark" class="colMin">
+                    {{'products.form_detail.fields.importRemark' | translate}}
+                    <p-sortIcon field="importRemark"></p-sortIcon>
+                  </th>
+                  <th [pSortableColumn]="'name'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.name' | translate }}<p-sortIcon [field]="'name'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'slug'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.slug' | translate }}<p-sortIcon [field]="'slug'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'sku'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.sku' | translate }}<p-sortIcon [field]="'sku'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'image'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.image' | translate }}<p-sortIcon [field]="'image'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'videos'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.videos' | translate }}<p-sortIcon [field]="'videos'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'size'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.size' | translate }}<p-sortIcon [field]="'size'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'specifications'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.specifications' | translate }}<p-sortIcon [field]="'specifications'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'shippingAmount'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.shippingAmount' | translate }}<p-sortIcon [field]="'shippingAmount'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'regularPrice'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.regularPrice' | translate }}<p-sortIcon [field]="'regularPrice'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'salePrice'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.salePrice' | translate }}<p-sortIcon [field]="'salePrice'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'sgst'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.sgst' | translate }}<p-sortIcon [field]="'sgst'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'igst'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.igst' | translate }}<p-sortIcon [field]="'igst'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'cgst'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.cgst' | translate }}<p-sortIcon [field]="'cgst'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'popularity'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.popularity' | translate }}<p-sortIcon [field]="'popularity'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'rating'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.rating' | translate }}<p-sortIcon [field]="'rating'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'categoryName'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.categoryName' | translate }}<p-sortIcon [field]="'categoryName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'productStatus'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.productStatus' | translate }}<p-sortIcon [field]="'productStatus'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'importDataId'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.importDataId' | translate }}<p-sortIcon [field]="'importDataId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'relatedProduct'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.relatedProduct' | translate }}<p-sortIcon [field]="'relatedProduct'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'minQty'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.minQty' | translate }}<p-sortIcon [field]="'minQty'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'productFaqName'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.productFaqName' | translate }}<p-sortIcon [field]="'productFaqName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'isActive'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.isActive' | translate }}<p-sortIcon [field]="'isActive'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'deliveredData'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.deliveredData' | translate }}<p-sortIcon [field]="'deliveredData'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'totalDeliverProduct'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.totalDeliverProduct' | translate }}<p-sortIcon [field]="'totalDeliverProduct'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'isParent'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.isParent' | translate }}<p-sortIcon [field]="'isParent'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'variableLabel'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.variableLabel' | translate }}<p-sortIcon [field]="'variableLabel'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'variableValue'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.variableValue' | translate }}<p-sortIcon [field]="'variableValue'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'parentSku'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.parentSku' | translate }}<p-sortIcon [field]="'parentSku'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'comment'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.comment' | translate }}<p-sortIcon [field]="'comment'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'isLimitedSale'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.isLimitedSale' | translate }}<p-sortIcon [field]="'isLimitedSale'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'endDate'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.endDate' | translate }}<p-sortIcon [field]="'endDate'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'brandName'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.brandName' | translate }}<p-sortIcon [field]="'brandName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'isShowHome'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.isShowHome' | translate }}<p-sortIcon [field]="'isShowHome'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'collectionName'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.collectionName' | translate }}<p-sortIcon [field]="'collectionName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'vendorName'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.vendorName' | translate }}<p-sortIcon [field]="'vendorName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'delegate_AppUser_Name'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.delegate_AppUser_Name' | translate }}<p-sortIcon [field]="'delegate_AppUser_Name'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'approver_VendorName'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.approver_VendorName' | translate }}<p-sortIcon [field]="'approver_VendorName'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'approver_SystemId'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.approver_SystemId' | translate }}<p-sortIcon [field]="'approver_SystemId'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'trackStock'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.trackStock' | translate }}<p-sortIcon [field]="'trackStock'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'stockQty'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.stockQty' | translate }}<p-sortIcon [field]="'stockQty'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'lowStockThreshold'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.lowStockThreshold' | translate }}<p-sortIcon [field]="'lowStockThreshold'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'createDate'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.createDate' | translate }}<p-sortIcon [field]="'createDate'"></p-sortIcon></th>
+                  <th [pSortableColumn]="'createById'" pResizableColumn style="min-width: 120px;">{{ 'products.columns.fields.createById' | translate }}<p-sortIcon [field]="'createById'"></p-sortIcon></th>
+                </tr>
+                <tr class="filter-row">
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importAction')"
+                      [(ngModel)]="searchRowFilter.importAction" class="form-control form-control-sm" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importRemark')"
+                      [(ngModel)]="searchRowFilter.importRemark" class="form-control form-control-sm" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'name')" [(ngModel)]="searchRowFilter.name" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'slug')" [(ngModel)]="searchRowFilter.slug" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'sku')" [(ngModel)]="searchRowFilter.sku" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'image')" [(ngModel)]="searchRowFilter.image" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'videos')" [(ngModel)]="searchRowFilter.videos" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'size')" [(ngModel)]="searchRowFilter.size" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'specifications')" [(ngModel)]="searchRowFilter.specifications" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'shippingAmount')" [(ngModel)]="searchRowFilter.shippingAmount" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'regularPrice')" [(ngModel)]="searchRowFilter.regularPrice" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'salePrice')" [(ngModel)]="searchRowFilter.salePrice" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'sgst')" [(ngModel)]="searchRowFilter.sgst" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'igst')" [(ngModel)]="searchRowFilter.igst" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'cgst')" [(ngModel)]="searchRowFilter.cgst" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'popularity')" [(ngModel)]="searchRowFilter.popularity" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'rating')" [(ngModel)]="searchRowFilter.rating" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'categoryName')" [(ngModel)]="searchRowFilter.categoryName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'productStatus')" [(ngModel)]="searchRowFilter.productStatus" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'importDataId')" [(ngModel)]="searchRowFilter.importDataId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'relatedProduct')" [(ngModel)]="searchRowFilter.relatedProduct" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'minQty')" [(ngModel)]="searchRowFilter.minQty" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'productFaqName')" [(ngModel)]="searchRowFilter.productFaqName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'isActive')" [(ngModel)]="searchRowFilter.isActive" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'deliveredData')" [(ngModel)]="searchRowFilter.deliveredData" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'totalDeliverProduct')" [(ngModel)]="searchRowFilter.totalDeliverProduct" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'isParent')" [(ngModel)]="searchRowFilter.isParent" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'variableLabel')" [(ngModel)]="searchRowFilter.variableLabel" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'variableValue')" [(ngModel)]="searchRowFilter.variableValue" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'parentSku')" [(ngModel)]="searchRowFilter.parentSku" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'comment')" [(ngModel)]="searchRowFilter.comment" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'isLimitedSale')" [(ngModel)]="searchRowFilter.isLimitedSale" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'endDate')" [(ngModel)]="searchRowFilter.endDate" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'brandName')" [(ngModel)]="searchRowFilter.brandName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'isShowHome')" [(ngModel)]="searchRowFilter.isShowHome" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'collectionName')" [(ngModel)]="searchRowFilter.collectionName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'vendorName')" [(ngModel)]="searchRowFilter.vendorName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'delegate_AppUser_Name')" [(ngModel)]="searchRowFilter.delegate_AppUser_Name" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'approver_VendorName')" [(ngModel)]="searchRowFilter.approver_VendorName" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'approver_SystemId')" [(ngModel)]="searchRowFilter.approver_SystemId" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'trackStock')" [(ngModel)]="searchRowFilter.trackStock" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'stockQty')" [(ngModel)]="searchRowFilter.stockQty" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'lowStockThreshold')" [(ngModel)]="searchRowFilter.lowStockThreshold" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'createDate')" [(ngModel)]="searchRowFilter.createDate" /></th>
+                  <th><input pInputText type="text" (input)="onFilterInput($event, 'createById')" [(ngModel)]="searchRowFilter.createById" /></th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td>
+                    <p>{{ item.importAction }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.importRemark }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.name }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.slug }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.sku }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.image }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.videos }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.size }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.specifications }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.shippingAmount }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.regularPrice }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.salePrice }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.sgst }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.igst }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.cgst }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.popularity }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.rating }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.categoryName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.productStatus }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.importDataId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.relatedProduct }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.minQty }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.productFaqName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.isActive }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.deliveredData }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.totalDeliverProduct }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.isParent }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.variableLabel }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.variableValue }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.parentSku }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.comment }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.isLimitedSale }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.endDate | utcDate }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.brandName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.isShowHome }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.collectionName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.vendorName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.delegate_AppUser_Name }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.approver_VendorName }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.approver_SystemId }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.trackStock }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.stockQty }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.lowStockThreshold }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.createDate | utcDate }}</p>
+                  </td>
+                  <td>
+                    <p>{{ item.createById }}</p>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    @if (importAllow && importValidateComplete) {
+    <div class="row">
+      <div class="col-md-12 col-lg-4">
+        <button class="btn btn-primary mt-3" [disabled]="!validFile" (click)="syncImporData()">
+          {{'globals.syncData' | translate}}
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<p-dialog [(visible)]="importSyncComplete" [closeOnEscape]="false" [modal]="true" [breakpoints]="{'960px': '75vw'}"
+  [baseZIndex]="10000" styleClass="customModal noHeader" showHeader="false">
+
+  <button (click)="importSyncComplete = false" class="closeBtn">
+    <i class="ri-close-line"></i>
+  </button>
+
+  <div class="popup rounded text-center px-4 py-3 position-relative">
+    <div class="imgContainer d-flex justify-content-center mb-4">
+      <img src="images/success.gif" alt="Onboarding form success" class="rounded-circle"
+        style="width: 7rem; height: 7rem;">
+    </div>
+    <div class="textContainer">
+      @if (importSyncComplete) {
+      <h2>
+        {{'globals.importDialogMsg' | translate}}
+      </h2>
+      }
+      @if (loadingSync) {
+      <h2>
+        {{'globals.importDialogProcessMsg' | translate}}
+      </h2>
+      }
+    </div>
+  </div>
+</p-dialog>

@@ -1,0 +1,230 @@
+// ============================================================================
+// PAGE RHYTHM — header pinning, section backgrounds, section headings
+// ----------------------------------------------------------------------------
+// Loaded before the section partials and written with :where(), so a design's
+// own background (e.g. a dark testimonials design) still wins.
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ---- header pinned to the top ------------------------------------------------------
+// The host element is the sticky box: app-root is a full-height column, so the header
+// stays pinned for the whole page (a sticky <header> inside its own host could not).
+app-navbar {
+  position: sticky;
+  top: var(--impersonation-offset, 0);
+  z-index: var(--z-sticky);
+  display: block;
+}
+
+.navbar {
+  position: relative;
+  top: 0;
+}
+
+// ---- section headings: eyebrow-style accent bar ---------------------------------
+.sectionTitle {
+  position: relative;
+  padding-bottom: var(--space-3);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3rem;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-brand);
+  }
+}
+
+.sectionHeadCenter .sectionTitle::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+// ---- home page: every section gets its own tone ------------------------------------
+// Tones rotate: plain surface → tinted → brand wash → plain → deep (own designs) …
+@mixin tone-alt {
+  background: var(--surface-alt);
+}
+
+@mixin tone-wash {
+  background:
+    radial-gradient(60rem 24rem at 100% 0%, rgba(var(--primary-rgb), 0.1), transparent 60%),
+    radial-gradient(40rem 20rem at 0% 100%, rgba(var(--secondary-rgb), 0.1), transparent 60%),
+    var(--surface);
+}
+
+@mixin tone-warm {
+  background:
+    radial-gradient(50rem 22rem at 0% 0%, rgba(var(--accent-rgb), 0.12), transparent 60%),
+    var(--surface-alt);
+}
+
+:where(.home > app-home-collection) > .section {
+  @include tone-wash;
+}
+
+:where(.home > app-deal-rail) > .section {
+  @include tone-alt;
+}
+
+:where(.home > app-grid-showcase) > .section {
+  background: var(--surface);
+}
+
+:where(.home > app-new-arrivals) > .section {
+  @include tone-warm;
+}
+
+:where(.home > app-promo-banner) > .section {
+  background: var(--surface);
+}
+
+:where(.home > app-home-brands) > .section {
+  @include tone-wash;
+}
+
+:where(.home > app-feature-spotlight) > .section {
+  @include tone-alt;
+}
+
+:where(.home > app-home-collections) > .section {
+  background: var(--surface);
+}
+
+:where(.home > app-home-about) > .section {
+  @include tone-warm;
+}
+
+:where(.home > app-testimonials-section) > .section {
+  @include tone-wash;
+}
+
+:where(.home > app-blogs-section) > .section {
+  @include tone-alt;
+}
+
+:where(.home > app-clients-section) > .section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+:where(.home > app-newsletter-section) > .section {
+  @include tone-alt;
+}
+
+// Consecutive plain sections are separated by a hairline instead of a big gap.
+.home > * > .section {
+  position: relative;
+}
+
+// The trust strip hugs the hero.
+.home .trustStrip {
+  padding: var(--space-5) 0;
+  background: var(--surface);
+}
+
+// ============================================================================
+// Polish layer — depth and colour on the shared primitives
+// ============================================================================
+.buttonPrimary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(135deg, var(--primary) 0%, var(--primary-600) 100%);
+  border-color: transparent;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 18px -10px rgba(var(--primary-rgb), 0.9);
+
+  @include hover {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 55%),
+      linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.25) inset,
+      0 14px 26px -12px rgba(var(--primary-rgb), 0.95);
+    transform: translateY(-1px);
+  }
+}
+
+.button:not(.buttonPrimary):not(.buttonLight):not(.buttonDark):not(.heroSecondary) {
+  @include hover {
+    transform: translateY(-1px);
+  }
+}
+
+// Tags read as soft pills with a dot of colour.
+.tagAccent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-600));
+  box-shadow: 0 6px 14px -8px rgba(var(--accent-rgb), 0.9);
+}
+
+// Section links become pill buttons.
+.sectionLink {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  text-decoration: none !important;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+
+  @include hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+// Inputs get a soft fill so forms feel designed, not default.
+.input,
+.select,
+.textarea {
+  background-color: var(--surface-alt);
+  border-color: transparent;
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+
+  &:focus {
+    background-color: var(--surface);
+  }
+}
+
+// Page canvas behind shop/account pages: a faint tint so white cards float.
+.shopPage,
+.productPage,
+.ordersPage,
+.checkout,
+.cartPage {
+  background: linear-gradient(180deg, var(--surface-alt) 0%, var(--surface) 28rem);
+}
+
+// ---- logo plate ------------------------------------------------------------------
+// Store logos are uploaded for light backgrounds; on dark or brand-coloured bars they sit on a light plate so
+// they stay legible.
+%logoPlate {
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+html[data-mode='dark'] .navbarLogo,
+html[data-mode='dark'] .footerLogo,
+.nav4 .navbarLogo,
+.nav6 .navbarLogo,
+.footer2 .footerLogo,
+.footer6 .footerLogo {
+  @extend %logoPlate;
+}
+
+// 404 numerals: the dark-mode brand gradient is heavily shaded, so use the lighter steps there.
+html[data-mode='dark'] .notFoundDigit {
+  background-image: linear-gradient(135deg, var(--primary-300), var(--secondary-300));
+}

@@ -1,0 +1,1167 @@
+// ============================================================================
+// SHOP PAGES — product listing, product detail, cart & checkout
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+.shopPage {
+  padding-bottom: var(--section-y);
+}
+
+.shopPageHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-6);
+
+  .pageHeaderTitle {
+    font-size: var(--fs-h2);
+  }
+}
+
+.containerNarrow {
+  max-width: 52rem;
+}
+
+// ============================================================================
+// Listing (/product)
+// ============================================================================
+.shopSection {
+  padding-top: var(--space-6);
+}
+
+.shopLayout {
+  display: grid;
+  gap: var(--space-8);
+
+  @include up(lg) {
+    grid-template-columns: 17rem 1fr;
+    align-items: start;
+  }
+}
+
+.shopMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+// Grid columns follow the toolbar's 2/3/4 switch on desktop.
+.shopGrid {
+  @include up(xl) {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  }
+}
+
+.productGridList {
+  grid-template-columns: 1fr !important;
+}
+
+// Filters: sticky sidebar on desktop, bottom sheet on phones/tablets.
+.filterPanel {
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--navbar-offset, 5rem) + var(--space-4));
+    max-height: calc(100vh - var(--navbar-offset, 5rem) - var(--space-8));
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-5);
+    @include surface;
+  }
+
+  &Head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  &Title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 auto 0 0;
+    font-size: var(--fs-h5);
+  }
+
+  &Close {
+    @include up(lg) {
+      display: none !important;
+    }
+  }
+
+  &Body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &Foot {
+    display: none;
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+
+  @include down(lg) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    padding: var(--space-3) var(--space-5) calc(var(--space-4) + env(safe-area-inset-bottom));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--surface);
+    box-shadow: var(--shadow-xl);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition:
+      transform 320ms var(--ease-out, ease),
+      visibility 0s linear 320ms;
+
+    // Grab handle.
+    &::before {
+      content: '';
+      align-self: center;
+      width: 2.5rem;
+      height: 4px;
+      margin-bottom: var(--space-3);
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+    }
+
+    &.isOpen {
+      transform: none;
+      visibility: visible;
+      transition: transform 360ms var(--ease-out, ease);
+    }
+
+    &Foot {
+      display: grid;
+    }
+  }
+}
+
+.filterBackdrop {
+  display: none;
+
+  @include down(lg) {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-modal) - 1);
+    display: block;
+    background: rgba(2, 6, 23, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms var(--ease);
+
+    &.isOpen {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+// ============================================================================
+// Product detail (/product/:slug)
+// ============================================================================
+.productHero {
+  position: relative;
+  padding: var(--space-6) 0 var(--section-y);
+
+  // Gallery + details. Layout 1 (default): two equal columns; the page layouts re-arrange this grid.
+  &Grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+
+    @include up(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--space-10);
+    }
+  }
+
+  &Media,
+  &Info {
+    min-width: 0;
+  }
+
+  &.isSwitching .container {
+    filter: blur(2px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.variantLoadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20vh;
+}
+
+.variantLoadingBox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-weight: var(--fw-semibold);
+  animation: pop-in 300ms var(--ease-spring, ease);
+}
+
+.productShowcase {
+  position: relative;
+
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--navbar-offset, 5rem) + var(--space-4));
+  }
+
+  &Wishlist {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 2;
+  }
+}
+
+// Info column: children are ordered with `order`, so each design can re-arrange them.
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  &Top {
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 2.25rem;
+  }
+
+  &Title {
+    order: 2;
+    margin: 0;
+    font-size: var(--fs-h2);
+  }
+
+  &Meta {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &Sku {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  &Price {
+    order: 4;
+    padding: var(--space-2) 0;
+  }
+
+  &Delivery {
+    order: 9;
+  }
+
+  &Contact {
+    order: 10;
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+
+    i {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.productBuyBox {
+  display: contents;
+}
+
+.productOptions {
+  order: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.productOption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  &Label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+
+  &Values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}
+
+.optionChip {
+  @include reset-button;
+  min-width: 3rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--heading);
+  transition:
+    border-color var(--motion-fast, 150ms) var(--ease),
+    background-color var(--motion-fast, 150ms) var(--ease),
+    color var(--motion-fast, 150ms) var(--ease);
+
+  @include hover {
+    border-color: var(--primary);
+  }
+
+  &.isActive {
+    border-color: var(--primary);
+    background: var(--primary-50);
+    color: var(--primary-700);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+}
+
+.optionSwatch {
+  width: 2.75rem;
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 3px var(--surface);
+
+  &.isActive {
+    background: var(--swatch);
+    box-shadow:
+      inset 0 0 0 3px var(--surface),
+      0 0 0 2px var(--primary);
+  }
+}
+
+.productHighlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+
+  > div {
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--surface-alt);
+  }
+
+  dt {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+}
+
+.productCta {
+  order: 6;
+}
+
+.productFacts {
+  @include reset-list;
+  order: 7;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+  font-size: var(--fs-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  i {
+    color: var(--primary);
+    font-size: 1.15rem;
+  }
+}
+
+// Designs ---------------------------------------------------------------------
+.productInfo2 {
+  padding: var(--space-6);
+  @include surface(var(--radius-xl));
+  box-shadow: var(--shadow-md);
+}
+
+.productInfo3,
+.productInfo5 {
+  .productInfoPrice {
+    order: 2;
+  }
+
+  .productInfoTitle {
+    order: 3;
+  }
+
+  .productInfoMeta {
+    order: 4;
+  }
+}
+
+.productInfo3 .productOptions {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--primary-50);
+}
+
+.productInfo4 {
+  gap: var(--space-3);
+
+  .productInfoTitle {
+    font-size: var(--fs-h3);
+  }
+
+  .productFacts {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    background: none;
+  }
+}
+
+.productInfo5 {
+  .productInfoTitle {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+  }
+
+  .productFacts {
+    background: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+}
+
+.productInfo6 .productBuyBox {
+  order: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 2px solid var(--primary-200);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+
+  .productFacts {
+    background: var(--surface-alt);
+  }
+}
+
+// Phones: the buy box sticks above the tab bar, like an app's "Add to bag" bar.
+@include down(lg) {
+  .productCta {
+    position: sticky;
+    bottom: calc(var(--tabbar-height, 3.75rem) + env(safe-area-inset-bottom) + var(--space-2));
+    z-index: 5;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+
+    .qtyStepper {
+      height: 2.875rem;
+    }
+  }
+
+  .buyBox .button {
+    min-height: 2.875rem;
+  }
+}
+
+// ---- tabs ---------------------------------------------------------------------
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &Center {
+    justify-content: center;
+  }
+
+  &Item {
+    @include reset-button;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0 var(--space-5);
+    font-weight: var(--fw-bold);
+    color: var(--muted);
+    white-space: nowrap;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: var(--space-3);
+      right: var(--space-3);
+      bottom: -1px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform var(--motion-base, 200ms) var(--ease-out, ease);
+    }
+
+    &.isActive {
+      color: var(--primary);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &Panel {
+    animation: fade-up 300ms var(--ease-out, ease);
+  }
+}
+
+// ---- benefits, specs, related ---------------------------------------------------
+.benefitGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  @include up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  @include surface;
+  text-align: center;
+  @include lift;
+
+  &Icon {
+    @extend %flex-center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    background: var(--primary-50);
+    color: var(--primary);
+    font-size: 1.75rem;
+
+    img {
+      max-width: 2.5rem;
+      max-height: 2.5rem;
+      object-fit: contain;
+    }
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+}
+
+.specTable {
+  max-width: 48rem;
+  margin: 0 auto;
+  overflow: hidden;
+  @include surface;
+
+  &Row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 2fr;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--fs-sm);
+
+    &:nth-child(odd) {
+      background: var(--surface-alt);
+    }
+  }
+
+  dt {
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  @include up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.bundleCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  &Cart .buyBox {
+    flex-direction: column;
+  }
+
+  &Cart .buyBoxNow {
+    display: none;
+  }
+}
+
+// Bootstrap accordion re-skinned for FAQs.
+.faqList {
+  --bs-accordion-bg: var(--surface);
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-border-radius: var(--radius-lg);
+  --bs-accordion-inner-border-radius: var(--radius-lg);
+  --bs-accordion-btn-color: var(--heading);
+  --bs-accordion-active-color: var(--primary);
+  --bs-accordion-active-bg: var(--primary-50);
+  --bs-accordion-btn-focus-box-shadow: var(--focus-ring);
+  --bs-accordion-color: var(--text);
+
+  display: grid;
+  gap: var(--space-3);
+
+  .accordion-item {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden;
+  }
+
+  .accordion-button {
+    font-weight: var(--fw-bold);
+  }
+}
+
+// ---- full-screen viewer ----------------------------------------------------------
+.mediaViewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  background: rgba(2, 6, 23, 0.96);
+  color: #fff;
+  animation: fade-in 200ms var(--ease);
+
+  &Top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+  }
+
+  &Btn {
+    @include icon-button(2.75rem);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+
+    @include hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  &Stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 var(--space-4);
+  }
+
+  &Prev,
+  &Next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+
+  &Prev {
+    left: var(--space-4);
+  }
+
+  &Next {
+    right: var(--space-4);
+  }
+
+  &Zoom {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+
+    img {
+      transition: transform 250ms var(--ease);
+    }
+
+    &.isZoomed {
+      cursor: zoom-out;
+
+      img {
+        transform: scale(2.2);
+      }
+    }
+  }
+
+  &Media {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    animation: pop-in 300ms var(--ease-out, ease);
+  }
+
+  &Thumbs {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    overflow-x: auto;
+  }
+}
+
+.viewerThumb {
+  @include reset-button;
+  position: relative;
+  flex: 0 0 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  opacity: 0.55;
+
+  img,
+  video {
+    @include cover;
+  }
+
+  i {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &.isActive {
+    border-color: #fff;
+    opacity: 1;
+  }
+}
+
+// ---- floating help bubble -----------------------------------------------------------
+.helpBubble {
+  position: fixed;
+  right: var(--space-5);
+  bottom: calc(var(--space-5) + 4.5rem);
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+
+  @include down(lg) {
+    bottom: calc(var(--tabbar-height, 3.75rem) + env(safe-area-inset-bottom) + 5.5rem);
+  }
+
+  &Toggle,
+  &Option {
+    @include icon-button(3rem);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &Toggle {
+    background: var(--success);
+    color: #fff;
+  }
+
+  &Menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    animation: fade-up 220ms var(--ease-out, ease);
+  }
+
+  &Option {
+    background: var(--surface);
+    color: var(--heading);
+  }
+
+  &Whatsapp {
+    color: #25d366;
+  }
+}
+
+// ============================================================================
+// Cart & checkout (/carts)
+// ============================================================================
+.cartPage,
+.checkout {
+  padding-top: var(--space-5);
+}
+
+.cartList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cartCouponShare {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: calc(var(--space-2) * -1) 0 0 var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--success);
+}
+
+.orderPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  @include surface(var(--radius-xl));
+
+  @include up(lg) {
+    position: sticky;
+    top: calc(var(--navbar-offset, 5rem) + var(--space-4));
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h5);
+  }
+
+  &Secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+
+    i {
+      color: var(--success);
+    }
+  }
+}
+
+.checkoutBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  &Total {
+    display: none;
+    flex-direction: column;
+    line-height: 1.2;
+
+    small {
+      font-size: var(--fs-2xs);
+      color: var(--muted);
+    }
+
+    strong {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h5);
+      color: var(--heading);
+    }
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  // Phones: an app-style bar pinned above the tab bar.
+  @include down(lg) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tabbar-height, 3.75rem) + env(safe-area-inset-bottom));
+    z-index: calc(var(--z-sticky) - 1);
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-3) var(--gutter);
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 95%, transparent);
+    backdrop-filter: blur(12px);
+    animation: slide-up 320ms var(--ease-out, ease);
+
+    &Total {
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .button {
+      width: auto;
+      flex: 1;
+    }
+  }
+}
+
+@include down(lg) {
+  .cartPage {
+    padding-bottom: 5.5rem;
+  }
+}
+
+.stepCard {
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  @include surface(var(--radius-xl));
+  animation: fade-up 350ms var(--ease-out, ease);
+
+  &Title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    font-size: var(--fs-h5);
+
+    i {
+      color: var(--primary);
+    }
+  }
+
+  &Actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+
+    &Center {
+      justify-content: center;
+    }
+
+    @include down(sm) {
+      .button {
+        flex: 1;
+      }
+    }
+  }
+
+  .notice {
+    margin-top: var(--space-4);
+  }
+}
+
+.reviewLines {
+  @include reset-list;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.reviewLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+
+  &Info {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      color: var(--heading);
+    }
+
+    small {
+      color: var(--muted);
+    }
+  }
+
+  &Price {
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+}
+
+.orderSuccess {
+  text-align: center;
+}
+
+.orderFacts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+
+  @include up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > div {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--surface-alt);
+  }
+
+  dt {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--muted);
+  }
+
+  dd {
+    margin: var(--space-1) 0 0;
+    font-family: var(--font-heading);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+}
+
+// ============================================================================
+// Product page — fresh layout layer
+// ============================================================================
+// Gallery sits on a soft tinted stage.
+.productShowcase {
+  padding: var(--space-3);
+  border-radius: calc(var(--radius-xl) + var(--space-3));
+  background: var(--surface-alt);
+
+  .galleryMain,
+  .galleryCell {
+    background: var(--surface);
+  }
+}
+
+// Info column reads as a floating buy panel on desktop.
+@include up(lg) {
+  .productInfo1,
+  .productInfo4,
+  .productInfo5 {
+    position: sticky;
+    top: calc(var(--navbar-offset, 5rem) + var(--space-4));
+  }
+}
+
+.productInfoTitle {
+  letter-spacing: -0.03em;
+}
+
+.productInfoPrice .priceNow {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: var(--fw-black);
+}
+
+// Sticky section nav under the header.
+.productNav {
+  position: sticky;
+  top: var(--navbar-offset, 0px);
+  z-index: 4;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(14px);
+
+  &Inner {
+    display: flex;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &Link {
+    @include reset-button;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--text);
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+
+    @include hover {
+      background: var(--primary-50);
+      color: var(--primary-700);
+    }
+  }
+
+  &:empty,
+  &Inner:empty {
+    display: none;
+  }
+}
+
+// Section anchors land below the sticky bars.
+#productOverview,
+#productSpecs,
+#productReviews,
+#productFaqs {
+  scroll-margin-top: 9rem;
+}

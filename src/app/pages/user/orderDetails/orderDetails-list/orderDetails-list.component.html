@@ -1,0 +1,146 @@
+@if(store.list.loading()){
+  <app-loader></app-loader>
+} @else {
+@if (filteredRows) {
+
+<section class="entityListSection">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="entityListHeader" libScrollIntoView="top">
+      <div class="entityListHeaderLeft">
+        <div class="entityBadge">
+          <i class="ri-stack-line"></i>
+          <span>{{ 'globals.panel' | translate }}</span>
+        </div>
+        <h1 class="entityListTitle">{{ 'globals.allModel' | translate:{ model: 'OrderDetail' } }}</h1>
+        <p class="entityListSubtitle">
+          {{ 'globals.resultsfor' | translate:{ total: filteredRows.length, model: 'OrderDetail' } }}
+        </p>
+      </div>
+      <div class="entityListHeaderRight">
+        <button class="btnAdd" (click)="goto('/orderDetails/add')">
+          <i class="ri-add-line"></i>
+          {{ 'globals.addItem' | translate:{ model: 'OrderDetail' } }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="entityToolbar">
+      <div class="entitySearchWrap">
+        <i class="ri-search-line entitySearchIcon"></i>
+        <input type="text" id="orderDetails-search" name="orderDetails-search" [(ngModel)]="query"
+          class="entitySearchInput"
+          [placeholder]="'globals.searchfor' | translate:{ model: 'OrderDetail' }"
+          (ngModelChange)="pageNo = 1" />
+      </div>
+      <div class="entityViewToggle">
+        <button class="viewToggleBtn" [class.active]="viewMode=='grid'" (click)="changeView('grid')" title="Grid view">
+          <i class="ri-layout-grid-2-line"></i>
+        </button>
+        <button class="viewToggleBtn" [class.active]="viewMode=='list'" (click)="changeView('list')" title="List view">
+          <i class="ri-list-unordered"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div [class]="viewMode === 'grid' ? 'entityCardGrid' : 'entityCardList'">
+      @for (item of filteredRows | orderby:'!id' | search:'name':query | paginate: { itemsPerPage: 12, currentPage: pageNo }; track item.id) {
+      <article class="entityCard {{ viewMode }}">
+
+        <div class="entityCardThumb">
+          <div class="entityCardInitial">
+            <span>{{ item?.name ? (item.name | titlecase | slice:0:1) : 'OrderDetail'[0] }}</span>
+          </div>
+        </div>
+
+        <div class="entityCardBody">
+          <div class="entityCardMeta">
+            @if (item.orderStatusLabel) {
+            <span class="categoryChip">
+              <i class="ri-price-tag-3-line"></i>
+              {{ item.orderStatusLabel }}
+            </span>
+            }
+            @if (item.gstTypeLabel) {
+            <span class="categoryChip">
+              <i class="ri-price-tag-3-line"></i>
+              {{ item.gstTypeLabel }}
+            </span>
+            }
+            @if (item.vendorName) {
+            <span class="categoryChip">
+              <i class="ri-price-tag-3-line"></i>
+              {{ item.vendorName }}
+            </span>
+            }
+            @if (item.returnRequestDate) {
+            <span class="dateChip">
+              <i class="ri-calendar-line"></i>
+              {{ item.returnRequestDate }}
+            </span>
+            }
+          </div>
+
+          <h2 class="entityCardTitle" (click)="goto('orderDetails/'+item?.id)">
+            {{ item?.name | titlecase }}
+          </h2>
+
+          @if (item.slug) {
+          <p class="entityCardSlug">
+            <i class="ri-link"></i> {{ item.slug }}
+          </p>
+          }
+          @if (item.image) {
+          <p class="entityCardExcerpt">{{ item.image }}</p>
+          }
+
+          <div class="entityCardFooter">
+            <button class="entityBtn entityBtnOutline" (click)="goto('orderDetails/'+item?.id)">
+              <i class="ri-eye-line"></i>
+              {{ 'globals.view' | translate }}
+            </button>
+            <button class="entityBtn entityBtnPrimary" (click)="goto('orderDetails/edit/'+item?.id)">
+              <i class="ri-pencil-line"></i>
+              {{ 'globals.edit' | translate }}
+            </button>
+          </div>
+        </div>
+
+      </article>
+      }
+    </div>
+
+    <!-- Empty State -->
+    @if ((filteredRows | search:'name':query)?.length < 1) {
+    <div class="emptyState">
+      <div class="emptyStateIcon">
+        <i class="ri-stack-line"></i>
+      </div>
+      <h3>{{ 'globals.noResults' | translate }}</h3>
+      <p>Try adjusting your search or add a new item.</p>
+      <button class="btnAdd" (click)="goto('/orderDetails/add')">
+        <i class="ri-add-line"></i>
+        {{ 'globals.addItem' | translate:{ model: 'OrderDetail' } }}
+      </button>
+    </div>
+    }
+
+    <!-- Pagination -->
+    @if ((filteredRows | search:'name':query)?.length > 0) {
+    <div class="paginationWrap">
+      <pagination-controls (pageChange)="onPageChange($event)"></pagination-controls>
+    </div>
+    }
+
+  </div>
+</section>
+
+<!-- FAB -->
+<div class="fab" (click)="goto('orderDetails/add')" (keyup.enter)="goto('orderDetails/add')" tabindex="0" role="button" title="Add OrderDetail">
+  <i class="ri-add-line"></i>
+</div>
+}
+}

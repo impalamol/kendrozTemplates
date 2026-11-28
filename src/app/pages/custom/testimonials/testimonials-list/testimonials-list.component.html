@@ -1,0 +1,74 @@
+@if (store.list.loading()) {
+  <app-loader></app-loader>
+} @else {
+  <main class="page" libScrollIntoView="top">
+    <section class="pageBanner">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumbList breadcrumbListLight">
+            @for (crumb of breadcrumbLinks; track crumb.label; let last = $last) {
+              <li [attr.aria-current]="last ? 'page' : null">
+                @if (crumb.link && !last) {
+                  <a [routerLink]="crumb.link">{{ crumb.label | translate }}</a>
+                } @else {
+                  <span class="isCurrent">{{ crumb.label | translate }}</span>
+                }
+              </li>
+            }
+          </ol>
+        </nav>
+        <header class="pageHeader">
+          <span class="pageHeaderEyebrow">{{ 'testimonialsPage.eyebrow' | translate }}</span>
+          <h1 class="pageHeaderTitle">{{ 'testimonialsPage.heading' | translate }}</h1>
+          <p class="pageHeaderText">{{ 'testimonialsPage.paragraph' | translate }}</p>
+        </header>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        @if (filteredRows.length > 0) {
+          <div class="reviewWall reviewWall{{ variantStore.testimonialList() ?? 1 }}">
+            @for (item of filteredRows; track item.id) {
+              <article class="reviewCard">
+                <i class="ri-double-quotes-l reviewCardQuote" aria-hidden="true"></i>
+                <div class="stars" [attr.aria-label]="filledStars(item).length + ' / 5'">
+                  @for (s of filledStars(item); track $index) {
+                    <i class="ri-star-fill" aria-hidden="true"></i>
+                  }
+                  @for (s of emptyStars(item); track $index) {
+                    <i class="ri-star-line" aria-hidden="true"></i>
+                  }
+                </div>
+                @if (item.title) {
+                  <h2 class="reviewCardTitle">{{ item.title }}</h2>
+                }
+                <p class="reviewCardText">{{ item.description }}</p>
+                <footer class="reviewCardAuthor">
+                  <span class="reviewCardAvatar">
+                    @if (item.uploadPhoto | showImg; as photo) {
+                      <img [src]="photo" [alt]="item.name || ''" loading="lazy" />
+                    } @else {
+                      {{ (item.name || '?').charAt(0) }}
+                    }
+                  </span>
+                  <span>
+                    <strong class="reviewCardName">{{ item.name }}</strong>
+                    @if (item.designation) {
+                      <span class="reviewCardRole">{{ item.designation }}</span>
+                    }
+                  </span>
+                </footer>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="emptyState emptyState2">
+            <span class="emptyStateIcon"><i class="ri-chat-quote-line" aria-hidden="true"></i></span>
+            <h2 class="emptyStateTitle">{{ 'globals.noResults' | translate }}</h2>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+}

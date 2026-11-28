@@ -1,0 +1,106 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar"> {{ 'globals.backto' | translate}}  {{'homes.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <form autocomplete="off" #itemForm="ngForm">
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="name">{{ 'homes.columns.fields.name' | translate }}   <i class='ri-information-line' [pTooltip]="'homes.columns.fields.name'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                  </div>
+                  <input id='name' name='name' #name='ngModel' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.name' [placeholder]="'homes.columns.fields.name'|translate">
+                  <app-validator [controlHeader]="'homes.columns.fields.name'|translate" [control]="name" ></app-validator>
+                </div><div class="formGroup">
+                <div class="formLabel">
+                  <label for="home">{{ 'homes.columns.fields.home' | translate }}   <i class='ri-information-line' [pTooltip]="'homes.columns.fields.home'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                </div>
+                <input id='home' name='home' #home='ngModel' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.home' [placeholder]="'homes.columns.fields.home'|translate">
+                <app-validator [controlHeader]="'homes.columns.fields.home'|translate" [control]="home" ></app-validator>
+              </div><div class="formGroup">
+              <div class="formLabel">
+                <label for="title">{{ 'homes.columns.fields.title' | translate }}   <i class='ri-information-line' [pTooltip]="'homes.columns.fields.title'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+              </div>
+              <input id='title' name='title' #title='ngModel' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.title' [placeholder]="'homes.columns.fields.title'|translate">
+              <app-validator [controlHeader]="'homes.columns.fields.title'|translate" [control]="title" ></app-validator>
+            </div><div class="formGroup">
+            <div class="formLabel">
+              <label for="detail">{{ 'homes.columns.fields.detail' | translate }}   <i class='ri-information-line' [pTooltip]="'homes.columns.fields.detail'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+            </div>
+            <input id='detail' name='detail' #detail='ngModel' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.detail' [placeholder]="'homes.columns.fields.detail'|translate">
+            <app-validator [controlHeader]="'homes.columns.fields.detail'|translate" [control]="detail" ></app-validator>
+          </div><div class="formGroup">
+          <div class="formLabel">
+            <label for="description">{{ 'homes.columns.fields.description' | translate }}   <i class='ri-information-line' [pTooltip]="'homes.columns.fields.description'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <input id='description' name='description' #description='ngModel' maxlength='100' class="formControl"  type='text' pInputText  [(ngModel)]='model.description' [placeholder]="'homes.columns.fields.description'|translate">
+          <app-validator [controlHeader]="'homes.columns.fields.description'|translate" [control]="description" ></app-validator>
+        </div>
+      </div>
+    }
+  }
+</form>
+}
+</div>
+</div>
+<div class="formNavigation">
+  <div class="container">
+    <div class="formNavigationBtns">
+      <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+        {{ 'globals.previous' | translate }}
+      </button>
+      @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }}
+        </button>
+      }
+      @if (stepNo >= itemsStep.length) {
+        <button class="btn btn-primary" pRipple [disabled]="!itemForm.valid" (click)="submit()">
+          {{ 'globals.save' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="customModal noPadding w-full max-w-xs sm:max-w-md md:max-w-lg" [showHeader]="false">
+  <div class="close" (click)="showSuccessDialog = false; navigateHome()">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div id="imgContainer" class="mb-5">
+    <img src="images/success.gif" alt="Update success" class="mx-auto" />
+  </div>
+  <div class="textContainer">
+    @if (item && item.id) {
+      <p> {{ 'globals.updateDialogMsg' | translate:{ model: "Home"} }}</p>
+    }
+    @if (!(item && item.id)) {
+      <p>{{ 'globals.addDialogMsg' | translate:{ model: "Home" } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

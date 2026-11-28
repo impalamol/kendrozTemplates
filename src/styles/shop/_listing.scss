@@ -1,0 +1,692 @@
+// ============================================================================
+// SHOP LISTING — toolbar, filters, chips, pager, empty state
+// Each block takes a numbered design class from the products.* variant group:
+//   .toolbar16 (shopToolbar) · .filterGroup16 (filterOptionGroup)
+//   .filterChips16 (filterChips) · .pager16 (listPager) · .emptyState16 (emptyState / cartEmpty)
+// Design rhythm used by every block: 1 bordered · 2 filled · 3 minimal · 4 pill · 5 dark · 6 square
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ---- toolbar (app-shop-toolbar) -------------------------------------------------
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  @include surface(var(--radius-md));
+
+  &Filters {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 2.5rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+
+    @include up(lg) {
+      display: none;
+    }
+  }
+
+  &FiltersCount {
+    @extend %flex-center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: #fff;
+    font-size: var(--fs-2xs);
+  }
+
+  &Count {
+    margin: 0 auto 0 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+
+    strong {
+      color: var(--heading);
+    }
+  }
+
+  &Search {
+    position: relative;
+    flex: 1 1 14rem;
+    max-width: 20rem;
+    margin: 0;
+
+    i {
+      position: absolute;
+      top: 50%;
+      left: var(--space-3);
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      height: 2.5rem;
+      padding: 0 var(--space-3) 0 2.25rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-size: var(--fs-sm);
+
+      &:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+    }
+  }
+
+  &Sort {
+    width: auto;
+    min-height: 2.5rem;
+    border-radius: var(--radius-pill);
+  }
+
+  &Views {
+    display: none;
+    gap: var(--space-1);
+    padding: 0.2rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-alt);
+
+    @include up(md) {
+      display: inline-flex;
+    }
+  }
+
+  &View {
+    @include icon-button(2.1rem);
+    color: var(--muted);
+    font-size: 1rem;
+
+    &.isActive {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  &Dots {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 3px);
+    gap: 2px;
+
+    span {
+      width: 3px;
+      height: 3px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+  }
+
+  @include down(md) {
+    &Search {
+      order: 5;
+      max-width: none;
+      flex-basis: 100%;
+    }
+  }
+}
+
+.toolbar2 {
+  border-color: transparent;
+  background: var(--surface-alt);
+
+  .toolbarViews {
+    background: var(--surface);
+  }
+}
+
+.toolbar3 {
+  padding: 0 0 var(--space-3);
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.toolbar4 {
+  border-radius: var(--radius-pill);
+  padding-inline: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.toolbar5 {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+
+  .toolbarCount {
+    color: var(--on-ink-muted);
+
+    strong {
+      color: #fff;
+    }
+  }
+
+  .toolbarViews {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .toolbarView {
+    color: var(--on-ink-muted);
+
+    &.isActive {
+      background: #fff;
+      color: #0f172a;
+    }
+  }
+
+  .toolbarFilters {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.toolbar6 {
+  border-radius: 0;
+
+  .toolbarSearch input,
+  .toolbarSort,
+  .toolbarFilters,
+  .toolbarViews,
+  .toolbarView {
+    border-radius: var(--radius-xs);
+  }
+}
+
+// ---- filter groups (app-filter-option-group, app-price-range-filter) -----------
+.filterGroup {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+
+  &Head {
+    @extend %flex-between;
+    gap: var(--space-2);
+  }
+
+  &Title {
+    @include reset-button;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+
+    i {
+      transition: transform var(--duration) var(--ease);
+    }
+  }
+
+  &Reset {
+    @include reset-button;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+
+  &Body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-height: 18rem;
+    margin-top: var(--space-3);
+    overflow-y: auto;
+  }
+
+  &.isCollapsed {
+    .filterGroupBody {
+      display: none;
+    }
+
+    .filterGroupTitle i {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &More {
+    @include reset-button;
+    align-self: flex-start;
+    margin-top: var(--space-1);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  cursor: pointer;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--primary);
+  }
+
+  @include hover {
+    background: var(--surface-alt);
+  }
+
+  &.isActive {
+    color: var(--heading);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+.filterGroup2 {
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.filterGroup3 .filterGroupTitle {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.filterGroup4 {
+  .filterGroupBody {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filterOption {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+
+    input {
+      display: none;
+    }
+
+    &.isActive {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+  }
+
+  .priceRange {
+    width: 100%;
+  }
+}
+
+.filterGroup5 {
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  .filterGroupHead {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.filterGroup6 .filterOption.isActive {
+  background: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.priceRange {
+  position: relative;
+  height: 1.5rem;
+  margin: var(--space-2) var(--space-1);
+
+  &Track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transform: translateY(-50%);
+    border-radius: var(--radius-pill);
+    background: var(--border);
+  }
+
+  &Fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: inherit;
+    background: var(--primary);
+  }
+
+  input[type='range'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    appearance: none;
+
+    &::-webkit-slider-thumb {
+      width: 1.125rem;
+      height: 1.125rem;
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      pointer-events: auto;
+      cursor: grab;
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 1.125rem;
+      height: 1.125rem;
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      background: #fff;
+      pointer-events: auto;
+      cursor: grab;
+    }
+  }
+
+  &Label {
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+  }
+}
+
+// ---- active filter chips (app-filter-chips) ------------------------------------
+.filterChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+
+  &Label {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    color: var(--muted);
+  }
+
+  &List {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  &Clear {
+    font-size: var(--fs-xs);
+  }
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem 0.375rem 0.25rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--heading);
+
+  button {
+    @include reset-button;
+    @extend %flex-center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    color: var(--muted);
+
+    @include hover {
+      background: var(--danger-50);
+      color: var(--danger);
+    }
+  }
+}
+
+.filterChips2 .filterChip {
+  border-color: transparent;
+  background: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.filterChips3 .filterChip {
+  border: 0;
+  padding-left: 0;
+  text-decoration: underline;
+}
+
+.filterChips4 .filterChip {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filterChips5 .filterChip {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+
+  button {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.filterChips6 .filterChip {
+  border-radius: var(--radius-xs);
+}
+
+// ---- pager (app-list-pager) -------------------------------------------------------
+.pager {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+
+  &List {
+    @include reset-list;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+  }
+
+  &Btn {
+    @include reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--heading);
+
+    @include hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+
+    &.isCurrent {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+  }
+
+  &Gap {
+    @extend %flex-center;
+    min-width: 2rem;
+    height: 2.5rem;
+    color: var(--muted);
+  }
+
+  &Summary {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+
+  @include down(sm) {
+    &StepLabel {
+      @include visually-hidden;
+    }
+  }
+}
+
+.pager2 .pagerBtn {
+  border-color: transparent;
+  background: var(--surface-alt);
+}
+
+.pager3 .pagerBtn {
+  border: 0;
+  background: transparent;
+
+  &.isCurrent {
+    background: transparent;
+    color: var(--primary);
+    box-shadow: inset 0 -2px 0 var(--primary);
+    border-radius: 0;
+  }
+}
+
+.pager4 .pagerBtn {
+  border-radius: var(--radius-pill);
+}
+
+.pager5 .pagerBtn.isCurrent {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.pager6 {
+  flex-direction: row;
+  justify-content: space-between;
+
+  .pagerBtn {
+    border-radius: var(--radius-xs);
+  }
+}
+
+// ---- empty state (app-empty-state) ---------------------------------------------
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+
+  &Icon {
+    @extend %flex-center;
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: var(--space-2);
+    border-radius: 50%;
+    background: var(--primary-50);
+    color: var(--primary);
+    font-size: 2.25rem;
+  }
+
+  &Title {
+    margin: 0;
+    font-size: var(--fs-h4);
+  }
+
+  &Text {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  &Actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.emptyState2 {
+  max-width: none;
+  border-radius: var(--radius-xl);
+  background: var(--surface-alt);
+}
+
+.emptyState3 .emptyStateIcon {
+  background: transparent;
+  font-size: 3.5rem;
+  color: var(--border-strong);
+}
+
+.emptyState4 {
+  max-width: none;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+
+.emptyState5 .emptyStateIcon {
+  background: var(--ink);
+  color: #fff;
+}
+
+.emptyState6 {
+  flex-direction: row;
+  max-width: none;
+  text-align: left;
+  @include surface;
+
+  .emptyStateIcon {
+    flex-shrink: 0;
+    margin: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .emptyStateActions {
+    margin: 0 0 0 auto;
+  }
+
+  @include down(md) {
+    flex-direction: column;
+    text-align: center;
+
+    .emptyStateActions {
+      margin: 0;
+    }
+  }
+}

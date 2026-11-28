@@ -1,0 +1,23 @@
+<a class="miniCard miniCard{{ layout }}" [routerLink]="['/product', product?.slug]">
+  <span class="miniCardMedia">
+    @if (product?.image) {
+      <img [src]="product.image | showImg" [alt]="product?.name || ''" loading="lazy" />
+    } @else {
+      <span class="placeholderInitial">{{ product?.name ? (product.name | slice: 0 : 1) : '-' }}</span>
+    }
+    @if (discountPercent > 0) {
+      <span class="tag tagAccent miniCardBadge">{{ discountPercent }}{{ 'products.offSuffix' | translate }}</span>
+    }
+  </span>
+  <span class="miniCardInfo">
+    <span class="miniCardName">{{ product?.name }}</span>
+    @if (price !== null) {
+      <span class="price">
+        <span class="priceNow">₹{{ price | number: '1.0-2' }}</span>
+        @if (discountPercent > 0) {
+          <span class="priceOld">₹{{ product.regularPrice | number: '1.0-2' }}</span>
+        }
+      </span>
+    }
+  </span>
+</a>

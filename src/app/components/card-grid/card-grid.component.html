@@ -1,0 +1,14 @@
+<div class="tileGrid tileGrid{{ variant }}">
+  @for (item of items; track $index) {
+    <a class="tile" [routerLink]="item.link">
+      <span class="tileMedia">
+        @if (item.image | showImg; as src) {
+          <img [src]="src" [alt]="item.name || ''" loading="lazy" />
+        } @else {
+          <span class="tileInitial">{{ item.name | slice: 0 : 1 }}</span>
+        }
+      </span>
+      <span class="tileName">{{ item.name }}</span>
+    </a>
+  }
+</div>

@@ -1,0 +1,106 @@
+<section class="adminEntityContainer">
+  <div class="adminEntityHeader">
+    <div class="container">
+      <div class="adminEntityHeaderContent">
+        <a class="backBtn" (click)="navigateHome()">
+          <app-svg></app-svg>
+        </a>
+        <span class="adminTitleBar"> {{ 'globals.backto' | translate}}  {{'wishLists.form_detail.fields.modelname'|translate}}</span>
+      </div>
+    </div>
+  </div>
+  <div class="entityFormBody">
+    <div class="container">
+      @if (itemsStep.length>1) {
+        <p-stepper [value]="stepNo">
+          <p-step-list>
+            @for (step of stepsData; track step; let i = $index) {
+              <p-step [value]="i+1">
+                {{ step| translate }}
+              </p-step>
+            }
+          </p-step-list>
+        </p-stepper>
+      }
+      @if (item) {
+        <form autocomplete="off" #itemForm="ngForm">
+          @switch (stepNo) {
+            @case(1){
+              <div>
+                <div class="formGroup">
+                  <div class="formLabel">
+                    <label for="name">{{ 'wishLists.columns.fields.name' | translate }} <span class="requiredMark">*</span>  <i class='ri-information-line' [pTooltip]="'wishLists.columns.fields.name'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                  </div>
+                  <input id='name' name='name' #name='ngModel' required minlength='1' maxlength='1000' class="formControl"  type='text' pInputText  [(ngModel)]='model.name' [placeholder]="'wishLists.columns.fields.name'|translate">
+                  <app-validator [controlHeader]="'wishLists.columns.fields.name'|translate" [control]="name" ></app-validator>
+                </div><div class="formGroup">
+                <div class="formLabel">
+                  <label for="slug">{{ 'wishLists.columns.fields.slug' | translate }}   <i class='ri-information-line' [pTooltip]="'wishLists.columns.fields.slug'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+                </div>
+                <input id='slug' name='slug' #slug='ngModel' minlength='2' maxlength='1000' class="formControl"  type='text' pInputText  [(ngModel)]='model.slug' [placeholder]="'wishLists.columns.fields.slug'|translate">
+                <app-validator [controlHeader]="'wishLists.columns.fields.slug'|translate" [control]="slug" ></app-validator>
+              </div><div class="formGroup">
+              <div class="formLabel">
+                <label for="image">{{ 'wishLists.columns.fields.image' | translate }}   <i class='ri-information-line' [pTooltip]="'wishLists.columns.fields.image'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+              </div>
+              <textarea id='image' name='image' #image='ngModel' minlength='2' maxlength='3000' class="formControl" [rows]='3' pInputTextarea  [(ngModel)]='model.image' [placeholder]="'wishLists.columns.fields.image'|translate"></textarea>
+              <app-validator [controlHeader]="'wishLists.columns.fields.image'|translate" [control]="image" ></app-validator>
+            </div><div class="formGroup">
+            <div class="formLabel">
+              <label for="regularPrice">{{ 'wishLists.columns.fields.regularPrice' | translate }}   <i class='ri-information-line' [pTooltip]="'wishLists.columns.fields.regularPrice'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+            </div>
+            <input id='regularPrice' name='regularPrice' #regularPrice='ngModel'  class="formControl"  type='text' pInputText  [(ngModel)]='model.regularPrice' [placeholder]="'wishLists.columns.fields.regularPrice'|translate">
+            <app-validator [controlHeader]="'wishLists.columns.fields.regularPrice'|translate" [control]="regularPrice" ></app-validator>
+          </div><div class="formGroup">
+          <div class="formLabel">
+            <label for="salePrice">{{ 'wishLists.columns.fields.salePrice' | translate }}   <i class='ri-information-line' [pTooltip]="'wishLists.columns.fields.salePrice'|translate" tooltipPosition='top' placeholder='Top'></i></label>
+          </div>
+          <input id='salePrice' name='salePrice' #salePrice='ngModel'  class="formControl"  type='text' pInputText  [(ngModel)]='model.salePrice' [placeholder]="'wishLists.columns.fields.salePrice'|translate">
+          <app-validator [controlHeader]="'wishLists.columns.fields.salePrice'|translate" [control]="salePrice" ></app-validator>
+        </div>
+      </div>
+    }
+  }
+</form>
+}
+</div>
+</div>
+<div class="formNavigation">
+  <div class="container">
+    <div class="formNavigationBtns">
+      <button class="btn btn-primary-outline" pRipple [hidden]="stepNo == 1" (click)="prev()">
+        {{ 'globals.previous' | translate }}
+      </button>
+      @if (stepNo < itemsStep.length) {
+        <button class="btn btn-primary" pRipple (click)="validateNext() && next()">
+          {{ 'globals.next' | translate }}
+        </button>
+      }
+      @if (stepNo >= itemsStep.length) {
+        <button class="btn btn-primary" pRipple [disabled]="!itemForm.valid" (click)="submit()">
+          {{ 'globals.save' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+
+<p-dialog [(visible)]="showSuccessDialog" [closeOnEscape]="false" [modal]="true" [baseZIndex]="10000"
+  styleClass="customModal noPadding w-full max-w-xs sm:max-w-md md:max-w-lg" [showHeader]="false">
+  <div class="close" (click)="showSuccessDialog = false; navigateHome()">
+    <i class="ri-close-fill"></i>
+  </div>
+  <div id="imgContainer" class="mb-5">
+    <img src="images/success.gif" alt="Update success" class="mx-auto" />
+  </div>
+  <div class="textContainer">
+    @if (item && item.id) {
+      <p> {{ 'globals.updateDialogMsg' | translate:{ model: "WishList"} }}</p>
+    }
+    @if (!(item && item.id)) {
+      <p>{{ 'globals.addDialogMsg' | translate:{ model: "WishList" } }}</p>
+    }
+    <h2>{{ 'globals.successfully' | translate }}</h2>
+  </div>
+</p-dialog>

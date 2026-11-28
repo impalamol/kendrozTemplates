@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-mode="light" data-bs-theme="light" data-look="modern">
+<head>
+  <meta charset="utf-8">
+  <title>Store</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // Apply the saved (or OS) colour mode before first paint, so dark mode never flashes white.
+    (function () {
+      try {
+        var saved = localStorage.getItem('colorMode');
+        var mode = saved === 'dark' || saved === 'light' ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-mode', mode);
+        document.documentElement.setAttribute('data-bs-theme', mode);
+      } catch (e) { }
+    })();
+  </script>
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,298 @@
+// ============================================================================
+// HOME CONTENT — brand features, spotlight, blog cards/rail, video carousel
+// ============================================================================
+@use 'assets/styles/default' as *;
+
+// ---- brand features (app-brand-features) --------------------------------------
+.featuresGrid {
+  display: grid;
+  gap: var(--space-6);
+
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.featureCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+
+  @include hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  &Icon {
+    @extend %flex-center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.5rem;
+  }
+
+  &Title {
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-h5);
+    color: #fff;
+  }
+
+  &Text {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--on-ink-muted);
+  }
+}
+
+// ---- spotlight (app-feature-spotlight) ----------------------------------------
+.spotlight {
+  &Grid {
+    display: grid;
+    gap: var(--space-6);
+
+    @include up(lg) {
+      grid-template-columns: 1fr 2fr 1fr;
+    }
+  }
+
+  &Col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    @include up(lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &Feature {
+    position: relative;
+    min-height: 20rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-alt);
+
+    img {
+      @include overlay;
+      @include cover;
+      transition: transform 600ms var(--ease);
+    }
+
+    @include hover {
+      img {
+        transform: scale(1.04);
+      }
+    }
+  }
+
+  &Card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--heading);
+
+    @include hover {
+      color: var(--primary);
+    }
+  }
+
+  &Media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-alt);
+
+    img {
+      @include cover;
+    }
+  }
+
+  &Badge {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+  }
+
+  &Info {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  &Name {
+    @include truncate;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+  }
+
+  &Price {
+    flex-shrink: 0;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    color: var(--primary);
+  }
+}
+
+// ---- blog card (app-blogs-cards) ----------------------------------------------
+.blogCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+
+  @include hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+
+    .blogCardMedia img {
+      transform: scale(1.05);
+    }
+
+    .blogCardArrow {
+      background: var(--primary);
+      color: #fff;
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &Media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin: 0;
+    overflow: hidden;
+    background: var(--surface-alt);
+
+    img {
+      @include cover;
+      transition: transform 500ms var(--ease);
+    }
+  }
+
+  &Arrow {
+    @extend %flex-center;
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--heading);
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-md);
+    transition:
+      background-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  &Body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  &Tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  &Tag {
+    padding: 0.2rem 0.625rem;
+    border-radius: var(--radius-pill);
+    background: var(--primary-50);
+    color: var(--primary-700);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-bold);
+  }
+
+  &Title {
+    @include line-clamp(2);
+    margin: 0;
+    font-size: var(--fs-h5);
+  }
+
+  &Excerpt {
+    @include line-clamp(3);
+    font-size: var(--fs-sm);
+    color: var(--muted);
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+.blogRailTrack {
+  @include scroll-x;
+  gap: var(--space-5);
+  padding-bottom: var(--space-2);
+
+  > .blogRailItem {
+    width: min(82vw, 22rem);
+  }
+}
+
+// ---- video carousel (app-video-card) ------------------------------------------
+.videoCard {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 0 var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+
+  &Thumb {
+    @include cover;
+
+    &Empty {
+      @extend %flex-center;
+      font-size: 3rem;
+      color: var(--on-ink-muted);
+    }
+  }
+
+  &Play {
+    @include icon-button(4rem);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    color: var(--primary);
+    font-size: 2rem;
+    animation: pulse-ring 1.8s infinite;
+  }
+
+  &Frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
