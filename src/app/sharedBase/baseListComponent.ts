@@ -127,7 +127,7 @@ export abstract class ListComponent<T extends BaseModel> implements OnInit, Afte
 
   changeLang(lang: string): void {
     this.storageService.setItem('selectedLang', lang);
-    this.translate.setDefaultLang(lang);
+    this.translate.setFallbackLang(lang);
   }
 
   clearListSearch(type: 'search' | 'table' | 'both'): void {

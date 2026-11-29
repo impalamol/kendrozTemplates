@@ -85,8 +85,7 @@ export const appConfig: ApplicationConfig = {
           useFactory: HttpLoaderFactory,
           deps: [HttpBackend],
         },
-        defaultLanguage: 'en',
-        useDefaultLang: true,
+        fallbackLang: 'en',
       })
     ),
 

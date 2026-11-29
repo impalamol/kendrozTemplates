@@ -156,7 +156,7 @@ export class NavbarComponent {
     if (lang === this.currentLang()) return;
     this.currentLang.set(lang);
     this.storageService.setItem('selectedLang', lang);
-    this.translate.setDefaultLang(lang);
+    this.translate.setFallbackLang(lang);
     // A full reload re-translates everything, including text built once on load.
     if (this.isBrowser) window.location.reload();
   }

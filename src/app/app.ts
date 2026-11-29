@@ -117,7 +117,7 @@ export class App {
     // its DefaultLanguage). Saved, so the API's Lang header (AuthInterceptor) asks for the same language.
     const lang = this.storeLanguages.resolve(this.storageService.getItem('selectedLang'));
     if (this.storageService.getItem('selectedLang') !== lang) this.storageService.setItem('selectedLang', lang);
-    this.translate.setDefaultLang(lang);
+    this.translate.setFallbackLang(lang);
 
     // Restore login state from localStorage so loginStore.loginInfo isn't left
     // at its initial empty value after a page refresh/SSR reload.

@@ -72,7 +72,7 @@ describe('App', () => {
     router = makeRouter(url);
 
     mockTranslate = {
-      setDefaultLang: vi.fn(),
+      setFallbackLang: vi.fn(),
       use: vi.fn(),
       get: vi.fn().mockReturnValue(of('')),
       instant: vi.fn().mockReturnValue(''),
@@ -155,14 +155,14 @@ describe('App', () => {
       expect(BaseService.setHelperService).toHaveBeenCalledWith(mockHelper);
     });
 
-    it('calls translate.setDefaultLang with stored language', async () => {
+    it('calls translate.setFallbackLang with stored language', async () => {
       await setup('/home', 'hi');
-      expect(mockTranslate.setDefaultLang).toHaveBeenCalledWith('hi');
+      expect(mockTranslate.setFallbackLang).toHaveBeenCalledWith('hi');
     });
 
     it('uses the store default when the stored language is not one of the store languages', async () => {
       await setup('/home', 'mr', 'gu,en');
-      expect(mockTranslate.setDefaultLang).toHaveBeenCalledWith('gu');
+      expect(mockTranslate.setFallbackLang).toHaveBeenCalledWith('gu');
       expect(mockStorage.setItem).toHaveBeenCalledWith('selectedLang', 'gu');
     });
 
@@ -193,7 +193,7 @@ describe('App', () => {
       stubLayout();
       await TestBed.compileComponents();
       const f2 = TestBed.createComponent(App);
-      expect(mockTranslate.setDefaultLang).toHaveBeenCalledWith('en');
+      expect(mockTranslate.setFallbackLang).toHaveBeenCalledWith('en');
       f2.destroy();
     });
 
@@ -201,7 +201,7 @@ describe('App', () => {
       // Setup with a storage that returns 'dark' for 'app-theme'
       router = makeRouter('/home');
       mockTranslate = {
-        setDefaultLang: vi.fn(), use: vi.fn(),
+        setFallbackLang: vi.fn(), use: vi.fn(),
         get: vi.fn().mockReturnValue(of('')), instant: vi.fn().mockReturnValue(''),
         onTranslationChange: new Subject(), onLangChange: new Subject(), onDefaultLangChange: new Subject(),
       };
