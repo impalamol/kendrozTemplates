@@ -137,11 +137,12 @@ app-navbar {
 }
 
 // Inputs get a soft fill so forms feel designed, not default.
+// Filled fields keep a subtle border and a slightly deeper fill, so they still read on tinted sections/pages.
 .input,
 .select,
 .textarea {
-  background-color: var(--surface-alt);
-  border-color: transparent;
+  background-color: color-mix(in srgb, var(--heading) 3%, var(--surface-alt));
+  border-color: var(--border);
 
   &:hover {
     border-color: var(--border-strong);

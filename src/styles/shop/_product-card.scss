@@ -178,10 +178,6 @@
       padding: var(--space-3);
     }
 
-    &CartLabel {
-      @include visually-hidden;
-    }
-
     &View {
       display: none;
     }
@@ -729,4 +725,36 @@ html[data-mode='dark'] .productCardImage img {
 .productCard,
 .wishCard {
   cursor: pointer;
+}
+
+// Phones: the fresh designs' floating pill would cover the small photo, so the labelled button sits under the
+// details at full width instead (still always labelled).
+@include down(sm) {
+  .productCard0,
+  .productCard1 {
+    .productCardActions {
+      position: static;
+      aspect-ratio: auto;
+      padding: var(--space-2) var(--space-1) 0;
+    }
+
+    .productCardCart {
+      flex: 1;
+      height: 2.5rem;
+      padding: 0 var(--space-3);
+      box-shadow: none;
+      border: 1px solid var(--border-strong);
+    }
+  }
+
+  .productCardCart {
+    font-size: var(--fs-xs);
+  }
+}
+
+// A picture that fails to load must not spill its alt text over the card.
+.productCardImage img,
+.wishCardImage img {
+  font-size: 0;
+  color: transparent;
 }

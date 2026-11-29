@@ -159,6 +159,7 @@
     gap: var(--space-3);
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter); // snapping keeps the first item off the screen edge
 
     > .tile {
       width: 6.5rem;
@@ -242,8 +243,138 @@ swiper-container {
     display: none !important;
   }
 
+  // Text over the picture needs real breathing room from the card edge...
   .heroContent {
     max-width: 100%;
-    padding-inline: var(--space-1);
+    padding-inline: var(--space-5);
+  }
+
+  // ...while designs that put the text under the picture line up with the page.
+  .hero2 .heroContent,
+  .hero3 .heroContent {
+    padding-inline: 0;
+  }
+}
+
+// ---- phones: section headers, hero tiles, broken images --------------------------------
+@include down(sm) {
+  // Title and its "View All" link share one line, vertically centred (the link never wraps under the title).
+  .sectionHead:has(> .sectionLink),
+  .sectionHead:has(> * > .sectionLink:only-child) {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-3);
+
+    > :first-child {
+      min-width: 0;
+    }
+
+    .sectionLink {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  // The bento hero's side tiles repeat the slides and are too small for their text on phones.
+  .hero1 .heroSide,
+  .hero1 .heroTile {
+    display: none;
+  }
+}
+
+// A picture that fails to load must never spill its alt text over the layout.
+img {
+  color: transparent;
+}
+
+// Phones: the brand gives way (truncates) so the header actions - cart above all - always stay on screen.
+@include down(md) {
+  .navbarBrand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .navbarMainInner {
+    min-width: 0;
+  }
+
+  .navbarActions {
+    flex-shrink: 0;
+  }
+}
+
+// ---- phones: product list / cards -----------------------------------------------------
+@include down(sm) {
+  // A pill-shaped toolbar that wraps onto several rows reads as an ellipse.
+  .toolbar4 {
+    border-radius: var(--radius-xl);
+  }
+
+  // The whole card opens the product, so the extra "view" arrow only stole room from "Add to cart".
+  .productCardView {
+    display: none !important;
+  }
+
+  .productCardActions .productCardCart {
+    flex: 1;
+  }
+
+  // Design 6: details move from the photo overlay to a dark panel under the picture (no clash with the badges).
+  .productCard6 {
+    background: var(--ink);
+
+    .productCardMedia {
+      aspect-ratio: 1;
+    }
+
+    .productCardBody {
+      position: static;
+      padding: var(--space-3);
+      background: var(--ink);
+    }
+  }
+}
+
+@include down(md) {
+  // The brand text never spills over the header icons: it is clipped to its own box and truncates.
+  .navbarBrand {
+    overflow: hidden;
+  }
+
+  .navbarBrandText {
+    max-width: 100%;
+  }
+}
+
+// Category pills (tile design 5) size to their name on phones instead of a fixed tile width.
+@include down(lg) {
+  .tileGrid5 > .tile {
+    flex: 0 0 auto;
+    width: auto !important;
+    max-width: 16rem;
+
+    .tileName {
+      white-space: nowrap;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+    }
+  }
+}
+
+// Tablets: the bento hero's two side tiles sit side by side under the slider instead of stacking full width.
+@include up(sm) {
+  @include down(lg) {
+    .hero1 .heroSide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
+}
+
+// Phones: header items never touch (some navbar designs set no gap of their own).
+@include down(md) {
+  .navbarMainInner {
+    column-gap: var(--space-2);
   }
 }

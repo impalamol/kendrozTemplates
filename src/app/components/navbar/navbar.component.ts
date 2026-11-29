@@ -71,7 +71,7 @@ export class NavbarComponent {
 
   /** The store's logo from its web template; without one the store name is shown. */
   readonly logoSrc = computed(() => this.siteTemplate.logoUrl());
-  readonly logoAlt = computed(() => this.siteTemplate.vendorName());
+  readonly logoAlt = computed(() => this.siteTemplate.vendorName() || 'Kendroz Filters Pvt Ltd'); // same fallback as the footer
   /** Opened from the admin's "Preview" button: shows the "Preview mode" badge with an Exit button. */
   readonly isPreview = this.siteTemplate.isPreview;
 

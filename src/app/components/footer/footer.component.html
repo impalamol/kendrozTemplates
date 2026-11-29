@@ -99,5 +99,5 @@
   </div>
 
   <!-- Oversized brand watermark -->
-  <div class="footerWatermark" aria-hidden="true">{{ logoAlt() }}</div>
+  <div class="footerWatermark" aria-hidden="true" [style.--chars]="logoAlt().length">{{ logoAlt() }}</div>
 </footer>

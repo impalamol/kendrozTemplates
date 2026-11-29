@@ -189,9 +189,9 @@
   }
 }
 
-// The deal panel is dark in every look: cards inside it always get a solid surface (the fresh designs 0/1 are
-// otherwise transparent, leaving dark text on the dark panel).
-.dealRailPanel .productCard {
+// The deal panel is dark in every look: the transparent fresh designs (0/1) get a solid surface there, otherwise
+// their dark text sits on the dark panel. (Other designs already have their own fill.)
+.dealRailPanel :is(.productCard0, .productCard1) {
   --card-bg: var(--surface);
 
   background: var(--surface);

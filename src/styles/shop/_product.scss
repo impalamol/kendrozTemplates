@@ -806,3 +806,17 @@
   color: var(--primary);
   text-transform: uppercase;
 }
+
+// Phones: gallery design 3's extra pictures become one compact row of square thumbnails (no tall stack).
+@include down(md) {
+  .gallery3 .galleryGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+
+    .galleryThumb {
+      aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      grid-column: auto !important;
+    }
+  }
+}

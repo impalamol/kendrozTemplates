@@ -321,7 +321,8 @@
     margin-bottom: -0.18em;
     overflow: hidden;
     font-family: var(--font-heading);
-    font-size: clamp(3.5rem, 13vw, 12rem);
+    // Fits the whole name on one line: ~0.62em per character of this heavy face, capped for short names.
+    font-size: min(12rem, 13vw, calc((100vw - 2rem) / (var(--chars, 10) * 0.62)));
     font-weight: var(--fw-black);
     line-height: 0.9;
     letter-spacing: -0.05em;
@@ -499,4 +500,18 @@
   &Error {
     color: var(--danger);
   }
+}
+
+// Band columns may shrink below their content's natural width (the newsletter form otherwise pushed past the
+// band's padding on phones).
+.footerBand > * {
+  min-width: 0;
+}
+
+// The giant watermark name is decoration: never wider than the screen.
+.footerWatermark {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
 }

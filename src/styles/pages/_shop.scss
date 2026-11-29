@@ -657,8 +657,23 @@
   flex-direction: column;
   gap: var(--space-3);
 
+  // Compact stacked buy box inside the small card: natural-height controls (a flex-basis in a column would be
+  // read as height and turn the button into a tall blob).
   &Cart .buyBox {
     flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+
+    .qtyStepper {
+      justify-content: space-between;
+      height: 2.75rem;
+    }
+
+    .buyBoxCart {
+      flex: 0 0 auto;
+      min-height: 2.75rem;
+      font-size: var(--fs-sm);
+    }
   }
 
   &Cart .buyBoxNow {

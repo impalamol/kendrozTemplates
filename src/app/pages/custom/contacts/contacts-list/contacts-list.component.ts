@@ -60,7 +60,7 @@ export class ContactsListComponent extends HomeComponent<Contact> {
   private readonly aboutStore = inject(AboutStore);
   private readonly sanitizer = inject(DomSanitizer);
   // The store's own name from its web template; without one the title falls back to Kendroz.
-  readonly brandName = computed(() => this.variantConfig.vendorName());
+  readonly brandName = computed(() => this.variantConfig.vendorName() || 'Kendroz Filters Pvt Ltd'); // same fallback as header/footer
 
   // `time` is a fixed hour range (not translated, like a price); `day` and "Closed" are words - see template.
   hours = [

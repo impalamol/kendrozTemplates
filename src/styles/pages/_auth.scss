@@ -244,3 +244,19 @@
     }
   }
 }
+
+// The page itself is tinted (surface-alt) - the same fill the site uses for inputs - so the fields get the plain
+// surface and a visible border here, or they vanish into the background on phones.
+.auth .input {
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+
+  &:focus {
+    border-color: var(--primary);
+  }
+}
+
+// No white band under the form (the space kept for the phone tab bar shows the page colour).
+body:has(.auth) {
+  background: var(--surface-alt);
+}

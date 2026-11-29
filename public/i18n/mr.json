@@ -141,7 +141,8 @@
     },
     "form_list": {
       "fields": {}
-    }
+    },
+    "searchPlaceholder": "प्रश्न शोधा…"
   },
   "otps": {
     "columns": {

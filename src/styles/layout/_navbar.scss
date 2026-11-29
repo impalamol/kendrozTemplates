@@ -144,10 +144,17 @@
   }
 
   &BrandText {
+    @include truncate;
+    max-width: 16rem;
     font-family: var(--font-heading);
     font-size: var(--fs-h4);
     font-weight: var(--fw-black);
     letter-spacing: -0.03em;
+
+    @include down(lg) {
+      max-width: 11rem;
+      font-size: var(--fs-md);
+    }
   }
 
   &MegaToggle {
