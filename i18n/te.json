@@ -1,0 +1,3567 @@
+{
+  "validators": {
+    "required": "{{field}} తప్పనిసరి!",
+    "email": "ఈమెయిల్ చెల్లదు!",
+    "minlength": "{{field}}లో కనీసం {{length}} అక్షరాలు ఉండాలి!",
+    "maxlength": "{{field}}లో గరిష్టంగా {{length}} అక్షరాలు ఉండాలి!",
+    "min": "{{field}} కనీస విలువ {{value}}!",
+    "max": "{{field}} గరిష్ట విలువ {{value}}!",
+    "pattern": "{{field}} ఫార్మాట్ సరిగ్గా లేదు!",
+    "uniqueNameExists": "{{field}} ఇప్పటికే ఉంది!",
+    "customValidation": "మీ కస్టమ్ ధ్రువీకరణ కోసం కస్టమ్ సందేశం ఇక్కడ ఉంటుంది.",
+    "sum100": "మొత్తం విలువ 100 ఉండాలి",
+    "compare": "ఖాతా నంబర్ సరిపోలలేదు"
+  },
+  "globals": {
+    "emptyMessage": "రికార్డులు ఏవీ కనుగొనబడలేదు",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{totalRecords} ఎంట్రీలలో {first} నుండి {last} వరకు చూపిస్తోంది",
+    "rowsPerPage": "ఒక్కో పేజీకి వరుసలు",
+    "headerActions": "చర్యలు",
+    "backto": "తిరిగి",
+    "homes": "హోమ్",
+    "startDate": "ప్రారంభ తేదీ",
+    "endDate": "ముగింపు తేదీ",
+    "apply": "వర్తింపజేయి",
+    "clear": "క్లియర్",
+    "english": "ఇంగ్లీష్",
+    "hindi": "హిందీ",
+    "marathi": "మరాఠీ",
+    "next": "తదుపరి",
+    "add": "జోడించు",
+    "download": "డౌన్‌లోడ్",
+    "import": "ఇంపోర్ట్",
+    "reload": "రిఫ్రెష్",
+    "save": "సేవ్ చేయి",
+    "yes": "అవును",
+    "no": "కాదు",
+    "edit": "ఎడిట్ చేయి",
+    "previous": "మునుపటి",
+    "globalSearch": "వెతకండి...",
+    "view": "చూడండి",
+    "allModel": "అన్ని {{model}}",
+    "panel": "ప్యానెల్",
+    "resultsfor": "{{model}} కోసం {{total}} ఫలితాలు",
+    "searchfor": "{{model}} వెతకండి",
+    "addItem": "{{model}} జోడించండి",
+    "nofound": "{{model}} ఏవీ కనుగొనబడలేదు",
+    "viewAll": "అన్నీ చూడండి",
+    "total": "మొత్తం",
+    "average": "సగటు",
+    "maxNo": "గరిష్ట సంఖ్య",
+    "minNo": "కనిష్ట సంఖ్య",
+    "createdByMe": "నేను సృష్టించినవి",
+    "topUsers": "టాప్ {{length}} యూజర్లు",
+    "addDialogMsg": "{{model}} జోడించబడింది",
+    "updateDialogMsg": "{{model}} అప్‌డేట్ చేయబడింది",
+    "successfully": "విజయవంతంగా!",
+    "importDialogMsg": "రికార్డ్ విజయవంతంగా ఇంపోర్ట్ అయింది",
+    "importDialogProcessMsg": "రికార్డ్ ఇంపోర్ట్ జరుగుతోంది...",
+    "importFile": " ఫైల్ ఇంపోర్ట్ చేయండి",
+    "preview": "ప్రివ్యూ",
+    "downloadTemplates": "టెంప్లేట్‌లను డౌన్‌లోడ్ చేయండి",
+    "emptyTemplate": "ఖాళీ టెంప్లేట్",
+    "sampleTemplate": "నమూనా టెంప్లేట్",
+    "syncData": "డేటాను సింక్ చేయండి",
+    "browseFileToUpload": "అప్‌లోడ్ చేయడానికి ఫైల్‌ను ఎంచుకోండి",
+    "downloadFile": "ఫైల్ డౌన్‌లోడ్ చేయండి",
+    "confirmDelete": "మీరు ఖచ్చితంగా ఈ రికార్డ్‌ను తొలగించాలనుకుంటున్నారా?",
+    "deleteWarning": "ఈ చర్యను రద్దు చేయడం సాధ్యం కాదు.",
+    "noKeepIt": "వద్దు, ఉంచండి",
+    "yesDelete": "అవును, తొలగించు",
+    "recordDeleted": "రికార్డ్ విజయవంతంగా తొలగించబడింది",
+    "home": "హోమ్",
+    "list": "జాబితా",
+    "cart": "కార్ట్",
+    "profile": "ప్రొఫైల్",
+    "settings": "సెట్టింగ్‌లు",
+    "theme": "థీమ్",
+    "language": "భాష",
+    "deleteAccount": "ఖాతాను తొలగించండి",
+    "logout": "లాగ్అవుట్",
+    "choose": "ఎంచుకోండి",
+    "noResults": "ఫలితాలు ఏవీ కనుగొనబడలేదు",
+    "noAttachedFiles": "జోడించిన ఫైల్‌లు లేవు"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "పేరు",
+        "password": "పాస్‌వర్డ్",
+        "baseClient": "బేస్ క్లయింట్",
+        "id": "ఐడి",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారు",
+        "updateById": "అప్‌డేట్ చేసినవారు",
+        "deleteById": "తొలగించినవారు",
+        "isDelete": "తొలగించబడింది"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "answer": "సమాధానం",
+        "type": "రకం",
+        "subType": "ఉప రకం",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "orderNo": "క్రమ సంఖ్య",
+        "info": "సమాచారం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారు",
+        "updateById": "అప్‌డేట్ చేసినవారు",
+        "deleteById": "తొలగించినవారు",
+        "isDelete": "తొలగించబడింది",
+        "faqType": "FAQ రకం",
+        "faqTypeLabel": "FAQ రకం",
+        "sortOrder": "క్రమ సంఖ్య",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "FAQ ప్రశ్న",
+        "Step1": "FAQ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "mobileNo": "మొబైల్ నంబర్",
+        "emailId": "ఈమెయిల్ ID",
+        "otpNo": "OTP నంబర్",
+        "expiryDate": "గడువు తేదీ",
+        "calendarExpiryDate": "గడువు తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "email": "ఈమెయిల్",
+        "expiryDateCalendar": "గడువు తేదీ",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "OTP",
+        "Step1": "OTP వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "firstName": "మొదటి పేరు",
+        "lastName": "ఇంటి పేరు",
+        "emailId": "ఈమెయిల్ ID",
+        "emailVerified": "ఈమెయిల్ ధృవీకరించబడింది",
+        "mobile": "మొబైల్",
+        "mobileVerified": "మొబైల్ ధృవీకరించబడింది",
+        "password": "పాస్‌వర్డ్",
+        "isActive": "యాక్టివ్",
+        "birthDate": "పుట్టిన తేదీ",
+        "gender": "లింగం",
+        "isAdmin": "అడ్మిన్",
+        "hasImpersonateAccess": "ఇంపర్సనేట్ యాక్సెస్ ఉంది",
+        "photoAttachment": "ఫోటో",
+        "photo": "ఫోటో",
+        "role": "రోల్",
+        "roleLabel": "రోల్",
+        "publish": "పబ్లిష్ చేయి",
+        "publishLabel": "పబ్లిష్ చేయి",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "lastLogin": "చివరి లాగిన్",
+        "appUserId": "యాప్ యూజర్ ID",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "script": "స్క్రిప్ట్",
+        "scriptType": "స్క్రిప్ట్ రకం",
+        "scriptTypeLabel": "స్క్రిప్ట్ రకం",
+        "pageType": "పేజీ రకం",
+        "roleType": "పాత్ర రకం",
+        "roleTypeLabel": "పాత్ర రకం",
+        "isCache": "కాష్ అవునా",
+        "isCommonData": "సాధారణ డేటానా",
+        "tableNames": "టేబుల్ పేర్లు",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "script": "స్క్రిప్ట్",
+        "scriptType": "స్క్రిప్ట్ రకం",
+        "scriptTypeLabel": "స్క్రిప్ట్ రకం",
+        "pageType": "పేజీ రకం",
+        "roleType": "పాత్ర రకం",
+        "roleTypeLabel": "పాత్ర రకం",
+        "isCache": "కాష్ అవునా",
+        "isCommonData": "సాధారణ డేటానా",
+        "tableNames": "టేబుల్ పేర్లు",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "value": "విలువ",
+        "value2": "అదనపు సమాచారం",
+        "value3": "అదనపు సమాచారం 2",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కాన్ఫిగరేషన్",
+        "Step1": "హోమ్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "roleType": "పాత్ర రకం",
+        "roleTypeLabel": "పాత్ర రకం",
+        "pageType": "పేజీ రకం",
+        "html_en": "HTML ఇంగ్లీష్",
+        "html_hi": "HTML హిందీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "roleType": "పాత్ర రకం",
+        "roleTypeLabel": "పాత్ర రకం",
+        "pageType": "పేజీ రకం",
+        "html_en": "HTML ఇంగ్లీష్",
+        "html_hi": "HTML హిందీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "fileName": "ఫైల్ పేరు",
+        "type": "రకం",
+        "status": "స్థితి",
+        "userId": "యూజర్ ID",
+        "userName": "యూజర్ పేరు",
+        "remark": "వ్యాఖ్య",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "expiryDate": "గడువు తేదీ",
+        "secretCode": "రహస్య కోడ్ ",
+        "emailId": "ఈమెయిల్ ID",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "appUserId": "యాప్ యూజర్ ID",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "expiryDateCalendar": "గడువు తేదీ",
+        "secretCode ": "రహస్య కోడ్ ",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "పాస్‌వర్డ్ మర్చిపోయారు",
+        "Step1": "పాస్‌వర్డ్ మర్చిపోయారు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "home": "హోమ్",
+        "title": "శీర్షిక",
+        "detail": "వివరం",
+        "description": "వివరణ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "విషయం",
+        "token": "టోకెన్",
+        "appUserId": "యూజర్ ID",
+        "lastUsedDate": "చివరి వినియోగ తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "lastUsedDateCalendar": "చివరి వినియోగ తేదీ",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "పుష్ నోటిఫికేషన్ మ్యాపర్",
+        "Step1": "నోటిఫికేషన్"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "firstName": "మొదటి పేరు",
+        "lastName": "ఇంటి పేరు",
+        "emailId": "ఈమెయిల్ ID",
+        "mobile": "మొబైల్",
+        "address": "చిరునామా",
+        "addressLine2": "చిరునామా లైన్ 2",
+        "city": "నగరం",
+        "state": "రాష్ట్రం",
+        "district": "జిల్లా",
+        "pinCode": "పిన్‌కోడ్",
+        "isDefaultAddress": "డిఫాల్ట్ చిరునామానా",
+        "appUserId": "యాప్ యూజర్ ID",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బిల్లింగ్ చిరునామా",
+        "Step1": "బిల్లింగ్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు (ఇంగ్లీష్)",
+        "question": "ప్రశ్న",
+        "answer": "సమాధానం",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "ఉత్పత్తి FAQ",
+        "Step1": "ఉత్పత్తి FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "body": "విషయ భాగం",
+        "imageUrl": "చిత్ర లింక్",
+        "jsonData": "JSON డేటా",
+        "sentUserIds": "పంపిన యూజర్లు",
+        "failUserIds": "విఫలమైన యూజర్లు",
+        "isRead": "చదివారు",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "పుష్ నోటిఫికేషన్ సందేశం",
+        "Step1": "పుష్ నోటిఫికేషన్"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "startDate": "ప్రారంభ తేదీ",
+        "endDate": "ముగింపు తేదీ",
+        "sku": "ఎస్‌కెయు",
+        "regularPrice": "సాధారణ ధర",
+        "salePrice": "సేల్ ధర",
+        "salePriceFarmer": "రైతుకు అమ్మకం ధర",
+        "upToDiscount": "గరిష్ఠ డిస్కౌంట్",
+        "minQty": "కనీస పరిమాణం",
+        "minQtyFarmer": "రైతుకు కనీస పరిమాణం",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "startDateCalendar": "ప్రారంభ తేదీ",
+        "endDateCalendar": "ముగింపు తేదీ",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "పరిమిత కాల అమ్మకం",
+        "Step1": "పరిమిత కాల అమ్మకం"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "couponCode": "కూపన్ కోడ్",
+        "discountType": "డిస్కౌంట్ రకం",
+        "discountTypeLabel": "డిస్కౌంట్ రకం",
+        "discount": "డిస్కౌంట్",
+        "minBill": "కనీస బిల్లు",
+        "maxDiscount": "గరిష్ట డిస్కౌంట్ మొత్తం",
+        "validFrom": "చెల్లుబాటు ప్రారంభ తేదీ",
+        "validTill": "చెల్లుబాటు ముగింపు తేదీ",
+        "usageLimit": "వినియోగ పరిమితి",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "productLiveId": "సంబంధిత ఉత్పత్తి",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "validFromCalendar": "చెల్లుబాటు ప్రారంభ తేదీ",
+        "validTillCalendar": "చెల్లుబాటు ముగింపు తేదీ",
+        "productId": "సంబంధిత ఉత్పత్తి",
+        "productName": "సంబంధిత ఉత్పత్తి",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కూపన్",
+        "Step1": "కూపన్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు (ఇంగ్లీష్)",
+        "url": "లింక్ (URL)",
+        "validFrom": "చెల్లుబాటు ప్రారంభ తేదీ",
+        "image": "చిత్రం",
+        "validTill": "చెల్లుబాటు ముగింపు తేదీ",
+        "shortDescription": "సంక్షిప్త వివరణ",
+        "description": "వివరణ",
+        "isActive": "యాక్టివ్",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "validFromCalendar": "చెల్లుబాటు ప్రారంభ తేదీ",
+        "validTillCalendar": "చెల్లుబాటు ముగింపు తేదీ",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "నోటిఫికేషన్",
+        "Step1": "నోటిఫికేషన్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "slug": "స్లగ్",
+        "icon": "ఐకాన్",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "isShowHome": "హోమ్ పేజీలో చూపించండి",
+        "categoryId": "ప్రధాన వర్గం",
+        "categoryName": "ప్రధాన వర్గం",
+        "isParent": "ప్రధాన వర్గమా",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కేటగిరీ",
+        "Step1": "వర్గం వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "కేటగిరీలు",
+      "pageTitle": "వర్గం ప్రకారం కొనండి",
+      "subtitle": "చూడటానికి {{count}} వర్గాలు",
+      "subcategories": "{{count}} ఉప వర్గాలు",
+      "viewProducts": "ఉత్పత్తులు చూడండి",
+      "emptyTitle": "ఇంకా వర్గాలు లేవు",
+      "emptyText": "త్వరలో మళ్లీ చూడండి - కొత్త వర్గాలు వస్తున్నాయి."
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "రోల్",
+        "Step1": "రోల్"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "roleId": "పాత్ర ID",
+        "action": "చర్య",
+        "hideColumn": "కాలమ్ దాచండి",
+        "status": "స్థితి",
+        "dbStatus": "DB స్థితి",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "actionName": "చర్య",
+        "hideColumnName": "కాలమ్ దాచండి",
+        "statusName": "స్థితి",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "createById": "సృష్టించినవారి ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "పాత్ర వివరం",
+        "Step1": "పాత్ర వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "title": "శీర్షిక",
+        "description": "వివరణ",
+        "keyWords": "కీవర్డ్‌లు",
+        "imageUrl": "ఇమేజ్ URL",
+        "url": "లింక్ (URL)",
+        "mainUrl": "మెయిన్ URL",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "SEO",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "సృష్టించిన తేదీ",
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "subTitle": "ఉపశీర్షిక",
+        "shortDescription": "చిన్న వివరణ",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "image": "చిత్రం",
+        "description": "వివరణ",
+        "url": "లింక్ (URL)",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "buttonText": "బటన్ పాఠ్యం"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బ్యానర్",
+        "Step1": "బ్యానర్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "slug": "స్లగ్",
+        "image": "చిత్రం",
+        "blogDate": "బ్లాగ్ తేదీ",
+        "blogDateCalendar": "బ్లాగ్ తేదీ",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "shortDescription": "సంక్షిప్త వివరణ",
+        "longDescription": "పూర్తి వివరణ",
+        "blogCategoryId": "బ్లాగ్ కేటగిరీ",
+        "blogCategoryIdName": "బ్లాగ్ కేటగిరీ",
+        "tags": "ట్యాగ్‌లు",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "blogCategoryName": "బ్లాగ్ కేటగిరీ",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బ్లాగ్",
+        "Step1": "బ్లాగ్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "slug": "స్లగ్",
+        "icon": "ఐకాన్",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బ్లాగ్ వర్గం",
+        "Step1": "వర్గం వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "క్లయింట్ వర్గం",
+        "Step1": "క్లయింట్ వర్గం వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "email": "ఈమెయిల్",
+        "message": "సందేశం",
+        "mobile": "మొబైల్",
+        "state": "రాష్ట్రం",
+        "city": "నగరం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కాంటాక్ట్",
+        "Step1": "కాంటాక్ట్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "email": "ఈమెయిల్",
+        "mobile": "మొబైల్",
+        "location": "లొకేషన్",
+        "company": "కంపెనీ పేరు",
+        "role": "రోల్",
+        "industrieId": "పరిశ్రమ ఎంచుకోండి",
+        "industrieIdName": "పరిశ్రమ ఎంచుకోండి",
+        "otherIndusrtri": "ఇతర పరిశ్రమ",
+        "productId": "ఉత్పత్తి ఎంచుకోండి",
+        "productIdName": "ఉత్పత్తి ఎంచుకోండి",
+        "description": "వివరణ",
+        "enquiryType": "విచారణ రకం",
+        "enquiryTypeLabel": "విచారణ రకం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "industrieName": "పరిశ్రమ ఎంచుకోండి",
+        "productName": "ఉత్పత్తి ఎంచుకోండి",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "విచారణ",
+        "Step1": "విచారణ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "uniqueName": "ప్రత్యేక పేరు",
+        "name": "పేరు",
+        "value": "విలువ",
+        "section": "విభాగం",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "orderNo": "క్రమ సంఖ్య",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "Enum వివరం",
+        "Step1": "వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "photo": "ఫోటో",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "ఫీచర్ & ప్రయోజనం",
+        "Step1": "ఫీచర్ & ప్రయోజనం"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "photo": "ఫోటో",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "గ్యాలరీ",
+        "Step1": "గ్యాలరీ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "model": "మోడల్",
+        "i18nType": "భాష రకం",
+        "i18nTypeLabel": "భాష రకం",
+        "propName": "ప్రాపర్టీ పేరు",
+        "value": "విలువ",
+        "value_Hi": "హిందీ విలువ",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "భాషా అనువాదం"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "image": "చిత్రం",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "clientCategoryId": "క్లయింట్ వర్గం",
+        "clientCategoryName": "క్లయింట్ వర్గం",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "మా క్లయింట్",
+        "Step1": "మా క్లయింట్"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "videoLink": "వీడియో లింక్",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "మా వీడియో",
+        "Step1": "మా వీడియో"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "email": "ఈమెయిల్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "సబ్‌స్క్రైబర్",
+        "Step1": "సబ్‌స్క్రైబర్"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "title": "శీర్షిక",
+        "description": "వివరణ",
+        "uploadPhoto": "ఫోటో అప్‌లోడ్ చేయండి",
+        "rating": "రేటింగ్",
+        "designation": "హోదా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "టెస్టిమోనియల్",
+        "Step1": "టెస్టిమోనియల్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "సృష్టించిన తేదీ",
+        "id": "ఐడి",
+        "name": "పేరు",
+        "firstName": "మొదటి పేరు",
+        "lastName": "ఇంటి పేరు",
+        "mobile": "మొబైల్",
+        "mobileVerified": "మొబైల్ ధృవీకరించబడింది",
+        "emailId": "ఈమెయిల్ ID",
+        "emailVerified": "ఈమెయిల్ ధృవీకరించబడింది",
+        "password": "పాస్‌వర్డ్",
+        "isActive": "యాక్టివ్",
+        "isAdmin": "అడ్మిన్",
+        "hasImpersonateAccess": "ఇంపర్సనేట్ యాక్సెస్ ఉంది",
+        "photoAttachment": "ఫోటో",
+        "role": "రోల్",
+        "roleLabel": "రోల్",
+        "publish": "పబ్లిష్ చేయి",
+        "publishLabel": "పబ్లిష్ చేయి",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "lastLogin": "చివరి లాగిన్",
+        "lastLoginCalendar": "చివరి లాగిన్",
+        "defaultLanguage": "డిఫాల్ట్ భాష",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "email": "ఈమెయిల్",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "photo": "ఫోటో",
+        "gender": "లింగం",
+        "genderLabel": "లింగం",
+        "birthDate": "పుట్టిన తేదీ",
+        "birthDateCalendar": "పుట్టిన తేదీ",
+        "roleId": "రోల్",
+        "roleName": "రోల్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "యాప్ యూజర్",
+        "Step1": "యాక్సెస్ వివరాలు",
+        "Step2": "కస్టమర్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "వస్తువు పేరు ",
+        "productId": "ఉత్పత్తి ID",
+        "qty": "పరిమాణం",
+        "regularPrice": "సాధారణ ధర",
+        "salePrice": "సేల్ ధర",
+        "couponDiscount": "కూపన్ డిస్కౌంట్",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "మొత్తం GST",
+        "totalAmount": "మొత్తం మొత్తం",
+        "appUserId": "యాప్ యూజర్ ID",
+        "image": "చిత్రం",
+        "slug": "స్లగ్",
+        "minQty": "కనీస పరిమాణం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కార్ట్",
+        "Step1": "కార్ట్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "productId": "ఉత్పత్తి ID",
+        "appUserId": "యాప్ యూజర్ ID",
+        "slug": "స్లగ్",
+        "image": "చిత్రం",
+        "regularPrice": "సాధారణ ధర",
+        "salePrice": "సేల్ ధర",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "విష్‌లిస్ట్",
+        "Step1": "విష్‌లిస్ట్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "వస్తువు పేరు ",
+        "orderId": "ఆర్డర్ ID",
+        "productId": "ఉత్పత్తి ID",
+        "isRefund": "రీఫండ్ అయింది",
+        "qty": "పరిమాణం",
+        "regularPrice": "సాధారణ ధర",
+        "salePrice": "సేల్ ధర",
+        "actualSalePrice": "అసలు అమ్మకం ధర",
+        "wogActualSalePrice": "GST లేని అసలు అమ్మకం ధర",
+        "regularShippingAmount": "షిప్పింగ్ మొత్తం",
+        "actualShippingAmount": "అసలు షిప్పింగ్ మొత్తం",
+        "couponDiscount": "కూపన్ డిస్కౌంట్",
+        "refundedAmount": "రీఫండ్ మొత్తం",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "మొత్తం GST",
+        "totalAmount": "మొత్తం మొత్తం",
+        "image": "చిత్రం",
+        "slug": "స్లగ్",
+        "minQty": "కనీస పరిమాణం",
+        "orderStatus": "ఆర్డర్ స్థితి",
+        "orderStatusLabel": "ఆర్డర్ స్థితి",
+        "parentSku": "పేరెంట్ SKU",
+        "igstAmount": "IGST మొత్తం",
+        "sgstAmount": "SGST మొత్తం",
+        "cgstAmount": "CGST మొత్తం",
+        "totalGstPer": "మొత్తం GST %",
+        "gstType": "GST రకం",
+        "gstTypeLabel": "GST రకం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "returnRequestDate": "రిటర్న్ అభ్యర్థన తేదీ",
+        "returnRequestDateCalendar": "రిటర్న్ అభ్యర్థన తేదీ",
+        "returnReason": "రిటర్న్ కారణం",
+        "returnComment": "రిటర్న్ వ్యాఖ్య",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "ఆర్డర్ వివరం",
+        "Step1": "ఆర్డర్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "orderId": "ఆర్డర్ ID",
+        "orderStatus": "ఆర్డర్ స్థితి",
+        "orderStatusLabel": "ఆర్డర్ స్థితి",
+        "orderSubStatus": "ఆర్డర్ ఉప స్థితి",
+        "orderSubStatusLabel": "ఆర్డర్ ఉప స్థితి",
+        "appUserId": "యాప్ యూజర్ ID",
+        "billingName": "బిల్లింగ్ పేరు",
+        "billingLastName": "బిల్లింగ్ ఇంటి పేరు",
+        "billingEmailId": "బిల్లింగ్ ఈమెయిల్",
+        "billingMobile": "బిల్లింగ్ మొబైల్",
+        "billingCountry": "బిల్లింగ్ దేశం",
+        "billingCountryLabel": "బిల్లింగ్ దేశం",
+        "billingAddressLine1": "బిల్లింగ్ అడ్రస్",
+        "billingAddressLine2": "బిల్లింగ్ చిరునామా లైన్ 2",
+        "billingCity": "బిల్లింగ్ నగరం",
+        "billingState": "బిల్లింగ్ రాష్ట్రం",
+        "billingPinCode": "బిల్లింగ్ పిన్‌కోడ్",
+        "paymentMethod": "పేమెంట్ విధానం",
+        "paymentMethodLabel": "పేమెంట్ విధానం",
+        "transactionId": "ట్రాన్సాక్షన్ ID",
+        "shippingName": "షిప్పింగ్ పేరు",
+        "shippingMobile": "షిప్పింగ్ మొబైల్",
+        "shippingCountry": "షిప్పింగ్ దేశం",
+        "shippingCountryLabel": "షిప్పింగ్ దేశం",
+        "shippingAddressLine1": "షిప్పింగ్ చిరునామా",
+        "shippingAddressLine2": "షిప్పింగ్ చిరునామా లైన్ 2",
+        "shippingCity": "షిప్పింగ్ నగరం",
+        "shippingState": "షిప్పింగ్ రాష్ట్రం",
+        "shippingPinCode": "షిప్పింగ్ పిన్‌కోడ్",
+        "customerProvideNote": "కస్టమర్ గమనిక",
+        "subTotalAmount": "వస్తువుల ఉపమొత్తం",
+        "couponAmount": "కూపన్ మొత్తం",
+        "shippingAmount": "షిప్పింగ్ మొత్తం",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "ఆర్డర్ మొత్తం",
+        "couponId": "కూపన్ ID",
+        "couponCode": "కూపన్ కోడ్",
+        "refundNotes": "రీఫండ్ గమనికలు",
+        "refundAmount": "రీఫండ్ మొత్తం",
+        "refundStatus": "రీఫండ్ స్థితి",
+        "isShipToDiffAddr": "వేరే చిరునామాకు పంపాలా",
+        "adminDiscountAmount": "అడ్మిన్ డిస్కౌంట్ మొత్తం",
+        "shippingDiscountAmount": "షిప్పింగ్ డిస్కౌంట్ మొత్తం",
+        "registerUser": "నమోదిత యూజర్",
+        "paymentId": "చెల్లింపు ID",
+        "paymentSignature": "చెల్లింపు సంతకం",
+        "paymentStatus": "చెల్లింపు స్థితి",
+        "paymentStatusLabel": "చెల్లింపు స్థితి",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "SGST",
+        "reamrk": "వ్యాఖ్య",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కొనుగోలు ఆర్డర్",
+        "Step1": "ఆర్డర్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "slug": "స్లగ్",
+        "image": "చిత్రం",
+        "mainContent": "ప్రధాన కంటెంట్",
+        "featureBenifit": "ఫీచర్లు & ప్రయోజనాలు",
+        "specifiaction": "స్పెసిఫికేషన్",
+        "industrieId": "సంబంధిత పరిశ్రమ",
+        "industrieIdName": "సంబంధిత పరిశ్రమ",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "productId": "సారూప్య ఉత్పత్తి",
+        "productIdName": "సారూప్య ఉత్పత్తి",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "brochure": "బ్రోచర్",
+        "isParent": "పేరెంట్ ప్రొడక్ట్",
+        "variantProductId": "వేరియంట్ ఉత్పత్తి",
+        "variantProductIdName": "వేరియంట్ ఉత్పత్తి",
+        "productFaqId": "FAQ ఎంచుకోండి",
+        "productFaqIdName": "FAQ ఎంచుకోండి",
+        "bannerImage": "బ్యానర్ చిత్రం",
+        "orderNo": "క్రమ సంఖ్య",
+        "regularPrice": "సాధారణ ధర",
+        "salePrice": "సేల్ ధర",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "sku": "ఎస్‌కెయు",
+        "videos": "వీడియోలు",
+        "size": "సైజ్",
+        "specifications": "స్పెసిఫికేషన్లు",
+        "shippingAmount": "షిప్పింగ్ మొత్తం",
+        "sgst": "SGST",
+        "igst": "IGST",
+        "cgst": "CGST",
+        "popularity": "ప్రజాదరణ",
+        "rating": "రేటింగ్",
+        "categoryId": "కేటగిరీ IDలు",
+        "productStatus": "ప్రోడక్ట్ స్థితి",
+        "productStatusLabel": "ప్రోడక్ట్ స్థితి",
+        "relatedProduct": "సంబంధిత ప్రోడక్ట్",
+        "minQty": "కనీస పరిమాణం",
+        "productFaqName": "ఉత్పత్తి FAQలు",
+        "deliveredData": "డెలివరీ డేటా",
+        "totalDeliverProduct": "మొత్తం డెలివరీ అయిన ప్రోడక్ట్‌లు",
+        "variableLabel": "వేరియబుల్ లేబుల్",
+        "variableValue": "వేరియబుల్ విలువ",
+        "parentSku": "పేరెంట్ SKU",
+        "comment": "వ్యాఖ్య",
+        "isLimitedSale": "పరిమిత అమ్మకం",
+        "endDate": "ముగింపు తేదీ",
+        "endDateCalendar": "ముగింపు తేదీ",
+        "brandId": "బ్రాండ్",
+        "isShowHome": "హోమ్ పేజీలో చూపించండి",
+        "categoryName": "కేటగిరీ IDలు",
+        "brandName": "బ్రాండ్",
+        "collectionId": "కలెక్షన్",
+        "collectionName": "కలెక్షన్",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "delegate_AppUser_Id": "ప్రతినిధి యూజర్",
+        "delegate_AppUser_Name": "ప్రతినిధి యూజర్",
+        "approver_VendorId": "ఆమోదించేవారు (విక్రేత)",
+        "approver_VendorName": "ఆమోదించేవారు (విక్రేత)",
+        "approver_SystemId": "ఆమోదించేవారు (సిస్టమ్)",
+        "trackStock": "స్టాక్ ట్రాక్ చేయండి",
+        "stockQty": "స్టాక్ పరిమాణం",
+        "lowStockThreshold": "తక్కువ స్టాక్ పరిమితి"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "ప్రోడక్ట్",
+        "Step1": "ఉత్పత్తి వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "జోడిస్తోంది...",
+    "outOfStock": "స్టాక్ లేదు",
+    "addToCart": "కార్ట్‌కు జోడించండి",
+    "buyNow": "ఇప్పుడే కొనండి",
+    "viewProduct": "ఉత్పత్తిని చూడండి",
+    "addedToCart": "కార్ట్‌కు జోడించబడింది",
+    "addedToCartDetail": "{{name}} మీ కార్ట్‌కు జోడించబడింది.",
+    "failed": "విఫలమైంది",
+    "failedToAddToCart": "కార్ట్‌కు జోడించలేకపోయాం.",
+    "failedToProceed": "కొనసాగించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "stockLimit": "స్టాక్ పరిమితి",
+    "stockLimitDetail": "{{name}} స్టాక్‌లో {{qty}} మాత్రమే మిగిలి ఉన్నాయి.",
+    "stock": {
+      "outOfStock": "స్టాక్ లేదు",
+      "lowStock": "{{qty}} మాత్రమే మిగిలాయి",
+      "inStock": "స్టాక్‌లో ఉంది"
+    },
+    "sale": "సేల్",
+    "offSuffix": "% తగ్గింపు",
+    "filters": "ఫిల్టర్లు",
+    "clearAll": "అన్నీ తొలగించండి",
+    "clearAllCaps": "అన్నీ తొలగించండి",
+    "closeFilters": "ఫిల్టర్లు మూసివేయండి",
+    "category": "కేటగిరీ",
+    "brand": "బ్రాండ్",
+    "rating": "రేటింగ్",
+    "price": "ధర",
+    "showProduct": "{{count}} ఉత్పత్తిని చూపించండి",
+    "showProducts": "{{count}} ఉత్పత్తులను చూపించండి",
+    "categoryNotFound": "వర్గం కనబడలేదు",
+    "categoryNotFoundText": "ఈ వర్గం పేరు మార్చబడి ఉండవచ్చు లేదా తొలగించబడి ఉండవచ్చు.",
+    "brandNotFound": "బ్రాండ్ కనబడలేదు",
+    "brandNotFoundText": "ఈ బ్రాండ్ పేరు మార్చబడి ఉండవచ్చు లేదా తీసివేయబడి ఉండవచ్చు.",
+    "collectionNotFound": "కలెక్షన్ కనబడలేదు",
+    "collectionNotFoundText": "ఈ కలెక్షన్ పేరు మార్చబడి ఉండవచ్చు లేదా తీసివేయబడి ఉండవచ్చు.",
+    "viewAllProducts": "అన్ని ఉత్పత్తులు చూడండి",
+    "clearFilters": "ఫిల్టర్లు తొలగించండి",
+    "noProductsFound": "ఉత్పత్తులు ఏవీ కనబడలేదు",
+    "noProductsFoundText": "ఫిల్టర్లు లేదా వెతుకు పదాన్ని మార్చి చూడండి.",
+    "reset": "రీసెట్",
+    "showLess": "తక్కువ చూపించండి",
+    "moreCount": "+{{count}} మరిన్ని",
+    "selectedFilters": "ఎంచుకున్న ఫిల్టర్లు:",
+    "filtersColon": "ఫిల్టర్లు:",
+    "activeFilters": "అమలులో ఉన్న ఫిల్టర్లు",
+    "removeFilter": "{{label}} ఫిల్టర్ తొలగించండి",
+    "searchProducts": "ఉత్పత్తులను వెతకండి",
+    "sortBy": "క్రమంలో అమర్చండి",
+    "productsPerRow": "వరుసకు ఉత్పత్తులు",
+    "perRow": "వరుసకు {{cols}}",
+    "listView": "జాబితా వీక్షణ",
+    "openFilters": "ఫిల్టర్లు తెరవండి",
+    "toolbarProductSingular": "ఉత్పత్తి కనబడింది",
+    "toolbarProductPlural": "ఉత్పత్తులు కనబడ్డాయి",
+    "toolbarProductSingularShort": "ఉత్పత్తి",
+    "toolbarProductPluralShort": "ఉత్పత్తులు",
+    "toolbarResultSingular": "ఫలితం",
+    "toolbarResultPlural": "ఫలితాలు",
+    "sortFeatured": "ప్రత్యేకం",
+    "sortPriceLowHigh": "ధర: తక్కువ నుండి ఎక్కువ",
+    "sortPriceHighLow": "ధర: ఎక్కువ నుండి తక్కువ",
+    "sortNameAsc": "పేరు: A నుండి Z",
+    "previous": "మునుపటి",
+    "next": "తదుపరి",
+    "prev": "మునుపటి",
+    "previousPage": "మునుపటి పేజీ",
+    "nextPage": "తదుపరి పేజీ",
+    "page": "పేజీ {{p}}",
+    "pageOf": "పేజీ {{page}} / {{pageCount}}",
+    "showing": "{{total}}లో {{from}}–{{to}} చూపిస్తోంది",
+    "ratingAndAbove": "{{stars}}★ మరియు అంతకంటే ఎక్కువ",
+    "productsFallback": "ఉత్పత్తులు",
+    "seoDescription": "{{brand}}లో {{name}} కొనండి. పూర్తి శ్రేణిని చూసి ఆన్‌లైన్‌లో ఆర్డర్ చేయండి.",
+    "view": {
+      "loadingVariant": "లోడ్ అవుతోంది...",
+      "inStock": "స్టాక్‌లో ఉంది",
+      "limitedTimeOffer": "పరిమిత కాల ఆఫర్",
+      "inclusiveTaxes": "అన్ని పన్నులతో కలిపి",
+      "discountOffSuffix": "% తగ్గింపు",
+      "selectAttr": "{{attr}} ఎంచుకోండి",
+      "enquireProducts": "ఉత్పత్తుల గురించి విచారించండి",
+      "minQtyFull": "కనీస ఆర్డర్ పరిమాణం: ",
+      "shippingPrefix": "షిప్పింగ్: ₹",
+      "shippingShortPrefix": "షిప్పింగ్ ₹",
+      "minOrderShort": "కనీస ఆర్డర్ ",
+      "freeShipping": "ఉచిత షిప్పింగ్",
+      "contactNote": "ఏవైనా ప్రశ్నలా? సంకోచించకుండా సంప్రదించండి:",
+      "skuLabel": "ఎస్‌కెయు: {{sku}}",
+      "productFallback": "ప్రోడక్ట్",
+      "imagesAriaLabel": "{{name}} చిత్రాలు",
+      "close": "మూసివేయి",
+      "imageAlt": "{{name}} - చిత్రం {{index}}",
+      "mediaTypeVideo": "వీడియో",
+      "mediaTypeImage": "చిత్రం",
+      "showMediaThumb": "{{type}} {{index}} చూపించు",
+      "description": "వివరణ",
+      "videoTab": "వీడియో",
+      "frequentlyBoughtTogether": "తరచుగా కలిపి కొనేవి",
+      "featuresAndBenefits": "ఫీచర్లు & ప్రయోజనాలు",
+      "specification": "స్పెసిఫికేషన్",
+      "otherProducts": "ఇతర ఉత్పత్తులు",
+      "contactUs": "మమ్మల్ని సంప్రదించండి",
+      "whatsapp": "వాట్సాప్",
+      "callUs": "మాకు కాల్ చేయండి",
+      "faqs": "తరచుగా అడిగే ప్రశ్నలు",
+      "gallery": {
+        "showPicture": "చిత్రం {{index}} చూపించు",
+        "viewPictureFullScreen": "చిత్రం {{index}}ని పూర్తి స్క్రీన్‌లో చూడండి",
+        "goToImage": "చిత్రం {{index}}కు వెళ్లండి",
+        "previousImage": "మునుపటి చిత్రం",
+        "nextImage": "తదుపరి చిత్రం",
+        "viewFullScreen": "{{total}}లో {{type}} {{index}}ని పూర్తి స్క్రీన్‌లో చూడండి"
+      },
+      "reviews": {
+        "title": "రేటింగ్‌లు & సమీక్షలు",
+        "ratedOutOf5": "5కి {{rating}} రేటింగ్",
+        "basedOn": "ఆధారంగా ",
+        "review": "సమీక్ష",
+        "reviewsPlural": "సమీక్షలు",
+        "starBreakdown": "{{star}} నక్షత్రాలు: {{count}} సమీక్షలు",
+        "verifiedPurchase": "ధృవీకరించిన కొనుగోలు",
+        "openMedia": "{{fileName}} తెరవండి",
+        "showMoreReviews": "మరిన్ని సమీక్షలు చూపించు",
+        "loadingReviews": "లోడ్ అవుతోంది...",
+        "couldNotLoad": "ప్రస్తుతం సమీక్షలు లోడ్ కాలేదు.",
+        "loadingReviewsText": "సమీక్షలు లోడ్ అవుతున్నాయి..."
+      },
+      "share": {
+        "share": "షేర్ చేయండి",
+        "copied": "కాపీ అయింది",
+        "copyLink": "లింక్ కాపీ చేయండి",
+        "linkCopied": "లింక్ కాపీ అయింది",
+        "linkCopiedDetail": "ఈ ఉత్పత్తిని షేర్ చేయడానికి ఎక్కడైనా పేస్ట్ చేయండి.",
+        "couldNotCopy": "కాపీ చేయలేకపోయాం"
+      },
+      "videoCard": {
+        "thumbnailAlt": "వీడియో థంబ్‌నెయిల్",
+        "playVideo": "వీడియో ప్లే చేయండి",
+        "videoPlayer": "వీడియో ప్లేయర్"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "విష్‌లిస్ట్‌కు జోడించండి",
+      "removeFromWishlist": "విష్‌లిస్ట్ నుండి తొలగించండి",
+      "added": "విష్‌లిస్ట్‌కు జోడించబడింది",
+      "removed": "విష్‌లిస్ట్ నుండి తొలగించబడింది",
+      "failedToAdd": "విష్‌లిస్ట్‌కు జోడించలేకపోయాం",
+      "failedToRemove": "విష్‌లిస్ట్ నుండి తొలగించలేకపోయాం"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "slug": "స్లగ్",
+        "image": "చిత్రం",
+        "blogDate": "బ్లాగ్ తేదీ",
+        "blogDateCalendar": "బ్లాగ్ తేదీ",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "shortDescription": "సంక్షిప్త వివరణ",
+        "longDescription": "పూర్తి వివరణ",
+        "blogCategoryId": "బ్లాగ్ కేటగిరీ",
+        "blogCategoryName": "బ్లాగ్ కేటగిరీ",
+        "tags": "ట్యాగ్‌లు",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బ్లాగ్ టెస్ట్",
+        "Step1": "బ్లాగ్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "designation": "హోదా",
+        "description": "వివరణ",
+        "uploadPhoto": "ఫోటో అప్‌లోడ్ చేయండి",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "నాయకత్వం",
+        "Step1": "నాయకత్వం"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "slug": "స్లగ్",
+        "icon": "ఐకాన్",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "isShowHome": "హోమ్ పేజీలో చూపించండి",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బ్రాండ్",
+        "Step1": "బ్రాండ్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "బ్రాండ్‌లు",
+      "pageTitle": "బ్రాండ్ వారీగా షాపింగ్ చేయండి",
+      "subtitle": "చూడటానికి {{count}} బ్రాండ్‌లు",
+      "emptyTitle": "ఇంకా బ్రాండ్‌లు లేవు",
+      "emptyText": "త్వరలో మళ్లీ చూడండి - కొత్త బ్రాండ్‌లు రాబోతున్నాయి."
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "slug": "స్లగ్",
+        "icon": "ఐకాన్",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "isShowHome": "హోమ్ పేజీలో చూపించండి",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "కలెక్షన్",
+        "Step1": "కలెక్షన్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "కలెక్షన్‌లు",
+      "pageTitle": "కలెక్షన్ వారీగా షాపింగ్ చేయండి",
+      "subtitle": "చూడటానికి {{count}} కలెక్షన్‌లు",
+      "emptyTitle": "ఇంకా కలెక్షన్‌లు లేవు",
+      "emptyText": "త్వరలో మళ్లీ చూడండి - కొత్త కలెక్షన్‌లు రాబోతున్నాయి."
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "productId": "ప్రోడక్ట్",
+        "appUserId": "యాప్ యూజర్ ID",
+        "rating": "రేటింగ్",
+        "comment": "వ్యాఖ్య",
+        "isApproved": "ఆమోదించబడింది",
+        "isReject": "తిరస్కరించబడింది",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "buyOrderId": "కొనుగోలు ఆర్డర్ ID",
+        "orderSubId": "ఆర్డర్ ఉప ID",
+        "image": "అటాచ్‌మెంట్",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "ఉత్పత్తి సమీక్ష",
+        "Step1": "సమీక్ష వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "విక్రేత పేరు",
+        "vendorCode": "విక్రేత కోడ్",
+        "businessType": "వ్యాపార రకం",
+        "slug": "స్లగ్",
+        "domain": "డొమైన్",
+        "email": "ఈమెయిల్",
+        "mobile": "మొబైల్",
+        "addressLine": "చిరునామా పంక్తి",
+        "city": "నగరం",
+        "state": "రాష్ట్రం",
+        "country": "దేశం",
+        "pincode": "పిన్‌కోడ్",
+        "gstNumber": "GST నంబర్",
+        "commissionPercent": "కమీషన్ శాతం",
+        "subscriptionPlan": "సబ్‌స్క్రిప్షన్ ప్లాన్",
+        "subscriptionExpiryDate": "సబ్‌స్క్రిప్షన్ గడువు తేదీ",
+        "subscriptionExpiryDateCalendar": "సబ్‌స్క్రిప్షన్ గడువు తేదీ",
+        "isApproved": "ఆమోదించబడింది",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "importDataId": "ఇంపోర్ట్ డేటా ID",
+        "password": "పాస్‌వర్డ్ హ్యాష్",
+        "photo": "ఫోటో",
+        "roleId": "రోల్",
+        "roleName": "రోల్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "వెండర్",
+        "Step1": "విక్రేత వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "title": "శీర్షిక",
+        "description": "వివరణ",
+        "schemaId": "స్కీమా ID",
+        "type": "రకం",
+        "imageUrl": "ఇమేజ్ URL",
+        "url": "లింక్ (URL)",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "స్కీమా వివరం",
+        "Step1": "స్కీమా వివరం"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "subTitle": "ఉప శీర్షిక",
+        "description": "వివరణ",
+        "image": "చిత్రం",
+        "foundedYear": "స్థాపన సంవత్సరం",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా",
+        "address": "చిరునామా",
+        "locationUrl": "లొకేషన్ లింక్",
+        "mobile": "మొబైల్"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "మా గురించి",
+        "Step1": "మా గురించి వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "subTitle": "ఉప శీర్షిక",
+        "description": "వివరణ",
+        "image": "చిత్రం",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "నిబంధనలు",
+        "Step1": "నిబంధనల వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "subTitle": "ఉప శీర్షిక",
+        "description": "వివరణ",
+        "image": "చిత్రం",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "గోప్యతా విధానం",
+        "Step1": "గోప్యతా విధానం వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "పేరు",
+        "slug": "స్లగ్",
+        "images": "చిత్రాలు",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "చిత్ర పత్రం",
+        "Step1": "చిత్ర పత్రం"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "ఇప్పుడే కొనండి",
+    "helpCenter": "సహాయ కేంద్రం",
+    "trackOrder": "ఆర్డర్ ట్రాక్ చేయండి",
+    "allCategories": "అన్ని వర్గాలు",
+    "dealHelp": "ఎంచుకోవడంలో సహాయం కావాలా? నిపుణుడితో మాట్లాడండి",
+    "cart": "కార్ట్",
+    "myOrders": "నా ఆర్డర్లు",
+    "wishlist": "విష్‌లిస్ట్",
+    "logout": "లాగ్అవుట్",
+    "login": "లాగిన్",
+    "account": "ఖాతా",
+    "searchPlaceholder": "ఉత్పత్తులను వెతకండి...",
+    "searchDialogTitle": "మీరు దేని గురించి తెలుసుకోవాలనుకుంటున్నారు?",
+    "searchDialogPlaceholder": "మరిన్ని ఉత్పత్తులను ఇక్కడ చూడండి",
+    "searchDialogButton": "మరిన్ని చూడండి",
+    "searchDialogMinChars": "వెతకడానికి కనీసం 2 అక్షరాలు నమోదు చేయండి.",
+    "viewAllResults": "అన్ని ఫలితాలు చూడండి",
+    "home": "హోమ్",
+    "products": "ఉత్పత్తులు",
+    "about": "మా గురించి",
+    "contact": "కాంటాక్ట్",
+    "blogs": "బ్లాగులు",
+    "faqs": "తరచుగా అడిగే ప్రశ్నలు"
+  },
+  "footer": {
+    "description": "{{brand}} ఆహారం & పానీయాలు మరియు ఫార్మాస్యూటికల్ పరిశ్రమలకు అధునాతన ఫిల్ట్రేషన్ పరిష్కారాలు అందించే ప్రత్యేక బ్రాండ్; నాణ్యత, భద్రత, పనితీరులో అత్యున్నత ప్రమాణాలను అందుకునేలా రూపొందించబడింది.",
+    "whyUs": "మేమే ఎందుకు?",
+    "followUs": "మమ్మల్ని ఫాలో అవ్వండి",
+    "shopHeading": "షాప్",
+    "companyHeading": "కంపెనీ",
+    "quickLinksHeading": "త్వరిత లింకులు",
+    "supportHeading": "సపోర్ట్",
+    "home": "హోమ్",
+    "products": "ఉత్పత్తులు",
+    "blogs": "బ్లాగులు",
+    "aboutUs": "మా గురించి",
+    "contactUs": "మమ్మల్ని సంప్రదించండి",
+    "faqs": "తరచుగా అడిగే ప్రశ్నలు",
+    "myOrders": "నా ఆర్డర్లు",
+    "wishlist": "విష్‌లిస్ట్",
+    "login": "లాగిన్",
+    "privacyPolicy": "గోప్యతా విధానం",
+    "termsConditions": "నిబంధనలు & షరతులు",
+    "headOffice": "ప్రధాన కార్యాలయం",
+    "headOfficeAddress": "2972 వెస్ట్ ‌ హీమర్ రోడ్, శాంటా అనా, ఇల్లినాయిస్ 85486",
+    "newsletterTitle": "న్యూస్‌లెటర్",
+    "newsletterText": "మీరు ఎప్పుడైనా ప్రాధాన్యతలు మార్చుకోవచ్చు, సబ్‌స్క్రైబ్ చేయవచ్చు.",
+    "newsletterPlaceholder": "మీ ఈమెయిల్ నమోదు చేయండి",
+    "subscribe": "సబ్‌స్క్రైబ్ చేయండి",
+    "tagline": "అధునాతన ఫిల్ట్రేషన్ పరిష్కారాలు",
+    "copyright": "© {{year}} {{brand}} సర్వ హక్కులు ప్రత్యేకించబడ్డాయి."
+  },
+  "home": {
+    "shopNow": "ఇప్పుడే కొనండి",
+    "contactUs": "మమ్మల్ని సంప్రదించండి",
+    "viewAll": "అన్నీ చూడండి",
+    "trust": {
+      "shippingTitle": "ఉచిత షిప్పింగ్",
+      "shippingText": "₹500 పైబడిన ఆర్డర్లపై",
+      "paymentsTitle": "సురక్షిత చెల్లింపులు",
+      "paymentsText": "Razorpay ద్వారా ఆన్‌లైన్‌లో చెల్లించండి లేదా క్యాష్ ఆన్ డెలివరీ",
+      "ordersTitle": "మీ ఆర్డర్లను ట్రాక్ చేయండి",
+      "ordersText": "నా ఆర్డర్లలో ప్రతి ఆర్డర్‌ను చూడండి",
+      "supportTitle": "కస్టమర్ సపోర్ట్",
+      "supportText": "ప్రశ్నలు ఉన్నాయా? సంప్రదింపు పేజీ నుండి మమ్మల్ని చేరండి"
+    },
+    "gridShowcase": {
+      "title": "ప్రత్యేక ఉత్పత్తులు"
+    },
+    "featureSpotlight": {
+      "title": "ప్రత్యేక ఎంపికలు"
+    },
+    "promo": {
+      "specialOffer": "ప్రత్యేక ఆఫర్",
+      "orderToday": "స్టాక్ ఉండగానే ఈరోజే ఆర్డర్ చేయండి.",
+      "bestPrice": "ఉత్తమ ధర",
+      "offSuffix": "{{discount}}% తగ్గింపు",
+      "orderTodayWithBrand": "{{brand}} నుండి. స్టాక్ ఉండగానే ఈరోజే ఆర్డర్ చేయండి."
+    },
+    "collection": {
+      "title": "కేటగిరీ"
+    },
+    "brands": {
+      "title": "బ్రాండ్‌లు"
+    },
+    "collections": {
+      "title": "కలెక్షన్‌లు"
+    },
+    "newArrivals": {
+      "title": "కొత్తగా వచ్చినవి"
+    },
+    "about": {
+      "eyebrow": "మా కంపెనీ గురించి",
+      "heading": "నమ్మదగిన నాణ్యత, ఆధారపడదగిన సేవ",
+      "moreAboutUs": "మా గురించి మరింత",
+      "highlight1": "నాణ్యతకు ప్రమాణం మేమే నిర్దేశిస్తాం",
+      "highlight2": "మీ అంచనాలను మించడమే మా లక్ష్యం",
+      "pillShort1": "ప్రమాణం నిర్దేశిస్తూ",
+      "pillShort2": "అంచనాలను మించి",
+      "pillShorter1": "నమ్మదగిన ప్రమాణం",
+      "pillShorter2": "కస్టమర్‌కే మొదటి ప్రాధాన్యం",
+      "establishedLabel": "స్థాపన",
+      "clientSatisfaction": "కస్టమర్ సంతృప్తి",
+      "happyClients": "సంతోషంగా ఉన్న కస్టమర్లు",
+      "aboutUsAlt": "మా గురించి",
+      "about1Alt": "మా గురించి 1",
+      "about2Alt": "మా గురించి 2",
+      "client1Alt": "కస్టమర్ 1",
+      "client2Alt": "కస్టమర్ 2",
+      "client3Alt": "కస్టమర్ 3",
+      "joinClients": "ప్రపంచవ్యాప్తంగా ఉన్న మా 60000+ సంతృప్త కస్టమర్లతో చేరండి",
+      "paragraph1": "{{brand}} ఆహారం & పానీయాలు మరియు ఫార్మాస్యూటికల్ పరిశ్రమలకు అధునాతన ఫిల్ట్రేషన్ పరిష్కారాలు అందించే ప్రత్యేక బ్రాండ్; నాణ్యత, భద్రత, పనితీరులో అత్యున్నత ప్రమాణాలను అందుకునేలా రూపొందించబడింది.",
+      "paragraph2": "ఆవిష్కరణ మరియు శాస్త్ర ఆధారిత ఇంజినీరింగ్‌పై బలమైన దృష్టితో స్థాపించబడిన {{brand}}, కీలకమైన ఫిల్ట్రేషన్ అవసరాలకు నమ్మదగిన భాగస్వామిగా నిరంతరం ఎదుగుతోంది."
+    },
+    "strengths": {
+      "eyebrow": "మమ్మల్నే ఎందుకు ఎంచుకోవాలి",
+      "heading": "మా బలాలు",
+      "paragraph": "సుదీర్ఘ అనుభవం, అధునాతన R&D, సర్టిఫికేషన్లు, కస్టమర్ కేంద్రిత పరిష్కారాలు మమ్మల్ని ఫిల్ట్రేషన్‌లో అగ్రగామిగా నిలుపుతాయి.",
+      "alt": "మా బలాలు",
+      "performanceTitle": "అసాధారణ ఫిల్ట్రేషన్ పనితీరు",
+      "performanceText": "వివిధ వినియోగాలకు శుభ్రమైన, స్వచ్ఛమైన ఫలితాలు",
+      "complianceTitle": "నియమాల పాటింపు",
+      "complianceText": "పరిశ్రమ అత్యున్నత ప్రమాణాలను అందుకునే పరిష్కారాలు",
+      "customTitle": "కస్టమైజ్డ్ పరిష్కారాలు",
+      "customText": "మీ ప్రత్యేక అవసరాలకు తగినట్లుగా",
+      "reliableTitle": "నమ్మదగిన సాంకేతికత",
+      "reliableText": "ఉత్పత్తి స్వచ్ఛతను కాపాడి, కలుషితం కాకుండా నిరోధిస్తుంది"
+    },
+    "brandFeatures": {
+      "eyebrow": "నమ్మకం & ఆవిష్కరణపై నిర్మితం",
+      "heading": "బ్రాండ్ ఫీచర్లు",
+      "paragraph": "మా బ్రాండ్ సుదీర్ఘ అనుభవం, ఆధునిక సాంకేతికత, ఫిల్ట్రేషన్‌లో శ్రేష్ఠత కోసం నిరంతర కృషికి ప్రతీక.",
+      "yearsTitle": "35+ సంవత్సరాలు, ఫిల్ట్రేషన్‌లో అగ్రగాములు",
+      "yearsText": "నిరంతర, నిరూపిత ఫిల్ట్రేషన్ ఫలితాలను అందించే నమ్మదగిన నైపుణ్యం.",
+      "rdTitle": "సొంత R&D సామర్థ్యాలు",
+      "rdText": "మెరుగైన ఫిల్ట్రేషన్ పరిష్కారాల కోసం నిరంతర ఆవిష్కరణ.",
+      "deliveryTitle": "సమయానికి డెలివరీ",
+      "deliveryText": "మాట ఇచ్చినట్లే ఎల్లప్పుడూ నమ్మదగిన డెలివరీ.",
+      "rangeTitle": "విస్తృత శ్రేణి",
+      "rangeText": "వివిధ వినియోగాలు, అవసరాలకు ఫిల్ట్రేషన్ ఎంపికలు.",
+      "serviceTitle": "అమ్మకాల తర్వాత సేవ",
+      "serviceText": "కొనుగోలు తర్వాత ప్రతి ఉత్పత్తికి ప్రత్యేక సహాయం.",
+      "reachTitle": "ప్రపంచవ్యాప్త సేవ",
+      "reachText": "నమ్మదగిన ఫిల్ట్రేషన్ పరిష్కారాలతో ప్రపంచవ్యాప్తంగా కస్టమర్లకు సేవ."
+    },
+    "blogs": {
+      "eyebrow": "అవగాహనలు & ఆవిష్కరణలు",
+      "heading": "మా బ్లాగ్ నుండి తాజావి",
+      "paragraph": "ప్రతి పరిశ్రమకు ఫిల్ట్రేషన్‌పై ట్రెండ్‌లు, చిట్కాలు, నిపుణుల అభిప్రాయాలు తెలుసుకోండి."
+    },
+    "newsletter": {
+      "eyebrow": "తాజాగా తెలుసుకోండి",
+      "heading": "మా న్యూస్‌లెటర్‌లో చేరండి",
+      "paragraph": "కొత్త ఉత్పత్తులు, ప్రత్యేక ఆఫర్లు, డిస్కౌంట్ల తాజా సమాచారం ప్రతి వారం నేరుగా మీ ఇన్‌బాక్స్‌కు పొందండి.",
+      "paragraphShort": "కొత్త ఉత్పత్తులు, ఆఫర్లు నేరుగా మీ ఇన్‌బాక్స్‌కు.",
+      "emailLabel": "ఈమెయిల్ చిరునామా",
+      "placeholder": "మీ ఈమెయిల్ చిరునామా నమోదు చేయండి",
+      "clearEmail": "ఈమెయిల్ క్లియర్ చేయండి",
+      "subscribe": "సబ్‌స్క్రైబ్ చేయండి",
+      "privacy": "మీ గోప్యతను మేము గౌరవిస్తాం. ఎప్పుడైనా అన్‌సబ్‌స్క్రైబ్ చేయవచ్చు.",
+      "subscribeAlt": "న్యూస్‌లెటర్‌కు సబ్‌స్క్రైబ్ చేయండి",
+      "cardHeading": "మా స్టోర్‌లో చేరండి",
+      "offBadge": "సేల్",
+      "visualCaption": "ప్రతి వారం కొత్త డీల్స్",
+      "freeShippingTitle": "ఉచిత షిప్పింగ్",
+      "freeShippingText": "ప్రతి ఆర్డర్‌పై ఉచిత డెలివరీ, కనీస మొత్తం అవసరం లేదు.",
+      "secureCheckoutTitle": "సురక్షితమైన చెక్అవుట్",
+      "secureCheckoutText": "మీ పేమెంట్‌లు ఎన్‌క్రిప్ట్ చేయబడి, సురక్షితంగా ఉంటాయి.",
+      "easyReturnsTitle": "సులభమైన రిటర్న్స్",
+      "easyReturnsText": "30 రోజుల్లోపు ఇబ్బంది లేని రిటర్న్స్.",
+      "exclusiveDiscountsTitle": "ప్రత్యేక డిస్కౌంట్‌లు",
+      "exclusiveDiscountsText": "సబ్‌స్క్రైబర్‌లకు మాత్రమే కూపన్ కోడ్‌లు, సేల్‌కు ముందస్తు యాక్సెస్.",
+      "sending": "సబ్‌స్క్రైబ్ అవుతోంది...",
+      "success": "ధన్యవాదాలు! మీరు ఇప్పుడు మా న్యూస్‌లెటర్‌కు సబ్‌స్క్రైబ్ అయ్యారు.",
+      "already": "మీరు ఇప్పటికే మా న్యూస్‌లెటర్‌కు సబ్‌స్క్రైబ్ అయ్యారు.",
+      "invalid": "దయచేసి సరైన ఈమెయిల్ చిరునామా నమోదు చేయండి.",
+      "failed": "ప్రస్తుతం సబ్‌స్క్రైబ్ చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి."
+    },
+    "clients": {
+      "eyebrow": "ప్రముఖ బ్రాండ్ల నమ్మకం",
+      "heading": "మా కస్టమర్లు",
+      "paragraph": "NIRAN ఆహారం, ఫార్మా, నీరు మరియు ఇతర రంగాల అగ్ర సంస్థలతో భాగస్వామ్యం చేస్తుంది— విజయాన్ని, శాశ్వత బంధాలను నిర్మించే నిరూపిత ఫిల్ట్రేషన్ పరిష్కారాలను అందిస్తుంది.",
+      "logoAlt": "కస్టమర్ లోగో"
+    },
+    "testimonials": {
+      "eyebrow": "కస్టమర్ మాట",
+      "heading": "మా భాగస్వాములు ఏమంటున్నారు",
+      "paragraph": "నిజమైన విజయం, నమ్మదగిన ఫలితాలు—మేము సేవ చేసేవారి నుండి వినండి.",
+      "viewAll": "అన్నీ చూడండి"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "కార్ట్",
+      "orderSummary": "ఆర్డర్ సారాంశం",
+      "proceedToCheckout": "చెక్‌అవుట్‌కు వెళ్లండి",
+      "emptyTitle": "మీ కార్ట్ ఖాళీగా ఉంది",
+      "viewProducts": "ఉత్పత్తులు చూడండి"
+    },
+    "item": {
+      "remove": "తొలగించండి",
+      "removing": "తొలగిస్తోంది...",
+      "removeItem": "వస్తువు తొలగించండి"
+    },
+    "voucher": {
+      "placeholderDiscount": "డిస్కౌంట్ వోచర్",
+      "placeholderEnter": "వోచర్ కోడ్ నమోదు చేయండి",
+      "placeholderCode": "డిస్కౌంట్ వోచర్ కోడ్",
+      "haveVoucher": "వోచర్ ఉందా?",
+      "apply": "వర్తింపజేయి",
+      "applyVoucher": "వోచర్ వర్తింపజేయండి",
+      "checking": "తనిఖీ చేస్తోంది...",
+      "viewAvailableCoupons": "అందుబాటులో ఉన్న కూపన్లు చూడండి",
+      "applied": "కూపన్ {{code}} వర్తింపజేయబడింది",
+      "remove": "తొలగించండి",
+      "clear": "క్లియర్"
+    },
+    "summary": {
+      "subtotal": "ఉపమొత్తం",
+      "shipping": "షిప్పింగ్",
+      "free": "ఉచితం",
+      "tax": "పన్ను",
+      "discount": "డిస్కౌంట్ ({{code}})",
+      "total": "మొత్తం",
+      "note": "షిప్పింగ్ & పన్నులు చెక్‌అవుట్‌లో లెక్కించబడతాయి",
+      "pending": "చెక్అవుట్ వద్ద లెక్కించబడుతుంది"
+    },
+    "delivery": {
+      "checkLabel": "డెలివరీ & GST తనిఖీ చేయండి",
+      "placeholderPincode": "పిన్‌కోడ్ నమోదు చేయండి",
+      "placeholderCheckPincode": "డెలివరీ పిన్‌కోడ్ తనిఖీ చేయండి",
+      "deliveryPincodeLabel": "డెలివరీ పిన్‌కోడ్",
+      "checking": "తనిఖీ చేస్తోంది...",
+      "check": "తనిఖీ చేయండి",
+      "deliversTo": "{{pinCode}}కి డెలివరీ",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " సుమారు {{days}} రోజుల్లో",
+      "intraNote": "CGST + SGST వర్తిస్తుంది (స్టోర్ ఉన్న రాష్ట్రమే).",
+      "interNote": "IGST వర్తిస్తుంది (వేరే రాష్ట్రం).",
+      "exportNote": "GST లేదు (భారతదేశం వెలుపల డెలివరీ).",
+      "defaultNote": "GST విభజన (CGST + SGST లేదా IGST) చెక్‌అవుట్‌లో మీ చిరునామా ఆధారంగా నిర్ధారించబడుతుంది.",
+      "invalidPincode": "సరైన 6-అంకెల పిన్‌కోడ్ నమోదు చేయండి.",
+      "checkFailed": "ప్రస్తుతం డెలివరీ తనిఖీ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "notDeliverable": "ఈ పిన్‌కోడ్‌కు డెలివరీ లేదు.",
+      "cannotDeliverHere": "ఇక్కడ డెలివరీ చేయలేం",
+      "genericBlocked": "కొన్ని వస్తువులను ఈ చిరునామాకు డెలివరీ చేయలేం."
+    },
+    "address": {
+      "firstName": "మొదటి పేరు",
+      "lastName": "ఇంటి పేరు",
+      "streetAddress": "వీధి చిరునామా",
+      "houseStreetPlaceholder": "ఇంటి నంబర్, వీధి పేరు",
+      "aptPlaceholder": "అపార్ట్‌మెంట్, సూట్, యూనిట్ మొదలైనవి.",
+      "townCity": "పట్టణం / నగరం",
+      "stateCounty": "రాష్ట్రం / జిల్లా",
+      "postcodeZip": "పిన్‌కోడ్ / ZIP",
+      "phone": "ఫోన్",
+      "emailAddress": "ఈమెయిల్ చిరునామా",
+      "default": "డిఫాల్ట్",
+      "cancel": "రద్దు చేయండి",
+      "addNewAddress": "కొత్త చిరునామా జోడించండి",
+      "addNewAddressShort": "+ కొత్త చిరునామా జోడించండి",
+      "required": "అవసరం",
+      "edit": "సవరించు"
+    },
+    "payment": {
+      "cod": "క్యాష్ ఆన్ డెలివరీ",
+      "codSub": "ఆర్డర్ వచ్చినప్పుడు చెల్లించండి.",
+      "online": "ఆన్‌లైన్‌లో చెల్లించండి",
+      "onlineSub": "Razorpay ద్వారా UPI, కార్డులు, నెట్‌బ్యాంకింగ్ & వాలెట్లు."
+    },
+    "couponSheet": {
+      "title": "కూపన్ వర్తింపజేయండి",
+      "cartTotal": "కార్ట్ మొత్తం ",
+      "addMore": "ఈ కూపన్ వాడటానికి మరో ₹{{amount}} జోడించండి",
+      "youSave": "ఈ ఆర్డర్‌పై మీరు ₹{{amount}} ఆదా చేస్తారు",
+      "validTill": "{{date}} వరకు చెల్లుతుంది",
+      "applied": "వర్తింపజేయబడింది",
+      "apply": "వర్తింపజేయి",
+      "noCoupons": "ప్రస్తుతం కూపన్లు ఏవీ లేవు.",
+      "close": "మూసివేయి",
+      "minOrder": "కనీస ఆర్డర్ ₹{{amount}}",
+      "maxDiscount": "గరిష్ట డిస్కౌంట్ ₹{{amount}}",
+      "percentOff": "{{value}}% తగ్గింపు",
+      "amountOff": "₹{{value}} తగ్గింపు"
+    },
+    "checkout": {
+      "title": "చెక్‌అవుట్",
+      "stepShipping": "షిప్పింగ్",
+      "stepPayment": "చెల్లింపు",
+      "stepReview": "సమీక్ష",
+      "stepComplete": "పూర్తి",
+      "stepOf": "దశ {{current}} / {{total}} · ",
+      "step1Title": "01. షిప్పింగ్ చిరునామా",
+      "step2Title": "02. చెల్లింపు పద్ధతి",
+      "step3Title": "03. ఆర్డర్ సమీక్ష",
+      "backToCart": "కార్ట్‌కు తిరిగి వెళ్లండి",
+      "saving": "సేవ్ చేస్తోంది...",
+      "continue": "కొనసాగించండి",
+      "back": "వెనక్కి",
+      "qty": "పరిమాణం: {{qty}}",
+      "processing": "ప్రాసెస్ అవుతోంది...",
+      "retryPayment": "మళ్లీ చెల్లించండి",
+      "placingOrder": "ఆర్డర్ చేస్తోంది...",
+      "placeOrder": "ఆర్డర్ చేయండి",
+      "orderPlacedSuccess": "ఆర్డర్ విజయవంతంగా చేయబడింది 🎉",
+      "orderConfirmedText": "మీ ఆర్డర్ నిర్ధారించబడింది, త్వరలో డెలివరీ అవుతుంది.",
+      "orderIdLabel": "ఆర్డర్ ID",
+      "totalPaidLabel": "మొత్తం చెల్లించింది",
+      "estimatedDeliveryLabel": "అంచనా డెలివరీ",
+      "estimatedDeliveryValue": "3 - 5 రోజులు",
+      "downloadInvoice": "ఇన్‌వాయిస్ డౌన్‌లోడ్ చేయండి",
+      "continueShopping": "షాపింగ్ కొనసాగించండి",
+      "addressRequired": "చిరునామా అవసరం",
+      "fillAllAddressFields": "కొనసాగించడానికి చిరునామాలోని అన్ని అవసరమైన వివరాలు నింపండి.",
+      "selectOrAddAddress": "షిప్పింగ్ చిరునామా ఎంచుకోండి లేదా జోడించండి.",
+      "selectAddress": "షిప్పింగ్ చిరునామా ఎంచుకోండి."
+    },
+    "errors": {
+      "couldNotUpdateQty": "పరిమాణం అప్‌డేట్ చేయలేకపోయాం",
+      "couldNotRemoveItem": "వస్తువును తొలగించలేకపోయాం",
+      "tryAgain": "మళ్లీ ప్రయత్నించండి.",
+      "couldNotSaveAddress": "చిరునామా సేవ్ చేయలేకపోయాం",
+      "couldNotAddAddress": "చిరునామా జోడించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "couponRemoved": "కూపన్ తొలగించబడింది",
+      "couponRemovedMinBill": "కూపన్ తొలగించబడింది - కార్ట్ మొత్తం ఇప్పుడు కనీస బిల్లు కంటే తక్కువగా ఉంది.",
+      "orderFailed": "ఆర్డర్ విఫలమైంది",
+      "orderNotPlaced": "ఆర్డర్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+      "paymentCancelled": "చెల్లింపు రద్దయింది",
+      "paymentCancelledDetail": "మీ ఆర్డర్ చేయబడింది, చెల్లింపు కోసం వేచి ఉంది. ఆర్డర్ వివరాలకు తీసుకెళ్తున్నాం.",
+      "paymentFailed": "చెల్లింపు విఫలమైంది. మళ్లీ ప్రయత్నించండి.",
+      "couldNotLoadGateway": "పేమెంట్ గేట్‌వే లోడ్ కాలేదు. కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+      "couldNotStartPayment": "చెల్లింపు ప్రారంభించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "paymentVerificationFailed": "చెల్లింపు ధృవీకరణ విఫలమైంది. మొత్తం కట్ అయితే సపోర్ట్‌ను సంప్రదించండి."
+    },
+    "coupon": {
+      "enterCode": "కూపన్ కోడ్ నమోదు చేయండి.",
+      "notFound": "కూపన్ కోడ్ కనబడలేదు.",
+      "notActiveYet": "ఈ కూపన్ ఇంకా యాక్టివ్ కాలేదు.",
+      "expired": "ఈ కూపన్ గడువు ముగిసింది.",
+      "addMoreToUse": "ఈ కూపన్ వాడటానికి ₹{{minBill}} లేదా అంతకంటే ఎక్కువ విలువైన వస్తువులు జోడించండి.",
+      "validateFailed": "కూపన్ ధృవీకరించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "cannotBeUsed": "ఈ కూపన్ ఈ ఆర్డర్‌పై వాడలేరు.",
+      "notApplicable": "ఈ కూపన్ మీ కార్ట్‌లోని వస్తువులకు వర్తించదు."
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "కొనుగోలు ఆర్డర్లు",
+    "status": {
+      "placed": "చేయబడింది",
+      "orderPlaced": "ఆర్డర్ చేయబడింది",
+      "processing": "ప్రాసెస్ అవుతోంది",
+      "shipped": "పంపబడింది",
+      "outForDelivery": "డెలివరీకి బయలుదేరింది",
+      "delivered": "డెలివరీ అయింది",
+      "cancelled": "రద్దయింది",
+      "returnRequested": "రిటర్న్ అభ్యర్థించబడింది",
+      "returnApproved": "రిటర్న్ ఆమోదించబడింది",
+      "returnRejected": "రిటర్న్ తిరస్కరించబడింది",
+      "returned": "తిరిగి ఇవ్వబడింది",
+      "refund": "రీఫండ్",
+      "pending": "పెండింగ్",
+      "failed": "విఫలమైంది",
+      "completed": "పూర్తయింది"
+    },
+    "list": {
+      "title": "నా ఆర్డర్లు",
+      "heading": "కొనుగోలు ఆర్డర్లు",
+      "subtitle": "మా వద్ద చేసిన అన్ని ఆర్డర్లను ట్రాక్ చేసి రివ్యూ ఇవ్వండి.",
+      "pleaseLogin": "మీ ఆర్డర్లు చూడటానికి లాగిన్ చేయండి",
+      "login": "లాగిన్",
+      "orderId": "ఆర్డర్ ID",
+      "orderDate": "ఆర్డర్ తేదీ",
+      "payment": "చెల్లింపు",
+      "totalAmount": "మొత్తం మొత్తం",
+      "viewDetails": "వివరాలు చూడండి",
+      "noOrdersYet": "మీరు ఇంకా ఏ ఆర్డర్ చేయలేదు",
+      "startShopping": "షాపింగ్ ప్రారంభించండి"
+    },
+    "view": {
+      "orderPrefix": "ఆర్డర్ {{orderId}}",
+      "orderDetailsTitle": "ఆర్డర్ వివరాలు",
+      "placedOn": "{{date}}న ఆర్డర్ చేయబడింది",
+      "orderTrackingTitle": "ఆర్డర్ ట్రాకింగ్",
+      "orderProgress": "ఆర్డర్ పురోగతి",
+      "itemsOrderedTitle": "ఆర్డర్ చేసిన వస్తువులు",
+      "qty": "పరిమాణం: {{qty}}",
+      "returnReasonPrefix": "రిటర్న్ కారణం: ",
+      "requestedOn": "· {{date}}న అభ్యర్థించబడింది",
+      "returnItem": "వస్తువు తిరిగి ఇవ్వండి",
+      "leftSuffix": " ({{qty}} మిగిలాయి)",
+      "rateAndReviewShort": "రేటింగ్ & రివ్యూ",
+      "editReview": "రివ్యూ సవరించండి",
+      "youRatedOutOf5": "మీరు 5కి {{rating}} రేటింగ్ ఇచ్చారు",
+      "mediaAttached": "{{count}} ఫోటోలు లేదా వీడియోలు జతచేయబడ్డాయి",
+      "photosVideosWithReturn": "రిటర్న్‌తో పంపిన ఫోటోలు, వీడియోలు",
+      "openFile": "{{fileName}} తెరవండి",
+      "shippingAddressTitle": "షిప్పింగ్ చిరునామా",
+      "billingAddressTitle": "బిల్లింగ్ అడ్రస్",
+      "paymentInfoTitle": "చెల్లింపు సమాచారం",
+      "paymentMethod": "పేమెంట్ విధానం",
+      "paymentStatus": "చెల్లింపు స్థితి",
+      "notChargedCancelled": "ఛార్జ్ చేయలేదు (ఆర్డర్ రద్దు)",
+      "transactionId": "ట్రాన్సాక్షన్ ID",
+      "trackingTitle": "షిప్‌మెంట్ ట్రాకింగ్",
+      "trackingNumber": "ట్రాకింగ్ నంబర్",
+      "courier": "కొరియర్",
+      "estimatedDelivery": "అంచనా డెలివరీ",
+      "viewLabel": "షిప్పింగ్ లేబుల్ చూడండి",
+      "orderNotesTitle": "ఆర్డర్ గమనికలు",
+      "refundInfoTitle": "రీఫండ్ సమాచారం",
+      "refundStatus": "రీఫండ్ స్థితి",
+      "refundAmount": "రీఫండ్ మొత్తం",
+      "refundForCancelled": "రద్దయిన ఆర్డర్ రీఫండ్",
+      "refundForReturned": "తిరిగి ఇచ్చిన వస్తువుల రీఫండ్",
+      "itemsTotal": "వస్తువుల మొత్తం",
+      "shippingChargeRefunded": "షిప్పింగ్ ఛార్జ్ రీఫండ్ చేయబడింది",
+      "amountBeforeDeductions": "తగ్గింపులకు ముందు మొత్తం",
+      "lessPrefix": "తగ్గింపు: ",
+      "totalDeductions": "మొత్తం తగ్గింపులు",
+      "finalRefundableAmount": "తుది రీఫండ్ మొత్తం",
+      "amountRefunded": "రీఫండ్ చేసిన మొత్తం",
+      "amountKeptBack": "నిలిపి ఉంచిన మొత్తం",
+      "refundReference": "రీఫండ్ రిఫరెన్స్",
+      "orderTotal": "ఆర్డర్ మొత్తం",
+      "totalRefunded": "మొత్తం రీఫండ్",
+      "notRefundedFromTotal": "ఆర్డర్ మొత్తం నుండి రీఫండ్ కాలేదు",
+      "detailsSuffix": " వివరాలు",
+      "cancellationLabel": "రద్దు",
+      "noPaymentReceived": "ఈ ఆర్డర్‌కు చెల్లింపు అందలేదు, కాబట్టి రీఫండ్ చేయడానికి ఏమీ లేదు.",
+      "needHelpTitle": "ఈ ఆర్డర్‌కు సహాయం కావాలా?",
+      "paymentNotCompleted": "ఈ ఆర్డర్ చెల్లింపు పూర్తి కాలేదు.",
+      "processing": "ప్రాసెస్ అవుతోంది...",
+      "retryPayment": "మళ్లీ చెల్లించండి",
+      "canCancelText": "పంపే వరకు ఈ ఆర్డర్‌ను రద్దు చేయవచ్చు.",
+      "cancelOrder": "ఆర్డర్ రద్దు చేయండి",
+      "canReturnText": "{{date}} వరకు ఈ ఆర్డర్ వస్తువులను తిరిగి ఇవ్వవచ్చు.",
+      "returnItems": "వస్తువులు తిరిగి ఇవ్వండి",
+      "returnWindowClosedText": "ఈ ఆర్డర్ రిటర్న్ గడువు {{date}}న ముగిసింది.",
+      "returnInReviewText": "మీ రిటర్న్ అభ్యర్థన పరిశీలనలో ఉంది. నిర్ణయం అయ్యాక ఈ పేజీ అప్‌డేట్ అవుతుంది.",
+      "orderSummaryTitle": "ఆర్డర్ సారాంశం",
+      "subtotal": "ఉపమొత్తం",
+      "shipping": "షిప్పింగ్",
+      "discount": "డిస్కౌంట్",
+      "taxableValue": "పన్ను విధించదగిన విలువ (డిస్కౌంట్ తర్వాత)",
+      "gst": "GST",
+      "total": "మొత్తం",
+      "preparingInvoice": "ఇన్‌వాయిస్ సిద్ధమవుతోంది...",
+      "downloadInvoice": "ఇన్‌వాయిస్ డౌన్‌లోడ్ చేయండి",
+      "backToMyOrders": "నా ఆర్డర్లకు తిరిగి వెళ్లండి",
+      "pricePart": "ధర ₹{{price}}",
+      "couponSharePart": " − కూపన్ ₹{{amount}}",
+      "taxPart": " + పన్ను ₹{{amount}}",
+      "selectReason": "కారణం ఎంచుకోండి",
+      "dialogs": {
+        "cancelHeader": "ఆర్డర్ రద్దు చేయండి",
+        "willBeCancelled": "ఆర్డర్ {{orderId}} రద్దవుతుంది. దీన్ని తిరిగి మార్చలేరు.",
+        "whyCancelling": "ఎందుకు రద్దు చేస్తున్నారు?",
+        "anythingElse": "ఇంకా ఏమైనా చెప్పాలా? (ఐచ్ఛికం)",
+        "paidOnlineRefundPrefix": "మీరు ఆన్‌లైన్‌లో చెల్లించారు, కాబట్టి ",
+        "paidOnlineRefundSuffix": " రీఫండ్ ఈ ఆర్డర్‌కు ప్రారంభించబడుతుంది.",
+        "noPaymentNoRefund": "ఈ ఆర్డర్‌కు చెల్లింపు జరగలేదు, కాబట్టి రీఫండ్ అవసరం లేదు.",
+        "keepOrder": "ఆర్డర్ ఉంచండి",
+        "cancelling": "రద్దు చేస్తోంది...",
+        "returnHeader": "వస్తువు తిరిగి ఇవ్వండి",
+        "itemToReturn": "తిరిగి ఇవ్వాల్సిన వస్తువు",
+        "availableSuffix": " ({{qty}} అందుబాటులో)",
+        "orderLabelSmall": "ఆర్డర్ {{orderId}}",
+        "ordered": "ఆర్డర్ చేసినవి",
+        "alreadyReturnedInReturn": "ఇప్పటికే తిరిగి ఇచ్చారు / రిటర్న్‌లో ఉంది",
+        "availableToReturn": "తిరిగి ఇవ్వడానికి అందుబాటులో",
+        "quantityToReturn": "తిరిగి ఇచ్చే పరిమాణం",
+        "reasonForReturn": "రిటర్న్‌కు కారణం",
+        "pleaseDescribeProblem": "సమస్యను వివరించండి",
+        "commentOptional": "వ్యాఖ్య (ఐచ్ఛికం)",
+        "photosVideosOfItem": "వస్తువు ఫోటోలు & వీడియోలు (ఐచ్ఛికం)",
+        "add": "జోడించు",
+        "uploading": "అప్‌లోడ్ అవుతోంది",
+        "showingDamageHelps": "దెబ్బతిన్నది లేదా తప్పు వస్తువు చూపిస్తే రిటర్న్‌ను త్వరగా ఆమోదించగలం. గరిష్టంగా {{max}} ఫైళ్లు; ఫోటోలు 5 MB వరకు, వీడియోలు 25 MB వరకు.",
+        "estimatedRefund": "అంచనా రీఫండ్:",
+        "estimatedRefundNote": "(వస్తువు ధర, పన్ను కలిపి, కూపన్ వాటా తీసివేసి; షిప్పింగ్ రీఫండ్ కాదు). రిటర్న్ ఆమోదించినప్పుడు తుది మొత్తం నిర్ధారించబడుతుంది.",
+        "close": "మూసివేయి",
+        "submitting": "సమర్పిస్తోంది...",
+        "requestReturn": "రిటర్న్ అభ్యర్థించండి",
+        "editYourReview": "మీ రివ్యూ సవరించండి",
+        "rateAndReview": "రేటింగ్ & రివ్యూ",
+        "yourRating": "మీ రేటింగ్",
+        "starSingular": "{{n}} స్టార్",
+        "starPlural": "{{n}} స్టార్లు",
+        "titleOptional": "శీర్షిక (ఐచ్ఛికం)",
+        "sumItUp": "కొన్ని మాటల్లో చెప్పండి",
+        "yourReviewOptional": "మీ రివ్యూ (ఐచ్ఛికం)",
+        "whatDidYouLike": "మీకు ఏమి నచ్చింది లేదా నచ్చలేదు?",
+        "photosVideosOptional": "ఫోటోలు & వీడియోలు (ఐచ్ఛికం)",
+        "upToFilesNote": "గరిష్టంగా {{max}} ఫైళ్లు. ఫోటోలు 5 MB వరకు, వీడియోలు 25 MB వరకు.",
+        "reviewsCheckedNote": "రివ్యూలు ప్రచురించే ముందు తనిఖీ చేయబడతాయి.",
+        "editingSendsApproval": "సవరిస్తే మీ రివ్యూ మళ్లీ ఆమోదానికి వెళ్తుంది.",
+        "saving": "సేవ్ చేస్తోంది...",
+        "submitReview": "రివ్యూ సమర్పించండి",
+        "removeFile": "{{fileName}} తొలగించండి"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "పొరపాటున ఆర్డర్ చేశాను",
+      "betterPrice": "వేరే చోట మంచి ధర దొరికింది",
+      "tooLong": "డెలివరీకి చాలా సమయం పడుతోంది",
+      "changeAddress": "చిరునామా లేదా చెల్లింపు పద్ధతి మార్చాలి",
+      "noLongerNeed": "ఇక ఈ వస్తువు అవసరం లేదు",
+      "other": "ఇతర"
+    },
+    "returnReasons": {
+      "damaged": "వస్తువు దెబ్బతిన్నది లేదా లోపభూయిష్టం",
+      "wrongItem": "తప్పు వస్తువు వచ్చింది",
+      "notAsDescribed": "వస్తువు వివరణకు సరిపోలలేదు",
+      "arrivedLate": "వస్తువు ఆలస్యంగా వచ్చింది",
+      "qualityNotExpected": "నాణ్యత ఆశించినట్లు లేదు",
+      "other": "ఇతర"
+    },
+    "reviewState": {
+      "notPublished": "ప్రచురించబడలేదు",
+      "published": "ప్రచురించబడింది",
+      "awaitingApproval": "ఆమోదం కోసం వేచి ఉంది"
+    },
+    "ratingWords": {
+      "poor": "బాగాలేదు",
+      "fair": "పర్వాలేదు",
+      "good": "బాగుంది",
+      "veryGood": "చాలా బాగుంది",
+      "excellent": "అద్భుతం"
+    },
+    "errors": {
+      "downloadFailed": "డౌన్‌లోడ్ విఫలమైంది",
+      "couldNotDownloadInvoice": "ఇన్‌వాయిస్ డౌన్‌లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "reasonNeeded": "కారణం అవసరం",
+      "selectCancelReason": "ఆర్డర్ రద్దుకు కారణం ఎంచుకోండి.",
+      "paymentCancelled": "చెల్లింపు రద్దయింది. కింద మళ్లీ ప్రయత్నించవచ్చు.",
+      "paymentFailed": "చెల్లింపు విఫలమైంది. మళ్లీ ప్రయత్నించండి.",
+      "couldNotLoadGateway": "పేమెంట్ గేట్‌వే లోడ్ కాలేదు. కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+      "couldNotStartPayment": "చెల్లింపు ప్రారంభించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "paymentSuccessful": "చెల్లింపు విజయవంతం",
+      "paymentCompletedDetail": "ఆర్డర్ {{orderId}} చెల్లింపు పూర్తయింది.",
+      "paymentVerificationFailed": "చెల్లింపు ధృవీకరణ విఫలమైంది. మొత్తం కట్ అయితే సపోర్ట్‌ను సంప్రదించండి.",
+      "orderCancelled": "ఆర్డర్ రద్దయింది",
+      "orderCancelledDetail": "ఆర్డర్ {{orderId}} రద్దు చేయబడింది.",
+      "couldNotCancel": "రద్దు చేయలేకపోయాం",
+      "couldNotCancelOrder": "ఆర్డర్ రద్దు చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "checkQuantity": "పరిమాణం తనిఖీ చేయండి",
+      "returnQtyRange": "ఈ వస్తువులో 1 నుండి {{max}} వరకు తిరిగి ఇవ్వవచ్చు.",
+      "selectReturnReason": "రిటర్న్‌కు కారణం ఎంచుకోండి.",
+      "commentNeeded": "వ్యాఖ్య అవసరం",
+      "tellUsMore": "ఈ వస్తువును ఎందుకు తిరిగి ఇస్తున్నారో కొంచెం వివరించండి.",
+      "stillUploading": "ఇంకా అప్‌లోడ్ అవుతోంది",
+      "waitForUploads": "మీ ఫోటోలు/వీడియోలు అప్‌లోడ్ అయ్యే వరకు ఆగండి.",
+      "returnRequested": "రిటర్న్ అభ్యర్థించబడింది",
+      "returnRequestedDetail": "{{qty}} × {{name}} కోసం రిటర్న్ అభ్యర్థించబడింది. త్వరలో పరిశీలిస్తాం.",
+      "couldNotRequestReturn": "రిటర్న్ అభ్యర్థించలేకపోయాం",
+      "couldNotRequestReturnDetail": "రిటర్న్ అభ్యర్థించలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "ratingNeeded": "రేటింగ్ అవసరం",
+      "chooseStarRating": "స్టార్ రేటింగ్ ఎంచుకోండి.",
+      "reviewUpdated": "రివ్యూ అప్‌డేట్ అయింది",
+      "thanksForReview": "మీ రివ్యూకు ధన్యవాదాలు",
+      "reviewApprovalNote": "ఆమోదం తర్వాత మీ రివ్యూ ఉత్పత్తి పేజీలో కనిపిస్తుంది.",
+      "couldNotSaveReview": "రివ్యూ సేవ్ చేయలేకపోయాం",
+      "couldNotSaveReviewDetail": "మీ రివ్యూ సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+      "tooManyFiles": "చాలా ఎక్కువ ఫైళ్లు",
+      "maxFilesDetail": "గరిష్టంగా {{max}} ఫోటోలు లేదా వీడియోలు జోడించవచ్చు.",
+      "fileNotSupported": "ఫైల్‌కు మద్దతు లేదు",
+      "fileNotSupportedDetail": "{{fileName}}: ఫోటోలు (JPG, PNG, WEBP, GIF), వీడియోలు (MP4, WEBM, MOV) మాత్రమే జోడించవచ్చు.",
+      "fileTooLarge": "ఫైల్ చాలా పెద్దది",
+      "fileTooLargeVideo": "{{fileName}}: వీడియోలు గరిష్టంగా 25 MB ఉండవచ్చు.",
+      "fileTooLargeImage": "{{fileName}}: ఫోటోలు గరిష్టంగా 5 MB ఉండవచ్చు.",
+      "uploadFailed": "అప్‌లోడ్ విఫలమైంది",
+      "couldNotUploadFile": "{{fileName}} అప్‌లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి."
+    }
+  },
+  "about": {
+    "pageTitle": "మా గురించి",
+    "breadcrumbLabel": "మా గురించి",
+    "paragraph1": "{{brand}} ఆహారం & పానీయాలు మరియు ఫార్మాస్యూటికల్ పరిశ్రమలకు అధునాతన ఫిల్ట్రేషన్ పరిష్కారాలు అందించే ప్రత్యేక బ్రాండ్; నాణ్యత, భద్రత, పనితీరులో అత్యున్నత ప్రమాణాలను అందుకునేలా రూపొందించబడింది.",
+    "paragraph2": "1987 నుండి ఫిల్ట్రేషన్‌లో అగ్రగామిగా ఉన్న Fleetguard Filters Private Limited (FFPL) బలమైన వారసత్వంతో, NIRAN అత్యాధునిక ఫిల్ట్రేషన్ సాంకేతికతల అభివృద్ధిలో మూడు దశాబ్దాలకు పైగా నైపుణ్యాన్ని ఉపయోగిస్తుంది.",
+    "paragraph3": "పుణె, మహారాష్ట్రలో ప్రధాన కార్యాలయం ఉన్న FFPL, Atmus Filtration Technologies (గతంలో Cummins Filtration U.S.A) తో భాగస్వామ్యంతో ఆన్-హైవే, ఆఫ్-హైవే రెండు రకాల వినియోగాల్లో OEMs మరియు వినియోగదారుల విభిన్న అవసరాలకు ప్రపంచస్థాయి పరిష్కారాలు అందిస్తుంది.",
+    "paragraph4": "ఇప్పుడు NIRAN ద్వారా, ఈ నిరూపిత అనుభవం మరియు శ్రేష్ఠతపై నిబద్ధత కొత్త పరిశ్రమలకు విస్తరిస్తూ, కీలక వినియోగాల్లో నమ్మదగిన ఫిల్ట్రేషన్ పరిష్కారాలను అందిస్తున్నాయి.",
+    "section": {
+      "eyebrow": "మా కంపెనీ గురించి",
+      "heading": "స్మార్ట్ ఫిల్ట్రేషన్, నిరూపిత నాణ్యత & నమ్మదగిన సేవ",
+      "highlight1": "NIRAN ఫిల్ట్రేషన్‌లో పరిశ్రమ ప్రమాణాలను నిర్దేశిస్తుంది",
+      "highlight2": "మీ పురోగతిని కాపాడటమే మా లక్ష్యం",
+      "about1Alt": "మా గురించి 1",
+      "about2Alt": "మా గురించి 2",
+      "clientSatisfaction": "కస్టమర్ సంతృప్తి",
+      "ctaMoreAboutUs": "మా గురించి మరింత",
+      "ctaJoinClients": "ప్రపంచవ్యాప్తంగా ఉన్న మా 60000+ సంతృప్త కస్టమర్లతో చేరండి",
+      "client1Alt": "కస్టమర్ 1",
+      "client2Alt": "కస్టమర్ 2",
+      "client3Alt": "కస్టమర్ 3"
+    },
+    "mission": {
+      "eyebrow": "మా మార్గదర్శక సూత్రాలు",
+      "heading": "లక్ష్యం, దార్శనికత & విలువలు",
+      "intro": "లక్ష్యం, సూత్రాల మార్గదర్శనంలో నాణ్యతను పెంచే, నమ్మకాన్ని కలిగించే, సురక్షితమైన సుస్థిర ప్రపంచానికి తోడ్పడే ఫిల్ట్రేషన్ పరిష్కారాలను రూపొందిస్తాం.",
+      "missionTitle": "మా లక్ష్యం",
+      "missionBullets": [
+        "ఉత్తమ ఫలితాల కోసం ఉద్యోగుల పనికి ప్రాధాన్యం ఇవ్వడం.",
+        "అత్యుత్తమ ఉత్పాదకతను నిర్ధారించడం.",
+        "అన్ని మార్కెట్లలో ఎల్లప్పుడూ ఉత్పత్తులు అందుబాటులో ఉంచడం.",
+        "డిమాండ్ కంటే ముందుండే, మార్కెట్‌కు తగిన సాంకేతికత.",
+        "సంస్థ నిర్వహణకు TOC సూత్రాలను ఉపయోగించడం."
+      ],
+      "visionTitle": "మా దార్శనికత",
+      "visionText": "ప్రపంచస్థాయి ఫిల్ట్రేషన్ పరిష్కారాలతో లాభదాయకంగా ఎదుగుతూ వాటాదారులకు విలువను సృష్టించడం.",
+      "valuesTitle": "మా విలువలు",
+      "valueIntegrityLabel": "నిజాయితీ:",
+      "valueIntegrityText": "చెప్పింది చేయండి.",
+      "valueEthicalLabel": "నైతిక ప్రవర్తన:",
+      "valueEthicalText": "లంచాలు లేవు.",
+      "valueRespectLabel": "గౌరవం:",
+      "valueRespectText": "ఇతరులతో మంచిగా ప్రవర్తించండి."
+    },
+    "why": {
+      "eyebrow": "మమ్మల్ని ప్రత్యేకంగా నిలిపేది ఏమిటి",
+      "heading": "NIRAN ప్రయోజనాన్ని తెలుసుకోండి",
+      "intro": "నమ్మదగిన ఫిల్ట్రేషన్, వ్యక్తిగత పరిష్కారాలు, నిపుణుల సహాయాన్ని అనుభవించండి — నాణ్యత, నియమాల పాటింపు, దీర్ఘకాల భాగస్వామ్యం కోసం పరిశ్రమ అగ్రగాములు నమ్మేది.",
+      "reasons": [
+        {
+          "title": "నిరూపిత నైపుణ్యం",
+          "text": "అత్యాధునిక తయారీ ప్రతి పరికరాన్ని ఖచ్చితత్వానికి ప్రమాణంగా నిలుపుతుంది."
+        },
+        {
+          "title": "కస్టమ్-మేడ్ పరిష్కారాలు",
+          "text": "మీ ఖచ్చితమైన అవసరాలకు తగినట్లు రూపొందించిన వ్యవస్థలు."
+        },
+        {
+          "title": "రాజీలేని నాణ్యత",
+          "text": "స్వచ్ఛత, పనితీరు, నియంత్రణ ప్రమాణాల కోసం కఠినంగా పరీక్షించబడింది."
+        },
+        {
+          "title": "నిరంతర ఆవిష్కరణ",
+          "text": "మీ అవసరాలతో పాటు మెరుగయ్యే అధునాతన ఫిల్ట్రేషన్ పరిష్కారాల కోసం R&Dలో పెట్టుబడి పెడతాం."
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "దార్శనికత వెనుక ఉన్న మనసులు",
+      "heading": "లక్ష్యం & అంకితభావాల సమ్మేళనం",
+      "intro": "శ్రేష్ఠతకు అంకితమైన ఆవిష్కర్తల సహకార కుటుంబం మాది; KENDROZ దార్శనికతను నిజం చేయడానికి నైపుణ్యాన్ని, మనసును కలుపుతాం.",
+      "photoAlt": "నాయకులు"
+    },
+    "video": {
+      "kicker": "మా పరిష్కారాలు పనిచేయడం చూడండి",
+      "heading": "మా ఫిల్ట్రేషన్ నైపుణ్యాన్ని చూడండి",
+      "text": "NIRAN ఉత్పత్తులు నిజ వినియోగంలో నాణ్యత, భద్రత, సామర్థ్యాన్ని ఎలా పెంచుతాయో తెలుసుకోండి.",
+      "playVideo": "వీడియో ప్లే చేయండి",
+      "close": "మూసివేయి"
+    },
+    "hero": {
+      "breadcrumbHome": "హోమ్",
+      "breadcrumbAbout": "మా గురించి",
+      "title": "{{brand}} గురించి",
+      "badgeLabel": "నమ్మదగిన",
+      "ratingText": "ప్రపంచవ్యాప్తంగా 60,000+ కస్టమర్ల రేటింగ్",
+      "sectionTitle": "ఫిల్ట్రేషన్‌లో శ్రేష్ఠతను నిర్మిస్తూ",
+      "establishedLabel": "స్థాపన",
+      "viewOnMap": "మ్యాప్‌లో చూడండి",
+      "infoTitle": "కంపెనీ వివరాలు",
+      "statsYears": "సంవత్సరాల అనుభవం",
+      "statsClients": "సంతోషంగా ఉన్న కస్టమర్లు",
+      "statsQuality": "నాణ్యత హామీ",
+      "statsProducts": "ఫిల్ట్రేషన్ ఉత్పత్తులు"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "హోమ్",
+    "breadcrumbContact": "మమ్మల్ని సంప్రదించండి",
+    "breadcrumbAria": "బ్రెడ్‌క్రంబ్",
+    "title": "{{brand}}ను సంప్రదించండి",
+    "subtitle": "ఆర్డర్ లేదా మా ఫిల్టర్ల గురించి ప్రశ్న ఉందా? సంప్రదించండి, మా బృందం త్వరలో స్పందిస్తుంది.",
+    "formTitle": "మాకు సందేశం పంపండి",
+    "buttonText": "సందేశం పంపండి",
+    "sending": "పంపుతోంది...",
+    "infoTitle": "సహాయానికి మేమున్నాం",
+    "addressLabel": "చిరునామా",
+    "contactNoLabel": "సంప్రదింపు నంబర్",
+    "whatsappLabel": "వాట్సాప్",
+    "emailLabel": "ఈమెయిల్",
+    "locationLabel": "లొకేషన్",
+    "viewOnMap": "మ్యాప్‌లో చూడండి",
+    "businessHours": "పని వేళలు",
+    "dayMonFri": "సోమ - శుక్ర",
+    "daySaturday": "శనివారం",
+    "daySunday": "ఆదివారం",
+    "closed": "మూసివేయబడింది",
+    "storeLocation": "స్టోర్ ప్రదేశం",
+    "namePlaceholder": "మీ పేరు",
+    "emailPlaceholder": "ఈమెయిల్ చిరునామా",
+    "phonePlaceholder": "ఫోన్ నంబర్",
+    "cityPlaceholder": "నగరం",
+    "statePlaceholder": "రాష్ట్రం",
+    "messagePlaceholder": "సందేశం",
+    "nameLabel": "మీ పేరు",
+    "emailFieldLabel": "ఈమెయిల్",
+    "phoneLabel": "ఫోన్ నంబర్",
+    "cityLabel": "నగరం",
+    "stateLabel": "రాష్ట్రం",
+    "messageLabel": "సందేశం",
+    "johnDoePlaceholder": "రాజేష్ కుమార్",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10-అంకెల మొబైల్",
+    "howCanWeHelpPlaceholder": "మేము మీకు ఎలా సహాయపడగలం?",
+    "somethingWentWrong": "ఏదో తప్పు జరిగింది",
+    "messageSent": "సందేశం పంపబడింది",
+    "thankYouText": "సంప్రదించినందుకు ధన్యవాదాలు. మా బృందం త్వరలో స్పందిస్తుంది.",
+    "ok": "సరే",
+    "failedToSend": "సందేశం పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+    "fields": {
+      "name": "పేరు",
+      "email": "ఈమెయిల్",
+      "mobile": "ఫోన్ నంబర్",
+      "city": "నగరం",
+      "state": "రాష్ట్రం",
+      "message": "సందేశం"
+    },
+    "errors": {
+      "required": "{{label}} అవసరం.",
+      "invalidEmail": "సరైన ఈమెయిల్ చిరునామా నమోదు చేయండి.",
+      "invalidPhone": "సరైన 10-అంకెల ఫోన్ నంబర్ నమోదు చేయండి.",
+      "minLength": "{{label}} కనీసం {{length}} అక్షరాలు ఉండాలి.",
+      "invalid": "{{label}} చెల్లదు."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "తిరిగి స్వాగతం",
+      "subtitle": "మీ {{brand}}లో కొనసాగడానికి, అన్నింటినీ ఒకే చోట నిర్వహించడానికి సైన్ ఇన్ చేయండి.",
+      "emailLabel": "ఈమెయిల్ చిరునామా",
+      "emailPlaceholder": "మీ ఈమెయిల్ లేదా యూజర్‌నేమ్ నమోదు చేయండి",
+      "passwordLabel": "పాస్‌వర్డ్",
+      "passwordPlaceholder": "మీ పాస్‌వర్డ్ నమోదు చేయండి",
+      "invalidCredentials": "ఈమెయిల్ లేదా పాస్‌వర్డ్ తప్పు. మళ్లీ ప్రయత్నించండి.",
+      "rememberMe": "నన్ను గుర్తుంచుకో",
+      "forgotPassword": "పాస్‌వర్డ్ మర్చిపోయారా?",
+      "signIn": "సైన్ ఇన్",
+      "orContinueWith": "లేదా వీటితో కొనసాగండి",
+      "noAccount": "ఖాతా లేదా? ",
+      "signUp": "సైన్ అప్"
+    },
+    "register": {
+      "createAccount": "ఖాతా సృష్టించండి",
+      "subtitle": "ఈరోజే {{brand}}లో చేరి అన్నింటినీ ఒకే చోట నిర్వహించండి.",
+      "firstNameLabel": "మొదటి పేరు",
+      "firstNamePlaceholder": "మొదటి పేరు",
+      "lastNameLabel": "ఇంటి పేరు",
+      "lastNamePlaceholder": "ఇంటి పేరు",
+      "emailLabel": "ఈమెయిల్ చిరునామా",
+      "emailPlaceholder": "మీ ఈమెయిల్ చిరునామా నమోదు చేయండి",
+      "mobileLabel": "మొబైల్ నంబర్",
+      "mobilePlaceholder": "మీ మొబైల్ నంబర్ నమోదు చేయండి",
+      "passwordLabel": "పాస్‌వర్డ్",
+      "passwordPlaceholder": "పాస్‌వర్డ్ సృష్టించండి",
+      "confirmPasswordLabel": "పాస్‌వర్డ్ నిర్ధారించండి",
+      "confirmPasswordPlaceholder": "మీ పాస్‌వర్డ్ నిర్ధారించండి",
+      "passwordMismatch": "పాస్‌వర్డ్‌లు సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.",
+      "passwordWeak": "పాస్‌వర్డ్ అన్ని నిబంధనలను పాటించడం లేదు.",
+      "criteriaNumber": "కనీసం ఒక అంకె",
+      "agreeTermsPrefix": "నేను అంగీకరిస్తున్నాను: ",
+      "termsOfService": "సేవా నిబంధనలు",
+      "agreeTermsMiddle": " మరియు ",
+      "privacyPolicy": "గోప్యతా విధానం",
+      "createAccountBtn": "ఖాతా సృష్టించండి",
+      "orContinueWith": "లేదా వీటితో కొనసాగండి",
+      "signUpWithGoogle": "Google తో సైన్ అప్ చేయండి",
+      "alreadyHaveAccount": "ఇప్పటికే ఖాతా ఉందా? ",
+      "signIn": "సైన్ ఇన్"
+    },
+    "forgotPass": {
+      "sendCode": "కోడ్ పంపండి",
+      "waitBeforeResend": "మరో కోడ్ అడగడానికి ముందు ఒక నిమిషం ఆగండి.",
+      "sendFailed": "ఈమెయిల్ పంపలేకపోయాం. తర్వాత మళ్లీ ప్రయత్నించండి.",
+      "genericError": "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.",
+      "title": "పాస్‌వర్డ్ మర్చిపోయారు",
+      "subtitle": "మీ ఈమెయిల్ నమోదు చేయండి, పాస్‌వర్డ్ రీసెట్ కోసం కోడ్ పంపుతాం",
+      "otpSentSuccess": "మీ నమోదిత ఈమెయిల్‌కు OTP విజయవంతంగా పంపబడింది.",
+      "cancel": "రద్దు చేయండి",
+      "recoverPassword": "నా పాస్‌వర్డ్ తిరిగి పొందండి"
+    },
+    "resetPass": {
+      "codeExpired": "ఈ కోడ్ గడువు ముగిసింది. కొత్తది అడగండి.",
+      "tooManyAttempts": "చాలా తప్పు ప్రయత్నాలు. కొత్త కోడ్ అడగండి.",
+      "resendCode": "కోడ్ మళ్లీ పంపండి",
+      "verifyCode": "కోడ్ ధృవీకరించండి",
+      "savePassword": "పాస్‌వర్డ్ రీసెట్ చేయండి",
+      "title": "పాస్‌వర్డ్ రీసెట్ చేయండి",
+      "enterCode": "పాస్‌వర్డ్ రీసెట్ చేయడానికి {{email}}కు పంపిన కోడ్ నమోదు చేయండి.",
+      "enterNewPassword": "మీ కొత్త పాస్‌వర్డ్ నమోదు చేయండి.",
+      "otpLabel": "OTP",
+      "otpInvalid": "OTP తప్పు. మళ్లీ ప్రయత్నించండి.",
+      "otpVerified": "OTP విజయవంతంగా ధృవీకరించబడింది.",
+      "newPasswordLabel": "కొత్త పాస్‌వర్డ్",
+      "newPasswordPlaceholder": "మీ కొత్త పాస్‌వర్డ్ నమోదు చేయండి",
+      "criteriaLowercase": "కనీసం ఒక చిన్న అక్షరం",
+      "criteriaUppercase": "కనీసం ఒక పెద్ద అక్షరం",
+      "criteriaSpecialChar": "కనీసం ఒక ప్రత్యేక అక్షరం",
+      "criteriaLength": "కనీసం 8 అక్షరాలు"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. సర్వ హక్కులు ప్రత్యేకించబడ్డాయి."
+    },
+    "dialogs": {
+      "passwordResetTitle": "పాస్‌వర్డ్ రీసెట్",
+      "passwordResetLine1": "మీ పాస్‌వర్డ్ మార్చబడింది. కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.",
+      "registrationSuccessTitle": "నమోదు విజయవంతం!",
+      "registrationSuccessLine1": "మీ ఖాతా విజయవంతంగా సృష్టించబడింది.",
+      "registrationSuccessLine2": "ఇప్పుడు మీ వివరాలతో సైన్ ఇన్ చేయవచ్చు.",
+      "goToSignIn": "సైన్ ఇన్‌కు వెళ్లండి",
+      "accountNotFoundTitle": "ఖాతా కనబడలేదు",
+      "accountNotFoundLine1": "ఈ ఈమెయిల్ ఇంకా నమోదు కాలేదు.",
+      "accountNotFoundLine2": "మీ ఖాతాను సృష్టించి ప్రారంభించడానికి సైన్ అప్ చేయండి.",
+      "createAccount": "ఖాతా సృష్టించండి",
+      "accountExistsTitle": "ఖాతా ఇప్పటికే ఉంది",
+      "accountExistsLine1": "ఈ ఈమెయిల్ లేదా మొబైల్ నంబర్‌తో ఇప్పటికే ఖాతా ఉంది.",
+      "accountExistsLine2": "కొనసాగించడానికి సైన్ ఇన్ చేయండి.",
+      "registrationFailedTitle": "నమోదు విఫలమైంది",
+      "registrationFailedLine1": "నమోదు సమయంలో ఏదో తప్పు జరిగింది.",
+      "registrationFailedLine2": "మళ్లీ ప్రయత్నించండి.",
+      "tryAgain": "మళ్లీ ప్రయత్నించండి"
+    },
+    "google": {
+      "signInWithGoogle": "Google తో సైన్ ఇన్ చేయండి"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "విష్‌లిస్ట్",
+    "sale": "సేల్",
+    "offSuffix": "% తగ్గింపు",
+    "removing": "తొలగిస్తోంది...",
+    "removeFromWishlist": "విష్‌లిస్ట్ నుండి తొలగించండి",
+    "remove": "తొలగించండి",
+    "removeAriaLabel": "{{name}}ని విష్‌లిస్ట్ నుండి తొలగించండి",
+    "removeTitle": "విష్‌లిస్ట్ నుండి తొలగించండి",
+    "ratedOutOf5": "5కి {{rating}} రేటింగ్",
+    "adding": "జోడిస్తోంది...",
+    "addToCart": "కార్ట్‌కు జోడించండి",
+    "empty": {
+      "title": "మీ విష్‌లిస్ట్ ఖాళీగా ఉంది",
+      "message": "మీరు ఇంకా ఏమీ సేవ్ చేయలేదు.",
+      "continueShopping": "షాపింగ్ కొనసాగించండి"
+    },
+    "addedToCart": "కార్ట్‌కు జోడించబడింది",
+    "addedToCartDetail": "{{name}} మీ కార్ట్‌కు జోడించబడింది.",
+    "failed": "విఫలమైంది",
+    "failedToAddToCart": "కార్ట్‌కు జోడించలేకపోయాం.",
+    "success": "విజయవంతం",
+    "removedFromWishlist": "విష్‌లిస్ట్ నుండి తొలగించబడింది.",
+    "error": "లోపం",
+    "failedToRemove": "విష్‌లిస్ట్ నుండి వస్తువు తొలగించలేకపోయాం."
+  },
+  "legal": {
+    "lastUpdated": "చివరిగా అప్‌డేట్: {{date}}",
+    "onThisPage": "ఈ పేజీలో",
+    "legalLabel": "చట్టపరమైన",
+    "faqs": {
+      "title": "తరచుగా అడిగే ప్రశ్నలు",
+      "sections": [
+        {
+          "heading": "ఈ ప్లాట్‌ఫామ్ ఏమిటి?",
+          "blocks": {
+            "0": "మా ప్లాట్‌ఫామ్ ఆన్‌లైన్‌లో ఉత్పత్తులను చూడటానికి, వెతకడానికి, కొనడానికి వీలు కల్పించే ఈ-కామర్స్ పరిష్కారం. సురక్షిత చెల్లింపులు, నమ్మదగిన డెలివరీతో సులభమైన షాపింగ్ అనుభవం అందించడానికి కృషి చేస్తాం."
+          }
+        },
+        {
+          "heading": "నేను ఖాతా ఎలా సృష్టించాలి?",
+          "blocks": {
+            "0": "ఏ పేజీలోనైనా పై కుడివైపున ఉన్న \"Sign Up\" బటన్‌పై క్లిక్ చేసి ఖాతా సృష్టించవచ్చు. మీ పేరు, ఈమెయిల్ చిరునామా, సురక్షిత పాస్‌వర్డ్ ఇవ్వాలి. నమోదు తర్వాత లాగిన్ చేసి మీ ఆర్డర్లు, విష్‌లిస్ట్, ప్రొఫైల్ నిర్వహించవచ్చు."
+          }
+        },
+        {
+          "heading": "నేను ఆర్డర్ ఎలా చేయాలి?",
+          "blocks": {
+            "0": "ఆర్డర్ చేయడానికి:",
+            "1": {
+              "items": {
+                "0": "కొనాలనుకునే ఉత్పత్తిని బ్రౌజ్ చేయండి లేదా వెతకండి",
+                "1": "\"Add to Cart\" లేదా \"Buy Now\" క్లిక్ చేయండి",
+                "2": "మీ కార్ట్ పరిశీలించి చెక్‌అవుట్‌కు వెళ్లండి",
+                "3": "మీ షిప్పింగ్ చిరునామా, చెల్లింపు వివరాలు నమోదు చేయండి",
+                "4": "మీ ఆర్డర్ నిర్ధారించండి — ఈమెయిల్ ద్వారా నిర్ధారణ వస్తుంది"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ఏ చెల్లింపు పద్ధతులు అంగీకరిస్తారు?",
+          "blocks": {
+            "0": "మేము ఈ చెల్లింపు పద్ధతులను అంగీకరిస్తాం:",
+            "1": {
+              "items": {
+                "0": "క్రెడిట్, డెబిట్ కార్డులు (Visa, MasterCard, RuPay)",
+                "1": "నెట్ బ్యాంకింగ్",
+                "2": "UPI (Google Pay, PhonePe, Paytm) ద్వారా",
+                "3": "వాలెట్లు (Paytm, Amazon Pay)",
+                "4": "క్యాష్ ఆన్ డెలివరీ (ఎంపిక చేసిన ఆర్డర్లకు)"
+              }
+            },
+            "2": "అన్ని చెల్లింపులు నమ్మదగిన థర్డ్-పార్టీ పేమెంట్ గేట్‌వేల ద్వారా సురక్షితంగా జరుగుతాయి."
+          }
+        },
+        {
+          "heading": "నా ఆర్డర్‌ను ఎలా ట్రాక్ చేయాలి?",
+          "blocks": {
+            "0": "మీ ఆర్డర్ పంపిన తర్వాత ఈమెయిల్, SMS ద్వారా ట్రాకింగ్ నంబర్ వస్తుంది. డెలివరీ స్థితిని లైవ్‌గా చూడటానికి ఈ నంబర్‌ను మా \"Track Order\" పేజీలో లేదా కొరియర్ వెబ్‌సైట్‌లో వాడవచ్చు."
+          }
+        },
+        {
+          "heading": "మీ రిటర్న్ & రీఫండ్ విధానం ఏమిటి?",
+          "blocks": {
+            "0": "అర్హమైన వస్తువులకు డెలివరీ తర్వాత 7 రోజుల్లో సులభమైన రిటర్న్ విధానం ఉంది. రిటర్న్ ప్రారంభించడానికి:",
+            "1": {
+              "items": {
+                "0": "మీ ఖాతాలో లాగిన్ చేసి \"My Orders\"కు వెళ్లండి",
+                "1": "తిరిగి ఇవ్వాలనుకునే వస్తువును ఎంచుకుని కారణం ఎంచుకోండి",
+                "2": "పికప్ షెడ్యూల్ చేయండి లేదా సమీప కొరియర్ కేంద్రంలో అందజేయండి",
+                "3": "వస్తువు అంది, తనిఖీ అయిన తర్వాత 5–7 పని దినాల్లో రీఫండ్ జరుగుతుంది"
+              }
+            }
+          }
+        },
+        {
+          "heading": "నా వ్యక్తిగత సమాచారం సురక్షితమేనా?",
+          "blocks": {
+            "0": "అవును. డేటా గోప్యతను మేము తీవ్రంగా పరిగణిస్తాం. మీ వ్యక్తిగత సమాచారం ఎన్‌క్రిప్ట్ చేసి సురక్షితంగా నిల్వ చేయబడుతుంది. మార్కెటింగ్ కోసం మీ డేటాను మూడవ పక్షాలకు అమ్మం లేదా పంచుకోం. పూర్తి వివరాలకు మా <a href=\"/privacy-policy\">గోప్యతా విధానం</a> చూడండి."
+          }
+        },
+        {
+          "heading": "నేను ఆర్డర్ ఎలా రద్దు చేయాలి?",
+          "blocks": {
+            "0": "ఆర్డర్ పంపే ముందు మీ ఖాతాలో \"My Orders\"కు వెళ్లి రద్దు చేయవచ్చు. ఆర్డర్ ఇప్పటికే పంపబడితే, డెలివరీ కోసం వేచి ఉండి తర్వాత రిటర్న్ ప్రారంభించాల్సి రావచ్చు. రద్దయిన ఆర్డర్ల రీఫండ్ 3–5 పని దినాల్లో జరుగుతుంది."
+          }
+        },
+        {
+          "heading": "కస్టమర్ సపోర్ట్‌ను ఎలా సంప్రదించాలి?",
+          "blocks": {
+            "0": "మా సపోర్ట్ బృందం సోమవారం నుండి శనివారం, ఉదయం 9 – సాయంత్రం 6 వరకు అందుబాటులో ఉంటుంది. మమ్మల్ని ఇలా సంప్రదించవచ్చు:",
+            "1": {
+              "items": {
+                "0": "ఈమెయిల్: support@yourstore.com",
+                "1": "ఫోన్: +91-XXXXXXXXXX",
+                "2": "లైవ్ చాట్: మా వెబ్‌సైట్‌లో అందుబాటులో ఉంది",
+                "3": "సంప్రదింపు ఫారం: <a href=\"/contacts\">మా సంప్రదింపు పేజీని సందర్శించండి</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "మీరు డిస్కౌంట్లు లేదా కూపన్ కోడ్‌లు ఇస్తారా?",
+          "blocks": {
+            "0": "అవును! నమోదిత యూజర్లకు సీజనల్ డిస్కౌంట్లు, పండుగ సేల్స్, ప్రత్యేక కూపన్ కోడ్‌లను క్రమం తప్పకుండా అందిస్తాం. తాజా ఆఫర్ల కోసం మా న్యూస్‌లెటర్‌కు సబ్‌స్క్రైబ్ చేయండి లేదా సోషల్ మీడియాలో ఫాలో అవ్వండి."
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "గోప్యతా విధానం",
+      "sections": [
+        {
+          "heading": "పరిచయం",
+          "blocks": {
+            "0": "[Your Store Name]కు (\"మేము\", \"మా\") స్వాగతం. మీ గోప్యతను గౌరవిస్తూ, మీ వ్యక్తిగత డేటాను రక్షించడానికి కట్టుబడి ఉన్నాం. మీరు మా వెబ్‌సైట్ [yourstore.com]ను సందర్శించినప్పుడు, మా సేవలు వాడినప్పుడు లేదా కొనుగోలు చేసినప్పుడు (మొత్తంగా, \"సేవలు\") మీ సమాచారాన్ని ఎలా సేకరిస్తాం, ఉపయోగిస్తాం, వెల్లడిస్తాం, రక్షిస్తాం అనేది ఈ గోప్యతా విధానం వివరిస్తుంది.",
+            "1": "మా సేవలు వాడటం ద్వారా, ఈ విధానం ప్రకారం సమాచార సేకరణ, వినియోగానికి మీరు అంగీకరిస్తున్నారు. అంగీకరించకపోతే, దయచేసి మా సేవలు వాడకండి."
+          }
+        },
+        {
+          "heading": "మేము సేకరించే సమాచారం",
+          "blocks": {
+            "0": "మీకు సేవలు అందించడానికి, మెరుగుపరచడానికి వివిధ ప్రయోజనాల కోసం అనేక రకాల సమాచారాన్ని సేకరిస్తాం.",
+            "1": "వ్యక్తిగత డేటా",
+            "2": "మా సేవలు వాడుతున్నప్పుడు, మిమ్మల్ని సంప్రదించడానికి లేదా గుర్తించడానికి ఉపయోగపడే కొన్ని వ్యక్తిగత గుర్తింపు సమాచారాన్ని (\"వ్యక్తిగత డేటా\") ఇవ్వమని అడగవచ్చు. ఇందులో ఇవి ఉండవచ్చు, కానీ వీటికే పరిమితం కాదు:",
+            "3": {
+              "items": {
+                "0": "ఈమెయిల్ చిరునామా",
+                "1": "మొదటి పేరు, ఇంటి పేరు",
+                "2": "ఫోన్ నంబర్",
+                "3": "చిరునామా, రాష్ట్రం, ప్రావిన్స్, ZIP/పిన్ కోడ్, నగరం",
+                "4": "కుకీలు, వినియోగ డేటా",
+                "5": "చెల్లింపు సమాచారం (థర్డ్-పార్టీ ప్రొవైడర్ల ద్వారా సురక్షితంగా ప్రాసెస్)"
+              }
+            },
+            "4": "వినియోగ డేటా",
+            "5": "మీరు మా వెబ్‌సైట్‌ను సందర్శించినప్పుడు లేదా మొబైల్ పరికరం ద్వారా సేవను వాడినప్పుడు మీ బ్రౌజర్ పంపే సమాచారాన్ని కూడా సేకరించవచ్చు (\"వినియోగ డేటా\")."
+          }
+        },
+        {
+          "heading": "మీ డేటాను మేము ఎలా ఉపయోగిస్తాం",
+          "blocks": {
+            "0": "సేకరించిన డేటాను వివిధ ప్రయోజనాల కోసం వాడతాం:",
+            "1": {
+              "items": {
+                "0": "మా సేవను అందించడానికి, నిర్వహించడానికి",
+                "1": "మా సేవలో మార్పుల గురించి మీకు తెలియజేయడానికి",
+                "2": "ఇంటరాక్టివ్ ఫీచర్లలో పాల్గొనేలా చేయడానికి",
+                "3": "కస్టమర్ సపోర్ట్ అందించడానికి",
+                "4": "మా సేవను మెరుగుపరచడానికి విశ్లేషణ లేదా విలువైన సమాచారం సేకరించడానికి",
+                "5": "మా సేవ వినియోగాన్ని పర్యవేక్షించడానికి",
+                "6": "సాంకేతిక సమస్యలను గుర్తించడానికి, నివారించడానికి, పరిష్కరించడానికి",
+                "7": "చెల్లింపులు ప్రాసెస్ చేసి ఆర్డర్లు పూర్తి చేయడానికి"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ప్రాసెసింగ్‌కు చట్టపరమైన ఆధారం (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "మీరు యూరోపియన్ యూనియన్ / భారతదేశం / కాలిఫోర్నియాకు చెందినవారైతే, ఈ గోప్యతా విధానంలో వివరించిన వ్యక్తిగత సమాచారాన్ని సేకరించి వాడటానికి మా చట్టపరమైన ఆధారం మేము సేకరించే డేటా, దాన్ని సేకరించే నిర్దిష్ట సందర్భంపై ఆధారపడి ఉంటుంది.",
+            "1": "మేము మీ వ్యక్తిగత డేటాను ప్రాసెస్ చేయవచ్చు ఎందుకంటే:",
+            "2": {
+              "items": {
+                "0": "మీతో ఒప్పందాన్ని నెరవేర్చాలి (ఉదా. ఉత్పత్తులు అందించడం)",
+                "1": "మీరు మాకు అనుమతి ఇచ్చారు",
+                "2": "ఈ ప్రాసెసింగ్ మా న్యాయమైన ప్రయోజనాల కోసం, మీ హక్కులు దాన్ని అధిగమించవు",
+                "3": "చట్టాన్ని పాటించడానికి"
+              }
+            }
+          }
+        },
+        {
+          "heading": "మీ హక్కులు",
+          "blocks": {
+            "0": "మీకు హక్కు ఉంది:",
+            "1": {
+              "items": {
+                "0": "మీ గురించి మా వద్ద ఉన్న సమాచారాన్ని చూడటం, అప్‌డేట్ చేయడం లేదా తొలగించడం",
+                "1": "ప్రాసెసింగ్‌పై అభ్యంతరం చెప్పడం",
+                "2": "ప్రాసెసింగ్‌ను పరిమితం చేయమని కోరడం",
+                "3": "డేటా పోర్టబిలిటీ కోరడం",
+                "4": "ఎప్పుడైనా సమ్మతిని ఉపసంహరించుకోవడం"
+              }
+            },
+            "2": "ఈ హక్కులను వినియోగించుకోవడానికి [privacy@yourstore.com]లో మమ్మల్ని సంప్రదించండి."
+          }
+        },
+        {
+          "heading": "డేటా నిల్వ",
+          "blocks": {
+            "0": "ఈ గోప్యతా విధానంలో పేర్కొన్న ప్రయోజనాలకు అవసరమైనంత కాలం మాత్రమే మీ వ్యక్తిగత డేటాను ఉంచుతాం. మా చట్టపరమైన బాధ్యతలు పాటించడానికి అవసరమైనంత మేరకు దాన్ని ఉంచి వాడతాం."
+          }
+        },
+        {
+          "heading": "పిల్లల గోప్యత",
+          "blocks": {
+            "0": "మా సేవ 18 ఏళ్ల లోపు వారి కోసం కాదు (\"పిల్లలు\"). 18 ఏళ్ల లోపు వారి నుండి వ్యక్తిగత గుర్తింపు సమాచారాన్ని మేము తెలిసి సేకరించం."
+          }
+        },
+        {
+          "heading": "ఈ గోప్యతా విధానంలో మార్పులు",
+          "blocks": {
+            "0": "మా గోప్యతా విధానాన్ని అప్పుడప్పుడు అప్‌డేట్ చేయవచ్చు. కొత్త విధానాన్ని ఈ పేజీలో ఉంచి, \"చివరిగా అప్‌డేట్\" తేదీని మార్చడం ద్వారా మార్పుల గురించి తెలియజేస్తాం."
+          }
+        },
+        {
+          "heading": "మమ్మల్ని సంప్రదించండి",
+          "blocks": {
+            "0": "ఈ గోప్యతా విధానం గురించి ఏవైనా ప్రశ్నలుంటే, దయచేసి మమ్మల్ని సంప్రదించండి:",
+            "1": {
+              "items": {
+                "0": "ఈమెయిల్ ద్వారా: privacy@yourstore.com",
+                "1": "ఈ పేజీని సందర్శించి: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "నిబంధనలు & షరతులు",
+      "sections": [
+        {
+          "heading": "పరిచయం",
+          "blocks": {
+            "0": "[Your Store Name]కు (\"మేము\", \"మా\") స్వాగతం. మా వెబ్‌సైట్ [yourstore.com], సంబంధిత సేవలు (మొత్తంగా, \"సేవలు\") వాడటం ద్వారా, ఈ నిబంధనలు & షరతులకు కట్టుబడి ఉండటానికి అంగీకరిస్తున్నారు. ప్లాట్‌ఫామ్ వాడే ముందు వీటిని జాగ్రత్తగా చదవండి.",
+            "1": "ఈ నిబంధనలలో ఏ భాగంతోనైనా మీరు అంగీకరించకపోతే, మా సేవలు వాడకూడదు."
+          }
+        },
+        {
+          "heading": "అర్హత",
+          "blocks": {
+            "0": "మా సేవలు వాడాలంటే మీరు:",
+            "1": {
+              "items": {
+                "0": "కనీసం 18 ఏళ్ల వయస్సు ఉండాలి, లేదా తల్లిదండ్రులు/సంరక్షకుల సమ్మతి ఉండాలి",
+                "1": "ఖచ్చితమైన, పూర్తి నమోదు సమాచారం ఇవ్వాలి",
+                "2": "వర్తించే చట్టాల ప్రకారం మా సేవలు వాడకుండా నిషేధం ఉండకూడదు"
+              }
+            },
+            "2": "మా సేవలు వాడటం ద్వారా, అన్ని అర్హత నిబంధనలను మీరు పాటిస్తున్నారని హామీ ఇస్తున్నారు."
+          }
+        },
+        {
+          "heading": "ఖాతా బాధ్యతలు",
+          "blocks": {
+            "0": "మాతో ఖాతా సృష్టించినప్పుడు, మీరు బాధ్యులు:",
+            "1": {
+              "items": {
+                "0": "మీ ఖాతా లాగిన్ వివరాలను గోప్యంగా ఉంచడం",
+                "1": "మీ ఖాతాలో జరిగే అన్ని కార్యకలాపాలు",
+                "2": "అనధికార ప్రవేశం లేదా ఉల్లంఘన జరిగితే వెంటనే మాకు తెలియజేయడం",
+                "3": "మీ ఖాతా సమాచారం ఖచ్చితంగా, తాజాగా ఉండేలా చూడటం"
+              }
+            },
+            "2": "ఈ నిబంధనలను ఉల్లంఘించే ఖాతాలను నిలిపివేయడానికి లేదా రద్దు చేయడానికి మాకు హక్కు ఉంది."
+          }
+        },
+        {
+          "heading": "ఉత్పత్తులు, ధరలు",
+          "blocks": {
+            "0": "అన్ని ఉత్పత్తి వివరణలు, చిత్రాలు, ధరలు ముందస్తు సూచన లేకుండా మారవచ్చు. ఖచ్చితమైన సమాచారం చూపడానికి పూర్తిగా ప్రయత్నిస్తాం, అయినప్పటికీ:",
+            "1": {
+              "items": {
+                "0": "డిస్‌ప్లే సెట్టింగ్‌ల వల్ల రంగులు, రూపం మారవచ్చు",
+                "1": "ధరలు భారతీయ రూపాయలలో (INR) ఉన్నాయి, వేరేగా పేర్కొనకపోతే వర్తించే పన్నులు కలిపి ఉంటాయి",
+                "2": "టైపింగ్ పొరపాట్ల వల్ల తప్పు ధరకు చేసిన ఆర్డర్లను రద్దు చేసే హక్కు మాకు ఉంది",
+                "3": "ఉత్పత్తి లభ్యతకు హామీ లేదు, ముందస్తు సూచన లేకుండా మారవచ్చు"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ఆర్డర్లు, చెల్లింపులు",
+          "blocks": {
+            "0": "ఆర్డర్ చేయడం ద్వారా మీరు అంగీకరిస్తున్నారు:",
+            "1": {
+              "items": {
+                "0": "ఎంచుకున్న చెల్లింపు పద్ధతి నుండి మొత్తం ఆర్డర్ మొత్తాన్ని వసూలు చేయడానికి మాకు అనుమతి ఇస్తున్నారు",
+                "1": "ఇచ్చిన చెల్లింపు సమాచారం అంతా ఖచ్చితమైనది, మీదే",
+                "2": "మా విచక్షణ మేరకు ఏ ఆర్డర్‌నైనా రద్దు లేదా తిరస్కరించవచ్చు",
+                "3": "ఆర్డర్ నిర్ధారణ ఉత్పత్తి లభ్యతకు హామీ ఇవ్వదు"
+              }
+            },
+            "2": "చెల్లింపు థర్డ్-పార్టీ పేమెంట్ గేట్‌వేల ద్వారా సురక్షితంగా జరుగుతుంది. మీ కార్డ్ వివరాలను మా సర్వర్లలో నిల్వ చేయం."
+          }
+        },
+        {
+          "heading": "షిప్పింగ్, డెలివరీ",
+          "blocks": {
+            "0": "అంచనా సమయంలో మీ ఆర్డర్లు అందించడానికి ప్రయత్నిస్తాం. అయినప్పటికీ:",
+            "1": {
+              "items": {
+                "0": "డెలివరీ సమయాలు అంచనాలే, హామీ కాదు",
+                "1": "ఊహించని పరిస్థితుల (వాతావరణం, సమ్మెలు మొదలైనవి) వల్ల ఆలస్యం మా నియంత్రణలో లేదు",
+                "2": "షిప్పింగ్ క్యారియర్‌కు అప్పగించిన వెంటనే నష్ట ప్రమాదం, యాజమాన్యం మీకు బదిలీ అవుతాయి",
+                "3": "ఖచ్చితమైన షిప్పింగ్ సమాచారం ఇవ్వడం మీ బాధ్యత"
+              }
+            }
+          }
+        },
+        {
+          "heading": "రిటర్న్‌లు, రీఫండ్‌లు",
+          "blocks": {
+            "0": "మా రిటర్న్ & రీఫండ్ విధానం నిర్ణీత రిటర్న్ వ్యవధిలోని అర్హ వస్తువులకు వర్తిస్తుంది. పూర్తి వివరాలకు మా రిటర్న్ విధానం చూడండి. ముఖ్య అంశాలు:",
+            "1": {
+              "items": {
+                "0": "వస్తువులు ట్యాగ్‌లతో అసలు స్థితిలో ఉండాలి",
+                "1": "కొన్ని ఉత్పత్తి వర్గాలు (ఉదా. పాడైపోయేవి, డిజిటల్ వస్తువులు) తిరిగి ఇవ్వలేనివి",
+                "2": "రీఫండ్ అసలు చెల్లింపు పద్ధతికే జమ అవుతుంది",
+                "3": "రీఫండ్ ప్రాసెసింగ్ సమయం 5–7 పని దినాలు"
+              }
+            }
+          }
+        },
+        {
+          "heading": "మేధో సంపత్తి",
+          "blocks": {
+            "0": "ఈ వెబ్‌సైట్‌లోని టెక్స్ట్, గ్రాఫిక్స్, లోగోలు, ఐకాన్లు, చిత్రాలు, ఆడియో క్లిప్‌లు, సాఫ్ట్‌వేర్ సహా (వీటికే పరిమితం కాకుండా) అన్ని కంటెంట్ [Your Store Name] లేదా దాని కంటెంట్ సరఫరాదారుల ఆస్తి, వర్తించే మేధో సంపత్తి చట్టాల ద్వారా రక్షించబడింది.",
+            "1": "మా స్పష్టమైన లిఖిత అనుమతి లేకుండా మా కంటెంట్‌ను పునరుత్పత్తి, పంపిణీ చేయడం లేదా దాని నుండి ఉత్పన్న రచనలు సృష్టించడం చేయకూడదు."
+          }
+        },
+        {
+          "heading": "బాధ్యత పరిమితి",
+          "blocks": {
+            "0": "చట్టం అనుమతించిన పూర్తి మేరకు, [Your Store Name] వీటికి బాధ్యత వహించదు:",
+            "1": {
+              "items": {
+                "0": "ఏవైనా పరోక్ష, యాదృచ్ఛిక లేదా పర్యవసాన నష్టాలు",
+                "1": "లాభాలు, డేటా లేదా వ్యాపార అవకాశాల నష్టం",
+                "2": "మీ డేటాకు అనధికార ప్రవేశం లేదా మార్పు వల్ల కలిగే నష్టాలు",
+                "3": "మా ప్లాట్‌ఫామ్‌లో లింక్ చేసిన ఏవైనా థర్డ్-పార్టీ కంటెంట్ లేదా సేవలు"
+              }
+            }
+          }
+        },
+        {
+          "heading": "వర్తించే చట్టం",
+          "blocks": {
+            "0": "ఈ నిబంధనలు & షరతులు భారతదేశ చట్టాల ప్రకారం నియంత్రించబడతాయి, అన్వయించబడతాయి. వీటి కింద తలెత్తే ఏ వివాదమైనా [Your City], భారతదేశంలోని కోర్టుల ప్రత్యేక అధికార పరిధికి లోబడి ఉంటుంది."
+          }
+        },
+        {
+          "heading": "ఈ నిబంధనలలో మార్పులు",
+          "blocks": {
+            "0": "ఈ నిబంధనలు & షరతులను ఎప్పుడైనా అప్‌డేట్ లేదా మార్చే హక్కు మాకు ఉంది. ఈ పేజీలో ఉంచిన వెంటనే మార్పులు అమల్లోకి వస్తాయి. మార్పుల తర్వాత కూడా సేవలు వాడటం కొనసాగిస్తే, సవరించిన నిబంధనలను అంగీకరించినట్లే."
+          }
+        },
+        {
+          "heading": "మమ్మల్ని సంప్రదించండి",
+          "blocks": {
+            "0": "ఈ నిబంధనలు & షరతుల గురించి ఏవైనా ప్రశ్నలుంటే, దయచేసి మమ్మల్ని సంప్రదించండి:",
+            "1": {
+              "items": {
+                "0": "ఈమెయిల్ ద్వారా: legal@yourstore.com",
+                "1": "ఈ పేజీని సందర్శించి: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "మా బ్లాగ్",
+    "allCategories": "అన్నీ",
+    "breadcrumbHome": "హోమ్",
+    "breadcrumbBlog": "బ్లాగ్",
+    "readFullArticle": "పూర్తి వ్యాసం చదవండి",
+    "recentPosts": "ఇటీవలి పోస్ట్‌లు",
+    "relatedPosts": "సంబంధిత పోస్ట్‌లు",
+    "keywords": "కీవర్డ్‌లు",
+    "nextArticle": "తదుపరి వ్యాసం"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "టెస్టిమోనియల్స్",
+    "eyebrow": "కస్టమర్ మాట",
+    "heading": "మా కస్టమర్లు ఏమంటున్నారు",
+    "paragraph": "మా వద్ద షాపింగ్ చేసే వారి నిజమైన అనుభవాలు.",
+    "emptyTitle": "ఇంకా టెస్టిమోనియల్స్ లేవు",
+    "emptyText": "త్వరలో మళ్లీ చూడండి - మేము ఎల్లప్పుడూ మా కస్టమర్ల నుండి కొత్త అనుభవాలను సేకరిస్తూనే ఉంటాం."
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "tempDetail": "వివరణ",
+        "logoImage": "లోగో చిత్రం",
+        "faviconImage": "ఫేవికాన్ చిత్రం",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "status": "స్థితి",
+        "statusLabel": "స్థితి",
+        "sellerState": "విక్రేత రాష్ట్రం",
+        "allowCodPayment": "క్యాష్ ఆన్ డెలివరీ అనుమతి",
+        "paymentDetail": "చెల్లింపు వివరం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "విక్రేత సెట్టింగ్",
+        "Step1": "వెబ్ టెంప్లేట్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "శీర్షిక",
+        "tempDetail": "వివరణ",
+        "logoImage": "లోగో చిత్రం",
+        "faviconImage": "ఫేవికాన్ చిత్రం",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "status": "స్థితి",
+        "statusLabel": "స్థితి",
+        "sellerState": "విక్రేత రాష్ట్రం",
+        "allowCodPayment": "క్యాష్ ఆన్ డెలివరీ అనుమతి",
+        "paymentDetail": "చెల్లింపు వివరం",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారి ID",
+        "updateById": "అప్‌డేట్ చేసినవారి ID",
+        "deleteById": "తొలగించినవారి ID",
+        "isDelete": "తొలగించబడిందా"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "విక్రేత డిజైన్ సెట్టింగ్",
+        "Step1": "వెబ్ టెంప్లేట్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "ఐడి",
+        "name": "ఫీచర్",
+        "description": "వివరణ",
+        "icon": "ఐకాన్",
+        "sortOrder": "క్రమ సంఖ్య",
+        "isActive": "యాక్టివ్‌గా ఉందా",
+        "vendorId": "వెండర్",
+        "vendorName": "వెండర్",
+        "createDate": "సృష్టించిన తేదీ",
+        "updateDate": "అప్‌డేట్ తేదీ",
+        "deleteDate": "తొలగించిన తేదీ",
+        "createById": "సృష్టించినవారు",
+        "updateById": "అప్‌డేట్ చేసినవారు",
+        "deleteById": "తొలగించినవారు",
+        "isDelete": "తొలగించబడింది"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ఇంపోర్ట్ చర్య",
+        "importRemark": "ఇంపోర్ట్ వ్యాఖ్య",
+        "modelname": "బ్రాండ్ ఫీచర్లు",
+        "Step1": "బ్రాండ్ ఫీచర్ వివరాలు"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "డెలివరీ ఖర్చును తనిఖీ చేయండి",
+    "placeholder": "పిన్‌కోడ్ నమోదు చేయండి",
+    "checkButton": "తనిఖీ చేయండి",
+    "checking": "తనిఖీ చేస్తోంది...",
+    "invalidPinCode": "దయచేసి చెల్లుబాటు అయ్యే 6-అంకెల పిన్‌కోడ్‌ను నమోదు చేయండి.",
+    "resultAvailable": "అంచనా డెలివరీ ఖర్చు: ₹{{amount}}",
+    "unavailable": "ఈ ఉత్పత్తికి ప్రస్తుతం డెలివరీ ఖర్చు అంచనా అందుబాటులో లేదు.",
+    "noSavedAddress": "మీకు ఇంకా సేవ్ చేసిన చిరునామా లేదు.",
+    "addAddressLink": "చిరునామాను జోడించండి",
+    "addAddressDialogTitle": "చిరునామాను జోడించండి",
+    "nameLabel": "పూర్తి పేరు",
+    "mobileLabel": "మొబైల్ నంబర్",
+    "addressLabel": "చిరునామా",
+    "cityLabel": "నగరం",
+    "stateLabel": "రాష్ట్రం",
+    "pinCodeLabel": "పిన్‌కోడ్",
+    "addAddressError": "చిరునామాను సేవ్ చేయలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "saving": "సేవ్ చేస్తోంది...",
+    "saveAddress": "చిరునామాను సేవ్ చేయండి",
+    "cancel": "రద్దు చేయండి",
+    "checkNowButton": "ఇప్పుడు తనిఖీ చేయండి",
+    "loadingAddresses": "మీ చిరునామాలు లోడ్ అవుతున్నాయి...",
+    "defaultAddress": "డిఫాల్ట్",
+    "addNewAddressOption": "కొత్త చిరునామాను జోడించండి",
+    "changeAddress": "చిరునామాను మార్చండి",
+    "orEnterPinCode": "లేదా పిన్‌కోడ్ నమోదు చేయండి"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  }
+}

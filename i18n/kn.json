@@ -1,0 +1,3567 @@
+{
+  "validators": {
+    "required": "{{field}} ಅಗತ್ಯವಿದೆ!",
+    "email": "ಇಮೇಲ್ ಮಾನ್ಯವಾಗಿಲ್ಲ!",
+    "minlength": "{{field}} ಕನಿಷ್ಠ {{length}} ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು!",
+    "maxlength": "{{field}} ಗರಿಷ್ಠ {{length}} ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು!",
+    "min": "{{field}} ಕನಿಷ್ಠ ಮೌಲ್ಯ {{value}}!",
+    "max": "{{field}} ಗರಿಷ್ಠ ಮೌಲ್ಯ {{value}}!",
+    "pattern": "{{field}} ತಪ್ಪಾದ ಸ್ವರೂಪದಲ್ಲಿದೆ!",
+    "uniqueNameExists": "{{field}} ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ!",
+    "customValidation": "ನಿಮ್ಮ ಕಸ್ಟಮ್ ಮೌಲ್ಯೀಕರಣಕ್ಕಾಗಿ ಕಸ್ಟಮ್ ಸಂದೇಶ ಇಲ್ಲಿ ಇರುತ್ತದೆ.",
+    "sum100": "ಮೊತ್ತದ ಮೌಲ್ಯ 100 ಆಗಿರಬೇಕು",
+    "compare": "ಖಾತೆ ಸಂಖ್ಯೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
+  },
+  "globals": {
+    "emptyMessage": "ಯಾವುದೇ ದಾಖಲೆ ಕಂಡುಬಂದಿಲ್ಲ",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{totalRecords} ನಮೂದುಗಳಲ್ಲಿ {first} ರಿಂದ {last} ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+    "rowsPerPage": "ಪ್ರತಿ ಪುಟಕ್ಕೆ ಸಾಲುಗಳು",
+    "headerActions": "ಕ್ರಿಯೆಗಳು",
+    "backto": "ಹಿಂದಕ್ಕೆ",
+    "homes": "ಮುಖಪುಟ",
+    "startDate": "ಪ್ರಾರಂಭ ದಿನಾಂಕ",
+    "endDate": "ಅಂತಿಮ ದಿನಾಂಕ",
+    "apply": "ಅನ್ವಯಿಸಿ",
+    "clear": "ತೆರವುಗೊಳಿಸಿ",
+    "english": "ಇಂಗ್ಲಿಷ್",
+    "hindi": "ಹಿಂದಿ",
+    "marathi": "ಮರಾಠಿ",
+    "next": "ಮುಂದೆ",
+    "add": "ಸೇರಿಸಿ",
+    "download": "ಡೌನ್‌ಲೋಡ್",
+    "import": "ಆಮದು",
+    "reload": "ರಿಫ್ರೆಶ್",
+    "save": "ಉಳಿಸಿ",
+    "yes": "ಹೌದು",
+    "no": "ಇಲ್ಲ",
+    "edit": "ಸಂಪಾದಿಸಿ",
+    "previous": "ಹಿಂದಿನದು",
+    "globalSearch": "ಹುಡುಕಿ...",
+    "view": "ವೀಕ್ಷಿಸಿ",
+    "allModel": "ಎಲ್ಲಾ {{model}}",
+    "panel": "ಪ್ಯಾನೆಲ್",
+    "resultsfor": "{{model}} ಗಾಗಿ {{total}} ಫಲಿತಾಂಶಗಳು",
+    "searchfor": "{{model}} ಹುಡುಕಿ",
+    "addItem": "{{model}} ಸೇರಿಸಿ",
+    "nofound": "ಯಾವುದೇ {{model}} ಕಂಡುಬಂದಿಲ್ಲ",
+    "viewAll": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ",
+    "total": "ಒಟ್ಟು",
+    "average": "ಸರಾಸರಿ",
+    "maxNo": "ಗರಿಷ್ಠ ಸಂಖ್ಯೆ",
+    "minNo": "ಕನಿಷ್ಠ ಸಂಖ್ಯೆ",
+    "createdByMe": "ನಾನು ರಚಿಸಿದವು",
+    "topUsers": "ಟಾಪ್ {{length}} ಬಳಕೆದಾರರು",
+    "addDialogMsg": "{{model}} ಸೇರಿಸಲಾಗಿದೆ",
+    "updateDialogMsg": "{{model}} ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ",
+    "successfully": "ಯಶಸ್ವಿಯಾಗಿ!",
+    "importDialogMsg": "ರೆಕಾರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ಇಂಪೋರ್ಟ್ ಆಗಿದೆ",
+    "importDialogProcessMsg": "ರೆಕಾರ್ಡ್ ಇಂಪೋರ್ಟ್ ಆಗುತ್ತಿದೆ...",
+    "importFile": " ಫೈಲ್ ಇಂಪೋರ್ಟ್ ಮಾಡಿ",
+    "preview": "ಪ್ರಿವ್ಯೂ",
+    "downloadTemplates": "ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "emptyTemplate": "ಖಾಲಿ ಟೆಂಪ್ಲೇಟ್",
+    "sampleTemplate": "ಮಾದರಿ ಟೆಂಪ್ಲೇಟ್",
+    "syncData": "ಡೇಟಾ ಸಿಂಕ್ ಮಾಡಿ",
+    "browseFileToUpload": "ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ",
+    "downloadFile": "ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "confirmDelete": "ಈ ರೆಕಾರ್ಡ್ ಅನ್ನು ಅಳಿಸಲು ಖಚಿತವೇ?",
+    "deleteWarning": "ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "noKeepIt": "ಬೇಡ, ಇರಲಿ",
+    "yesDelete": "ಹೌದು, ಅಳಿಸಿ",
+    "recordDeleted": "ರೆಕಾರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ಅಳಿಸಲಾಗಿದೆ",
+    "home": "ಮುಖಪುಟ",
+    "list": "ಪಟ್ಟಿ",
+    "cart": "ಕಾರ್ಟ್",
+    "profile": "ಪ್ರೊಫೈಲ್",
+    "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    "theme": "ಥೀಮ್",
+    "language": "ಭಾಷೆ",
+    "deleteAccount": "ಖಾತೆ ಅಳಿಸಿ",
+    "logout": "ಲಾಗ್ಔಟ್",
+    "choose": "ಆಯ್ಕೆಮಾಡಿ",
+    "noResults": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳು ಸಿಗಲಿಲ್ಲ",
+    "noAttachedFiles": "ಯಾವುದೇ ಲಗತ್ತಿಸಿದ ಫೈಲ್‌ಗಳಿಲ್ಲ"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "ಹೆಸರು",
+        "password": "ಪಾಸ್‌ವರ್ಡ್",
+        "baseClient": "ಬೇಸ್ ಕ್ಲೈಂಟ್",
+        "id": "ಐಡಿ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರು",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರು",
+        "deleteById": "ಅಳಿಸಿದವರು",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "answer": "ಉತ್ತರ",
+        "type": "ಪ್ರಕಾರ",
+        "subType": "ಉಪ ಪ್ರಕಾರ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "orderNo": "ಕ್ರಮ ಸಂಖ್ಯೆ",
+        "info": "ಮಾಹಿತಿ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರು",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರು",
+        "deleteById": "ಅಳಿಸಿದವರು",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆ",
+        "faqType": "FAQ ಪ್ರಕಾರ",
+        "faqTypeLabel": "FAQ ಪ್ರಕಾರ",
+        "sortOrder": "ವಿಂಗಡಣೆ ಕ್ರಮ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "FAQ ಪ್ರಶ್ನೆ",
+        "Step1": "FAQ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "mobileNo": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        "emailId": "ಇಮೇಲ್ ID",
+        "otpNo": "OTP ಸಂಖ್ಯೆ",
+        "expiryDate": "ಅವಧಿ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "calendarExpiryDate": "ಅವಧಿ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "email": "ಇಮೇಲ್",
+        "expiryDateCalendar": "ಅವಧಿ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "OTP",
+        "Step1": "OTP ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "firstName": "ಮೊದಲ ಹೆಸರು",
+        "lastName": "ಕೊನೆಯ ಹೆಸರು",
+        "emailId": "ಇಮೇಲ್ ID",
+        "emailVerified": "ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+        "mobile": "ಮೊಬೈಲ್",
+        "mobileVerified": "ಮೊಬೈಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+        "password": "ಪಾಸ್‌ವರ್ಡ್",
+        "isActive": "ಸಕ್ರಿಯ",
+        "birthDate": "ಜನ್ಮ ದಿನಾಂಕ",
+        "gender": "ಲಿಂಗ",
+        "isAdmin": "ಅಡ್ಮಿನ್ ಆಗಿದ್ದಾರೆಯೇ",
+        "hasImpersonateAccess": "ಇಂಪರ್ಸನೇಟ್ ಪ್ರವೇಶ ಇದೆ",
+        "photoAttachment": "ಫೋಟೋ",
+        "photo": "ಫೋಟೋ",
+        "role": "ಪಾತ್ರ",
+        "roleLabel": "ಪಾತ್ರ",
+        "publish": "ಪ್ರಕಟಿಸಿ",
+        "publishLabel": "ಪ್ರಕಟಿಸಿ",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "lastLogin": "ಕೊನೆಯ ಲಾಗಿನ್",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "script": "ಸ್ಕ್ರಿಪ್ಟ್",
+        "scriptType": "ಸ್ಕ್ರಿಪ್ಟ್ ಪ್ರಕಾರ",
+        "scriptTypeLabel": "ಸ್ಕ್ರಿಪ್ಟ್ ಪ್ರಕಾರ",
+        "pageType": "ಪುಟದ ಪ್ರಕಾರ",
+        "roleType": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "roleTypeLabel": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "isCache": "ಕ್ಯಾಶ್ ಆಗಿದೆಯೇ",
+        "isCommonData": "ಸಾಮಾನ್ಯ ಡೇಟಾವೇ",
+        "tableNames": "ಟೇಬಲ್ ಹೆಸರುಗಳು",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "script": "ಸ್ಕ್ರಿಪ್ಟ್",
+        "scriptType": "ಸ್ಕ್ರಿಪ್ಟ್ ಪ್ರಕಾರ",
+        "scriptTypeLabel": "ಸ್ಕ್ರಿಪ್ಟ್ ಪ್ರಕಾರ",
+        "pageType": "ಪುಟದ ಪ್ರಕಾರ",
+        "roleType": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "roleTypeLabel": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "isCache": "ಕ್ಯಾಶ್ ಆಗಿದೆಯೇ",
+        "isCommonData": "ಸಾಮಾನ್ಯ ಡೇಟಾವೇ",
+        "tableNames": "ಟೇಬಲ್ ಹೆಸರುಗಳು",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "value": "ಮೌಲ್ಯ",
+        "value2": "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ",
+        "value3": "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ 2",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಸಂರಚನೆ",
+        "Step1": "ಮುಖಪುಟ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "roleType": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "roleTypeLabel": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "pageType": "ಪುಟದ ಪ್ರಕಾರ",
+        "html_en": "HTML ಇಂಗ್ಲಿಷ್",
+        "html_hi": "HTML ಹಿಂದಿ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "roleType": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "roleTypeLabel": "ಪಾತ್ರದ ಪ್ರಕಾರ",
+        "pageType": "ಪುಟದ ಪ್ರಕಾರ",
+        "html_en": "HTML ಇಂಗ್ಲಿಷ್",
+        "html_hi": "HTML ಹಿಂದಿ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "fileName": "ಫೈಲ್ ಹೆಸರು",
+        "type": "ಪ್ರಕಾರ",
+        "status": "ಸ್ಥಿತಿ",
+        "userId": "ಬಳಕೆದಾರ ID",
+        "userName": "ಬಳಕೆದಾರರ ಹೆಸರು",
+        "remark": "ಟಿಪ್ಪಣಿ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "expiryDate": "ಅವಧಿ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "secretCode": "ರಹಸ್ಯ ಕೋಡ್ ",
+        "emailId": "ಇಮೇಲ್ ID",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "expiryDateCalendar": "ಅವಧಿ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "secretCode ": "ರಹಸ್ಯ ಕೋಡ್ ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದೆ",
+        "Step1": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದೆ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "home": "ಮುಖಪುಟ",
+        "title": "ಶೀರ್ಷಿಕೆ",
+        "detail": "ವಿವರ",
+        "description": "ವಿವರಣೆ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ವಿಷಯ",
+        "token": "ಟೋಕನ್",
+        "appUserId": "ಬಳಕೆದಾರ ID",
+        "lastUsedDate": "ಕೊನೆಯ ಬಳಕೆಯ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "lastUsedDateCalendar": "ಕೊನೆಯ ಬಳಕೆಯ ದಿನಾಂಕ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಪುಶ್ ಅಧಿಸೂಚನೆ ಮ್ಯಾಪರ್",
+        "Step1": "ಅಧಿಸೂಚನೆ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "firstName": "ಮೊದಲ ಹೆಸರು",
+        "lastName": "ಕೊನೆಯ ಹೆಸರು",
+        "emailId": "ಇಮೇಲ್ ID",
+        "mobile": "ಮೊಬೈಲ್",
+        "address": "ವಿಳಾಸ",
+        "addressLine2": "ವಿಳಾಸ ಸಾಲು 2",
+        "city": "ನಗರ",
+        "state": "ರಾಜ್ಯ",
+        "district": "ಜಿಲ್ಲೆ",
+        "pinCode": "ಪಿನ್‌ಕೋಡ್",
+        "isDefaultAddress": "ಡೀಫಾಲ್ಟ್ ವಿಳಾಸವೇ",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬಿಲ್ಲಿಂಗ್ ವಿಳಾಸ",
+        "Step1": "ಬಿಲ್ಲಿಂಗ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು (ಇಂಗ್ಲಿಷ್)",
+        "question": "ಪ್ರಶ್ನೆ",
+        "answer": "ಉತ್ತರ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಉತ್ಪನ್ನ FAQ",
+        "Step1": "ಉತ್ಪನ್ನ FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "body": "ಮುಖ್ಯ ಭಾಗ",
+        "imageUrl": "ಚಿತ್ರ ಲಿಂಕ್",
+        "jsonData": "JSON ಡೇಟಾ",
+        "sentUserIds": "ಕಳುಹಿಸಿದ ಬಳಕೆದಾರರು",
+        "failUserIds": "ವಿಫಲ ಬಳಕೆದಾರರು",
+        "isRead": "ಓದಲಾಗಿದೆ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಪುಶ್ ಅಧಿಸೂಚನೆ ಸಂದೇಶ",
+        "Step1": "ಪುಶ್ ಅಧಿಸೂಚನೆ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "startDate": "ಆರಂಭ ದಿನಾಂಕ",
+        "endDate": "ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "sku": "ಎಸ್‌ಕೆಯು",
+        "regularPrice": "ಸಾಮಾನ್ಯ ಬೆಲೆ",
+        "salePrice": "ಮಾರಾಟ ಬೆಲೆ",
+        "salePriceFarmer": "ರೈತರಿಗೆ ಮಾರಾಟ ಬೆಲೆ",
+        "upToDiscount": "ಗರಿಷ್ಠ ರಿಯಾಯಿತಿ",
+        "minQty": "ಕನಿಷ್ಠ ಪ್ರಮಾಣ",
+        "minQtyFarmer": "ರೈತರಿಗೆ ಕನಿಷ್ಠ ಪ್ರಮಾಣ",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "startDateCalendar": "ಆರಂಭ ದಿನಾಂಕ",
+        "endDateCalendar": "ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಸೀಮಿತ ಅವಧಿಯ ಮಾರಾಟ",
+        "Step1": "ಸೀಮಿತ ಅವಧಿಯ ಮಾರಾಟ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "couponCode": "ಕೂಪನ್ ಕೋಡ್",
+        "discountType": "ರಿಯಾಯಿತಿ ಪ್ರಕಾರ",
+        "discountTypeLabel": "ರಿಯಾಯಿತಿ ಪ್ರಕಾರ",
+        "discount": "ರಿಯಾಯಿತಿ",
+        "minBill": "ಕನಿಷ್ಠ ಬಿಲ್",
+        "maxDiscount": "ಗರಿಷ್ಠ ರಿಯಾಯಿತಿ ಮೊತ್ತ",
+        "validFrom": "ಮಾನ್ಯತೆ ಆರಂಭ ದಿನಾಂಕ",
+        "validTill": "ಮಾನ್ಯತೆ ಅಂತಿಮ ದಿನಾಂಕ",
+        "usageLimit": "ಬಳಕೆ ಮಿತಿ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "productLiveId": "ಸಂಬಂಧಿತ ಉತ್ಪನ್ನ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "validFromCalendar": "ಮಾನ್ಯತೆ ಆರಂಭ ದಿನಾಂಕ",
+        "validTillCalendar": "ಮಾನ್ಯತೆ ಅಂತಿಮ ದಿನಾಂಕ",
+        "productId": "ಸಂಬಂಧಿತ ಉತ್ಪನ್ನ",
+        "productName": "ಸಂಬಂಧಿತ ಉತ್ಪನ್ನ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಕೂಪನ್",
+        "Step1": "ಕೂಪನ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು (ಇಂಗ್ಲಿಷ್)",
+        "url": "ಲಿಂಕ್ (URL)",
+        "validFrom": "ಮಾನ್ಯತೆ ಆರಂಭ ದಿನಾಂಕ",
+        "image": "ಚಿತ್ರ",
+        "validTill": "ಮಾನ್ಯತೆ ಅಂತಿಮ ದಿನಾಂಕ",
+        "shortDescription": "ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ",
+        "description": "ವಿವರಣೆ",
+        "isActive": "ಸಕ್ರಿಯ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "validFromCalendar": "ಮಾನ್ಯತೆ ಆರಂಭ ದಿನಾಂಕ",
+        "validTillCalendar": "ಮಾನ್ಯತೆ ಅಂತಿಮ ದಿನಾಂಕ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಅಧಿಸೂಚನೆ",
+        "Step1": "ಅಧಿಸೂಚನೆ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "slug": "ಸ್ಲಗ್",
+        "icon": "ಐಕಾನ್",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "isShowHome": "ಮುಖಪುಟದಲ್ಲಿ ತೋರಿಸಿ",
+        "categoryId": "ಮುಖ್ಯ ವರ್ಗ",
+        "categoryName": "ಮುಖ್ಯ ವರ್ಗ",
+        "isParent": "ಮುಖ್ಯ ವರ್ಗವೇ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ವರ್ಗ",
+        "Step1": "ವರ್ಗದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "ವರ್ಗಗಳು",
+      "pageTitle": "ವರ್ಗದ ಪ್ರಕಾರ ಖರೀದಿಸಿ",
+      "subtitle": "ನೋಡಲು {{count}} ವರ್ಗಗಳು",
+      "subcategories": "{{count}} ಉಪವರ್ಗಗಳು",
+      "viewProducts": "ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ",
+      "emptyTitle": "ಇನ್ನೂ ವರ್ಗಗಳಿಲ್ಲ",
+      "emptyText": "ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ನೋಡಿ - ಹೊಸ ವರ್ಗಗಳು ಬರುತ್ತಿವೆ."
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಪಾತ್ರ",
+        "Step1": "ಪಾತ್ರ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "roleId": "ಪಾತ್ರ ID",
+        "action": "ಕ್ರಿಯೆ",
+        "hideColumn": "ಕಾಲಮ್ ಮರೆಮಾಡಿ",
+        "status": "ಸ್ಥಿತಿ",
+        "dbStatus": "DB ಸ್ಥಿತಿ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "actionName": "ಕ್ರಿಯೆ",
+        "hideColumnName": "ಕಾಲಮ್ ಮರೆಮಾಡಿ",
+        "statusName": "ಸ್ಥಿತಿ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಪಾತ್ರ ವಿವರ",
+        "Step1": "ಪಾತ್ರದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "title": "ಶೀರ್ಷಿಕೆ",
+        "description": "ವಿವರಣೆ",
+        "keyWords": "ಕೀವರ್ಡ್‌ಗಳು",
+        "imageUrl": "ಚಿತ್ರದ URL",
+        "url": "ಲಿಂಕ್ (URL)",
+        "mainUrl": "ಮುಖ್ಯ URL",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "SEO",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "subTitle": "ಉಪಶೀರ್ಷಿಕೆ",
+        "shortDescription": "ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "image": "ಚಿತ್ರ",
+        "description": "ವಿವರಣೆ",
+        "url": "ಲಿಂಕ್ (URL)",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "buttonText": "ಬಟನ್ ಪಠ್ಯ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬ್ಯಾನರ್",
+        "Step1": "ಬ್ಯಾನರ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "slug": "ಸ್ಲಗ್",
+        "image": "ಚಿತ್ರ",
+        "blogDate": "ಬ್ಲಾಗ್ ದಿನಾಂಕ",
+        "blogDateCalendar": "ಬ್ಲಾಗ್ ದಿನಾಂಕ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "shortDescription": "ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ",
+        "longDescription": "ವಿಸ್ತೃತ ವಿವರಣೆ",
+        "blogCategoryId": "ಬ್ಲಾಗ್ ವರ್ಗ",
+        "blogCategoryIdName": "ಬ್ಲಾಗ್ ವರ್ಗ",
+        "tags": "ಟ್ಯಾಗ್‌ಗಳು",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "blogCategoryName": "ಬ್ಲಾಗ್ ವರ್ಗ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬ್ಲಾಗ್",
+        "Step1": "ಬ್ಲಾಗ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "slug": "ಸ್ಲಗ್",
+        "icon": "ಐಕಾನ್",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬ್ಲಾಗ್ ವರ್ಗ",
+        "Step1": "ವರ್ಗದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಗ್ರಾಹಕ ವರ್ಗ",
+        "Step1": "ಗ್ರಾಹಕ ವರ್ಗದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "email": "ಇಮೇಲ್",
+        "message": "ಸಂದೇಶ",
+        "mobile": "ಮೊಬೈಲ್",
+        "state": "ರಾಜ್ಯ",
+        "city": "ನಗರ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಸಂಪರ್ಕ",
+        "Step1": "ಸಂಪರ್ಕ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "email": "ಇಮೇಲ್",
+        "mobile": "ಮೊಬೈಲ್",
+        "location": "ಸ್ಥಳ",
+        "company": "ಕಂಪನಿಯ ಹೆಸರು",
+        "role": "ಪಾತ್ರ",
+        "industrieId": "ಉದ್ಯಮ ಆಯ್ಕೆಮಾಡಿ",
+        "industrieIdName": "ಉದ್ಯಮ ಆಯ್ಕೆಮಾಡಿ",
+        "otherIndusrtri": "ಇತರ ಉದ್ಯಮ",
+        "productId": "ಉತ್ಪನ್ನ ಆಯ್ಕೆಮಾಡಿ",
+        "productIdName": "ಉತ್ಪನ್ನ ಆಯ್ಕೆಮಾಡಿ",
+        "description": "ವಿವರಣೆ",
+        "enquiryType": "ವಿಚಾರಣೆಯ ಪ್ರಕಾರ",
+        "enquiryTypeLabel": "ವಿಚಾರಣೆಯ ಪ್ರಕಾರ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "industrieName": "ಉದ್ಯಮ ಆಯ್ಕೆಮಾಡಿ",
+        "productName": "ಉತ್ಪನ್ನ ಆಯ್ಕೆಮಾಡಿ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ವಿಚಾರಣೆ",
+        "Step1": "ವಿಚಾರಣೆಯ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "uniqueName": "ವಿಶಿಷ್ಟ ಹೆಸರು",
+        "name": "ಹೆಸರು",
+        "value": "ಮೌಲ್ಯ",
+        "section": "ವಿಭಾಗ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "orderNo": "ಕ್ರಮ ಸಂಖ್ಯೆ",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "Enum ವಿವರ",
+        "Step1": "ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "photo": "ಫೋಟೋ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ವೈಶಿಷ್ಟ್ಯ ಮತ್ತು ಪ್ರಯೋಜನ",
+        "Step1": "ವೈಶಿಷ್ಟ್ಯ ಮತ್ತು ಪ್ರಯೋಜನ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "photo": "ಫೋಟೋ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಗ್ಯಾಲರಿ",
+        "Step1": "ಗ್ಯಾಲರಿ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "model": "ಮಾದರಿ",
+        "i18nType": "ಭಾಷೆಯ ಪ್ರಕಾರ",
+        "i18nTypeLabel": "ಭಾಷೆಯ ಪ್ರಕಾರ",
+        "propName": "ಗುಣಲಕ್ಷಣದ ಹೆಸರು",
+        "value": "ಮೌಲ್ಯ",
+        "value_Hi": "ಹಿಂದಿ ಮೌಲ್ಯ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಭಾಷಾ ಅನುವಾದ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "image": "ಚಿತ್ರ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "clientCategoryId": "ಕ್ಲೈಂಟ್ ವರ್ಗ",
+        "clientCategoryName": "ಕ್ಲೈಂಟ್ ವರ್ಗ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ನಮ್ಮ ಕ್ಲೈಂಟ್",
+        "Step1": "ನಮ್ಮ ಕ್ಲೈಂಟ್"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "videoLink": "ವೀಡಿಯೊ ಲಿಂಕ್",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ನಮ್ಮ ವೀಡಿಯೊ",
+        "Step1": "ನಮ್ಮ ವೀಡಿಯೊ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "email": "ಇಮೇಲ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಚಂದಾದಾರ",
+        "Step1": "ಚಂದಾದಾರ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "title": "ಶೀರ್ಷಿಕೆ",
+        "description": "ವಿವರಣೆ",
+        "uploadPhoto": "ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        "rating": "ರೇಟಿಂಗ್",
+        "designation": "ಹುದ್ದೆ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಪ್ರಶಂಸಾಪತ್ರ",
+        "Step1": "ಪ್ರಶಂಸಾಪತ್ರದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "firstName": "ಮೊದಲ ಹೆಸರು",
+        "lastName": "ಕೊನೆಯ ಹೆಸರು",
+        "mobile": "ಮೊಬೈಲ್",
+        "mobileVerified": "ಮೊಬೈಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+        "emailId": "ಇಮೇಲ್ ID",
+        "emailVerified": "ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+        "password": "ಪಾಸ್‌ವರ್ಡ್",
+        "isActive": "ಸಕ್ರಿಯ",
+        "isAdmin": "ಅಡ್ಮಿನ್ ಆಗಿದ್ದಾರೆಯೇ",
+        "hasImpersonateAccess": "ಇಂಪರ್ಸನೇಟ್ ಪ್ರವೇಶ ಇದೆ",
+        "photoAttachment": "ಫೋಟೋ",
+        "role": "ಪಾತ್ರ",
+        "roleLabel": "ಪಾತ್ರ",
+        "publish": "ಪ್ರಕಟಿಸಿ",
+        "publishLabel": "ಪ್ರಕಟಿಸಿ",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "lastLogin": "ಕೊನೆಯ ಲಾಗಿನ್",
+        "lastLoginCalendar": "ಕೊನೆಯ ಲಾಗಿನ್",
+        "defaultLanguage": "ಡೀಫಾಲ್ಟ್ ಭಾಷೆ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "email": "ಇಮೇಲ್",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "photo": "ಫೋಟೋ",
+        "gender": "ಲಿಂಗ",
+        "genderLabel": "ಲಿಂಗ",
+        "birthDate": "ಜನ್ಮ ದಿನಾಂಕ",
+        "birthDateCalendar": "ಜನ್ಮ ದಿನಾಂಕ",
+        "roleId": "ಪಾತ್ರ",
+        "roleName": "ಪಾತ್ರ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಆ್ಯಪ್ ಬಳಕೆದಾರ",
+        "Step1": "ಪ್ರವೇಶ ವಿವರಗಳು",
+        "Step2": "ಗ್ರಾಹಕರ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ವಸ್ತುವಿನ ಹೆಸರು ",
+        "productId": "ಉತ್ಪನ್ನ ID",
+        "qty": "ಪ್ರಮಾಣ",
+        "regularPrice": "ಸಾಮಾನ್ಯ ಬೆಲೆ",
+        "salePrice": "ಮಾರಾಟ ಬೆಲೆ",
+        "couponDiscount": "ಕೂಪನ್ ರಿಯಾಯಿತಿ",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "ಒಟ್ಟು GST",
+        "totalAmount": "ಒಟ್ಟು ಮೊತ್ತ",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "image": "ಚಿತ್ರ",
+        "slug": "ಸ್ಲಗ್",
+        "minQty": "ಕನಿಷ್ಠ ಪ್ರಮಾಣ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಕಾರ್ಟ್",
+        "Step1": "ಕಾರ್ಟ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "productId": "ಉತ್ಪನ್ನ ID",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "slug": "ಸ್ಲಗ್",
+        "image": "ಚಿತ್ರ",
+        "regularPrice": "ಸಾಮಾನ್ಯ ಬೆಲೆ",
+        "salePrice": "ಮಾರಾಟ ಬೆಲೆ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ವಿಶ್‌ಲಿಸ್ಟ್",
+        "Step1": "ವಿಶ್‌ಲಿಸ್ಟ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ವಸ್ತುವಿನ ಹೆಸರು ",
+        "orderId": "ಆರ್ಡರ್ ID",
+        "productId": "ಉತ್ಪನ್ನ ID",
+        "isRefund": "ಮರುಪಾವತಿಯಾಗಿದೆ",
+        "qty": "ಪ್ರಮಾಣ",
+        "regularPrice": "ಸಾಮಾನ್ಯ ಬೆಲೆ",
+        "salePrice": "ಮಾರಾಟ ಬೆಲೆ",
+        "actualSalePrice": "ನಿಜವಾದ ಮಾರಾಟ ಬೆಲೆ",
+        "wogActualSalePrice": "GST ಇಲ್ಲದ ನಿಜವಾದ ಮಾರಾಟ ಬೆಲೆ",
+        "regularShippingAmount": "ಶಿಪ್ಪಿಂಗ್ ಮೊತ್ತ",
+        "actualShippingAmount": "ನಿಜವಾದ ಶಿಪ್ಪಿಂಗ್ ಮೊತ್ತ",
+        "couponDiscount": "ಕೂಪನ್ ರಿಯಾಯಿತಿ",
+        "refundedAmount": "ಮರುಪಾವತಿ ಮೊತ್ತ",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "ಒಟ್ಟು GST",
+        "totalAmount": "ಒಟ್ಟು ಮೊತ್ತ",
+        "image": "ಚಿತ್ರ",
+        "slug": "ಸ್ಲಗ್",
+        "minQty": "ಕನಿಷ್ಠ ಪ್ರಮಾಣ",
+        "orderStatus": "ಆರ್ಡರ್ ಸ್ಥಿತಿ",
+        "orderStatusLabel": "ಆರ್ಡರ್ ಸ್ಥಿತಿ",
+        "parentSku": "ಪೇರೆಂಟ್ SKU",
+        "igstAmount": "IGST ಮೊತ್ತ",
+        "sgstAmount": "SGST ಮೊತ್ತ",
+        "cgstAmount": "CGST ಮೊತ್ತ",
+        "totalGstPer": "ಒಟ್ಟು GST %",
+        "gstType": "GST ಪ್ರಕಾರ",
+        "gstTypeLabel": "GST ಪ್ರಕಾರ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "returnRequestDate": "ರಿಟರ್ನ್ ವಿನಂತಿ ದಿನಾಂಕ",
+        "returnRequestDateCalendar": "ರಿಟರ್ನ್ ವಿನಂತಿ ದಿನಾಂಕ",
+        "returnReason": "ರಿಟರ್ನ್ ಕಾರಣ",
+        "returnComment": "ರಿಟರ್ನ್ ಟಿಪ್ಪಣಿ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಆರ್ಡರ್ ವಿವರ",
+        "Step1": "ಆರ್ಡರ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "orderId": "ಆರ್ಡರ್ ID",
+        "orderStatus": "ಆರ್ಡರ್ ಸ್ಥಿತಿ",
+        "orderStatusLabel": "ಆರ್ಡರ್ ಸ್ಥಿತಿ",
+        "orderSubStatus": "ಆರ್ಡರ್ ಉಪ ಸ್ಥಿತಿ",
+        "orderSubStatusLabel": "ಆರ್ಡರ್ ಉಪ ಸ್ಥಿತಿ",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "billingName": "ಬಿಲ್ಲಿಂಗ್ ಹೆಸರು",
+        "billingLastName": "ಬಿಲ್ಲಿಂಗ್ ಕೊನೆಯ ಹೆಸರು",
+        "billingEmailId": "ಬಿಲ್ಲಿಂಗ್ ಇಮೇಲ್",
+        "billingMobile": "ಬಿಲ್ಲಿಂಗ್ ಮೊಬೈಲ್",
+        "billingCountry": "ಬಿಲ್ಲಿಂಗ್ ದೇಶ",
+        "billingCountryLabel": "ಬಿಲ್ಲಿಂಗ್ ದೇಶ",
+        "billingAddressLine1": "ಬಿಲ್ಲಿಂಗ್ ವಿಳಾಸ",
+        "billingAddressLine2": "ಬಿಲ್ಲಿಂಗ್ ವಿಳಾಸ ಸಾಲು 2",
+        "billingCity": "ಬಿಲ್ಲಿಂಗ್ ನಗರ",
+        "billingState": "ಬಿಲ್ಲಿಂಗ್ ರಾಜ್ಯ",
+        "billingPinCode": "ಬಿಲ್ಲಿಂಗ್ ಪಿನ್‌ಕೋಡ್",
+        "paymentMethod": "ಪಾವತಿ ವಿಧಾನ",
+        "paymentMethodLabel": "ಪಾವತಿ ವಿಧಾನ",
+        "transactionId": "ವಹಿವಾಟು ID",
+        "shippingName": "ಶಿಪ್ಪಿಂಗ್ ಹೆಸರು",
+        "shippingMobile": "ಶಿಪ್ಪಿಂಗ್ ಮೊಬೈಲ್",
+        "shippingCountry": "ಶಿಪ್ಪಿಂಗ್ ದೇಶ",
+        "shippingCountryLabel": "ಶಿಪ್ಪಿಂಗ್ ದೇಶ",
+        "shippingAddressLine1": "ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ",
+        "shippingAddressLine2": "ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ ಸಾಲು 2",
+        "shippingCity": "ಶಿಪ್ಪಿಂಗ್ ನಗರ",
+        "shippingState": "ಶಿಪ್ಪಿಂಗ್ ರಾಜ್ಯ",
+        "shippingPinCode": "ಶಿಪ್ಪಿಂಗ್ ಪಿನ್‌ಕೋಡ್",
+        "customerProvideNote": "ಗ್ರಾಹಕರ ಟಿಪ್ಪಣಿ",
+        "subTotalAmount": "ವಸ್ತುಗಳ ಉಪಮೊತ್ತ",
+        "couponAmount": "ಕೂಪನ್ ಮೊತ್ತ",
+        "shippingAmount": "ಶಿಪ್ಪಿಂಗ್ ಮೊತ್ತ",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "ಆರ್ಡರ್ ಒಟ್ಟು ಮೊತ್ತ",
+        "couponId": "ಕೂಪನ್ ID",
+        "couponCode": "ಕೂಪನ್ ಕೋಡ್",
+        "refundNotes": "ಮರುಪಾವತಿ ಟಿಪ್ಪಣಿಗಳು",
+        "refundAmount": "ರೀಫಂಡ್ ಮೊತ್ತ",
+        "refundStatus": "ರೀಫಂಡ್ ಸ್ಥಿತಿ",
+        "isShipToDiffAddr": "ಬೇರೆ ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸಬೇಕೇ",
+        "adminDiscountAmount": "ಅಡ್ಮಿನ್ ರಿಯಾಯಿತಿ ಮೊತ್ತ",
+        "shippingDiscountAmount": "ಶಿಪ್ಪಿಂಗ್ ರಿಯಾಯಿತಿ ಮೊತ್ತ",
+        "registerUser": "ನೋಂದಾಯಿತ ಬಳಕೆದಾರ",
+        "paymentId": "ಪಾವತಿ ID",
+        "paymentSignature": "ಪಾವತಿ ಸಹಿ",
+        "paymentStatus": "ಪಾವತಿ ಸ್ಥಿತಿ",
+        "paymentStatusLabel": "ಪಾವತಿ ಸ್ಥಿತಿ",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "SGST",
+        "reamrk": "ಟಿಪ್ಪಣಿ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಖರೀದಿ ಆರ್ಡರ್",
+        "Step1": "ಆರ್ಡರ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "slug": "ಸ್ಲಗ್",
+        "image": "ಚಿತ್ರ",
+        "mainContent": "ಮುಖ್ಯ ವಿಷಯ",
+        "featureBenifit": "ವೈಶಿಷ್ಟ್ಯಗಳು ಮತ್ತು ಪ್ರಯೋಜನಗಳು",
+        "specifiaction": "ವಿಶೇಷಣ",
+        "industrieId": "ಸಂಬಂಧಿತ ಉದ್ಯಮ",
+        "industrieIdName": "ಸಂಬಂಧಿತ ಉದ್ಯಮ",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "productId": "ಹೋಲುವ ಉತ್ಪನ್ನ",
+        "productIdName": "ಹೋಲುವ ಉತ್ಪನ್ನ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "brochure": "ಬ್ರೋಷರ್",
+        "isParent": "ಪೋಷಕ ಉತ್ಪನ್ನವೇ",
+        "variantProductId": "ರೂಪಾಂತರ ಉತ್ಪನ್ನ",
+        "variantProductIdName": "ರೂಪಾಂತರ ಉತ್ಪನ್ನ",
+        "productFaqId": "FAQ ಆಯ್ಕೆಮಾಡಿ",
+        "productFaqIdName": "FAQ ಆಯ್ಕೆಮಾಡಿ",
+        "bannerImage": "ಬ್ಯಾನರ್ ಚಿತ್ರ",
+        "orderNo": "ಕ್ರಮ ಸಂಖ್ಯೆ",
+        "regularPrice": "ಸಾಮಾನ್ಯ ಬೆಲೆ",
+        "salePrice": "ಮಾರಾಟ ಬೆಲೆ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "sku": "ಎಸ್‌ಕೆಯು",
+        "videos": "ವೀಡಿಯೊಗಳು",
+        "size": "ಗಾತ್ರ",
+        "specifications": "ವಿಶೇಷಣಗಳು",
+        "shippingAmount": "ಶಿಪ್ಪಿಂಗ್ ಮೊತ್ತ",
+        "sgst": "SGST",
+        "igst": "IGST",
+        "cgst": "CGST",
+        "popularity": "ಜನಪ್ರಿಯತೆ",
+        "rating": "ರೇಟಿಂಗ್",
+        "categoryId": "ವರ್ಗ ID ಗಳು",
+        "productStatus": "ಉತ್ಪನ್ನದ ಸ್ಥಿತಿ",
+        "productStatusLabel": "ಉತ್ಪನ್ನದ ಸ್ಥಿತಿ",
+        "relatedProduct": "ಸಂಬಂಧಿತ ಉತ್ಪನ್ನ",
+        "minQty": "ಕನಿಷ್ಠ ಪ್ರಮಾಣ",
+        "productFaqName": "ಉತ್ಪನ್ನ FAQಗಳು",
+        "deliveredData": "ಡೆಲಿವರಿ ಡೇಟಾ",
+        "totalDeliverProduct": "ಒಟ್ಟು ಡೆಲಿವರಿ ಆದ ಉತ್ಪನ್ನಗಳು",
+        "variableLabel": "ವೇರಿಯೇಬಲ್ ಲೇಬಲ್",
+        "variableValue": "ವೇರಿಯೇಬಲ್ ಮೌಲ್ಯ",
+        "parentSku": "ಪೇರೆಂಟ್ SKU",
+        "comment": "ಕಾಮೆಂಟ್",
+        "isLimitedSale": "ಸೀಮಿತ ಮಾರಾಟ",
+        "endDate": "ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "endDateCalendar": "ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "brandId": "ಬ್ರ್ಯಾಂಡ್",
+        "isShowHome": "ಮುಖಪುಟದಲ್ಲಿ ತೋರಿಸಿ",
+        "categoryName": "ವರ್ಗ ID ಗಳು",
+        "brandName": "ಬ್ರ್ಯಾಂಡ್",
+        "collectionId": "ಕಲೆಕ್ಷನ್",
+        "collectionName": "ಕಲೆಕ್ಷನ್",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "delegate_AppUser_Id": "ಪ್ರತಿನಿಧಿ ಬಳಕೆದಾರ",
+        "delegate_AppUser_Name": "ಪ್ರತಿನಿಧಿ ಬಳಕೆದಾರ",
+        "approver_VendorId": "ಅನುಮೋದಕ (ಮಾರಾಟಗಾರ)",
+        "approver_VendorName": "ಅನುಮೋದಕ (ಮಾರಾಟಗಾರ)",
+        "approver_SystemId": "ಅನುಮೋದಕ (ಸಿಸ್ಟಮ್)",
+        "trackStock": "ಸ್ಟಾಕ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+        "stockQty": "ಸ್ಟಾಕ್ ಪ್ರಮಾಣ",
+        "lowStockThreshold": "ಕಡಿಮೆ ಸ್ಟಾಕ್ ಮಿತಿ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಉತ್ಪನ್ನ",
+        "Step1": "ಉತ್ಪನ್ನದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "ಸೇರಿಸಲಾಗುತ್ತಿದೆ...",
+    "outOfStock": "ಸ್ಟಾಕ್ ಇಲ್ಲ",
+    "addToCart": "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
+    "buyNow": "ಈಗಲೇ ಖರೀದಿಸಿ",
+    "viewProduct": "ಉತ್ಪನ್ನ ನೋಡಿ",
+    "addedToCart": "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ",
+    "addedToCartDetail": "{{name}} ನಿಮ್ಮ ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.",
+    "failed": "ವಿಫಲವಾಗಿದೆ",
+    "failedToAddToCart": "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "failedToProceed": "ಮುಂದುವರಿಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "stockLimit": "ಸ್ಟಾಕ್ ಮಿತಿ",
+    "stockLimitDetail": "{{name}} ಸ್ಟಾಕ್‌ನಲ್ಲಿ ಕೇವಲ {{qty}} ಉಳಿದಿವೆ.",
+    "stock": {
+      "outOfStock": "ಸ್ಟಾಕ್ ಇಲ್ಲ",
+      "lowStock": "ಕೇವಲ {{qty}} ಉಳಿದಿವೆ",
+      "inStock": "ಸ್ಟಾಕ್‌ನಲ್ಲಿದೆ"
+    },
+    "sale": "ಸೇಲ್",
+    "offSuffix": "% ರಿಯಾಯಿತಿ",
+    "filters": "ಫಿಲ್ಟರ್‌ಗಳು",
+    "clearAll": "ಎಲ್ಲವನ್ನೂ ತೆರವುಗೊಳಿಸಿ",
+    "clearAllCaps": "ಎಲ್ಲವನ್ನೂ ತೆರವುಗೊಳಿಸಿ",
+    "closeFilters": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮುಚ್ಚಿ",
+    "category": "ವರ್ಗ",
+    "brand": "ಬ್ರ್ಯಾಂಡ್",
+    "rating": "ರೇಟಿಂಗ್",
+    "price": "ಬೆಲೆ",
+    "showProduct": "{{count}} ಉತ್ಪನ್ನ ತೋರಿಸಿ",
+    "showProducts": "{{count}} ಉತ್ಪನ್ನಗಳನ್ನು ತೋರಿಸಿ",
+    "categoryNotFound": "ವರ್ಗ ಕಂಡುಬಂದಿಲ್ಲ",
+    "categoryNotFoundText": "ಈ ವರ್ಗದ ಹೆಸರು ಬದಲಾಗಿರಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಿರಬಹುದು.",
+    "brandNotFound": "ಬ್ರ್ಯಾಂಡ್ ಕಂಡುಬಂದಿಲ್ಲ",
+    "brandNotFoundText": "ಈ ಬ್ರ್ಯಾಂಡ್‌ನ ಹೆಸರು ಬದಲಾಗಿರಬಹುದು ಅಥವಾ ಅದನ್ನು ತೆಗೆದುಹಾಕಿರಬಹುದು.",
+    "collectionNotFound": "ಕಲೆಕ್ಷನ್ ಕಂಡುಬಂದಿಲ್ಲ",
+    "collectionNotFoundText": "ಈ ಕಲೆಕ್ಷನ್‌ನ ಹೆಸರು ಬದಲಾಗಿರಬಹುದು ಅಥವಾ ಅದನ್ನು ತೆಗೆದುಹಾಕಿರಬಹುದು.",
+    "viewAllProducts": "ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ",
+    "clearFilters": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ",
+    "noProductsFound": "ಯಾವುದೇ ಉತ್ಪನ್ನ ಕಂಡುಬಂದಿಲ್ಲ",
+    "noProductsFoundText": "ಫಿಲ್ಟರ್‌ಗಳು ಅಥವಾ ಹುಡುಕಾಟ ಪದವನ್ನು ಬದಲಿಸಿ ನೋಡಿ.",
+    "reset": "ರೀಸೆಟ್",
+    "showLess": "ಕಡಿಮೆ ತೋರಿಸಿ",
+    "moreCount": "+{{count}} ಇನ್ನಷ್ಟು",
+    "selectedFilters": "ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳು:",
+    "filtersColon": "ಫಿಲ್ಟರ್‌ಗಳು:",
+    "activeFilters": "ಸಕ್ರಿಯ ಫಿಲ್ಟರ್‌ಗಳು",
+    "removeFilter": "{{label}} ಫಿಲ್ಟರ್ ತೆಗೆದುಹಾಕಿ",
+    "searchProducts": "ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ",
+    "sortBy": "ಈ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ",
+    "productsPerRow": "ಪ್ರತಿ ಸಾಲಿಗೆ ಉತ್ಪನ್ನಗಳು",
+    "perRow": "ಪ್ರತಿ ಸಾಲಿಗೆ {{cols}}",
+    "listView": "ಪಟ್ಟಿ ವೀಕ್ಷಣೆ",
+    "openFilters": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+    "toolbarProductSingular": "ಉತ್ಪನ್ನ ಕಂಡುಬಂದಿದೆ",
+    "toolbarProductPlural": "ಉತ್ಪನ್ನಗಳು ಕಂಡುಬಂದಿವೆ",
+    "toolbarProductSingularShort": "ಉತ್ಪನ್ನ",
+    "toolbarProductPluralShort": "ಉತ್ಪನ್ನಗಳು",
+    "toolbarResultSingular": "ಫಲಿತಾಂಶ",
+    "toolbarResultPlural": "ಫಲಿತಾಂಶಗಳು",
+    "sortFeatured": "ವಿಶೇಷ",
+    "sortPriceLowHigh": "ಬೆಲೆ: ಕಡಿಮೆಯಿಂದ ಹೆಚ್ಚು",
+    "sortPriceHighLow": "ಬೆಲೆ: ಹೆಚ್ಚಿನಿಂದ ಕಡಿಮೆ",
+    "sortNameAsc": "ಹೆಸರು: A ಯಿಂದ Z",
+    "previous": "ಹಿಂದಿನದು",
+    "next": "ಮುಂದೆ",
+    "prev": "ಹಿಂದೆ",
+    "previousPage": "ಹಿಂದಿನ ಪುಟ",
+    "nextPage": "ಮುಂದಿನ ಪುಟ",
+    "page": "ಪುಟ {{p}}",
+    "pageOf": "ಪುಟ {{page}} / {{pageCount}}",
+    "showing": "{{total}} ರಲ್ಲಿ {{from}}–{{to}} ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+    "ratingAndAbove": "{{stars}}★ ಮತ್ತು ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು",
+    "productsFallback": "ಉತ್ಪನ್ನಗಳು",
+    "seoDescription": "{{brand}} ನಲ್ಲಿ {{name}} ಖರೀದಿಸಿ. ಸಂಪೂರ್ಣ ಶ್ರೇಣಿಯನ್ನು ನೋಡಿ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ.",
+    "view": {
+      "loadingVariant": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+      "inStock": "ಸ್ಟಾಕ್‌ನಲ್ಲಿದೆ",
+      "limitedTimeOffer": "ಸೀಮಿತ ಅವಧಿಯ ಕೊಡುಗೆ",
+      "inclusiveTaxes": "ಎಲ್ಲಾ ತೆರಿಗೆಗಳು ಸೇರಿ",
+      "discountOffSuffix": "% ರಿಯಾಯಿತಿ",
+      "selectAttr": "{{attr}} ಆಯ್ಕೆಮಾಡಿ",
+      "enquireProducts": "ಉತ್ಪನ್ನಗಳ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ",
+      "minQtyFull": "ಕನಿಷ್ಠ ಆರ್ಡರ್ ಪ್ರಮಾಣ: ",
+      "shippingPrefix": "ಶಿಪ್ಪಿಂಗ್: ₹",
+      "shippingShortPrefix": "ಶಿಪ್ಪಿಂಗ್ ₹",
+      "minOrderShort": "ಕನಿಷ್ಠ ಆರ್ಡರ್ ",
+      "freeShipping": "ಉಚಿತ ಶಿಪ್ಪಿಂಗ್",
+      "contactNote": "ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ಹಿಂಜರಿಯದೆ ಸಂಪರ್ಕಿಸಿ:",
+      "skuLabel": "ಎಸ್‌ಕೆಯು: {{sku}}",
+      "productFallback": "ಉತ್ಪನ್ನ",
+      "imagesAriaLabel": "{{name}} ಚಿತ್ರಗಳು",
+      "close": "ಮುಚ್ಚಿ",
+      "imageAlt": "{{name}} - ಚಿತ್ರ {{index}}",
+      "mediaTypeVideo": "ವೀಡಿಯೊ",
+      "mediaTypeImage": "ಚಿತ್ರ",
+      "showMediaThumb": "{{type}} {{index}} ತೋರಿಸಿ",
+      "description": "ವಿವರಣೆ",
+      "videoTab": "ವೀಡಿಯೊ",
+      "frequentlyBoughtTogether": "ಹೆಚ್ಚಾಗಿ ಜೊತೆಯಾಗಿ ಖರೀದಿಸುವವು",
+      "featuresAndBenefits": "ವೈಶಿಷ್ಟ್ಯಗಳು ಮತ್ತು ಪ್ರಯೋಜನಗಳು",
+      "specification": "ವಿಶೇಷಣ",
+      "otherProducts": "ಇತರ ಉತ್ಪನ್ನಗಳು",
+      "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+      "whatsapp": "WhatsApp",
+      "callUs": "ನಮಗೆ ಕರೆ ಮಾಡಿ",
+      "faqs": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+      "gallery": {
+        "showPicture": "ಚಿತ್ರ {{index}} ತೋರಿಸಿ",
+        "viewPictureFullScreen": "ಚಿತ್ರ {{index}} ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ನೋಡಿ",
+        "goToImage": "ಚಿತ್ರ {{index}} ಗೆ ಹೋಗಿ",
+        "previousImage": "ಹಿಂದಿನ ಚಿತ್ರ",
+        "nextImage": "ಮುಂದಿನ ಚಿತ್ರ",
+        "viewFullScreen": "{{total}} ರಲ್ಲಿ {{type}} {{index}} ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿ ನೋಡಿ"
+      },
+      "reviews": {
+        "title": "ರೇಟಿಂಗ್ ಮತ್ತು ವಿಮರ್ಶೆಗಳು",
+        "ratedOutOf5": "5 ರಲ್ಲಿ {{rating}} ರೇಟಿಂಗ್",
+        "basedOn": "ಆಧಾರದಲ್ಲಿ ",
+        "review": "ವಿಮರ್ಶೆ",
+        "reviewsPlural": "ವಿಮರ್ಶೆಗಳು",
+        "starBreakdown": "{{star}} ನಕ್ಷತ್ರಗಳು: {{count}} ವಿಮರ್ಶೆಗಳು",
+        "verifiedPurchase": "ಪರಿಶೀಲಿತ ಖರೀದಿ",
+        "openMedia": "{{fileName}} ತೆರೆಯಿರಿ",
+        "showMoreReviews": "ಇನ್ನಷ್ಟು ವಿಮರ್ಶೆಗಳನ್ನು ತೋರಿಸಿ",
+        "loadingReviews": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+        "couldNotLoad": "ಈಗ ವಿಮರ್ಶೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+        "loadingReviewsText": "ವಿಮರ್ಶೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ..."
+      },
+      "share": {
+        "share": "ಹಂಚಿಕೊಳ್ಳಿ",
+        "copied": "ನಕಲಿಸಲಾಗಿದೆ",
+        "copyLink": "ಲಿಂಕ್ ನಕಲಿಸಿ",
+        "linkCopied": "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",
+        "linkCopiedDetail": "ಈ ಉತ್ಪನ್ನ ಹಂಚಲು ಎಲ್ಲಿಯಾದರೂ ಅಂಟಿಸಿ.",
+        "couldNotCopy": "ನಕಲಿಸಲಾಗಲಿಲ್ಲ"
+      },
+      "videoCard": {
+        "thumbnailAlt": "ವೀಡಿಯೊ ಥಂಬ್‌ನೇಲ್",
+        "playVideo": "ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ",
+        "videoPlayer": "ವೀಡಿಯೊ ಪ್ಲೇಯರ್"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "ವಿಶ್‌ಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
+      "removeFromWishlist": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ",
+      "added": "ವಿಶ್‌ಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ",
+      "removed": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+      "failedToAdd": "ವಿಶ್‌ಲಿಸ್ಟ್‌ಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "failedToRemove": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "slug": "ಸ್ಲಗ್",
+        "image": "ಚಿತ್ರ",
+        "blogDate": "ಬ್ಲಾಗ್ ದಿನಾಂಕ",
+        "blogDateCalendar": "ಬ್ಲಾಗ್ ದಿನಾಂಕ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "shortDescription": "ಸಂಕ್ಷಿಪ್ತ ವಿವರಣೆ",
+        "longDescription": "ವಿಸ್ತೃತ ವಿವರಣೆ",
+        "blogCategoryId": "ಬ್ಲಾಗ್ ವರ್ಗ",
+        "blogCategoryName": "ಬ್ಲಾಗ್ ವರ್ಗ",
+        "tags": "ಟ್ಯಾಗ್‌ಗಳು",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬ್ಲಾಗ್ ಟೆಸ್ಟ್",
+        "Step1": "ಬ್ಲಾಗ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "designation": "ಹುದ್ದೆ",
+        "description": "ವಿವರಣೆ",
+        "uploadPhoto": "ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ನಾಯಕತ್ವ",
+        "Step1": "ನಾಯಕತ್ವ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "slug": "ಸ್ಲಗ್",
+        "icon": "ಐಕಾನ್",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "isShowHome": "ಮುಖಪುಟದಲ್ಲಿ ತೋರಿಸಿ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬ್ರ್ಯಾಂಡ್",
+        "Step1": "ಬ್ರ್ಯಾಂಡ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "ಬ್ರ್ಯಾಂಡ್‌ಗಳು",
+      "pageTitle": "ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ ಶಾಪ್ ಮಾಡಿ",
+      "subtitle": "ಅನ್ವೇಷಿಸಲು {{count}} ಬ್ರ್ಯಾಂಡ್‌ಗಳು",
+      "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಬ್ರ್ಯಾಂಡ್‌ಗಳಿಲ್ಲ",
+      "emptyText": "ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ - ಹೊಸ ಬ್ರ್ಯಾಂಡ್‌ಗಳು ಬರಲಿವೆ."
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "slug": "ಸ್ಲಗ್",
+        "icon": "ಐಕಾನ್",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "isShowHome": "ಮುಖಪುಟದಲ್ಲಿ ತೋರಿಸಿ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಕಲೆಕ್ಷನ್",
+        "Step1": "ಸಂಗ್ರಹದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "ಕಲೆಕ್ಷನ್‌ಗಳು",
+      "pageTitle": "ಕಲೆಕ್ಷನ್ ಪ್ರಕಾರ ಶಾಪ್ ಮಾಡಿ",
+      "subtitle": "ಅನ್ವೇಷಿಸಲು {{count}} ಕಲೆಕ್ಷನ್‌ಗಳು",
+      "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಕಲೆಕ್ಷನ್‌ಗಳಿಲ್ಲ",
+      "emptyText": "ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ - ಹೊಸ ಕಲೆಕ್ಷನ್‌ಗಳು ಬರಲಿವೆ."
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "productId": "ಉತ್ಪನ್ನ",
+        "appUserId": "ಆ್ಯಪ್ ಬಳಕೆದಾರ ID",
+        "rating": "ರೇಟಿಂಗ್",
+        "comment": "ಕಾಮೆಂಟ್",
+        "isApproved": "ಅನುಮೋದಿತ",
+        "isReject": "ತಿರಸ್ಕೃತ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "buyOrderId": "ಖರೀದಿ ಆರ್ಡರ್ ID",
+        "orderSubId": "ಆರ್ಡರ್ ಉಪ ID",
+        "image": "ಲಗತ್ತು",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಉತ್ಪನ್ನ ವಿಮರ್ಶೆ",
+        "Step1": "ವಿಮರ್ಶೆ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಮಾರಾಟಗಾರರ ಹೆಸರು",
+        "vendorCode": "ಮಾರಾಟಗಾರ ಕೋಡ್",
+        "businessType": "ವ್ಯಾಪಾರದ ಪ್ರಕಾರ",
+        "slug": "ಸ್ಲಗ್",
+        "domain": "ಡೊಮೇನ್",
+        "email": "ಇಮೇಲ್",
+        "mobile": "ಮೊಬೈಲ್",
+        "addressLine": "ವಿಳಾಸದ ಸಾಲು",
+        "city": "ನಗರ",
+        "state": "ರಾಜ್ಯ",
+        "country": "ದೇಶ",
+        "pincode": "ಪಿನ್‌ಕೋಡ್",
+        "gstNumber": "GST ಸಂಖ್ಯೆ",
+        "commissionPercent": "ಕಮಿಷನ್ ಶೇಕಡಾ",
+        "subscriptionPlan": "ಚಂದಾದಾರಿಕೆ ಯೋಜನೆ",
+        "subscriptionExpiryDate": "ಚಂದಾದಾರಿಕೆ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "subscriptionExpiryDateCalendar": "ಚಂದಾದಾರಿಕೆ ಮುಕ್ತಾಯ ದಿನಾಂಕ",
+        "isApproved": "ಅನುಮೋದಿತ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "importDataId": "ಇಂಪೋರ್ಟ್ ಡೇಟಾ ID",
+        "password": "ಪಾಸ್‌ವರ್ಡ್ ಹ್ಯಾಶ್",
+        "photo": "ಫೋಟೋ",
+        "roleId": "ಪಾತ್ರ",
+        "roleName": "ಪಾತ್ರ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ವೆಂಡರ್",
+        "Step1": "ಮಾರಾಟಗಾರರ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "title": "ಶೀರ್ಷಿಕೆ",
+        "description": "ವಿವರಣೆ",
+        "schemaId": "ಸ್ಕೀಮಾ ID",
+        "type": "ಪ್ರಕಾರ",
+        "imageUrl": "ಚಿತ್ರದ URL",
+        "url": "ಲಿಂಕ್ (URL)",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಸ್ಕೀಮಾ ವಿವರ",
+        "Step1": "ಸ್ಕೀಮಾ ವಿವರ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "subTitle": "ಉಪಶೀರ್ಷಿಕೆ",
+        "description": "ವಿವರಣೆ",
+        "image": "ಚಿತ್ರ",
+        "foundedYear": "ಸ್ಥಾಪನೆಯ ವರ್ಷ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ",
+        "address": "ವಿಳಾಸ",
+        "locationUrl": "ಸ್ಥಳದ ಲಿಂಕ್",
+        "mobile": "ಮೊಬೈಲ್"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ನಮ್ಮ ಬಗ್ಗೆ",
+        "Step1": "ನಮ್ಮ ಬಗ್ಗೆ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "subTitle": "ಉಪಶೀರ್ಷಿಕೆ",
+        "description": "ವಿವರಣೆ",
+        "image": "ಚಿತ್ರ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ನಿಯಮಗಳು",
+        "Step1": "ನಿಯಮಗಳ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "subTitle": "ಉಪಶೀರ್ಷಿಕೆ",
+        "description": "ವಿವರಣೆ",
+        "image": "ಚಿತ್ರ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಗೌಪ್ಯತಾ ನೀತಿ",
+        "Step1": "ಗೌಪ್ಯತಾ ನೀತಿಯ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಹೆಸರು",
+        "slug": "ಸ್ಲಗ್",
+        "images": "ಚಿತ್ರಗಳು",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಚಿತ್ರ ದಾಖಲೆ",
+        "Step1": "ಚಿತ್ರ ದಾಖಲೆ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "ಈಗಲೇ ಖರೀದಿಸಿ",
+    "helpCenter": "ಸಹಾಯ ಕೇಂದ್ರ",
+    "trackOrder": "ಆರ್ಡರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+    "allCategories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
+    "dealHelp": "ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ ಬೇಕೇ? ತಜ್ಞರೊಂದಿಗೆ ಮಾತನಾಡಿ",
+    "cart": "ಕಾರ್ಟ್",
+    "myOrders": "ನನ್ನ ಆರ್ಡರ್‌ಗಳು",
+    "wishlist": "ವಿಶ್‌ಲಿಸ್ಟ್",
+    "logout": "ಲಾಗ್ಔಟ್",
+    "login": "ಲಾಗಿನ್",
+    "account": "ಖಾತೆ",
+    "searchPlaceholder": "ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ...",
+    "searchDialogTitle": "ನೀವು ಯಾವುದರ ಬಗ್ಗೆ ತಿಳಿಯಲು ಬಯಸುತ್ತೀರಿ?",
+    "searchDialogPlaceholder": "ಇನ್ನಷ್ಟು ಉತ್ಪನ್ನಗಳನ್ನು ಇಲ್ಲಿ ನೋಡಿ",
+    "searchDialogButton": "ಇನ್ನಷ್ಟು ನೋಡಿ",
+    "searchDialogMinChars": "ಹುಡುಕಲು ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳನ್ನು ನಮೂದಿಸಿ.",
+    "viewAllResults": "ಎಲ್ಲಾ ಫಲಿತಾಂಶಗಳನ್ನು ನೋಡಿ",
+    "home": "ಮುಖಪುಟ",
+    "products": "ಉತ್ಪನ್ನಗಳು",
+    "about": "ನಮ್ಮ ಬಗ್ಗೆ",
+    "contact": "ಸಂಪರ್ಕ",
+    "blogs": "ಬ್ಲಾಗ್‌ಗಳು",
+    "faqs": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು"
+  },
+  "footer": {
+    "description": "{{brand}} ಆಹಾರ ಮತ್ತು ಪಾನೀಯ ಹಾಗೂ ಔಷಧ ಉದ್ಯಮಗಳಿಗೆ ಸುಧಾರಿತ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ನೀಡುವ ವಿಶೇಷ ಬ್ರ್ಯಾಂಡ್; ಗುಣಮಟ್ಟ, ಸುರಕ್ಷತೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆಯ ಅತ್ಯುನ್ನತ ಮಾನದಂಡಗಳನ್ನು ಪೂರೈಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.",
+    "whyUs": "ನಾವೇ ಏಕೆ?",
+    "followUs": "ನಮ್ಮನ್ನು ಫಾಲೋ ಮಾಡಿ",
+    "shopHeading": "ಶಾಪ್",
+    "companyHeading": "ಕಂಪನಿ",
+    "quickLinksHeading": "ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು",
+    "supportHeading": "ಸಹಾಯ",
+    "home": "ಮುಖಪುಟ",
+    "products": "ಉತ್ಪನ್ನಗಳು",
+    "blogs": "ಬ್ಲಾಗ್‌ಗಳು",
+    "aboutUs": "ನಮ್ಮ ಬಗ್ಗೆ",
+    "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "faqs": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+    "myOrders": "ನನ್ನ ಆರ್ಡರ್‌ಗಳು",
+    "wishlist": "ವಿಶ್‌ಲಿಸ್ಟ್",
+    "login": "ಲಾಗಿನ್",
+    "privacyPolicy": "ಗೌಪ್ಯತಾ ನೀತಿ",
+    "termsConditions": "ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",
+    "headOffice": "ಮುಖ್ಯ ಕಚೇರಿ",
+    "headOfficeAddress": "2972 Westheimer Rd, Santa Ana, Illinois 85486",
+    "newsletterTitle": "ಸುದ್ದಿಪತ್ರ",
+    "newsletterText": "ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಆದ್ಯತೆಗಳನ್ನು ಬದಲಿಸಬಹುದು ಮತ್ತು ಚಂದಾದಾರರಾಗಬಹುದು.",
+    "newsletterPlaceholder": "ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+    "subscribe": "ಚಂದಾದಾರರಾಗಿ",
+    "tagline": "ಸುಧಾರಿತ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳು",
+    "copyright": "© {{year}} {{brand}} ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
+  },
+  "home": {
+    "shopNow": "ಈಗಲೇ ಖರೀದಿಸಿ",
+    "contactUs": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "viewAll": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ",
+    "trust": {
+      "shippingTitle": "ಉಚಿತ ಶಿಪ್ಪಿಂಗ್",
+      "shippingText": "₹500 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಆರ್ಡರ್‌ಗಳಿಗೆ",
+      "paymentsTitle": "ಸುರಕ್ಷಿತ ಪಾವತಿ",
+      "paymentsText": "Razorpay ಮೂಲಕ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ ಅಥವಾ ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ",
+      "ordersTitle": "ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+      "ordersText": "ನನ್ನ ಆರ್ಡರ್‌ಗಳಲ್ಲಿ ಪ್ರತಿ ಆರ್ಡರ್ ಅನ್ನು ಗಮನಿಸಿ",
+      "supportTitle": "ಗ್ರಾಹಕ ಸಹಾಯ",
+      "supportText": "ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ಸಂಪರ್ಕ ಪುಟದಿಂದ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ"
+    },
+    "gridShowcase": {
+      "title": "ವಿಶೇಷ ಉತ್ಪನ್ನಗಳು"
+    },
+    "featureSpotlight": {
+      "title": "ವಿಶೇಷ ಆಯ್ಕೆಗಳು"
+    },
+    "promo": {
+      "specialOffer": "ವಿಶೇಷ ಕೊಡುಗೆ",
+      "orderToday": "ಸ್ಟಾಕ್ ಇರುವಾಗಲೇ ಇಂದೇ ಆರ್ಡರ್ ಮಾಡಿ.",
+      "bestPrice": "ಉತ್ತಮ ಬೆಲೆ",
+      "offSuffix": "{{discount}}% ರಿಯಾಯಿತಿ",
+      "orderTodayWithBrand": "{{brand}} ನಿಂದ. ಸ್ಟಾಕ್ ಇರುವಾಗಲೇ ಇಂದೇ ಆರ್ಡರ್ ಮಾಡಿ."
+    },
+    "collection": {
+      "title": "ವರ್ಗ"
+    },
+    "brands": {
+      "title": "ಬ್ರ್ಯಾಂಡ್‌ಗಳು"
+    },
+    "collections": {
+      "title": "ಕಲೆಕ್ಷನ್‌ಗಳು"
+    },
+    "newArrivals": {
+      "title": "ಹೊಸ ಆಗಮನಗಳು"
+    },
+    "about": {
+      "eyebrow": "ನಮ್ಮ ಕಂಪನಿಯ ಬಗ್ಗೆ",
+      "heading": "ನಂಬಬಹುದಾದ ಗುಣಮಟ್ಟ, ಅವಲಂಬಿಸಬಹುದಾದ ಸೇವೆ",
+      "moreAboutUs": "ನಮ್ಮ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು",
+      "highlight1": "ಗುಣಮಟ್ಟದ ಮಾನದಂಡವನ್ನು ನಾವು ನಿಗದಿಪಡಿಸುತ್ತೇವೆ",
+      "highlight2": "ನಿಮ್ಮ ನಿರೀಕ್ಷೆಗಳನ್ನು ಮೀರುವುದೇ ನಮ್ಮ ಗುರಿ",
+      "pillShort1": "ಮಾನದಂಡ ನಿಗದಿ",
+      "pillShort2": "ನಿರೀಕ್ಷೆಗಳನ್ನು ಮೀರಿ",
+      "pillShorter1": "ವಿಶ್ವಾಸಾರ್ಹ ಮಾನದಂಡ",
+      "pillShorter2": "ಗ್ರಾಹಕರೇ ಮೊದಲು",
+      "establishedLabel": "ಸ್ಥಾಪನೆ",
+      "clientSatisfaction": "ಗ್ರಾಹಕರ ತೃಪ್ತಿ",
+      "happyClients": "ಸಂತೃಪ್ತ ಗ್ರಾಹಕರು",
+      "aboutUsAlt": "ನಮ್ಮ ಬಗ್ಗೆ",
+      "about1Alt": "ನಮ್ಮ ಬಗ್ಗೆ 1",
+      "about2Alt": "ನಮ್ಮ ಬಗ್ಗೆ 2",
+      "client1Alt": "ಗ್ರಾಹಕ 1",
+      "client2Alt": "ಗ್ರಾಹಕ 2",
+      "client3Alt": "ಗ್ರಾಹಕ 3",
+      "joinClients": "ವಿಶ್ವದಾದ್ಯಂತ ನಮ್ಮ 60000+ ಸಂತೃಪ್ತ ಗ್ರಾಹಕರೊಂದಿಗೆ ಸೇರಿ",
+      "paragraph1": "{{brand}} ಆಹಾರ ಮತ್ತು ಪಾನೀಯ ಹಾಗೂ ಔಷಧ ಉದ್ಯಮಗಳಿಗೆ ಸುಧಾರಿತ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ನೀಡುವ ವಿಶೇಷ ಬ್ರ್ಯಾಂಡ್; ಗುಣಮಟ್ಟ, ಸುರಕ್ಷತೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆಯ ಅತ್ಯುನ್ನತ ಮಾನದಂಡಗಳನ್ನು ಪೂರೈಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.",
+      "paragraph2": "ನಾವೀನ್ಯತೆ ಮತ್ತು ವಿಜ್ಞಾನ ಆಧಾರಿತ ಎಂಜಿನಿಯರಿಂಗ್‌ಗೆ ಒತ್ತು ನೀಡಿ ಸ್ಥಾಪಿತವಾದ {{brand}}, ಅತಿ ಮುಖ್ಯವಾದ ಫಿಲ್ಟ್ರೇಶನ್ ಅಗತ್ಯಗಳಿಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಪಾಲುದಾರನಾಗಿ ನಿರಂತರವಾಗಿ ಬೆಳೆಯುತ್ತಿದೆ."
+    },
+    "strengths": {
+      "eyebrow": "ನಮ್ಮನ್ನೇ ಏಕೆ ಆಯ್ಕೆ ಮಾಡಬೇಕು",
+      "heading": "ನಮ್ಮ ಸಾಮರ್ಥ್ಯಗಳು",
+      "paragraph": "ದೀರ್ಘ ಅನುಭವ, ಸುಧಾರಿತ R&D, ಪ್ರಮಾಣೀಕರಣಗಳು ಮತ್ತು ಗ್ರಾಹಕ-ಕೇಂದ್ರಿತ ಪರಿಹಾರಗಳು ನಮ್ಮನ್ನು ಫಿಲ್ಟ್ರೇಶನ್‌ನಲ್ಲಿ ಮುಂಚೂಣಿಯಲ್ಲಿರಿಸುತ್ತವೆ.",
+      "alt": "ನಮ್ಮ ಸಾಮರ್ಥ್ಯಗಳು",
+      "performanceTitle": "ಅಸಾಧಾರಣ ಫಿಲ್ಟ್ರೇಶನ್ ಕಾರ್ಯಕ್ಷಮತೆ",
+      "performanceText": "ವಿವಿಧ ಬಳಕೆಗಳಿಗೆ ಸ್ವಚ್ಛ, ಶುದ್ಧ ಫಲಿತಾಂಶಗಳು",
+      "complianceTitle": "ನಿಯಮ ಪಾಲನೆ",
+      "complianceText": "ಉದ್ಯಮದ ಅತ್ಯುನ್ನತ ಮಾನದಂಡಗಳನ್ನು ಪೂರೈಸುವ ಪರಿಹಾರಗಳು",
+      "customTitle": "ಕಸ್ಟಮೈಸ್ಡ್ ಪರಿಹಾರಗಳು",
+      "customText": "ನಿಮ್ಮ ನಿರ್ದಿಷ್ಟ ಅಗತ್ಯಗಳಿಗೆ ತಕ್ಕಂತೆ",
+      "reliableTitle": "ವಿಶ್ವಾಸಾರ್ಹ ತಂತ್ರಜ್ಞಾನ",
+      "reliableText": "ಉತ್ಪನ್ನದ ಶುದ್ಧತೆ ಕಾಪಾಡಿ ಮಾಲಿನ್ಯ ತಡೆಯುತ್ತದೆ"
+    },
+    "brandFeatures": {
+      "eyebrow": "ನಂಬಿಕೆ ಮತ್ತು ನಾವೀನ್ಯತೆಯ ಮೇಲೆ ನಿರ್ಮಿತ",
+      "heading": "ಬ್ರ್ಯಾಂಡ್ ವೈಶಿಷ್ಟ್ಯಗಳು",
+      "paragraph": "ನಮ್ಮ ಬ್ರ್ಯಾಂಡ್ ದೀರ್ಘ ಅನುಭವ, ಆಧುನಿಕ ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ಫಿಲ್ಟ್ರೇಶನ್‌ನಲ್ಲಿ ಶ್ರೇಷ್ಠತೆಗಾಗಿ ನಿರಂತರ ಪ್ರಯತ್ನದ ಸಂಕೇತ.",
+      "yearsTitle": "35+ ವರ್ಷಗಳು, ಫಿಲ್ಟ್ರೇಶನ್‌ನಲ್ಲಿ ಮುಂಚೂಣಿ",
+      "yearsText": "ಸ್ಥಿರ ಮತ್ತು ಸಾಬೀತಾದ ಫಿಲ್ಟ್ರೇಶನ್ ಫಲಿತಾಂಶಗಳನ್ನು ನೀಡುವ ವಿಶ್ವಾಸಾರ್ಹ ಪರಿಣತಿ.",
+      "rdTitle": "ಸ್ವಂತ R&D ಸಾಮರ್ಥ್ಯ",
+      "rdText": "ಉತ್ತಮ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳಿಗಾಗಿ ನಿರಂತರ ನಾವೀನ್ಯತೆ.",
+      "deliveryTitle": "ಸಮಯಕ್ಕೆ ಸರಿಯಾದ ಡೆಲಿವರಿ",
+      "deliveryText": "ಮಾತು ಕೊಟ್ಟಂತೆ ಯಾವಾಗಲೂ ವಿಶ್ವಾಸಾರ್ಹ ಡೆಲಿವರಿ.",
+      "rangeTitle": "ವ್ಯಾಪಕ ಶ್ರೇಣಿ",
+      "rangeText": "ವಿವಿಧ ಬಳಕೆ ಮತ್ತು ಅಗತ್ಯಗಳಿಗೆ ಫಿಲ್ಟ್ರೇಶನ್ ಆಯ್ಕೆಗಳು.",
+      "serviceTitle": "ಮಾರಾಟದ ನಂತರದ ಸೇವೆ",
+      "serviceText": "ಖರೀದಿಯ ನಂತರ ಪ್ರತಿ ಉತ್ಪನ್ನಕ್ಕೂ ಮೀಸಲಾದ ಸಹಾಯ.",
+      "reachTitle": "ಜಾಗತಿಕ ವ್ಯಾಪ್ತಿ",
+      "reachText": "ವಿಶ್ವಾಸಾರ್ಹ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳೊಂದಿಗೆ ವಿಶ್ವದಾದ್ಯಂತ ಗ್ರಾಹಕರ ಸೇವೆ."
+    },
+    "blogs": {
+      "eyebrow": "ಒಳನೋಟಗಳು ಮತ್ತು ನಾವೀನ್ಯತೆಗಳು",
+      "heading": "ನಮ್ಮ ಬ್ಲಾಗ್‌ನಿಂದ ಇತ್ತೀಚಿನವು",
+      "paragraph": "ಪ್ರತಿ ಉದ್ಯಮಕ್ಕೆ ಫಿಲ್ಟ್ರೇಶನ್ ಕುರಿತ ಟ್ರೆಂಡ್‌ಗಳು, ಸಲಹೆಗಳು ಮತ್ತು ತಜ್ಞರ ಅಭಿಪ್ರಾಯಗಳನ್ನು ತಿಳಿಯಿರಿ."
+    },
+    "newsletter": {
+      "eyebrow": "ಮಾಹಿತಿ ಪಡೆಯುತ್ತಿರಿ",
+      "heading": "ನಮ್ಮ ಸುದ್ದಿಪತ್ರಕ್ಕೆ ಸೇರಿ",
+      "paragraph": "ಹೊಸ ಉತ್ಪನ್ನಗಳು, ವಿಶೇಷ ಕೊಡುಗೆಗಳು ಮತ್ತು ರಿಯಾಯಿತಿಗಳ ಇತ್ತೀಚಿನ ಮಾಹಿತಿಯನ್ನು ಪ್ರತಿ ವಾರ ನೇರವಾಗಿ ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪಡೆಯಿರಿ.",
+      "paragraphShort": "ಹೊಸ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಕೊಡುಗೆಗಳು, ನೇರವಾಗಿ ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ.",
+      "emailLabel": "ಇಮೇಲ್ ವಿಳಾಸ",
+      "placeholder": "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ",
+      "clearEmail": "ಇಮೇಲ್ ತೆರವುಗೊಳಿಸಿ",
+      "subscribe": "ಚಂದಾದಾರರಾಗಿ",
+      "privacy": "ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ನಾವು ಗೌರವಿಸುತ್ತೇವೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಅನ್‌ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ.",
+      "subscribeAlt": "ಸುದ್ದಿಪತ್ರಕ್ಕೆ ಚಂದಾದಾರರಾಗಿ",
+      "cardHeading": "ನಮ್ಮ ಸ್ಟೋರ್‌ಗೆ ಸೇರಿ",
+      "offBadge": "ಸೇಲ್",
+      "visualCaption": "ಪ್ರತಿ ವಾರ ಹೊಸ ಡೀಲ್‌ಗಳು",
+      "freeShippingTitle": "ಉಚಿತ ಶಿಪ್ಪಿಂಗ್",
+      "freeShippingText": "ಪ್ರತಿ ಆರ್ಡರ್‌ಗೂ ಉಚಿತ ಡೆಲಿವರಿ, ಕನಿಷ್ಠ ಮೊತ್ತವಿಲ್ಲ.",
+      "secureCheckoutTitle": "ಸುರಕ್ಷಿತ ಚೆಕ್‌ಔಟ್",
+      "secureCheckoutText": "ನಿಮ್ಮ ಪಾವತಿಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿವೆ.",
+      "easyReturnsTitle": "ಸುಲಭ ರಿಟರ್ನ್ಸ್",
+      "easyReturnsText": "30 ದಿನಗಳೊಳಗೆ ತೊಂದರೆರಹಿತ ರಿಟರ್ನ್ಸ್.",
+      "exclusiveDiscountsTitle": "ವಿಶೇಷ ರಿಯಾಯಿತಿಗಳು",
+      "exclusiveDiscountsText": "ಚಂದಾದಾರರಿಗೆ ಮಾತ್ರ ಕೂಪನ್ ಕೋಡ್‌ಗಳು ಮತ್ತು ಸೇಲ್‌ಗೆ ಮುಂಚಿತ ಪ್ರವೇಶ.",
+      "sending": "ಚಂದಾದಾರರಾಗುತ್ತಿದೆ...",
+      "success": "ಧನ್ಯವಾದಗಳು! ನೀವು ಈಗ ನಮ್ಮ ಸುದ್ದಿಪತ್ರಕ್ಕೆ ಚಂದಾದಾರರಾಗಿದ್ದೀರಿ.",
+      "already": "ನೀವು ಈಗಾಗಲೇ ನಮ್ಮ ಸುದ್ದಿಪತ್ರಕ್ಕೆ ಚಂದಾದಾರರಾಗಿದ್ದೀರಿ.",
+      "invalid": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.",
+      "failed": "ಈಗ ಚಂದಾದಾರರನ್ನಾಗಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    },
+    "clients": {
+      "eyebrow": "ಪ್ರಮುಖ ಬ್ರ್ಯಾಂಡ್‌ಗಳ ವಿಶ್ವಾಸ",
+      "heading": "ನಮ್ಮ ಗ್ರಾಹಕರು",
+      "paragraph": "NIRAN ಆಹಾರ, ಔಷಧ, ನೀರು ಮತ್ತು ಇನ್ನಿತರ ಕ್ಷೇತ್ರಗಳ ಉನ್ನತ ಸಂಸ್ಥೆಗಳೊಂದಿಗೆ ಪಾಲುದಾರಿಕೆ ಹೊಂದಿದೆ— ಯಶಸ್ಸು ಮತ್ತು ದೀರ್ಘಕಾಲೀನ ಸಂಬಂಧಗಳನ್ನು ನಿರ್ಮಿಸುವ ಸಾಬೀತಾದ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ನೀಡುತ್ತದೆ.",
+      "logoAlt": "ಗ್ರಾಹಕರ ಲೋಗೋ"
+    },
+    "testimonials": {
+      "eyebrow": "ಗ್ರಾಹಕರ ಮಾತು",
+      "heading": "ನಮ್ಮ ಪಾಲುದಾರರು ಏನು ಹೇಳುತ್ತಾರೆ",
+      "paragraph": "ನೈಜ ಯಶಸ್ಸು, ವಿಶ್ವಾಸಾರ್ಹ ಫಲಿತಾಂಶಗಳು—ನಾವು ಸೇವೆ ನೀಡುವವರಿಂದಲೇ ಕೇಳಿ.",
+      "viewAll": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "ಕಾರ್ಟ್",
+      "orderSummary": "ಆರ್ಡರ್ ಸಾರಾಂಶ",
+      "proceedToCheckout": "ಚೆಕ್‌ಔಟ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ",
+      "emptyTitle": "ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ",
+      "viewProducts": "ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ"
+    },
+    "item": {
+      "remove": "ತೆಗೆದುಹಾಕಿ",
+      "removing": "ತೆಗೆದುಹಾಕಲಾಗುತ್ತಿದೆ...",
+      "removeItem": "ವಸ್ತು ತೆಗೆದುಹಾಕಿ"
+    },
+    "voucher": {
+      "placeholderDiscount": "ರಿಯಾಯಿತಿ ವೋಚರ್",
+      "placeholderEnter": "ವೋಚರ್ ಕೋಡ್ ನಮೂದಿಸಿ",
+      "placeholderCode": "ರಿಯಾಯಿತಿ ವೋಚರ್ ಕೋಡ್",
+      "haveVoucher": "ವೋಚರ್ ಇದೆಯೇ?",
+      "apply": "ಅನ್ವಯಿಸಿ",
+      "applyVoucher": "ವೋಚರ್ ಅನ್ವಯಿಸಿ",
+      "checking": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+      "viewAvailableCoupons": "ಲಭ್ಯವಿರುವ ಕೂಪನ್‌ಗಳನ್ನು ನೋಡಿ",
+      "applied": "ಕೂಪನ್ {{code}} ಅನ್ವಯಿಸಲಾಗಿದೆ",
+      "remove": "ತೆಗೆದುಹಾಕಿ",
+      "clear": "ತೆರವುಗೊಳಿಸಿ"
+    },
+    "summary": {
+      "subtotal": "ಉಪಮೊತ್ತ",
+      "shipping": "ಶಿಪ್ಪಿಂಗ್",
+      "free": "ಉಚಿತ",
+      "tax": "ತೆರಿಗೆ",
+      "discount": "ರಿಯಾಯಿತಿ ({{code}})",
+      "total": "ಒಟ್ಟು",
+      "note": "ಶಿಪ್ಪಿಂಗ್ ಮತ್ತು ತೆರಿಗೆಗಳನ್ನು ಚೆಕ್‌ಔಟ್‌ನಲ್ಲಿ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ",
+      "pending": "ಚೆಕ್‌ಔಟ್‌ನಲ್ಲಿ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ"
+    },
+    "delivery": {
+      "checkLabel": "ಡೆಲಿವರಿ ಮತ್ತು GST ಪರಿಶೀಲಿಸಿ",
+      "placeholderPincode": "ಪಿನ್‌ಕೋಡ್ ನಮೂದಿಸಿ",
+      "placeholderCheckPincode": "ಡೆಲಿವರಿ ಪಿನ್‌ಕೋಡ್ ಪರಿಶೀಲಿಸಿ",
+      "deliveryPincodeLabel": "ಡೆಲಿವರಿ ಪಿನ್‌ಕೋಡ್",
+      "checking": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+      "check": "ಪರಿಶೀಲಿಸಿ",
+      "deliversTo": "{{pinCode}} ಗೆ ಡೆಲಿವರಿ",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " ಸುಮಾರು {{days}} ದಿನಗಳಲ್ಲಿ",
+      "intraNote": "CGST + SGST ಅನ್ವಯಿಸುತ್ತದೆ (ಅಂಗಡಿಯ ಅದೇ ರಾಜ್ಯ).",
+      "interNote": "IGST ಅನ್ವಯಿಸುತ್ತದೆ (ಬೇರೆ ರಾಜ್ಯ).",
+      "exportNote": "GST ಇಲ್ಲ (ಭಾರತದ ಹೊರಗೆ ಡೆಲಿವರಿ).",
+      "defaultNote": "GST ವಿಭಜನೆ (CGST + SGST ಅಥವಾ IGST) ಚೆಕ್‌ಔಟ್‌ನಲ್ಲಿ ನಿಮ್ಮ ವಿಳಾಸದಿಂದ ದೃಢವಾಗುತ್ತದೆ.",
+      "invalidPincode": "ಸರಿಯಾದ 6-ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ ನಮೂದಿಸಿ.",
+      "checkFailed": "ಈಗ ಡೆಲಿವರಿ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "notDeliverable": "ಈ ಪಿನ್‌ಕೋಡ್‌ಗೆ ಡೆಲಿವರಿ ಇಲ್ಲ.",
+      "cannotDeliverHere": "ಇಲ್ಲಿ ಡೆಲಿವರಿ ಸಾಧ್ಯವಿಲ್ಲ",
+      "genericBlocked": "ಕೆಲವು ವಸ್ತುಗಳನ್ನು ಈ ವಿಳಾಸಕ್ಕೆ ಡೆಲಿವರಿ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."
+    },
+    "address": {
+      "firstName": "ಮೊದಲ ಹೆಸರು",
+      "lastName": "ಕೊನೆಯ ಹೆಸರು",
+      "streetAddress": "ಬೀದಿ ವಿಳಾಸ",
+      "houseStreetPlaceholder": "ಮನೆ ಸಂಖ್ಯೆ ಮತ್ತು ಬೀದಿ ಹೆಸರು",
+      "aptPlaceholder": "ಅಪಾರ್ಟ್‌ಮೆಂಟ್, ಸೂಟ್, ಯುನಿಟ್ ಇತ್ಯಾದಿ.",
+      "townCity": "ಪಟ್ಟಣ / ನಗರ",
+      "stateCounty": "ರಾಜ್ಯ / ಜಿಲ್ಲೆ",
+      "postcodeZip": "ಪಿನ್‌ಕೋಡ್ / ZIP",
+      "phone": "ಫೋನ್",
+      "emailAddress": "ಇಮೇಲ್ ವಿಳಾಸ",
+      "default": "ಡೀಫಾಲ್ಟ್",
+      "cancel": "ರದ್ದುಮಾಡಿ",
+      "addNewAddress": "ಹೊಸ ವಿಳಾಸ ಸೇರಿಸಿ",
+      "addNewAddressShort": "+ ಹೊಸ ವಿಳಾಸ ಸೇರಿಸಿ",
+      "required": "ಅಗತ್ಯ",
+      "edit": "ಸಂಪಾದಿಸಿ"
+    },
+    "payment": {
+      "cod": "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ",
+      "codSub": "ಆರ್ಡರ್ ಬಂದಾಗ ಪಾವತಿಸಿ.",
+      "online": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ",
+      "onlineSub": "Razorpay ಮೂಲಕ UPI, ಕಾರ್ಡ್‌ಗಳು, ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ವಾಲೆಟ್‌ಗಳು."
+    },
+    "couponSheet": {
+      "title": "ಕೂಪನ್ ಅನ್ವಯಿಸಿ",
+      "cartTotal": "ಕಾರ್ಟ್ ಒಟ್ಟು ",
+      "addMore": "ಈ ಕೂಪನ್ ಬಳಸಲು ಇನ್ನೂ ₹{{amount}} ಸೇರಿಸಿ",
+      "youSave": "ಈ ಆರ್ಡರ್‌ನಲ್ಲಿ ನೀವು ₹{{amount}} ಉಳಿಸುತ್ತೀರಿ",
+      "validTill": "{{date}} ರವರೆಗೆ ಮಾನ್ಯ",
+      "applied": "ಅನ್ವಯಿಸಲಾಗಿದೆ",
+      "apply": "ಅನ್ವಯಿಸಿ",
+      "noCoupons": "ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಕೂಪನ್ ಲಭ್ಯವಿಲ್ಲ.",
+      "close": "ಮುಚ್ಚಿ",
+      "minOrder": "ಕನಿಷ್ಠ ಆರ್ಡರ್ ₹{{amount}}",
+      "maxDiscount": "ಗರಿಷ್ಠ ರಿಯಾಯಿತಿ ₹{{amount}}",
+      "percentOff": "{{value}}% ರಿಯಾಯಿತಿ",
+      "amountOff": "₹{{value}} ರಿಯಾಯಿತಿ"
+    },
+    "checkout": {
+      "title": "ಚೆಕ್‌ಔಟ್",
+      "stepShipping": "ಶಿಪ್ಪಿಂಗ್",
+      "stepPayment": "ಪಾವತಿ",
+      "stepReview": "ಪರಿಶೀಲನೆ",
+      "stepComplete": "ಪೂರ್ಣ",
+      "stepOf": "ಹಂತ {{current}} / {{total}} · ",
+      "step1Title": "01. ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ",
+      "step2Title": "02. ಪಾವತಿ ವಿಧಾನ",
+      "step3Title": "03. ಆರ್ಡರ್ ಪರಿಶೀಲಿಸಿ",
+      "backToCart": "ಕಾರ್ಟ್‌ಗೆ ಹಿಂದಿರುಗಿ",
+      "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
+      "continue": "ಮುಂದುವರಿಸಿ",
+      "back": "ಹಿಂದೆ",
+      "qty": "ಪ್ರಮಾಣ: {{qty}}",
+      "processing": "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...",
+      "retryPayment": "ಮತ್ತೆ ಪಾವತಿಸಿ",
+      "placingOrder": "ಆರ್ಡರ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+      "placeOrder": "ಆರ್ಡರ್ ಮಾಡಿ",
+      "orderPlacedSuccess": "ಆರ್ಡರ್ ಯಶಸ್ವಿಯಾಗಿ ಮಾಡಲಾಗಿದೆ 🎉",
+      "orderConfirmedText": "ನಿಮ್ಮ ಆರ್ಡರ್ ದೃಢಪಟ್ಟಿದೆ ಮತ್ತು ಶೀಘ್ರದಲ್ಲೇ ಡೆಲಿವರಿ ಆಗುತ್ತದೆ.",
+      "orderIdLabel": "ಆರ್ಡರ್ ID",
+      "totalPaidLabel": "ಒಟ್ಟು ಪಾವತಿಸಿದ್ದು",
+      "estimatedDeliveryLabel": "ಅಂದಾಜು ಡೆಲಿವರಿ",
+      "estimatedDeliveryValue": "3 - 5 ದಿನಗಳು",
+      "downloadInvoice": "ಇನ್‌ವಾಯ್ಸ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "continueShopping": "ಶಾಪಿಂಗ್ ಮುಂದುವರಿಸಿ",
+      "addressRequired": "ವಿಳಾಸ ಅಗತ್ಯ",
+      "fillAllAddressFields": "ಮುಂದುವರಿಯಲು ವಿಳಾಸದ ಎಲ್ಲಾ ಅಗತ್ಯ ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.",
+      "selectOrAddAddress": "ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸೇರಿಸಿ.",
+      "selectAddress": "ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ ಆಯ್ಕೆಮಾಡಿ."
+    },
+    "errors": {
+      "couldNotUpdateQty": "ಪ್ರಮಾಣ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "couldNotRemoveItem": "ವಸ್ತುವನ್ನು ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "couldNotSaveAddress": "ವಿಳಾಸ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "couldNotAddAddress": "ವಿಳಾಸ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "couponRemoved": "ಕೂಪನ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+      "couponRemovedMinBill": "ಕೂಪನ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ - ಕಾರ್ಟ್ ಒಟ್ಟು ಈಗ ಕನಿಷ್ಠ ಬಿಲ್‌ಗಿಂತ ಕಡಿಮೆ ಇದೆ.",
+      "orderFailed": "ಆರ್ಡರ್ ವಿಫಲವಾಗಿದೆ",
+      "orderNotPlaced": "ಆರ್ಡರ್ ಆಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "paymentCancelled": "ಪಾವತಿ ರದ್ದಾಗಿದೆ",
+      "paymentCancelledDetail": "ನಿಮ್ಮ ಆರ್ಡರ್ ಮಾಡಲಾಗಿದೆ, ಪಾವತಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ. ಆರ್ಡರ್ ವಿವರಗಳಿಗೆ ಕರೆದೊಯ್ಯಲಾಗುತ್ತಿದೆ.",
+      "paymentFailed": "ಪಾವತಿ ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "couldNotLoadGateway": "ಪಾವತಿ ಗೇಟ್‌ವೇ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "couldNotStartPayment": "ಪಾವತಿ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "paymentVerificationFailed": "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. ಮೊತ್ತ ಕಡಿತವಾಗಿದ್ದರೆ ಸಹಾಯವನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    },
+    "coupon": {
+      "enterCode": "ಕೂಪನ್ ಕೋಡ್ ನಮೂದಿಸಿ.",
+      "notFound": "ಕೂಪನ್ ಕೋಡ್ ಕಂಡುಬಂದಿಲ್ಲ.",
+      "notActiveYet": "ಈ ಕೂಪನ್ ಇನ್ನೂ ಸಕ್ರಿಯವಾಗಿಲ್ಲ.",
+      "expired": "ಈ ಕೂಪನ್‌ನ ಅವಧಿ ಮುಗಿದಿದೆ.",
+      "addMoreToUse": "ಈ ಕೂಪನ್ ಬಳಸಲು ₹{{minBill}} ಅಥವಾ ಹೆಚ್ಚಿನ ಮೌಲ್ಯದ ವಸ್ತುಗಳನ್ನು ಸೇರಿಸಿ.",
+      "validateFailed": "ಕೂಪನ್ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "cannotBeUsed": "ಈ ಕೂಪನ್ ಅನ್ನು ಈ ಆರ್ಡರ್‌ಗೆ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+      "notApplicable": "ಈ ಕೂಪನ್ ನಿಮ್ಮ ಕಾರ್ಟ್‌ನಲ್ಲಿರುವ ವಸ್ತುಗಳಿಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ."
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "ಖರೀದಿ ಆರ್ಡರ್‌ಗಳು",
+    "status": {
+      "placed": "ಮಾಡಲಾಗಿದೆ",
+      "orderPlaced": "ಆರ್ಡರ್ ಮಾಡಲಾಗಿದೆ",
+      "processing": "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ",
+      "shipped": "ಕಳುಹಿಸಲಾಗಿದೆ",
+      "outForDelivery": "ಡೆಲಿವರಿಗೆ ಹೊರಟಿದೆ",
+      "delivered": "ಡೆಲಿವರಿ ಆಗಿದೆ",
+      "cancelled": "ರದ್ದಾಗಿದೆ",
+      "returnRequested": "ರಿಟರ್ನ್ ವಿನಂತಿಸಲಾಗಿದೆ",
+      "returnApproved": "ರಿಟರ್ನ್ ಅನುಮೋದಿಸಲಾಗಿದೆ",
+      "returnRejected": "ರಿಟರ್ನ್ ತಿರಸ್ಕರಿಸಲಾಗಿದೆ",
+      "returned": "ಹಿಂದಿರುಗಿಸಲಾಗಿದೆ",
+      "refund": "ಮರುಪಾವತಿ",
+      "pending": "ಬಾಕಿ",
+      "failed": "ವಿಫಲವಾಗಿದೆ",
+      "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ"
+    },
+    "list": {
+      "title": "ನನ್ನ ಆರ್ಡರ್‌ಗಳು",
+      "heading": "ಖರೀದಿ ಆರ್ಡರ್‌ಗಳು",
+      "subtitle": "ನಮ್ಮಲ್ಲಿ ಮಾಡಿದ ಎಲ್ಲಾ ಆರ್ಡರ್‌ಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಮತ್ತು ವಿಮರ್ಶಿಸಿ.",
+      "pleaseLogin": "ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳನ್ನು ನೋಡಲು ಲಾಗಿನ್ ಮಾಡಿ",
+      "login": "ಲಾಗಿನ್",
+      "orderId": "ಆರ್ಡರ್ ID",
+      "orderDate": "ಆರ್ಡರ್ ದಿನಾಂಕ",
+      "payment": "ಪಾವತಿ",
+      "totalAmount": "ಒಟ್ಟು ಮೊತ್ತ",
+      "viewDetails": "ವಿವರಗಳನ್ನು ನೋಡಿ",
+      "noOrdersYet": "ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್ ಮಾಡಿಲ್ಲ",
+      "startShopping": "ಶಾಪಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ"
+    },
+    "view": {
+      "orderPrefix": "ಆರ್ಡರ್ {{orderId}}",
+      "orderDetailsTitle": "ಆರ್ಡರ್ ವಿವರಗಳು",
+      "placedOn": "{{date}} ರಂದು ಆರ್ಡರ್ ಮಾಡಲಾಗಿದೆ",
+      "orderTrackingTitle": "ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್",
+      "orderProgress": "ಆರ್ಡರ್ ಪ್ರಗತಿ",
+      "itemsOrderedTitle": "ಆರ್ಡರ್ ಮಾಡಿದ ವಸ್ತುಗಳು",
+      "qty": "ಪ್ರಮಾಣ: {{qty}}",
+      "returnReasonPrefix": "ರಿಟರ್ನ್ ಕಾರಣ: ",
+      "requestedOn": "· {{date}} ರಂದು ವಿನಂತಿಸಲಾಗಿದೆ",
+      "returnItem": "ವಸ್ತು ಹಿಂದಿರುಗಿಸಿ",
+      "leftSuffix": " ({{qty}} ಉಳಿದಿವೆ)",
+      "rateAndReviewShort": "ರೇಟಿಂಗ್ ಮತ್ತು ವಿಮರ್ಶೆ",
+      "editReview": "ವಿಮರ್ಶೆ ಸಂಪಾದಿಸಿ",
+      "youRatedOutOf5": "ನೀವು 5 ರಲ್ಲಿ {{rating}} ರೇಟ್ ಮಾಡಿದ್ದೀರಿ",
+      "mediaAttached": "{{count}} ಫೋಟೋಗಳು ಅಥವಾ ವೀಡಿಯೊಗಳು ಲಗತ್ತಿಸಲಾಗಿದೆ",
+      "photosVideosWithReturn": "ರಿಟರ್ನ್ ಜೊತೆ ಕಳುಹಿಸಿದ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು",
+      "openFile": "{{fileName}} ತೆರೆಯಿರಿ",
+      "shippingAddressTitle": "ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ",
+      "billingAddressTitle": "ಬಿಲ್ಲಿಂಗ್ ವಿಳಾಸ",
+      "paymentInfoTitle": "ಪಾವತಿ ಮಾಹಿತಿ",
+      "paymentMethod": "ಪಾವತಿ ವಿಧಾನ",
+      "paymentStatus": "ಪಾವತಿ ಸ್ಥಿತಿ",
+      "notChargedCancelled": "ಶುಲ್ಕ ವಿಧಿಸಿಲ್ಲ (ಆರ್ಡರ್ ರದ್ದು)",
+      "transactionId": "ವಹಿವಾಟು ID",
+      "trackingTitle": "ಶಿಪ್‌ಮೆಂಟ್ ಟ್ರ್ಯಾಕಿಂಗ್",
+      "trackingNumber": "ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ",
+      "courier": "ಕೊರಿಯರ್",
+      "estimatedDelivery": "ಅಂದಾಜು ಡೆಲಿವರಿ",
+      "viewLabel": "ಶಿಪ್ಪಿಂಗ್ ಲೇಬಲ್ ನೋಡಿ",
+      "orderNotesTitle": "ಆರ್ಡರ್ ಟಿಪ್ಪಣಿಗಳು",
+      "refundInfoTitle": "ಮರುಪಾವತಿ ಮಾಹಿತಿ",
+      "refundStatus": "ರೀಫಂಡ್ ಸ್ಥಿತಿ",
+      "refundAmount": "ರೀಫಂಡ್ ಮೊತ್ತ",
+      "refundForCancelled": "ರದ್ದಾದ ಆರ್ಡರ್‌ನ ಮರುಪಾವತಿ",
+      "refundForReturned": "ಹಿಂದಿರುಗಿಸಿದ ವಸ್ತುಗಳ ಮರುಪಾವತಿ",
+      "itemsTotal": "ವಸ್ತುಗಳ ಒಟ್ಟು",
+      "shippingChargeRefunded": "ಶಿಪ್ಪಿಂಗ್ ಶುಲ್ಕ ಮರುಪಾವತಿಸಲಾಗಿದೆ",
+      "amountBeforeDeductions": "ಕಡಿತದ ಮೊದಲು ಮೊತ್ತ",
+      "lessPrefix": "ಕಳೆದು: ",
+      "totalDeductions": "ಒಟ್ಟು ಕಡಿತಗಳು",
+      "finalRefundableAmount": "ಅಂತಿಮ ಮರುಪಾವತಿ ಮೊತ್ತ",
+      "amountRefunded": "ಮರುಪಾವತಿಸಿದ ಮೊತ್ತ",
+      "amountKeptBack": "ತಡೆಹಿಡಿದ ಮೊತ್ತ",
+      "refundReference": "ಮರುಪಾವತಿ ಉಲ್ಲೇಖ",
+      "orderTotal": "ಆರ್ಡರ್ ಒಟ್ಟು",
+      "totalRefunded": "ಒಟ್ಟು ಮರುಪಾವತಿ",
+      "notRefundedFromTotal": "ಆರ್ಡರ್ ಒಟ್ಟು ಮೊತ್ತದಿಂದ ಮರುಪಾವತಿಯಾಗಿಲ್ಲ",
+      "detailsSuffix": " ವಿವರಗಳು",
+      "cancellationLabel": "ರದ್ದತಿ",
+      "noPaymentReceived": "ಈ ಆರ್ಡರ್‌ಗೆ ಯಾವುದೇ ಪಾವತಿ ಬಂದಿಲ್ಲ, ಆದ್ದರಿಂದ ಮರುಪಾವತಿಸಲು ಏನೂ ಇಲ್ಲ.",
+      "needHelpTitle": "ಈ ಆರ್ಡರ್‌ಗೆ ಸಹಾಯ ಬೇಕೇ?",
+      "paymentNotCompleted": "ಈ ಆರ್ಡರ್‌ನ ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ.",
+      "processing": "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...",
+      "retryPayment": "ಮತ್ತೆ ಪಾವತಿಸಿ",
+      "canCancelText": "ಕಳುಹಿಸುವವರೆಗೆ ಈ ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಬಹುದು.",
+      "cancelOrder": "ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಿ",
+      "canReturnText": "{{date}} ರವರೆಗೆ ಈ ಆರ್ಡರ್‌ನ ವಸ್ತುಗಳನ್ನು ಹಿಂದಿರುಗಿಸಬಹುದು.",
+      "returnItems": "ವಸ್ತುಗಳನ್ನು ಹಿಂದಿರುಗಿಸಿ",
+      "returnWindowClosedText": "ಈ ಆರ್ಡರ್‌ನ ರಿಟರ್ನ್ ಅವಧಿ {{date}} ರಂದು ಮುಗಿದಿದೆ.",
+      "returnInReviewText": "ನಿಮ್ಮ ರಿಟರ್ನ್ ವಿನಂತಿ ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ. ನಿರ್ಧಾರವಾದ ಬಳಿಕ ಈ ಪುಟ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.",
+      "orderSummaryTitle": "ಆರ್ಡರ್ ಸಾರಾಂಶ",
+      "subtotal": "ಉಪಮೊತ್ತ",
+      "shipping": "ಶಿಪ್ಪಿಂಗ್",
+      "discount": "ರಿಯಾಯಿತಿ",
+      "taxableValue": "ತೆರಿಗೆಗೆ ಒಳಪಡುವ ಮೌಲ್ಯ (ರಿಯಾಯಿತಿಯ ನಂತರ)",
+      "gst": "GST",
+      "total": "ಒಟ್ಟು",
+      "preparingInvoice": "ಇನ್‌ವಾಯ್ಸ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
+      "downloadInvoice": "ಇನ್‌ವಾಯ್ಸ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "backToMyOrders": "ನನ್ನ ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂದಿರುಗಿ",
+      "pricePart": "ಬೆಲೆ ₹{{price}}",
+      "couponSharePart": " − ಕೂಪನ್ ₹{{amount}}",
+      "taxPart": " + ತೆರಿಗೆ ₹{{amount}}",
+      "selectReason": "ಕಾರಣ ಆಯ್ಕೆಮಾಡಿ",
+      "dialogs": {
+        "cancelHeader": "ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಿ",
+        "willBeCancelled": "ಆರ್ಡರ್ {{orderId}} ರದ್ದಾಗುತ್ತದೆ. ಇದನ್ನು ಹಿಂಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        "whyCancelling": "ಏಕೆ ರದ್ದುಗೊಳಿಸುತ್ತಿದ್ದೀರಿ?",
+        "anythingElse": "ಇನ್ನೇನಾದರೂ ತಿಳಿಸಬೇಕೇ? (ಐಚ್ಛಿಕ)",
+        "paidOnlineRefundPrefix": "ನೀವು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪಾವತಿಸಿದ್ದೀರಿ, ಆದ್ದರಿಂದ ",
+        "paidOnlineRefundSuffix": " ಮರುಪಾವತಿ ಈ ಆರ್ಡರ್‌ಗೆ ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತದೆ.",
+        "noPaymentNoRefund": "ಈ ಆರ್ಡರ್‌ಗೆ ಯಾವುದೇ ಪಾವತಿ ಮಾಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಮರುಪಾವತಿ ಅಗತ್ಯವಿಲ್ಲ.",
+        "keepOrder": "ಆರ್ಡರ್ ಉಳಿಸಿಕೊಳ್ಳಿ",
+        "cancelling": "ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತಿದೆ...",
+        "returnHeader": "ವಸ್ತು ಹಿಂದಿರುಗಿಸಿ",
+        "itemToReturn": "ಹಿಂದಿರುಗಿಸುವ ವಸ್ತು",
+        "availableSuffix": " ({{qty}} ಲಭ್ಯ)",
+        "orderLabelSmall": "ಆರ್ಡರ್ {{orderId}}",
+        "ordered": "ಆರ್ಡರ್ ಮಾಡಿದ್ದು",
+        "alreadyReturnedInReturn": "ಈಗಾಗಲೇ ಹಿಂದಿರುಗಿಸಲಾಗಿದೆ / ರಿಟರ್ನ್‌ನಲ್ಲಿದೆ",
+        "availableToReturn": "ಹಿಂದಿರುಗಿಸಲು ಲಭ್ಯ",
+        "quantityToReturn": "ಹಿಂದಿರುಗಿಸುವ ಪ್ರಮಾಣ",
+        "reasonForReturn": "ಹಿಂದಿರುಗಿಸುವ ಕಾರಣ",
+        "pleaseDescribeProblem": "ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ",
+        "commentOptional": "ಕಾಮೆಂಟ್ (ಐಚ್ಛಿಕ)",
+        "photosVideosOfItem": "ವಸ್ತುವಿನ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು (ಐಚ್ಛಿಕ)",
+        "add": "ಸೇರಿಸಿ",
+        "uploading": "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+        "showingDamageHelps": "ಹಾನಿ ಅಥವಾ ತಪ್ಪು ವಸ್ತುವನ್ನು ತೋರಿಸಿದರೆ ರಿಟರ್ನ್ ಬೇಗ ಅನುಮೋದಿಸಲು ಸಹಾಯವಾಗುತ್ತದೆ. ಗರಿಷ್ಠ {{max}} ಫೈಲ್‌ಗಳು; ಫೋಟೋಗಳು 5 MB ವರೆಗೆ, ವೀಡಿಯೊಗಳು 25 MB ವರೆಗೆ.",
+        "estimatedRefund": "ಅಂದಾಜು ಮರುಪಾವತಿ:",
+        "estimatedRefundNote": "(ವಸ್ತುವಿನ ಬೆಲೆ ಮತ್ತು ತೆರಿಗೆ, ಕೂಪನ್ ಪಾಲು ಕಳೆದು; ಶಿಪ್ಪಿಂಗ್ ಮರುಪಾವತಿಯಾಗುವುದಿಲ್ಲ). ರಿಟರ್ನ್ ಅನುಮೋದನೆಯಾದಾಗ ಅಂತಿಮ ಮೊತ್ತ ದೃಢವಾಗುತ್ತದೆ.",
+        "close": "ಮುಚ್ಚಿ",
+        "submitting": "ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ...",
+        "requestReturn": "ರಿಟರ್ನ್ ವಿನಂತಿಸಿ",
+        "editYourReview": "ನಿಮ್ಮ ವಿಮರ್ಶೆ ಸಂಪಾದಿಸಿ",
+        "rateAndReview": "ರೇಟಿಂಗ್ ಮತ್ತು ವಿಮರ್ಶೆ",
+        "yourRating": "ನಿಮ್ಮ ರೇಟಿಂಗ್",
+        "starSingular": "{{n}} ಸ್ಟಾರ್",
+        "starPlural": "{{n}} ಸ್ಟಾರ್‌ಗಳು",
+        "titleOptional": "ಶೀರ್ಷಿಕೆ (ಐಚ್ಛಿಕ)",
+        "sumItUp": "ಕೆಲವು ಪದಗಳಲ್ಲಿ ಹೇಳಿ",
+        "yourReviewOptional": "ನಿಮ್ಮ ವಿಮರ್ಶೆ (ಐಚ್ಛಿಕ)",
+        "whatDidYouLike": "ನಿಮಗೆ ಏನು ಇಷ್ಟವಾಯಿತು ಅಥವಾ ಇಷ್ಟವಾಗಲಿಲ್ಲ?",
+        "photosVideosOptional": "ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು (ಐಚ್ಛಿಕ)",
+        "upToFilesNote": "ಗರಿಷ್ಠ {{max}} ಫೈಲ್‌ಗಳು. ಫೋಟೋಗಳು 5 MB ವರೆಗೆ, ವೀಡಿಯೊಗಳು 25 MB ವರೆಗೆ.",
+        "reviewsCheckedNote": "ವಿಮರ್ಶೆಗಳನ್ನು ಪ್ರಕಟಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.",
+        "editingSendsApproval": "ಸಂಪಾದಿಸಿದರೆ ನಿಮ್ಮ ವಿಮರ್ಶೆ ಮತ್ತೆ ಅನುಮೋದನೆಗೆ ಹೋಗುತ್ತದೆ.",
+        "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
+        "submitReview": "ವಿಮರ್ಶೆ ಸಲ್ಲಿಸಿ",
+        "removeFile": "{{fileName}} ತೆಗೆದುಹಾಕಿ"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "ತಪ್ಪಾಗಿ ಆರ್ಡರ್ ಮಾಡಿದೆ",
+      "betterPrice": "ಬೇರೆಡೆ ಉತ್ತಮ ಬೆಲೆ ಸಿಕ್ಕಿತು",
+      "tooLong": "ಡೆಲಿವರಿಗೆ ತುಂಬಾ ಸಮಯ ಆಗುತ್ತಿದೆ",
+      "changeAddress": "ವಿಳಾಸ ಅಥವಾ ಪಾವತಿ ವಿಧಾನ ಬದಲಿಸಬೇಕು",
+      "noLongerNeed": "ಇನ್ನು ಈ ವಸ್ತುವಿನ ಅಗತ್ಯವಿಲ್ಲ",
+      "other": "ಇತರೆ"
+    },
+    "returnReasons": {
+      "damaged": "ವಸ್ತು ಹಾನಿಗೊಳಗಾಗಿದೆ ಅಥವಾ ದೋಷಪೂರಿತವಾಗಿದೆ",
+      "wrongItem": "ತಪ್ಪು ವಸ್ತು ಬಂದಿದೆ",
+      "notAsDescribed": "ವಸ್ತು ವಿವರಣೆಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ",
+      "arrivedLate": "ವಸ್ತು ತಡವಾಗಿ ಬಂತು",
+      "qualityNotExpected": "ಗುಣಮಟ್ಟ ನಿರೀಕ್ಷೆಯಂತಿಲ್ಲ",
+      "other": "ಇತರೆ"
+    },
+    "reviewState": {
+      "notPublished": "ಪ್ರಕಟಿಸಲಾಗಿಲ್ಲ",
+      "published": "ಪ್ರಕಟಿಸಲಾಗಿದೆ",
+      "awaitingApproval": "ಅನುಮೋದನೆಗೆ ಕಾಯುತ್ತಿದೆ"
+    },
+    "ratingWords": {
+      "poor": "ಕಳಪೆ",
+      "fair": "ಪರವಾಗಿಲ್ಲ",
+      "good": "ಚೆನ್ನಾಗಿದೆ",
+      "veryGood": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ",
+      "excellent": "ಅತ್ಯುತ್ತಮ"
+    },
+    "errors": {
+      "downloadFailed": "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+      "couldNotDownloadInvoice": "ಇನ್‌ವಾಯ್ಸ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "reasonNeeded": "ಕಾರಣ ಅಗತ್ಯ",
+      "selectCancelReason": "ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಲು ಕಾರಣ ಆಯ್ಕೆಮಾಡಿ.",
+      "paymentCancelled": "ಪಾವತಿ ರದ್ದಾಗಿದೆ. ಕೆಳಗೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬಹುದು.",
+      "paymentFailed": "ಪಾವತಿ ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "couldNotLoadGateway": "ಪಾವತಿ ಗೇಟ್‌ವೇ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "couldNotStartPayment": "ಪಾವತಿ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "paymentSuccessful": "ಪಾವತಿ ಯಶಸ್ವಿ",
+      "paymentCompletedDetail": "ಆರ್ಡರ್ {{orderId}} ಪಾವತಿ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+      "paymentVerificationFailed": "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. ಮೊತ್ತ ಕಡಿತವಾಗಿದ್ದರೆ ಸಹಾಯವನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+      "orderCancelled": "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ",
+      "orderCancelledDetail": "ಆರ್ಡರ್ {{orderId}} ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ.",
+      "couldNotCancel": "ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "couldNotCancelOrder": "ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "checkQuantity": "ಪ್ರಮಾಣ ಪರಿಶೀಲಿಸಿ",
+      "returnQtyRange": "ಈ ವಸ್ತುವಿನಲ್ಲಿ 1 ರಿಂದ {{max}} ರವರೆಗೆ ಹಿಂದಿರುಗಿಸಬಹುದು.",
+      "selectReturnReason": "ರಿಟರ್ನ್‌ಗೆ ಕಾರಣ ಆಯ್ಕೆಮಾಡಿ.",
+      "commentNeeded": "ಕಾಮೆಂಟ್ ಅಗತ್ಯ",
+      "tellUsMore": "ಈ ವಸ್ತುವನ್ನು ಏಕೆ ಹಿಂದಿರುಗಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ಸ್ವಲ್ಪ ಹೆಚ್ಚು ತಿಳಿಸಿ.",
+      "stillUploading": "ಇನ್ನೂ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+      "waitForUploads": "ನಿಮ್ಮ ಫೋಟೋಗಳು/ವೀಡಿಯೊಗಳು ಅಪ್‌ಲೋಡ್ ಆಗುವವರೆಗೆ ಕಾಯಿರಿ.",
+      "returnRequested": "ರಿಟರ್ನ್ ವಿನಂತಿಸಲಾಗಿದೆ",
+      "returnRequestedDetail": "{{qty}} × {{name}} ಗಾಗಿ ರಿಟರ್ನ್ ವಿನಂತಿಸಲಾಗಿದೆ. ಶೀಘ್ರದಲ್ಲೇ ಪರಿಶೀಲಿಸುತ್ತೇವೆ.",
+      "couldNotRequestReturn": "ರಿಟರ್ನ್ ವಿನಂತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "couldNotRequestReturnDetail": "ರಿಟರ್ನ್ ವಿನಂತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "ratingNeeded": "ರೇಟಿಂಗ್ ಅಗತ್ಯ",
+      "chooseStarRating": "ಸ್ಟಾರ್ ರೇಟಿಂಗ್ ಆಯ್ಕೆಮಾಡಿ.",
+      "reviewUpdated": "ವಿಮರ್ಶೆ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ",
+      "thanksForReview": "ನಿಮ್ಮ ವಿಮರ್ಶೆಗೆ ಧನ್ಯವಾದಗಳು",
+      "reviewApprovalNote": "ಅನುಮೋದನೆಯ ನಂತರ ನಿಮ್ಮ ವಿಮರ್ಶೆ ಉತ್ಪನ್ನ ಪುಟದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
+      "couldNotSaveReview": "ವಿಮರ್ಶೆ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "couldNotSaveReviewDetail": "ನಿಮ್ಮ ವಿಮರ್ಶೆ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "tooManyFiles": "ಹೆಚ್ಚು ಫೈಲ್‌ಗಳು",
+      "maxFilesDetail": "ಗರಿಷ್ಠ {{max}} ಫೋಟೋಗಳು ಅಥವಾ ವೀಡಿಯೊಗಳನ್ನು ಸೇರಿಸಬಹುದು.",
+      "fileNotSupported": "ಫೈಲ್ ಬೆಂಬಲಿತವಲ್ಲ",
+      "fileNotSupportedDetail": "{{fileName}}: ಫೋಟೋಗಳು (JPG, PNG, WEBP, GIF) ಮತ್ತು ವೀಡಿಯೊಗಳು (MP4, WEBM, MOV) ಮಾತ್ರ ಸೇರಿಸಬಹುದು.",
+      "fileTooLarge": "ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ",
+      "fileTooLargeVideo": "{{fileName}}: ವೀಡಿಯೊಗಳು ಗರಿಷ್ಠ 25 MB ಇರಬಹುದು.",
+      "fileTooLargeImage": "{{fileName}}: ಫೋಟೋಗಳು ಗರಿಷ್ಠ 5 MB ಇರಬಹುದು.",
+      "uploadFailed": "ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+      "couldNotUploadFile": "{{fileName}} ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    }
+  },
+  "about": {
+    "pageTitle": "ನಮ್ಮ ಬಗ್ಗೆ",
+    "breadcrumbLabel": "ನಮ್ಮ ಬಗ್ಗೆ",
+    "paragraph1": "{{brand}} ಆಹಾರ ಮತ್ತು ಪಾನೀಯ ಹಾಗೂ ಔಷಧ ಉದ್ಯಮಗಳಿಗೆ ಸುಧಾರಿತ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ನೀಡುವ ವಿಶೇಷ ಬ್ರ್ಯಾಂಡ್; ಗುಣಮಟ್ಟ, ಸುರಕ್ಷತೆ ಮತ್ತು ಕಾರ್ಯಕ್ಷಮತೆಯ ಅತ್ಯುನ್ನತ ಮಾನದಂಡಗಳನ್ನು ಪೂರೈಸಲು ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.",
+    "paragraph2": "1987 ರಿಂದ ಫಿಲ್ಟ್ರೇಶನ್‌ನಲ್ಲಿ ಮುಂಚೂಣಿಯಲ್ಲಿರುವ Fleetguard Filters Private Limited (FFPL) ನ ಬಲವಾದ ಪರಂಪರೆಯ ಬೆಂಬಲದೊಂದಿಗೆ, NIRAN ಅತ್ಯಾಧುನಿಕ ಫಿಲ್ಟ್ರೇಶನ್ ತಂತ್ರಜ್ಞಾನಗಳ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿ ಮೂರು ದಶಕಗಳಿಗೂ ಹೆಚ್ಚಿನ ಪರಿಣತಿಯನ್ನು ಬಳಸುತ್ತದೆ.",
+    "paragraph3": "ಪುಣೆ, ಮಹಾರಾಷ್ಟ್ರದಲ್ಲಿ ಮುಖ್ಯ ಕಚೇರಿ ಹೊಂದಿರುವ FFPL, Atmus Filtration Technologies (ಹಿಂದೆ Cummins Filtration U.S.A) ಜೊತೆ ಪಾಲುದಾರಿಕೆಯಲ್ಲಿ ಆನ್-ಹೈವೇ ಮತ್ತು ಆಫ್-ಹೈವೇ ಎರಡೂ ಬಳಕೆಗಳಲ್ಲಿ OEMs ಮತ್ತು ಅಂತಿಮ ಬಳಕೆದಾರರ ವಿವಿಧ ಅಗತ್ಯಗಳಿಗೆ ವಿಶ್ವದರ್ಜೆಯ ಪರಿಹಾರಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ.",
+    "paragraph4": "ಈಗ NIRAN ಮೂಲಕ, ಈ ಸಾಬೀತಾದ ಅನುಭವ ಮತ್ತು ಶ್ರೇಷ್ಠತೆಯ ಬದ್ಧತೆಯನ್ನು ಹೊಸ ಉದ್ಯಮಗಳಿಗೆ ವಿಸ್ತರಿಸಲಾಗುತ್ತಿದ್ದು, ಮಹತ್ವದ ಬಳಕೆಗಳಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ.",
+    "section": {
+      "eyebrow": "ನಮ್ಮ ಕಂಪನಿಯ ಬಗ್ಗೆ",
+      "heading": "ಸ್ಮಾರ್ಟ್ ಫಿಲ್ಟ್ರೇಶನ್, ಸಾಬೀತಾದ ಗುಣಮಟ್ಟ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ",
+      "highlight1": "NIRAN ಫಿಲ್ಟ್ರೇಶನ್‌ನಲ್ಲಿ ಉದ್ಯಮದ ಮಾನದಂಡಗಳನ್ನು ನಿಗದಿಪಡಿಸುತ್ತದೆ",
+      "highlight2": "ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಕಾಪಾಡುವುದೇ ನಮ್ಮ ಧ್ಯೇಯ",
+      "about1Alt": "ನಮ್ಮ ಬಗ್ಗೆ 1",
+      "about2Alt": "ನಮ್ಮ ಬಗ್ಗೆ 2",
+      "clientSatisfaction": "ಗ್ರಾಹಕರ ತೃಪ್ತಿ",
+      "ctaMoreAboutUs": "ನಮ್ಮ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು",
+      "ctaJoinClients": "ವಿಶ್ವದಾದ್ಯಂತ ನಮ್ಮ 60000+ ಸಂತೃಪ್ತ ಗ್ರಾಹಕರೊಂದಿಗೆ ಸೇರಿ",
+      "client1Alt": "ಗ್ರಾಹಕ 1",
+      "client2Alt": "ಗ್ರಾಹಕ 2",
+      "client3Alt": "ಗ್ರಾಹಕ 3"
+    },
+    "mission": {
+      "eyebrow": "ನಮ್ಮ ಮಾರ್ಗದರ್ಶಿ ತತ್ವಗಳು",
+      "heading": "ಧ್ಯೇಯ, ದೃಷ್ಟಿಕೋನ ಮತ್ತು ಮೌಲ್ಯಗಳು",
+      "intro": "ಉದ್ದೇಶ ಮತ್ತು ತತ್ವಗಳ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ, ಗುಣಮಟ್ಟ ಹೆಚ್ಚಿಸುವ, ನಂಬಿಕೆ ಮೂಡಿಸುವ ಮತ್ತು ಸುರಕ್ಷಿತ, ಸುಸ್ಥಿರ ಜಗತ್ತಿಗೆ ಕೊಡುಗೆ ನೀಡುವ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ರೂಪಿಸುತ್ತೇವೆ.",
+      "missionTitle": "ನಮ್ಮ ಧ್ಯೇಯ",
+      "missionBullets": [
+        "ಉತ್ತಮ ಫಲಿತಾಂಶಕ್ಕಾಗಿ ಉದ್ಯೋಗಿಗಳ ಕೆಲಸಕ್ಕೆ ಆದ್ಯತೆ ನೀಡುವುದು.",
+        "ಅತ್ಯುತ್ತಮ ಉತ್ಪಾದಕತೆಯನ್ನು ಖಚಿತಪಡಿಸುವುದು.",
+        "ಎಲ್ಲಾ ಮಾರುಕಟ್ಟೆಗಳಲ್ಲಿ ಎಲ್ಲಾ ಸಮಯದಲ್ಲೂ ಉತ್ಪನ್ನಗಳು ಲಭ್ಯವಿರುವಂತೆ ಮಾಡುವುದು.",
+        "ಬೇಡಿಕೆಗಿಂತ ಮುಂದಿರುವ ಮತ್ತು ಮಾರುಕಟ್ಟೆಗೆ ತಕ್ಕ ತಂತ್ರಜ್ಞಾನ.",
+        "ಸಂಸ್ಥೆಯ ನಿರ್ವಹಣೆಗೆ TOC ತತ್ವಗಳ ಬಳಕೆ."
+      ],
+      "visionTitle": "ನಮ್ಮ ದೃಷ್ಟಿಕೋನ",
+      "visionText": "ವಿಶ್ವದರ್ಜೆಯ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳೊಂದಿಗೆ ಲಾಭದಾಯಕವಾಗಿ ಬೆಳೆಯುತ್ತಾ ಪಾಲುದಾರರಿಗೆ ಮೌಲ್ಯ ಸೃಷ್ಟಿಸುವುದು.",
+      "valuesTitle": "ನಮ್ಮ ಮೌಲ್ಯಗಳು",
+      "valueIntegrityLabel": "ಪ್ರಾಮಾಣಿಕತೆ:",
+      "valueIntegrityText": "ಹೇಳಿದ್ದನ್ನು ಮಾಡಿ.",
+      "valueEthicalLabel": "ನೈತಿಕ ನಡವಳಿಕೆ:",
+      "valueEthicalText": "ಲಂಚವಿಲ್ಲ.",
+      "valueRespectLabel": "ಗೌರವ:",
+      "valueRespectText": "ಇತರರನ್ನು ಚೆನ್ನಾಗಿ ನಡೆಸಿಕೊಳ್ಳಿ."
+    },
+    "why": {
+      "eyebrow": "ನಮ್ಮನ್ನು ವಿಭಿನ್ನವಾಗಿಸುವುದು ಏನು",
+      "heading": "NIRAN ನ ಪ್ರಯೋಜನವನ್ನು ತಿಳಿಯಿರಿ",
+      "intro": "ವಿಶ್ವಾಸಾರ್ಹ ಫಿಲ್ಟ್ರೇಶನ್, ವೈಯಕ್ತಿಕ ಪರಿಹಾರಗಳು ಮತ್ತು ತಜ್ಞರ ಸಹಾಯವನ್ನು ಅನುಭವಿಸಿ — ಗುಣಮಟ್ಟ, ನಿಯಮ ಪಾಲನೆ ಮತ್ತು ದೀರ್ಘಕಾಲೀನ ಪಾಲುದಾರಿಕೆಗಾಗಿ ಉದ್ಯಮದ ಮುಂಚೂಣಿಯವರ ನಂಬಿಕೆ.",
+      "reasons": [
+        {
+          "title": "ಸಾಬೀತಾದ ಪರಿಣತಿ",
+          "text": "ಅತ್ಯಾಧುನಿಕ ಉತ್ಪಾದನೆ ಪ್ರತಿ ಉಪಕರಣವನ್ನು ನಿಖರತೆಯ ಮಾನದಂಡವನ್ನಾಗಿಸುತ್ತದೆ."
+        },
+        {
+          "title": "ಕಸ್ಟಮ್-ಮೇಡ್ ಪರಿಹಾರಗಳು",
+          "text": "ನಿಮ್ಮ ನಿಖರ ಅಗತ್ಯಗಳಿಗೆ ತಕ್ಕಂತೆ ವಿನ್ಯಾಸಗೊಳಿಸಿದ ವ್ಯವಸ್ಥೆಗಳು."
+        },
+        {
+          "title": "ರಾಜಿಯಿಲ್ಲದ ಗುಣಮಟ್ಟ",
+          "text": "ಶುದ್ಧತೆ, ಕಾರ್ಯಕ್ಷಮತೆ ಮತ್ತು ನಿಯಂತ್ರಕ ಮಾನದಂಡಗಳಿಗಾಗಿ ಕಠಿಣವಾಗಿ ಪರೀಕ್ಷಿಸಲಾಗಿದೆ."
+        },
+        {
+          "title": "ನಿರಂತರ ನಾವೀನ್ಯತೆ",
+          "text": "ನಿಮ್ಮ ಅಗತ್ಯಗಳೊಂದಿಗೆ ಬೆಳೆಯುವ ಸುಧಾರಿತ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಹಾರಗಳನ್ನು ನೀಡಲು ನಾವು R&D ಯಲ್ಲಿ ಹೂಡಿಕೆ ಮಾಡುತ್ತೇವೆ."
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "ದೃಷ್ಟಿಕೋನದ ಹಿಂದಿನ ಹೃದಯಗಳು",
+      "heading": "ಉದ್ದೇಶ ಮತ್ತು ಸಮರ್ಪಣೆಯ ಸಂಗಮ",
+      "intro": "ಶ್ರೇಷ್ಠತೆಗೆ ಮೀಸಲಾದ ನಾವೀನ್ಯಕಾರರ ಸಹಯೋಗಿ ಕುಟುಂಬ ನಮ್ಮದು; KENDROZ ದೃಷ್ಟಿಕೋನವನ್ನು ನನಸಾಗಿಸಲು ಕೌಶಲ್ಯ ಮತ್ತು ಹೃದಯವನ್ನು ಸೇರಿಸುತ್ತೇವೆ.",
+      "photoAlt": "ನಾಯಕರು"
+    },
+    "video": {
+      "kicker": "ನಮ್ಮ ಪರಿಹಾರಗಳನ್ನು ಕಾರ್ಯರೂಪದಲ್ಲಿ ನೋಡಿ",
+      "heading": "ನಮ್ಮ ಫಿಲ್ಟ್ರೇಶನ್ ಪರಿಣತಿಯನ್ನು ನೋಡಿ",
+      "text": "NIRAN ಉತ್ಪನ್ನಗಳು ನೈಜ ಬಳಕೆಯಲ್ಲಿ ಗುಣಮಟ್ಟ, ಸುರಕ್ಷತೆ ಮತ್ತು ದಕ್ಷತೆಯನ್ನು ಹೇಗೆ ಹೆಚ್ಚಿಸುತ್ತವೆ ಎಂದು ತಿಳಿಯಿರಿ.",
+      "playVideo": "ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ",
+      "close": "ಮುಚ್ಚಿ"
+    },
+    "hero": {
+      "breadcrumbHome": "ಮುಖಪುಟ",
+      "breadcrumbAbout": "ನಮ್ಮ ಬಗ್ಗೆ",
+      "title": "{{brand}} ಬಗ್ಗೆ",
+      "badgeLabel": "ವಿಶ್ವಾಸಾರ್ಹ",
+      "ratingText": "ವಿಶ್ವದಾದ್ಯಂತ 60,000+ ಗ್ರಾಹಕರಿಂದ ರೇಟ್ ಮಾಡಲಾಗಿದೆ",
+      "sectionTitle": "ಫಿಲ್ಟ್ರೇಶನ್‌ನಲ್ಲಿ ಶ್ರೇಷ್ಠತೆಯ ಎಂಜಿನಿಯರಿಂಗ್",
+      "establishedLabel": "ಸ್ಥಾಪನೆ",
+      "viewOnMap": "ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ",
+      "infoTitle": "ಕಂಪನಿಯ ವಿವರಗಳು",
+      "statsYears": "ವರ್ಷಗಳ ಅನುಭವ",
+      "statsClients": "ಸಂತೃಪ್ತ ಗ್ರಾಹಕರು",
+      "statsQuality": "ಗುಣಮಟ್ಟದ ಖಾತರಿ",
+      "statsProducts": "ಫಿಲ್ಟ್ರೇಶನ್ ಉತ್ಪನ್ನಗಳು"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "ಮುಖಪುಟ",
+    "breadcrumbContact": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "breadcrumbAria": "ಬ್ರೆಡ್‌ಕ್ರಂಬ್",
+    "title": "{{brand}} ಅನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "subtitle": "ಆರ್ಡರ್ ಅಥವಾ ನಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಇದೆಯೇ? ಸಂಪರ್ಕಿಸಿ, ನಮ್ಮ ತಂಡ ಶೀಘ್ರದಲ್ಲೇ ಉತ್ತರಿಸುತ್ತದೆ.",
+    "formTitle": "ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+    "buttonText": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
+    "sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...",
+    "infoTitle": "ಸಹಾಯಕ್ಕೆ ನಾವಿದ್ದೇವೆ",
+    "addressLabel": "ವಿಳಾಸ",
+    "contactNoLabel": "ಸಂಪರ್ಕ ಸಂಖ್ಯೆ",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "ಇಮೇಲ್",
+    "locationLabel": "ಸ್ಥಳ",
+    "viewOnMap": "ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ",
+    "businessHours": "ಕೆಲಸದ ಸಮಯ",
+    "dayMonFri": "ಸೋಮ - ಶುಕ್ರ",
+    "daySaturday": "ಶನಿವಾರ",
+    "daySunday": "ಭಾನುವಾರ",
+    "closed": "ಮುಚ್ಚಲಾಗಿದೆ",
+    "storeLocation": "ಅಂಗಡಿಯ ಸ್ಥಳ",
+    "namePlaceholder": "ನಿಮ್ಮ ಹೆಸರು",
+    "emailPlaceholder": "ಇಮೇಲ್ ವಿಳಾಸ",
+    "phonePlaceholder": "ಫೋನ್ ಸಂಖ್ಯೆ",
+    "cityPlaceholder": "ನಗರ",
+    "statePlaceholder": "ರಾಜ್ಯ",
+    "messagePlaceholder": "ಸಂದೇಶ",
+    "nameLabel": "ನಿಮ್ಮ ಹೆಸರು",
+    "emailFieldLabel": "ಇಮೇಲ್",
+    "phoneLabel": "ಫೋನ್ ಸಂಖ್ಯೆ",
+    "cityLabel": "ನಗರ",
+    "stateLabel": "ರಾಜ್ಯ",
+    "messageLabel": "ಸಂದೇಶ",
+    "johnDoePlaceholder": "ರಾಜೇಶ್ ಕುಮಾರ್",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10-ಅಂಕಿಯ ಮೊಬೈಲ್",
+    "howCanWeHelpPlaceholder": "ನಾವು ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?",
+    "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ",
+    "messageSent": "ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ",
+    "thankYouText": "ಸಂಪರ್ಕಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಮ್ಮ ತಂಡ ಶೀಘ್ರದಲ್ಲೇ ಉತ್ತರಿಸುತ್ತದೆ.",
+    "ok": "ಸರಿ",
+    "failedToSend": "ಸಂದೇಶ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "fields": {
+      "name": "ಹೆಸರು",
+      "email": "ಇಮೇಲ್",
+      "mobile": "ಫೋನ್ ಸಂಖ್ಯೆ",
+      "city": "ನಗರ",
+      "state": "ರಾಜ್ಯ",
+      "message": "ಸಂದೇಶ"
+    },
+    "errors": {
+      "required": "{{label}} ಅಗತ್ಯವಿದೆ.",
+      "invalidEmail": "ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.",
+      "invalidPhone": "ಸರಿಯಾದ 10-ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
+      "minLength": "{{label}} ಕನಿಷ್ಠ {{length}} ಅಕ್ಷರಗಳಿರಬೇಕು.",
+      "invalid": "{{label}} ಅಮಾನ್ಯವಾಗಿದೆ."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "ಮರಳಿ ಸ್ವಾಗತ",
+      "subtitle": "ನಿಮ್ಮ {{brand}} ನಲ್ಲಿ ಮುಂದುವರಿಯಲು ಮತ್ತು ಎಲ್ಲವನ್ನೂ ಒಂದೇ ಕಡೆ ನಿರ್ವಹಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+      "emailLabel": "ಇಮೇಲ್ ವಿಳಾಸ",
+      "emailPlaceholder": "ನಿಮ್ಮ ಇಮೇಲ್ ಅಥವಾ ಬಳಕೆದಾರ ಹೆಸರು ನಮೂದಿಸಿ",
+      "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
+      "passwordPlaceholder": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+      "invalidCredentials": "ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "rememberMe": "ನನ್ನನ್ನು ನೆನಪಿಡಿ",
+      "forgotPassword": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?",
+      "signIn": "ಸೈನ್ ಇನ್",
+      "orContinueWith": "ಅಥವಾ ಇದರೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+      "noAccount": "ಖಾತೆ ಇಲ್ಲವೇ? ",
+      "signUp": "ಸೈನ್ ಅಪ್"
+    },
+    "register": {
+      "createAccount": "ಖಾತೆ ರಚಿಸಿ",
+      "subtitle": "ಇಂದೇ {{brand}} ಗೆ ಸೇರಿ ಮತ್ತು ಎಲ್ಲವನ್ನೂ ಒಂದೇ ಕಡೆ ನಿರ್ವಹಿಸಿ.",
+      "firstNameLabel": "ಮೊದಲ ಹೆಸರು",
+      "firstNamePlaceholder": "ಮೊದಲ ಹೆಸರು",
+      "lastNameLabel": "ಕೊನೆಯ ಹೆಸರು",
+      "lastNamePlaceholder": "ಕೊನೆಯ ಹೆಸರು",
+      "emailLabel": "ಇಮೇಲ್ ವಿಳಾಸ",
+      "emailPlaceholder": "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ",
+      "mobileLabel": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+      "mobilePlaceholder": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
+      "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
+      "passwordPlaceholder": "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+      "confirmPasswordLabel": "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+      "confirmPasswordPlaceholder": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+      "passwordMismatch": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "passwordWeak": "ಪಾಸ್‌ವರ್ಡ್ ಎಲ್ಲಾ ಅಗತ್ಯಗಳನ್ನು ಪೂರೈಸುತ್ತಿಲ್ಲ.",
+      "criteriaNumber": "ಕನಿಷ್ಠ ಒಂದು ಅಂಕಿ",
+      "agreeTermsPrefix": "ನಾನು ಒಪ್ಪುತ್ತೇನೆ: ",
+      "termsOfService": "ಸೇವಾ ನಿಯಮಗಳು",
+      "agreeTermsMiddle": " ಮತ್ತು ",
+      "privacyPolicy": "ಗೌಪ್ಯತಾ ನೀತಿ",
+      "createAccountBtn": "ಖಾತೆ ರಚಿಸಿ",
+      "orContinueWith": "ಅಥವಾ ಇದರೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+      "signUpWithGoogle": "Google ಮೂಲಕ ಸೈನ್ ಅಪ್ ಮಾಡಿ",
+      "alreadyHaveAccount": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ",
+      "signIn": "ಸೈನ್ ಇನ್"
+    },
+    "forgotPass": {
+      "sendCode": "ಕೋಡ್ ಕಳುಹಿಸಿ",
+      "waitBeforeResend": "ಮತ್ತೊಂದು ಕೋಡ್ ಕೇಳುವ ಮೊದಲು ಒಂದು ನಿಮಿಷ ಕಾಯಿರಿ.",
+      "sendFailed": "ಇಮೇಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಂತರ ಪ್ರಯತ್ನಿಸಿ.",
+      "genericError": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "title": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದೆ",
+      "subtitle": "ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ, ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ಮಾಡಲು ನಾವು ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ",
+      "otpSentSuccess": "ನಿಮ್ಮ ನೋಂದಾಯಿತ ಇಮೇಲ್‌ಗೆ OTP ಯಶಸ್ವಿಯಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ.",
+      "cancel": "ರದ್ದುಮಾಡಿ",
+      "recoverPassword": "ನನ್ನ ಪಾಸ್‌ವರ್ಡ್ ಮರುಪಡೆಯಿರಿ"
+    },
+    "resetPass": {
+      "codeExpired": "ಈ ಕೋಡ್‌ನ ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸದನ್ನು ಕೇಳಿ.",
+      "tooManyAttempts": "ಹೆಚ್ಚು ತಪ್ಪು ಪ್ರಯತ್ನಗಳು. ಹೊಸ ಕೋಡ್ ಕೇಳಿ.",
+      "resendCode": "ಕೋಡ್ ಮತ್ತೆ ಕಳುಹಿಸಿ",
+      "verifyCode": "ಕೋಡ್ ಪರಿಶೀಲಿಸಿ",
+      "savePassword": "ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ಮಾಡಿ",
+      "title": "ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ಮಾಡಿ",
+      "enterCode": "ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್ ಮಾಡಲು {{email}} ಗೆ ಕಳುಹಿಸಿದ ಕೋಡ್ ನಮೂದಿಸಿ.",
+      "enterNewPassword": "ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.",
+      "otpLabel": "OTP",
+      "otpInvalid": "OTP ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "otpVerified": "OTP ಯಶಸ್ವಿಯಾಗಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.",
+      "newPasswordLabel": "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್",
+      "newPasswordPlaceholder": "ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+      "criteriaLowercase": "ಕನಿಷ್ಠ ಒಂದು ಸಣ್ಣ ಅಕ್ಷರ",
+      "criteriaUppercase": "ಕನಿಷ್ಠ ಒಂದು ದೊಡ್ಡ ಅಕ್ಷರ",
+      "criteriaSpecialChar": "ಕನಿಷ್ಠ ಒಂದು ವಿಶೇಷ ಅಕ್ಷರ",
+      "criteriaLength": "ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
+    },
+    "dialogs": {
+      "passwordResetTitle": "ಪಾಸ್‌ವರ್ಡ್ ರೀಸೆಟ್",
+      "passwordResetLine1": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ. ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+      "registrationSuccessTitle": "ನೋಂದಣಿ ಯಶಸ್ವಿ!",
+      "registrationSuccessLine1": "ನಿಮ್ಮ ಖಾತೆ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ.",
+      "registrationSuccessLine2": "ಈಗ ನಿಮ್ಮ ವಿವರಗಳೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಬಹುದು.",
+      "goToSignIn": "ಸೈನ್ ಇನ್‌ಗೆ ಹೋಗಿ",
+      "accountNotFoundTitle": "ಖಾತೆ ಕಂಡುಬಂದಿಲ್ಲ",
+      "accountNotFoundLine1": "ಈ ಇಮೇಲ್ ಇನ್ನೂ ನೋಂದಾಯಿಸಲಾಗಿಲ್ಲ.",
+      "accountNotFoundLine2": "ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ ಪ್ರಾರಂಭಿಸಲು ಸೈನ್ ಅಪ್ ಮಾಡಿ.",
+      "createAccount": "ಖಾತೆ ರಚಿಸಿ",
+      "accountExistsTitle": "ಖಾತೆ ಈಗಾಗಲೇ ಇದೆ",
+      "accountExistsLine1": "ಈ ಇಮೇಲ್ ಅಥವಾ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ.",
+      "accountExistsLine2": "ಮುಂದುವರಿಯಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+      "registrationFailedTitle": "ನೋಂದಣಿ ವಿಫಲವಾಗಿದೆ",
+      "registrationFailedLine1": "ನೋಂದಣಿ ವೇಳೆ ಏನೋ ತಪ್ಪಾಗಿದೆ.",
+      "registrationFailedLine2": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+    },
+    "google": {
+      "signInWithGoogle": "Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "ವಿಶ್‌ಲಿಸ್ಟ್",
+    "sale": "ಸೇಲ್",
+    "offSuffix": "% ರಿಯಾಯಿತಿ",
+    "removing": "ತೆಗೆದುಹಾಕಲಾಗುತ್ತಿದೆ...",
+    "removeFromWishlist": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ",
+    "remove": "ತೆಗೆದುಹಾಕಿ",
+    "removeAriaLabel": "{{name}} ಅನ್ನು ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆಯಿರಿ",
+    "removeTitle": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆಯಿರಿ",
+    "ratedOutOf5": "5 ರಲ್ಲಿ {{rating}} ರೇಟಿಂಗ್",
+    "adding": "ಸೇರಿಸಲಾಗುತ್ತಿದೆ...",
+    "addToCart": "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
+    "empty": {
+      "title": "ನಿಮ್ಮ ವಿಶ್‌ಲಿಸ್ಟ್ ಖಾಲಿಯಾಗಿದೆ",
+      "message": "ನೀವು ಇನ್ನೂ ಏನನ್ನೂ ಉಳಿಸಿಲ್ಲ.",
+      "continueShopping": "ಶಾಪಿಂಗ್ ಮುಂದುವರಿಸಿ"
+    },
+    "addedToCart": "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ",
+    "addedToCartDetail": "{{name}} ನಿಮ್ಮ ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ.",
+    "failed": "ವಿಫಲವಾಗಿದೆ",
+    "failedToAddToCart": "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "success": "ಯಶಸ್ವಿ",
+    "removedFromWishlist": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆಯಲಾಗಿದೆ.",
+    "error": "ದೋಷ",
+    "failedToRemove": "ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ವಸ್ತು ತೆಗೆಯಲಾಗಲಿಲ್ಲ."
+  },
+  "legal": {
+    "lastUpdated": "ಕೊನೆಯದಾಗಿ ಅಪ್‌ಡೇಟ್: {{date}}",
+    "onThisPage": "ಈ ಪುಟದಲ್ಲಿ",
+    "legalLabel": "ಕಾನೂನು",
+    "faqs": {
+      "title": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+      "sections": [
+        {
+          "heading": "ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಏನು?",
+          "blocks": {
+            "0": "ನಮ್ಮ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಲು, ಹುಡುಕಲು ಮತ್ತು ಖರೀದಿಸಲು ಅನುವು ಮಾಡುವ ಇ-ಕಾಮರ್ಸ್ ಪರಿಹಾರ. ಸುರಕ್ಷಿತ ಪಾವತಿ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ ಡೆಲಿವರಿಯೊಂದಿಗೆ ಸುಗಮ ಶಾಪಿಂಗ್ ಅನುಭವ ನೀಡಲು ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ."
+          }
+        },
+        {
+          "heading": "ನಾನು ಖಾತೆಯನ್ನು ಹೇಗೆ ರಚಿಸುವುದು?",
+          "blocks": {
+            "0": "ಯಾವುದೇ ಪುಟದ ಮೇಲಿನ ಬಲಭಾಗದ \"Sign Up\" ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಖಾತೆ ರಚಿಸಬಹುದು. ನಿಮ್ಮ ಹೆಸರು, ಇಮೇಲ್ ವಿಳಾಸ ಮತ್ತು ಸುರಕ್ಷಿತ ಪಾಸ್‌ವರ್ಡ್ ನೀಡಬೇಕು. ನೋಂದಣಿಯ ನಂತರ ಲಾಗಿನ್ ಮಾಡಿ ಆರ್ಡರ್‌ಗಳು, ವಿಶ್‌ಲಿಸ್ಟ್ ಮತ್ತು ಪ್ರೊಫೈಲ್ ನಿರ್ವಹಿಸಬಹುದು."
+          }
+        },
+        {
+          "heading": "ನಾನು ಆರ್ಡರ್ ಹೇಗೆ ಮಾಡುವುದು?",
+          "blocks": {
+            "0": "ಆರ್ಡರ್ ಮಾಡಲು:",
+            "1": {
+              "items": {
+                "0": "ಖರೀದಿಸಲು ಬಯಸುವ ಉತ್ಪನ್ನವನ್ನು ನೋಡಿ ಅಥವಾ ಹುಡುಕಿ",
+                "1": "\"Add to Cart\" ಅಥವಾ \"Buy Now\" ಕ್ಲಿಕ್ ಮಾಡಿ",
+                "2": "ನಿಮ್ಮ ಕಾರ್ಟ್ ಪರಿಶೀಲಿಸಿ ಚೆಕ್‌ಔಟ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ",
+                "3": "ನಿಮ್ಮ ಶಿಪ್ಪಿಂಗ್ ವಿಳಾಸ ಮತ್ತು ಪಾವತಿ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ",
+                "4": "ನಿಮ್ಮ ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ — ಇಮೇಲ್ ದೃಢೀಕರಣ ಬರುತ್ತದೆ"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ಯಾವ ಪಾವತಿ ವಿಧಾನಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ?",
+          "blocks": {
+            "0": "ನಾವು ಈ ಕೆಳಗಿನ ಪಾವತಿ ವಿಧಾನಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ:",
+            "1": {
+              "items": {
+                "0": "ಕ್ರೆಡಿಟ್ ಮತ್ತು ಡೆಬಿಟ್ ಕಾರ್ಡ್‌ಗಳು (Visa, MasterCard, RuPay)",
+                "1": "ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್",
+                "2": "UPI (Google Pay, PhonePe, Paytm) ಮೂಲಕ",
+                "3": "ವಾಲೆಟ್‌ಗಳು (Paytm, Amazon Pay)",
+                "4": "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (ಆಯ್ದ ಆರ್ಡರ್‌ಗಳಿಗೆ ಲಭ್ಯ)"
+              }
+            },
+            "2": "ಎಲ್ಲಾ ಪಾವತಿಗಳನ್ನು ವಿಶ್ವಾಸಾರ್ಹ ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಪಾವತಿ ಗೇಟ್‌ವೇಗಳ ಮೂಲಕ ಸುರಕ್ಷಿತವಾಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ."
+          }
+        },
+        {
+          "heading": "ನನ್ನ ಆರ್ಡರ್ ಅನ್ನು ಹೇಗೆ ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದು?",
+          "blocks": {
+            "0": "ನಿಮ್ಮ ಆರ್ಡರ್ ಕಳುಹಿಸಿದ ನಂತರ ಇಮೇಲ್ ಮತ್ತು SMS ಮೂಲಕ ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ ಬರುತ್ತದೆ. ಡೆಲಿವರಿ ಸ್ಥಿತಿಯನ್ನು ನೇರವಾಗಿ ನೋಡಲು ಈ ಸಂಖ್ಯೆಯನ್ನು ನಮ್ಮ \"Track Order\" ಪುಟದಲ್ಲಿ ಅಥವಾ ಕೊರಿಯರ್ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಬಳಸಬಹುದು."
+          }
+        },
+        {
+          "heading": "ನಿಮ್ಮ ರಿಟರ್ನ್ ಮತ್ತು ಮರುಪಾವತಿ ನೀತಿ ಏನು?",
+          "blocks": {
+            "0": "ಅರ್ಹ ವಸ್ತುಗಳಿಗೆ ಡೆಲಿವರಿಯ 7 ದಿನಗಳೊಳಗೆ ಸುಲಭ ರಿಟರ್ನ್ ನೀತಿ ಇದೆ. ರಿಟರ್ನ್ ಪ್ರಾರಂಭಿಸಲು:",
+            "1": {
+              "items": {
+                "0": "ನಿಮ್ಮ ಖಾತೆಗೆ ಲಾಗಿನ್ ಮಾಡಿ \"My Orders\" ಗೆ ಹೋಗಿ",
+                "1": "ಹಿಂದಿರುಗಿಸಲು ಬಯಸುವ ವಸ್ತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಕಾರಣ ಆರಿಸಿ",
+                "2": "ಪಿಕಪ್ ನಿಗದಿಪಡಿಸಿ ಅಥವಾ ಹತ್ತಿರದ ಕೊರಿಯರ್ ಕೇಂದ್ರದಲ್ಲಿ ನೀಡಿ",
+                "3": "ವಸ್ತು ತಲುಪಿ ಪರಿಶೀಲಿಸಿದ ನಂತರ 5–7 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಮರುಪಾವತಿ ಆಗುತ್ತದೆ"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ನನ್ನ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವೇ?",
+          "blocks": {
+            "0": "ಹೌದು. ಡೇಟಾ ಗೌಪ್ಯತೆಯನ್ನು ನಾವು ಗಂಭೀರವಾಗಿ ಪರಿಗಣಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ. ಮಾರ್ಕೆಟಿಂಗ್‌ಗಾಗಿ ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಮೂರನೇ ವ್ಯಕ್ತಿಗಳಿಗೆ ಮಾರುವುದಿಲ್ಲ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ. ಪೂರ್ಣ ವಿವರಗಳಿಗೆ ನಮ್ಮ <a href=\"/privacy-policy\">ಗೌಪ್ಯತಾ ನೀತಿ</a> ನೋಡಿ."
+          }
+        },
+        {
+          "heading": "ನಾನು ಆರ್ಡರ್ ಹೇಗೆ ರದ್ದುಗೊಳಿಸುವುದು?",
+          "blocks": {
+            "0": "ಆರ್ಡರ್ ಕಳುಹಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಖಾತೆಯ \"My Orders\" ಗೆ ಹೋಗಿ ರದ್ದುಗೊಳಿಸಬಹುದು. ಈಗಾಗಲೇ ಕಳುಹಿಸಿದ್ದರೆ, ಡೆಲಿವರಿಗೆ ಕಾದು ನಂತರ ರಿಟರ್ನ್ ಪ್ರಾರಂಭಿಸಬೇಕಾಗಬಹುದು. ರದ್ದಾದ ಆರ್ಡರ್‌ಗಳ ಮರುಪಾವತಿ 3–5 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಆಗುತ್ತದೆ."
+          }
+        },
+        {
+          "heading": "ಗ್ರಾಹಕ ಸಹಾಯವನ್ನು ಹೇಗೆ ಸಂಪರ್ಕಿಸುವುದು?",
+          "blocks": {
+            "0": "ನಮ್ಮ ಸಹಾಯ ತಂಡ ಸೋಮವಾರದಿಂದ ಶನಿವಾರ, ಬೆಳಿಗ್ಗೆ 9 – ಸಂಜೆ 6 ರವರೆಗೆ ಲಭ್ಯ. ನಮ್ಮನ್ನು ಹೀಗೆ ಸಂಪರ್ಕಿಸಿ:",
+            "1": {
+              "items": {
+                "0": "ಇಮೇಲ್: support@yourstore.com",
+                "1": "ಫೋನ್: +91-XXXXXXXXXX",
+                "2": "ಲೈವ್ ಚಾಟ್: ನಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಲಭ್ಯ",
+                "3": "ಸಂಪರ್ಕ ಫಾರ್ಮ್: <a href=\"/contacts\">ನಮ್ಮ ಸಂಪರ್ಕ ಪುಟಕ್ಕೆ ಭೇಟಿ ನೀಡಿ</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ನೀವು ರಿಯಾಯಿತಿ ಅಥವಾ ಕೂಪನ್ ಕೋಡ್ ನೀಡುತ್ತೀರಾ?",
+          "blocks": {
+            "0": "ಹೌದು! ನೋಂದಾಯಿತ ಬಳಕೆದಾರರಿಗೆ ಋತುಮಾನದ ರಿಯಾಯಿತಿಗಳು, ಹಬ್ಬದ ಸೇಲ್‌ಗಳು ಮತ್ತು ವಿಶೇಷ ಕೂಪನ್ ಕೋಡ್‌ಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ನೀಡುತ್ತೇವೆ. ಇತ್ತೀಚಿನ ಕೊಡುಗೆಗಳಿಗಾಗಿ ನಮ್ಮ ಸುದ್ದಿಪತ್ರಕ್ಕೆ ಚಂದಾದಾರರಾಗಿ ಅಥವಾ ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮದಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ."
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "ಗೌಪ್ಯತಾ ನೀತಿ",
+      "sections": [
+        {
+          "heading": "ಪರಿಚಯ",
+          "blocks": {
+            "0": "[Your Store Name] ಗೆ (\"ನಾವು\", \"ನಮ್ಮ\") ಸ್ವಾಗತ. ನಿಮ್ಮ ಗೌಪ್ಯತೆಯನ್ನು ಗೌರವಿಸುತ್ತೇವೆ ಮತ್ತು ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಡೇಟಾವನ್ನು ರಕ್ಷಿಸಲು ಬದ್ಧರಾಗಿದ್ದೇವೆ. ನೀವು ನಮ್ಮ ವೆಬ್‌ಸೈಟ್ [yourstore.com] ಗೆ ಭೇಟಿ ನೀಡಿದಾಗ, ಸೇವೆಗಳನ್ನು ಬಳಸಿದಾಗ ಅಥವಾ ಖರೀದಿಸಿದಾಗ (ಒಟ್ಟಾಗಿ, \"ಸೇವೆಗಳು\") ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಹೇಗೆ ಸಂಗ್ರಹಿಸುತ್ತೇವೆ, ಬಳಸುತ್ತೇವೆ, ಬಹಿರಂಗಪಡಿಸುತ್ತೇವೆ ಮತ್ತು ರಕ್ಷಿಸುತ್ತೇವೆ ಎಂಬುದನ್ನು ಈ ಗೌಪ್ಯತಾ ನೀತಿ ವಿವರಿಸುತ್ತದೆ.",
+            "1": "ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಬಳಸುವ ಮೂಲಕ, ಈ ನೀತಿಯಂತೆ ಮಾಹಿತಿ ಸಂಗ್ರಹ ಮತ್ತು ಬಳಕೆಗೆ ನೀವು ಒಪ್ಪುತ್ತೀರಿ. ಒಪ್ಪದಿದ್ದರೆ, ದಯವಿಟ್ಟು ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಬಳಸಬೇಡಿ."
+          }
+        },
+        {
+          "heading": "ನಾವು ಸಂಗ್ರಹಿಸುವ ಮಾಹಿತಿ",
+          "blocks": {
+            "0": "ನಿಮಗೆ ಸೇವೆಗಳನ್ನು ನೀಡಲು ಮತ್ತು ಸುಧಾರಿಸಲು ವಿವಿಧ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಹಲವು ಬಗೆಯ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸುತ್ತೇವೆ.",
+            "1": "ವೈಯಕ್ತಿಕ ಡೇಟಾ",
+            "2": "ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಬಳಸುವಾಗ, ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಅಥವಾ ಗುರುತಿಸಲು ಬಳಸಬಹುದಾದ ಕೆಲವು ವೈಯಕ್ತಿಕ ಗುರುತಿನ ಮಾಹಿತಿಯನ್ನು (\"ವೈಯಕ್ತಿಕ ಡೇಟಾ\") ನೀಡಲು ಕೇಳಬಹುದು. ಇದರಲ್ಲಿ ಇವು ಸೇರಿರಬಹುದು, ಆದರೆ ಇವುಗಳಿಗೆ ಸೀಮಿತವಲ್ಲ:",
+            "3": {
+              "items": {
+                "0": "ಇಮೇಲ್ ವಿಳಾಸ",
+                "1": "ಮೊದಲ ಹೆಸರು ಮತ್ತು ಕೊನೆಯ ಹೆಸರು",
+                "2": "ಫೋನ್ ಸಂಖ್ಯೆ",
+                "3": "ವಿಳಾಸ, ರಾಜ್ಯ, ಪ್ರಾಂತ್ಯ, ZIP/ಪಿನ್ ಕೋಡ್, ನಗರ",
+                "4": "ಕುಕೀಗಳು ಮತ್ತು ಬಳಕೆ ಡೇಟಾ",
+                "5": "ಪಾವತಿ ಮಾಹಿತಿ (ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಪೂರೈಕೆದಾರರ ಮೂಲಕ ಸುರಕ್ಷಿತವಾಗಿ ಪ್ರಕ್ರಿಯೆ)"
+              }
+            },
+            "4": "ಬಳಕೆ ಡೇಟಾ",
+            "5": "ನೀವು ನಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿದಾಗ ಅಥವಾ ಮೊಬೈಲ್ ಸಾಧನದ ಮೂಲಕ ಸೇವೆ ಬಳಸಿದಾಗ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಕಳುಹಿಸುವ ಮಾಹಿತಿಯನ್ನೂ ಸಂಗ್ರಹಿಸಬಹುದು (\"ಬಳಕೆ ಡೇಟಾ\")."
+          }
+        },
+        {
+          "heading": "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ನಾವು ಹೇಗೆ ಬಳಸುತ್ತೇವೆ",
+          "blocks": {
+            "0": "ಸಂಗ್ರಹಿಸಿದ ಡೇಟಾವನ್ನು ವಿವಿಧ ಉದ್ದೇಶಗಳಿಗೆ ಬಳಸುತ್ತೇವೆ:",
+            "1": {
+              "items": {
+                "0": "ನಮ್ಮ ಸೇವೆಯನ್ನು ಒದಗಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು",
+                "1": "ನಮ್ಮ ಸೇವೆಯ ಬದಲಾವಣೆಗಳ ಬಗ್ಗೆ ನಿಮಗೆ ತಿಳಿಸಲು",
+                "2": "ಸಂವಾದಾತ್ಮಕ ವೈಶಿಷ್ಟ್ಯಗಳಲ್ಲಿ ಭಾಗವಹಿಸಲು ಅವಕಾಶ ನೀಡಲು",
+                "3": "ಗ್ರಾಹಕ ಸಹಾಯ ನೀಡಲು",
+                "4": "ನಮ್ಮ ಸೇವೆಯನ್ನು ಸುಧಾರಿಸಲು ವಿಶ್ಲೇಷಣೆ ಅಥವಾ ಉಪಯುಕ್ತ ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸಲು",
+                "5": "ನಮ್ಮ ಸೇವೆಯ ಬಳಕೆಯನ್ನು ಗಮನಿಸಲು",
+                "6": "ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಲು, ತಡೆಯಲು ಮತ್ತು ಪರಿಹರಿಸಲು",
+                "7": "ಪಾವತಿಗಳನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು ಮತ್ತು ಆರ್ಡರ್‌ಗಳನ್ನು ಪೂರೈಸಲು"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ಪ್ರಕ್ರಿಯೆಗೆ ಕಾನೂನು ಆಧಾರ (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "ನೀವು ಯುರೋಪಿಯನ್ ಒಕ್ಕೂಟ / ಭಾರತ / ಕ್ಯಾಲಿಫೋರ್ನಿಯಾದವರಾಗಿದ್ದರೆ, ಈ ಗೌಪ್ಯತಾ ನೀತಿಯಲ್ಲಿ ವಿವರಿಸಿದ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಿ ಬಳಸಲು ನಮ್ಮ ಕಾನೂನು ಆಧಾರವು ನಾವು ಸಂಗ್ರಹಿಸುವ ಡೇಟಾ ಮತ್ತು ಅದನ್ನು ಸಂಗ್ರಹಿಸುವ ನಿರ್ದಿಷ್ಟ ಸಂದರ್ಭವನ್ನು ಅವಲಂಬಿಸಿದೆ.",
+            "1": "ನಾವು ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಡೇಟಾವನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಬಹುದು ಏಕೆಂದರೆ:",
+            "2": {
+              "items": {
+                "0": "ನಿಮ್ಮೊಂದಿಗಿನ ಒಪ್ಪಂದವನ್ನು ಪೂರೈಸಬೇಕು (ಉದಾ. ಉತ್ಪನ್ನಗಳನ್ನು ತಲುಪಿಸುವುದು)",
+                "1": "ನೀವು ನಮಗೆ ಅನುಮತಿ ನೀಡಿದ್ದೀರಿ",
+                "2": "ಈ ಪ್ರಕ್ರಿಯೆ ನಮ್ಮ ನ್ಯಾಯಸಮ್ಮತ ಹಿತಾಸಕ್ತಿಯಲ್ಲಿದೆ ಮತ್ತು ನಿಮ್ಮ ಹಕ್ಕುಗಳಿಂದ ಅತಿಕ್ರಮಿಸಲ್ಪಟ್ಟಿಲ್ಲ",
+                "3": "ಕಾನೂನು ಪಾಲಿಸಲು"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ನಿಮ್ಮ ಹಕ್ಕುಗಳು",
+          "blocks": {
+            "0": "ನಿಮಗೆ ಈ ಹಕ್ಕಿದೆ:",
+            "1": {
+              "items": {
+                "0": "ನಿಮ್ಮ ಬಗ್ಗೆ ನಮ್ಮಲ್ಲಿರುವ ಮಾಹಿತಿಯನ್ನು ನೋಡಲು, ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಅಥವಾ ಅಳಿಸಲು",
+                "1": "ಪ್ರಕ್ರಿಯೆಗೆ ಆಕ್ಷೇಪಿಸಲು",
+                "2": "ಪ್ರಕ್ರಿಯೆಯ ನಿರ್ಬಂಧಕ್ಕೆ ವಿನಂತಿಸಲು",
+                "3": "ಡೇಟಾ ಪೋರ್ಟಬಿಲಿಟಿಗೆ ವಿನಂತಿಸಲು",
+                "4": "ಯಾವಾಗ ಬೇಕಾದರೂ ಸಮ್ಮತಿ ಹಿಂಪಡೆಯಲು"
+              }
+            },
+            "2": "ಈ ಹಕ್ಕುಗಳನ್ನು ಬಳಸಲು [privacy@yourstore.com] ನಲ್ಲಿ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ."
+          }
+        },
+        {
+          "heading": "ಡೇಟಾ ಉಳಿಸಿಕೊಳ್ಳುವಿಕೆ",
+          "blocks": {
+            "0": "ಈ ಗೌಪ್ಯತಾ ನೀತಿಯಲ್ಲಿ ಹೇಳಿದ ಉದ್ದೇಶಗಳಿಗೆ ಅಗತ್ಯವಿರುವಷ್ಟು ಕಾಲ ಮಾತ್ರ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಡೇಟಾವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇವೆ. ನಮ್ಮ ಕಾನೂನು ಬಾಧ್ಯತೆಗಳನ್ನು ಪಾಲಿಸಲು ಅಗತ್ಯವಿರುವಷ್ಟು ಮಟ್ಟಿಗೆ ಅದನ್ನು ಇಟ್ಟುಕೊಂಡು ಬಳಸುತ್ತೇವೆ."
+          }
+        },
+        {
+          "heading": "ಮಕ್ಕಳ ಗೌಪ್ಯತೆ",
+          "blocks": {
+            "0": "ನಮ್ಮ ಸೇವೆ 18 ವರ್ಷದೊಳಗಿನವರಿಗೆ ಅಲ್ಲ (\"ಮಕ್ಕಳು\"). 18 ವರ್ಷದೊಳಗಿನ ಯಾರಿಂದಲೂ ವೈಯಕ್ತಿಕ ಗುರುತಿನ ಮಾಹಿತಿಯನ್ನು ನಾವು ತಿಳಿದೂ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ."
+          }
+        },
+        {
+          "heading": "ಈ ಗೌಪ್ಯತಾ ನೀತಿಯಲ್ಲಿ ಬದಲಾವಣೆಗಳು",
+          "blocks": {
+            "0": "ನಾವು ಆಗಾಗ ನಮ್ಮ ಗೌಪ್ಯತಾ ನೀತಿಯನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಬಹುದು. ಹೊಸ ನೀತಿಯನ್ನು ಈ ಪುಟದಲ್ಲಿ ಪ್ರಕಟಿಸಿ \"ಕೊನೆಯದಾಗಿ ಅಪ್‌ಡೇಟ್\" ದಿನಾಂಕ ಬದಲಿಸುವ ಮೂಲಕ ಬದಲಾವಣೆಗಳನ್ನು ತಿಳಿಸುತ್ತೇವೆ."
+          }
+        },
+        {
+          "heading": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+          "blocks": {
+            "0": "ಈ ಗೌಪ್ಯತಾ ನೀತಿಯ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ದಯವಿಟ್ಟು ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ:",
+            "1": {
+              "items": {
+                "0": "ಇಮೇಲ್ ಮೂಲಕ: privacy@yourstore.com",
+                "1": "ಈ ಪುಟಕ್ಕೆ ಭೇಟಿ ನೀಡಿ: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",
+      "sections": [
+        {
+          "heading": "ಪರಿಚಯ",
+          "blocks": {
+            "0": "[Your Store Name] ಗೆ (\"ನಾವು\", \"ನಮ್ಮ\") ಸ್ವಾಗತ. ನಮ್ಮ ವೆಬ್‌ಸೈಟ್ [yourstore.com] ಮತ್ತು ಸಂಬಂಧಿತ ಸೇವೆಗಳನ್ನು (ಒಟ್ಟಾಗಿ, \"ಸೇವೆಗಳು\") ಬಳಸುವ ಮೂಲಕ, ಈ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳಿಗೆ ಬದ್ಧರಾಗಲು ಒಪ್ಪುತ್ತೀರಿ. ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಬಳಸುವ ಮೊದಲು ಇವುಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಓದಿ.",
+            "1": "ಈ ನಿಯಮಗಳ ಯಾವುದೇ ಭಾಗಕ್ಕೆ ನೀವು ಒಪ್ಪದಿದ್ದರೆ, ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಬಳಸಬಾರದು."
+          }
+        },
+        {
+          "heading": "ಅರ್ಹತೆ",
+          "blocks": {
+            "0": "ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಬಳಸಲು ನೀವು:",
+            "1": {
+              "items": {
+                "0": "ಕನಿಷ್ಠ 18 ವರ್ಷ ವಯಸ್ಸಾಗಿರಬೇಕು, ಅಥವಾ ಪೋಷಕರ/ರಕ್ಷಕರ ಸಮ್ಮತಿ ಇರಬೇಕು",
+                "1": "ನಿಖರ ಮತ್ತು ಸಂಪೂರ್ಣ ನೋಂದಣಿ ಮಾಹಿತಿ ನೀಡಬೇಕು",
+                "2": "ಅನ್ವಯವಾಗುವ ಕಾನೂನುಗಳಡಿ ನಮ್ಮ ಸೇವೆ ಬಳಸಲು ನಿಷೇಧ ಇರಬಾರದು"
+              }
+            },
+            "2": "ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಬಳಸುವ ಮೂಲಕ, ಎಲ್ಲಾ ಅರ್ಹತಾ ಅವಶ್ಯಕತೆಗಳನ್ನು ಪೂರೈಸುತ್ತೀರಿ ಎಂದು ಖಾತರಿಪಡಿಸುತ್ತೀರಿ."
+          }
+        },
+        {
+          "heading": "ಖಾತೆಯ ಜವಾಬ್ದಾರಿಗಳು",
+          "blocks": {
+            "0": "ನಮ್ಮಲ್ಲಿ ಖಾತೆ ರಚಿಸಿದಾಗ, ನೀವು ಇವುಗಳಿಗೆ ಜವಾಬ್ದಾರರು:",
+            "1": {
+              "items": {
+                "0": "ನಿಮ್ಮ ಖಾತೆಯ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಗೌಪ್ಯವಾಗಿಡುವುದು",
+                "1": "ನಿಮ್ಮ ಖಾತೆಯಡಿ ನಡೆಯುವ ಎಲ್ಲಾ ಚಟುವಟಿಕೆಗಳು",
+                "2": "ಅನಧಿಕೃತ ಪ್ರವೇಶ ಅಥವಾ ಉಲ್ಲಂಘನೆಯನ್ನು ತಕ್ಷಣ ನಮಗೆ ತಿಳಿಸುವುದು",
+                "3": "ನಿಮ್ಮ ಖಾತೆ ಮಾಹಿತಿ ನಿಖರ ಮತ್ತು ನವೀಕೃತವಾಗಿರುವಂತೆ ನೋಡಿಕೊಳ್ಳುವುದು"
+              }
+            },
+            "2": "ಈ ನಿಯಮಗಳನ್ನು ಉಲ್ಲಂಘಿಸುವ ಖಾತೆಗಳನ್ನು ಅಮಾನತುಗೊಳಿಸುವ ಅಥವಾ ರದ್ದುಗೊಳಿಸುವ ಹಕ್ಕು ನಮಗಿದೆ."
+          }
+        },
+        {
+          "heading": "ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಬೆಲೆ",
+          "blocks": {
+            "0": "ಎಲ್ಲಾ ಉತ್ಪನ್ನ ವಿವರಣೆಗಳು, ಚಿತ್ರಗಳು ಮತ್ತು ಬೆಲೆಗಳು ಸೂಚನೆಯಿಲ್ಲದೆ ಬದಲಾಗಬಹುದು. ನಿಖರ ಮಾಹಿತಿ ತೋರಿಸಲು ಎಲ್ಲಾ ಪ್ರಯತ್ನ ಮಾಡುತ್ತೇವೆ, ಆದರೂ:",
+            "1": {
+              "items": {
+                "0": "ಡಿಸ್‌ಪ್ಲೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ಬಣ್ಣ ಮತ್ತು ನೋಟ ಬದಲಾಗಬಹುದು",
+                "1": "ಬೆಲೆಗಳು ಭಾರತೀಯ ರೂಪಾಯಿಗಳಲ್ಲಿ (INR) ಇವೆ ಮತ್ತು ಬೇರೆ ಹೇಳದಿದ್ದರೆ ಅನ್ವಯಿಸುವ ತೆರಿಗೆಗಳು ಸೇರಿವೆ",
+                "2": "ಟೈಪಿಂಗ್ ದೋಷದಿಂದ ತಪ್ಪು ಬೆಲೆಗೆ ಮಾಡಿದ ಆರ್ಡರ್‌ಗಳನ್ನು ರದ್ದುಗೊಳಿಸುವ ಹಕ್ಕು ನಮಗಿದೆ",
+                "3": "ಉತ್ಪನ್ನ ಲಭ್ಯತೆಗೆ ಖಾತರಿ ಇಲ್ಲ ಮತ್ತು ಸೂಚನೆಯಿಲ್ಲದೆ ಬದಲಾಗಬಹುದು"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ಪಾವತಿಗಳು",
+          "blocks": {
+            "0": "ಆರ್ಡರ್ ಮಾಡುವ ಮೂಲಕ ನೀವು ಒಪ್ಪುತ್ತೀರಿ:",
+            "1": {
+              "items": {
+                "0": "ಆಯ್ದ ಪಾವತಿ ವಿಧಾನದಿಂದ ಒಟ್ಟು ಆರ್ಡರ್ ಮೊತ್ತ ಪಡೆಯಲು ನಮಗೆ ಅನುಮತಿ ನೀಡುತ್ತೀರಿ",
+                "1": "ನೀಡಿದ ಎಲ್ಲಾ ಪಾವತಿ ಮಾಹಿತಿ ನಿಖರವಾಗಿದೆ ಮತ್ತು ನಿಮ್ಮದೇ",
+                "2": "ನಮ್ಮ ವಿವೇಚನೆಯಂತೆ ಯಾವುದೇ ಆರ್ಡರ್ ರದ್ದುಗೊಳಿಸಬಹುದು ಅಥವಾ ನಿರಾಕರಿಸಬಹುದು",
+                "3": "ಆರ್ಡರ್ ದೃಢೀಕರಣವು ಉತ್ಪನ್ನ ಲಭ್ಯತೆಯನ್ನು ಖಾತರಿಪಡಿಸುವುದಿಲ್ಲ"
+              }
+            },
+            "2": "ಪಾವತಿಯನ್ನು ಮೂರನೇ ವ್ಯಕ್ತಿಯ ಪಾವತಿ ಗೇಟ್‌ವೇಗಳ ಮೂಲಕ ಸುರಕ್ಷಿತವಾಗಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಕಾರ್ಡ್ ವಿವರಗಳನ್ನು ನಮ್ಮ ಸರ್ವರ್‌ಗಳಲ್ಲಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ."
+          }
+        },
+        {
+          "heading": "ಶಿಪ್ಪಿಂಗ್ ಮತ್ತು ಡೆಲಿವರಿ",
+          "blocks": {
+            "0": "ಅಂದಾಜು ಸಮಯದೊಳಗೆ ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳನ್ನು ತಲುಪಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ. ಆದರೂ:",
+            "1": {
+              "items": {
+                "0": "ಡೆಲಿವರಿ ಸಮಯ ಅಂದಾಜು ಮಾತ್ರ, ಖಾತರಿ ಅಲ್ಲ",
+                "1": "ಅನಿರೀಕ್ಷಿತ ಸಂದರ್ಭಗಳಿಂದ (ಹವಾಮಾನ, ಮುಷ್ಕರ ಇತ್ಯಾದಿ) ಆಗುವ ವಿಳಂಬ ನಮ್ಮ ನಿಯಂತ್ರಣದಲ್ಲಿಲ್ಲ",
+                "2": "ಶಿಪ್ಪಿಂಗ್ ವಾಹಕಕ್ಕೆ ಒಪ್ಪಿಸಿದ ಕೂಡಲೇ ನಷ್ಟದ ಅಪಾಯ ಮತ್ತು ಮಾಲೀಕತ್ವ ನಿಮಗೆ ವರ್ಗಾವಣೆಯಾಗುತ್ತದೆ",
+                "3": "ನಿಖರ ಶಿಪ್ಪಿಂಗ್ ಮಾಹಿತಿ ನೀಡುವುದು ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ರಿಟರ್ನ್ ಮತ್ತು ಮರುಪಾವತಿ",
+          "blocks": {
+            "0": "ನಮ್ಮ ರಿಟರ್ನ್ ಮತ್ತು ಮರುಪಾವತಿ ನೀತಿ ನಿಗದಿತ ರಿಟರ್ನ್ ಅವಧಿಯೊಳಗಿನ ಅರ್ಹ ವಸ್ತುಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ. ಪೂರ್ಣ ವಿವರಗಳಿಗೆ ನಮ್ಮ ರಿಟರ್ನ್ ನೀತಿ ನೋಡಿ. ಮುಖ್ಯ ಅಂಶಗಳು:",
+            "1": {
+              "items": {
+                "0": "ವಸ್ತುಗಳು ಟ್ಯಾಗ್‌ಗಳೊಂದಿಗೆ ಮೂಲ ಸ್ಥಿತಿಯಲ್ಲಿರಬೇಕು",
+                "1": "ಕೆಲವು ಉತ್ಪನ್ನ ವರ್ಗಗಳು (ಉದಾ. ಹಾಳಾಗುವ, ಡಿಜಿಟಲ್ ವಸ್ತುಗಳು) ಹಿಂದಿರುಗಿಸಲಾಗದವು",
+                "2": "ಮರುಪಾವತಿ ಮೂಲ ಪಾವತಿ ವಿಧಾನಕ್ಕೆ ಜಮಾ ಆಗುತ್ತದೆ",
+                "3": "ಮರುಪಾವತಿ ಪ್ರಕ್ರಿಯೆ ಸಮಯ 5–7 ಕೆಲಸದ ದಿನಗಳು"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ಬೌದ್ಧಿಕ ಆಸ್ತಿ",
+          "blocks": {
+            "0": "ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿರುವ ಪಠ್ಯ, ಗ್ರಾಫಿಕ್ಸ್, ಲೋಗೋಗಳು, ಐಕಾನ್‌ಗಳು, ಚಿತ್ರಗಳು, ಆಡಿಯೋ ಕ್ಲಿಪ್‌ಗಳು ಮತ್ತು ಸಾಫ್ಟ್‌ವೇರ್ ಸೇರಿದಂತೆ (ಇವುಗಳಿಗೆ ಸೀಮಿತವಲ್ಲದೆ) ಎಲ್ಲಾ ವಿಷಯವು [Your Store Name] ಅಥವಾ ಅದರ ವಿಷಯ ಪೂರೈಕೆದಾರರ ಆಸ್ತಿಯಾಗಿದ್ದು, ಅನ್ವಯಿಸುವ ಬೌದ್ಧಿಕ ಆಸ್ತಿ ಕಾನೂನುಗಳಿಂದ ರಕ್ಷಿತವಾಗಿದೆ.",
+            "1": "ನಮ್ಮ ಸ್ಪಷ್ಟ ಲಿಖಿತ ಅನುಮತಿಯಿಲ್ಲದೆ ನಮ್ಮ ವಿಷಯವನ್ನು ಪುನರುತ್ಪಾದಿಸುವುದು, ವಿತರಿಸುವುದು ಅಥವಾ ಅದರಿಂದ ವ್ಯುತ್ಪನ್ನ ಕೃತಿಗಳನ್ನು ರಚಿಸುವುದು ಮಾಡಬಾರದು."
+          }
+        },
+        {
+          "heading": "ಹೊಣೆಗಾರಿಕೆಯ ಮಿತಿ",
+          "blocks": {
+            "0": "ಕಾನೂನು ಅನುಮತಿಸುವ ಗರಿಷ್ಠ ಮಟ್ಟಿಗೆ, [Your Store Name] ಇವುಗಳಿಗೆ ಹೊಣೆಯಾಗುವುದಿಲ್ಲ:",
+            "1": {
+              "items": {
+                "0": "ಯಾವುದೇ ಪರೋಕ್ಷ, ಆಕಸ್ಮಿಕ ಅಥವಾ ಪರಿಣಾಮಾತ್ಮಕ ಹಾನಿಗಳು",
+                "1": "ಲಾಭ, ಡೇಟಾ ಅಥವಾ ವ್ಯಾಪಾರ ಅವಕಾಶಗಳ ನಷ್ಟ",
+                "2": "ನಿಮ್ಮ ಡೇಟಾಗೆ ಅನಧಿಕೃತ ಪ್ರವೇಶ ಅಥವಾ ಬದಲಾವಣೆಯಿಂದ ಆಗುವ ಹಾನಿ",
+                "3": "ನಮ್ಮ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ನಲ್ಲಿ ಲಿಂಕ್ ಮಾಡಿದ ಯಾವುದೇ ಮೂರನೇ ವ್ಯಕ್ತಿಯ ವಿಷಯ ಅಥವಾ ಸೇವೆಗಳು"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ಅನ್ವಯಿಸುವ ಕಾನೂನು",
+          "blocks": {
+            "0": "ಈ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು ಭಾರತದ ಕಾನೂನುಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ನಿಯಂತ್ರಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ಅರ್ಥೈಸಲ್ಪಡುತ್ತವೆ. ಇವುಗಳಡಿ ಉದ್ಭವಿಸುವ ಯಾವುದೇ ವಿವಾದ [Your City], ಭಾರತದ ನ್ಯಾಯಾಲಯಗಳ ವಿಶೇಷ ವ್ಯಾಪ್ತಿಗೆ ಒಳಪಟ್ಟಿರುತ್ತದೆ."
+          }
+        },
+        {
+          "heading": "ಈ ನಿಯಮಗಳಲ್ಲಿ ಬದಲಾವಣೆಗಳು",
+          "blocks": {
+            "0": "ಈ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಅಪ್‌ಡೇಟ್ ಅಥವಾ ಬದಲಿಸುವ ಹಕ್ಕು ನಮಗಿದೆ. ಈ ಪುಟದಲ್ಲಿ ಪ್ರಕಟಿಸಿದ ಕೂಡಲೇ ಬದಲಾವಣೆಗಳು ಜಾರಿಗೆ ಬರುತ್ತವೆ. ಬದಲಾವಣೆಗಳ ನಂತರವೂ ಸೇವೆ ಬಳಸುವುದನ್ನು ಮುಂದುವರಿಸಿದರೆ ಪರಿಷ್ಕೃತ ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿದಂತೆ."
+          }
+        },
+        {
+          "heading": "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ",
+          "blocks": {
+            "0": "ಈ ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ದಯವಿಟ್ಟು ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ:",
+            "1": {
+              "items": {
+                "0": "ಇಮೇಲ್ ಮೂಲಕ: legal@yourstore.com",
+                "1": "ಈ ಪುಟಕ್ಕೆ ಭೇಟಿ ನೀಡಿ: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "ನಮ್ಮ ಬ್ಲಾಗ್",
+    "allCategories": "ಎಲ್ಲಾ",
+    "breadcrumbHome": "ಮುಖಪುಟ",
+    "breadcrumbBlog": "ಬ್ಲಾಗ್",
+    "readFullArticle": "ಪೂರ್ಣ ಲೇಖನ ಓದಿ",
+    "recentPosts": "ಇತ್ತೀಚಿನ ಪೋಸ್ಟ್‌ಗಳು",
+    "relatedPosts": "ಸಂಬಂಧಿತ ಪೋಸ್ಟ್‌ಗಳು",
+    "keywords": "ಕೀವರ್ಡ್‌ಗಳು",
+    "nextArticle": "ಮುಂದಿನ ಲೇಖನ"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "ಪ್ರಶಂಸಾಪತ್ರಗಳು",
+    "eyebrow": "ಗ್ರಾಹಕರ ಮಾತು",
+    "heading": "ನಮ್ಮ ಗ್ರಾಹಕರು ಏನು ಹೇಳುತ್ತಾರೆ",
+    "paragraph": "ನಮ್ಮಲ್ಲಿ ಖರೀದಿಸುವ ಜನರ ನೈಜ ಅನುಭವಗಳು.",
+    "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಶಂಸಾಪತ್ರಗಳಿಲ್ಲ",
+    "emptyText": "ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ನೋಡಿ - ನಾವು ಯಾವಾಗಲೂ ನಮ್ಮ ಗ್ರಾಹಕರಿಂದ ಹೊಸ ಅನುಭವಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತಿರುತ್ತೇವೆ."
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "tempDetail": "ವಿವರಣೆ",
+        "logoImage": "ಲೋಗೋ ಚಿತ್ರ",
+        "faviconImage": "ಫೆವಿಕಾನ್ ಚಿತ್ರ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "status": "ಸ್ಥಿತಿ",
+        "statusLabel": "ಸ್ಥಿತಿ",
+        "sellerState": "ಮಾರಾಟಗಾರರ ರಾಜ್ಯ",
+        "allowCodPayment": "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ ಅನುಮತಿ",
+        "paymentDetail": "ಪಾವತಿ ವಿವರ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಮಾರಾಟಗಾರ ಸೆಟ್ಟಿಂಗ್",
+        "Step1": "ವೆಬ್ ಟೆಂಪ್ಲೇಟ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ಶೀರ್ಷಿಕೆ",
+        "tempDetail": "ವಿವರಣೆ",
+        "logoImage": "ಲೋಗೋ ಚಿತ್ರ",
+        "faviconImage": "ಫೆವಿಕಾನ್ ಚಿತ್ರ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "status": "ಸ್ಥಿತಿ",
+        "statusLabel": "ಸ್ಥಿತಿ",
+        "sellerState": "ಮಾರಾಟಗಾರರ ರಾಜ್ಯ",
+        "allowCodPayment": "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ ಅನುಮತಿ",
+        "paymentDetail": "ಪಾವತಿ ವಿವರ",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರ ID",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರ ID",
+        "deleteById": "ಅಳಿಸಿದವರ ID",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆಯೇ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಮಾರಾಟಗಾರ ವಿನ್ಯಾಸ ಸೆಟ್ಟಿಂಗ್",
+        "Step1": "ವೆಬ್ ಟೆಂಪ್ಲೇಟ್ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "ಐಡಿ",
+        "name": "ವೈಶಿಷ್ಟ್ಯ",
+        "description": "ವಿವರಣೆ",
+        "icon": "ಐಕಾನ್",
+        "sortOrder": "ವಿಂಗಡಣೆ ಕ್ರಮ",
+        "isActive": "ಸಕ್ರಿಯವಾಗಿದೆಯೇ",
+        "vendorId": "ವೆಂಡರ್",
+        "vendorName": "ವೆಂಡರ್",
+        "createDate": "ರಚಿಸಿದ ದಿನಾಂಕ",
+        "updateDate": "ಅಪ್‌ಡೇಟ್ ದಿನಾಂಕ",
+        "deleteDate": "ಅಳಿಸಿದ ದಿನಾಂಕ",
+        "createById": "ರಚಿಸಿದವರು",
+        "updateById": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿದವರು",
+        "deleteById": "ಅಳಿಸಿದವರು",
+        "isDelete": "ಅಳಿಸಲಾಗಿದೆ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ಇಂಪೋರ್ಟ್ ಕ್ರಿಯೆ",
+        "importRemark": "ಇಂಪೋರ್ಟ್ ಟಿಪ್ಪಣಿ",
+        "modelname": "ಬ್ರ್ಯಾಂಡ್ ವೈಶಿಷ್ಟ್ಯಗಳು",
+        "Step1": "ಬ್ರ್ಯಾಂಡ್ ವೈಶಿಷ್ಟ್ಯದ ವಿವರಗಳು"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "ಡೆಲಿವರಿ ವೆಚ್ಚ ಪರಿಶೀಲಿಸಿ",
+    "placeholder": "ಪಿನ್‌ಕೋಡ್ ನಮೂದಿಸಿ",
+    "checkButton": "ಪರಿಶೀಲಿಸಿ",
+    "checking": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+    "invalidPinCode": "ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ 6-ಅಂಕಿಯ ಪಿನ್‌ಕೋಡ್ ನಮೂದಿಸಿ.",
+    "resultAvailable": "ಅಂದಾಜು ಡೆಲಿವರಿ ವೆಚ್ಚ: ₹{{amount}}",
+    "unavailable": "ಈ ಉತ್ಪನ್ನಕ್ಕಾಗಿ ಡೆಲಿವರಿ ವೆಚ್ಚದ ಅಂದಾಜು ಈಗ ಲಭ್ಯವಿಲ್ಲ.",
+    "noSavedAddress": "ನಿಮ್ಮಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಉಳಿಸಿದ ವಿಳಾಸವಿಲ್ಲ.",
+    "addAddressLink": "ವಿಳಾಸ ಸೇರಿಸಿ",
+    "addAddressDialogTitle": "ವಿಳಾಸ ಸೇರಿಸಿ",
+    "nameLabel": "ಪೂರ್ಣ ಹೆಸರು",
+    "mobileLabel": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+    "addressLabel": "ವಿಳಾಸ",
+    "cityLabel": "ನಗರ",
+    "stateLabel": "ರಾಜ್ಯ",
+    "pinCodeLabel": "ಪಿನ್‌ಕೋಡ್",
+    "addAddressError": "ವಿಳಾಸವನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
+    "saveAddress": "ವಿಳಾಸ ಉಳಿಸಿ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "checkNowButton": "ಈಗ ಪರಿಶೀಲಿಸಿ",
+    "loadingAddresses": "ನಿಮ್ಮ ವಿಳಾಸಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+    "defaultAddress": "ಡೀಫಾಲ್ಟ್",
+    "addNewAddressOption": "ಹೊಸ ವಿಳಾಸ ಸೇರಿಸಿ",
+    "changeAddress": "ವಿಳಾಸ ಬದಲಾಯಿಸಿ",
+    "orEnterPinCode": "ಅಥವಾ ಪಿನ್‌ಕೋಡ್ ನಮೂದಿಸಿ"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  }
+}

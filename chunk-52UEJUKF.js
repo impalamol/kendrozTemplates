@@ -1,0 +1,1 @@
+import{J as a,O as c,Ta as s,Ua as n,Va as f,ga as m}from"./chunk-F67AWO6T.js";import{M as e,na as i}from"./chunk-FCN3SYSD.js";var t=class o extends m{static \u0275fac=(()=>{let r;return function(p){return(r||(r=i(o)))(p||o)}})();static \u0275prov=e({token:o,factory:o.\u0275fac,providedIn:"root"})};var y=a({providedIn:"root"},c("ProductFaq"),s(t),f(t),n(t));export{t as a,y as b};

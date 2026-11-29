@@ -1,0 +1,3575 @@
+{
+  "validators": {
+    "required": "{{field}} आवश्यक आहे!",
+    "email": "ईमेल वैध नाही!",
+    "minlength": "{{field}} मध्ये कमीत कमी {{length}} वर्ण असावेत!",
+    "maxlength": "{{field}} मध्ये जास्तीत जास्त {{length}} वर्ण असावेत!",
+    "min": "{{field}} किमान मूल्ये {{value}} आहेत!",
+    "max": "{{field}} ची कमाल मूल्ये {{value}} आहेत!",
+    "pattern": "{{field}} मध्ये चुकीचे स्वरूप आहे!",
+    "uniqueNameExists": "{{field}} आधीच अस्तित्वात आहे!",
+    "customValidation": "तुमच्या कस्टम व्हॅलिडेशनसाठी कस्टम मेसेज असेल.",
+    "sum100": "बेरजेचे मूल्य १०० असणे आवश्यक आहे.",
+    "compare": "खाते क्रमांक जुळत नाही."
+  },
+  "globals": {
+    "emptyMessage": "कोणताही रेकॉर्ड सापडला नाही",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{first} ते {last} पैकी {totalRecords} नोंदी दाखवत आहे",
+    "rowsPerPage": "प्रति पृष्ठ ओळी",
+    "headerActions": "कृती",
+    "backto": "परत",
+    "homes": "मुखपृष्ठ",
+    "startDate": "प्रारंभ तारीख",
+    "endDate": "समाप्ती तारीख",
+    "apply": "अर्ज करा",
+    "clear": "साफ करा",
+    "english": "इंग्रजी",
+    "hindi": "हिंदी",
+    "marathi": "मराठी",
+    "next": "पुढील",
+    "add": "जोडा",
+    "download": "एक्सेल निर्यात",
+    "import": "आयात",
+    "reload": "पृष्ठ रीफ्रेश",
+    "save": "सबमिट",
+    "yes": "होय",
+    "no": "नाही",
+    "edit": "संपादित",
+    "previous": "मागील",
+    "globalSearch": "शोधा...",
+    "view": "पहा",
+    "allModel": "सर्व {{model}}",
+    "panel": "पॅनेल",
+    "resultsfor": "{{total}} डेटा {{model}} साठी",
+    "searchfor": "{{model}} साठी शोधा",
+    "addItem": "{{model}} जोडा",
+    "nofound": "{{model}} सापडले नाही",
+    "viewAll": "सर्व पहा",
+    "total": "एकूण",
+    "average": "सरासरी",
+    "maxNo": "कमाल संख्या",
+    "minNo": "किमान संख्या",
+    "createdByMe": "मी तयार केलेले",
+    "topUsers": "टॉप {{length}} वापरकर्ते",
+    "addDialogMsg": "{{model}} जोडले गेले",
+    "updateDialogMsg": "{{model}} अद्यतनित केले गेले",
+    "successfully": "यशस्वीरित्या!",
+    "importDialogMsg": "रेकॉर्ड यशस्वीरित्या आयात करण्यात आला",
+    "importDialogProcessMsg": "रेकॉर्ड आयात प्रक्रिया चालू आहे...",
+    "importFile": "फाइल आयात करा",
+    "preview": "पूर्वावलोकन",
+    "downloadTemplates": "टेम्पलेट डाउनलोड करा",
+    "emptyTemplate": "रिकामे टेम्पलेट",
+    "sampleTemplate": "नमुना टेम्पलेट",
+    "syncData": "डेटा समक्रमित करा",
+    "browseFileToUpload": "अपलोडसाठी फाइल ब्राउज करा",
+    "downloadFile": "फाइल डाउनलोड करा",
+    "confirmDelete": "तुम्हाला खात्री आहे की तुम्ही हा रेकॉर्ड हटवू इच्छिता?",
+    "deleteWarning": "ही क्रिया पूर्ववत करता येणार नाही.",
+    "noKeepIt": "नाही, ठेवू द्या",
+    "yesDelete": "होय, हटवा",
+    "recordDeleted": "रेकॉर्ड यशस्वीरित्या हटवला गेला",
+    "home": "मुख्यपृष्ठ",
+    "list": "यादी",
+    "cart": "कार्ट",
+    "profile": "प्रोफाइल",
+    "settings": "सेटिंग्ज",
+    "theme": "थीम",
+    "language": "भाषा",
+    "deleteAccount": "खाते हटवा",
+    "logout": "लॉगआउट",
+    "choose": "निवडा",
+    "noResults": "काहीही सापडले नाही",
+    "noAttachedFiles": "कोणतीही संलग्न फाइल नाही"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "नाव",
+        "password": "पासवर्ड",
+        "baseClient": "BaseClient",
+        "id": "आयडी",
+        "createDate": "तयार केल्याची तारीख",
+        "updateDate": "अपडेट तारीख",
+        "deleteDate": "हटवल्याची तारीख",
+        "createById": "तयार करणारा",
+        "updateById": "अपडेट करणारा",
+        "deleteById": "हटवणारा",
+        "isDelete": "हटवले"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "Question",
+        "answer": "उत्तर",
+        "type": "प्रकार",
+        "subType": "उप-प्रकार",
+        "isActive": "Is Active",
+        "orderNo": "क्रम क्रमांक",
+        "info": "माहिती",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete",
+        "faqType": "FAQ प्रकार",
+        "faqTypeLabel": "FAQ प्रकार",
+        "sortOrder": "क्रम",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "FAQ प्रश्न",
+        "Step1": "FAQ तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "searchPlaceholder": "प्रश्न शोधा…"
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "mobileNo": "मोबाइल नंबर",
+        "emailId": "ई-मेल आयडी",
+        "otpNo": "OTP क्रमांक",
+        "expiryDate": "कालबाह्य तारीख",
+        "calendarExpiryDate": "कालबाह्य तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "email": "ईमेल",
+        "expiryDateCalendar": "कालबाह्य तारीख",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "Otp",
+        "Step1": "OTP तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "firstName": "पहिले नाव",
+        "lastName": "आडनाव",
+        "emailId": "ई-मेल आयडी",
+        "emailVerified": "ई-मेल सत्यापित",
+        "mobile": "मोबाइल",
+        "mobileVerified": "मोबाइल सत्यापित",
+        "password": "पासवर्ड",
+        "isActive": "सक्रिय",
+        "birthDate": "जन्मतारीख",
+        "gender": "लिंग",
+        "isAdmin": "प्रशासक आहे",
+        "hasImpersonateAccess": "अनुकरण प्रवेश आहे",
+        "photoAttachment": "फोटो",
+        "photo": "फोटो",
+        "role": "भूमिका",
+        "roleLabel": "भूमिका",
+        "publish": "प्रकाशित करा",
+        "publishLabel": "प्रकाशित करा",
+        "importDataId": "डेटा आयात आयडी",
+        "lastLogin": "शेवटचे लॉगिन",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "script": "स्क्रिप्ट",
+        "scriptType": "स्क्रिप्ट प्रकार",
+        "scriptTypeLabel": "स्क्रिप्ट प्रकार",
+        "pageType": "पेज प्रकार",
+        "roleType": "भूमिका प्रकार",
+        "roleTypeLabel": "भूमिका प्रकार",
+        "isCache": "कॅश आहे",
+        "isCommonData": "सामान्य डेटा आहे",
+        "tableNames": "टेबलची नावे",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "script": "स्क्रिप्ट",
+        "scriptType": "स्क्रिप्ट प्रकार",
+        "scriptTypeLabel": "स्क्रिप्ट प्रकार",
+        "pageType": "पेज प्रकार",
+        "roleType": "भूमिका प्रकार",
+        "roleTypeLabel": "भूमिका प्रकार",
+        "isCache": "कॅश आहे",
+        "isCommonData": "सामान्य डेटा आहे",
+        "tableNames": "टेबलची नावे",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "value": "मूल्य",
+        "value2": "अतिरिक्त माहिती",
+        "value3": "अतिरिक्त माहिती 2",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "कॉन्फिगरेशन",
+        "Step1": "होम तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "roleType": "भूमिका प्रकार",
+        "roleTypeLabel": "भूमिका प्रकार",
+        "pageType": "पेज प्रकार",
+        "html_en": "HTML इंग्रजी",
+        "html_hi": "HTML हिंदी",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "roleType": "भूमिका प्रकार",
+        "roleTypeLabel": "भूमिका प्रकार",
+        "pageType": "पेज प्रकार",
+        "html_en": "HTML इंग्रजी",
+        "html_hi": "HTML हिंदी",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "fileName": "फाइलचे नाव",
+        "type": "प्रकार",
+        "status": "स्थिती",
+        "userId": "वापरकर्ता ID",
+        "userName": "वापरकर्त्याचे नाव",
+        "remark": "शेरा",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "expiryDate": "मुदत संपण्याची तारीख",
+        "secretCode": "गुप्त कोड ",
+        "emailId": "ई-मेल आयडी",
+        "isActive": "सक्रिय आहे",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "expiryDateCalendar": "मुदत संपण्याची तारीख",
+        "secretCode ": "गुप्त कोड ",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "पासवर्ड विसरलात",
+        "Step1": "पासवर्ड विसरलात"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "home": "मुखपृष्ठ",
+        "title": "नाव",
+        "detail": "तपशील",
+        "description": "वर्णन",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "विषय",
+        "token": "टोकन",
+        "appUserId": "वापरकर्ता ID",
+        "lastUsedDate": "शेवटच्या वापराची तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "lastUsedDateCalendar": "शेवटच्या वापराची तारीख",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "पुश सूचना मॅपर",
+        "Step1": "सूचना"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "firstName": "पहिले नाव",
+        "lastName": "आडनाव",
+        "emailId": "ई-मेल आयडी",
+        "mobile": "मोबाइल",
+        "address": "पत्ता",
+        "addressLine2": "पत्ता ओळ 2",
+        "city": "शहर",
+        "state": "राज्य",
+        "district": "जिल्हा",
+        "pinCode": "पिनकोड",
+        "isDefaultAddress": "डीफॉल्ट पत्ता आहे",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "बिलिंग पत्ता",
+        "Step1": "बिलिंग तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "Question",
+        "question": "प्रश्न",
+        "answer": "उत्तर",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "उत्पादन FAQ",
+        "Step1": "उत्पादन FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "body": "मुख्य मजकूर",
+        "imageUrl": "प्रतिमा लिंक",
+        "jsonData": "JSON डेटा",
+        "sentUserIds": "पाठवलेले वापरकर्ते",
+        "failUserIds": "अयशस्वी वापरकर्ते",
+        "isRead": "वाचले",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "पुश सूचना संदेश",
+        "Step1": "पुश सूचना"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "startDate": "सुरुवात तारीख",
+        "endDate": "समाप्ती तारीख",
+        "sku": "एसकेयू",
+        "regularPrice": "नियमित किंमत",
+        "salePrice": "विक्री किंमत विक्रेता",
+        "salePriceFarmer": "शेतकऱ्यासाठी विक्री किंमत",
+        "upToDiscount": "कमाल सवलत",
+        "minQty": "किमान प्रमाण डीलर",
+        "minQtyFarmer": "शेतकऱ्यासाठी किमान प्रमाण",
+        "importDataId": "डेटा आयात आयडी",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "startDateCalendar": "सुरुवात तारीख",
+        "endDateCalendar": "समाप्ती तारीख",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "मर्यादित काळाची विक्री",
+        "Step1": "मर्यादित काळाची विक्री"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "couponCode": "कूपन कोड",
+        "discountType": "सवलत प्रकार",
+        "discountTypeLabel": "सवलत प्रकार",
+        "discount": "सवलत",
+        "minBill": "किमान बिल",
+        "maxDiscount": "कमाल सवलत रक्कम",
+        "validFrom": "वैधता सुरू दिनांक",
+        "validTill": "वैधता अंतिम दिनांक",
+        "usageLimit": "वापर मर्यादा",
+        "isActive": "सक्रिय आहे",
+        "productLiveId": "संबंधित उत्पादन",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "validFromCalendar": "वैधता सुरू दिनांक",
+        "validTillCalendar": "वैधता अंतिम दिनांक",
+        "productId": "संबंधित उत्पादन",
+        "productName": "संबंधित उत्पादन",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "कूपन",
+        "Step1": "कूपन तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव (इंग्रजी)",
+        "url": "लिंक (URL)",
+        "validFrom": "वैधता सुरू दिनांक",
+        "image": "प्रतिमा",
+        "validTill": "वैधता अंतिम दिनांक",
+        "shortDescription": "संक्षिप्त वर्णन",
+        "description": "वर्णन",
+        "isActive": "सक्रिय",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "validFromCalendar": "वैधता सुरू दिनांक",
+        "validTillCalendar": "वैधता अंतिम दिनांक",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "सूचना",
+        "Step1": "सूचना तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "icon": "आयकॉन",
+        "importDataId": "डेटा आयात आयडी",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "isShowHome": "होम पेजवर दाखवा",
+        "categoryId": "मुख्य श्रेणी",
+        "categoryName": "मुख्य श्रेणी",
+        "isParent": "मुख्य श्रेणी आहे",
+        "isActive": "सक्रिय आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "श्रेणी",
+        "Step1": "श्रेणी तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "श्रेणी",
+      "pageTitle": "श्रेणीनुसार खरेदी करा",
+      "subtitle": "शोधण्यासाठी {{count}} श्रेणी",
+      "subcategories": "{{count}} उप-श्रेणी",
+      "viewProducts": "उत्पादने पहा",
+      "emptyTitle": "अजून कोणतीही श्रेणी नाही",
+      "emptyText": "कृपया लवकरच पुन्हा तपासा - नवीन श्रेणी लवकरच येत आहेत."
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "भूमिका",
+        "Step1": "भूमिका"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "roleId": "भूमिका ID",
+        "action": "कृती",
+        "hideColumn": "कॉलम लपवा",
+        "status": "स्थिती",
+        "dbStatus": "DB स्थिती",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "actionName": "कृती",
+        "hideColumnName": "कॉलम लपवा",
+        "statusName": "स्थिती",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "createById": "आयडीद्वारे तयार करा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "भूमिका तपशील",
+        "Step1": "भूमिका तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "title": "नाव",
+        "description": "वर्णन",
+        "keyWords": "मुख्य शब्द",
+        "imageUrl": "प्रतिमा URL",
+        "url": "लिंक (URL)",
+        "mainUrl": "मुख्य URL",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "एसईओ",
+        "Step1": "एसईओ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "Create Date",
+        "id": "आयडी",
+        "name": "नाव",
+        "subTitle": "उपशीर्षक",
+        "shortDescription": "संक्षिप्त वर्णन",
+        "isActive": "सक्रिय आहे",
+        "image": "प्रतिमा",
+        "description": "वर्णन",
+        "url": "लिंक (URL)",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "buttonText": "बटण मजकूर"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "बॅनर",
+        "Step1": "बॅनर तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "image": "प्रतिमा",
+        "blogDate": "ब्लॉग दिनांक",
+        "blogDateCalendar": "ब्लॉग दिनांक",
+        "isActive": "सक्रिय आहे",
+        "shortDescription": "संक्षिप्त वर्णन",
+        "longDescription": "सविस्तर वर्णन",
+        "blogCategoryId": "ब्लॉग श्रेणी",
+        "blogCategoryIdName": "ब्लॉग श्रेणी",
+        "tags": "टॅग",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "blogCategoryName": "ब्लॉग श्रेणी",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "ब्लॉग",
+        "Step1": "ब्लॉग तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "icon": "आयकॉन",
+        "importDataId": "डेटा आयात आयडी",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "ब्लॉग श्रेणी",
+        "Step1": "श्रेणी तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "importDataId": "डेटा आयात आयडी",
+        "isActive": "सक्रिय आहे",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "क्लायंट श्रेणी",
+        "Step1": "क्लायंट श्रेणी तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "email": "ईमेल",
+        "message": "संदेश",
+        "mobile": "मोबाइल",
+        "state": "राज्य",
+        "city": "शहर",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "संपर्क",
+        "Step1": "संपर्क तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "email": "ईमेल",
+        "mobile": "मोबाइल",
+        "location": "स्थान",
+        "company": "कंपनीचे नाव",
+        "role": "भूमिका",
+        "industrieId": "उद्योग निवडा",
+        "industrieIdName": "उद्योग निवडा",
+        "otherIndusrtri": "इतर उद्योग",
+        "productId": "उत्पादन निवडा",
+        "productIdName": "उत्पादन निवडा",
+        "description": "वर्णन",
+        "enquiryType": "चौकशी प्रकार",
+        "enquiryTypeLabel": "चौकशी प्रकार",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "industrieName": "उद्योग निवडा",
+        "productName": "उत्पादन निवडा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "चौकशी",
+        "Step1": "चौकशी तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "uniqueName": "अद्वितीय नाव",
+        "name": "नाव",
+        "value": "मूल्य",
+        "section": "विभाग",
+        "isActive": "सक्रिय आहे",
+        "orderNo": "ऑर्डर क्रमांक",
+        "importDataId": "डेटा आयात आयडी",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "Enum तपशील",
+        "Step1": "तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "photo": "फोटो",
+        "isActive": "सक्रिय आहे",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "वैशिष्ट्य आणि फायदा",
+        "Step1": "वैशिष्ट्य आणि फायदा"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "photo": "फोटो",
+        "isActive": "सक्रिय आहे",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "गॅलरी",
+        "Step1": "गॅलरी"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "model": "मॉडेल",
+        "i18nType": "भाषा प्रकार",
+        "i18nTypeLabel": "भाषा प्रकार",
+        "propName": "प्रॉपर्टीचे नाव",
+        "value": "मूल्य",
+        "value_Hi": "हिंदी मूल्य",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "भाषा अनुवाद"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "image": "प्रतिमा",
+        "isActive": "सक्रिय आहे",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "clientCategoryId": "क्लायंट श्रेणी",
+        "clientCategoryName": "क्लायंट श्रेणी",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "आमचे क्लायंट",
+        "Step1": "आमचे क्लायंट"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "videoLink": "व्हिडिओ लिंक",
+        "isActive": "सक्रिय आहे",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "आमचा व्हिडिओ",
+        "Step1": "आमचा व्हिडिओ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "email": "ईमेल",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "सदस्य",
+        "Step1": "सदस्य"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "title": "नाव",
+        "description": "वर्णन",
+        "uploadPhoto": "फोटो अपलोड करा",
+        "rating": "रेटिंग",
+        "designation": "पद",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "अभिप्राय",
+        "Step1": "प्रशंसापत्र तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "तयार केलेली तारीख",
+        "id": "आयडी",
+        "name": "नाव",
+        "firstName": "पहिले नाव",
+        "lastName": "आडनाव",
+        "mobile": "मोबाइल",
+        "mobileVerified": "मोबाइल सत्यापित",
+        "emailId": "ई-मेल आयडी",
+        "emailVerified": "ई-मेल सत्यापित",
+        "password": "पासवर्ड",
+        "isActive": "सक्रिय",
+        "isAdmin": "प्रशासक आहे",
+        "hasImpersonateAccess": "अनुकरण प्रवेश आहे",
+        "photoAttachment": "फोटो",
+        "role": "भूमिका",
+        "roleLabel": "भूमिका",
+        "publish": "प्रकाशित करा",
+        "publishLabel": "प्रकाशित",
+        "importDataId": "डेटा आयात आयडी",
+        "lastLogin": "शेवटचे लॉगिन",
+        "lastLoginCalendar": "शेवटचे लॉगिन",
+        "defaultLanguage": "मूलभूत भाषा",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "email": "ईमेल",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "photo": "फोटो",
+        "gender": "लिंग",
+        "genderLabel": "लिंग",
+        "birthDate": "जन्मतारीख",
+        "birthDateCalendar": "जन्मतारीख",
+        "roleId": "भूमिका",
+        "roleName": "भूमिका"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "अ‍ॅप वापरकर्ता",
+        "Step1": "प्रवेश तपशील",
+        "Step2": "दुकानाचे तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "वस्तूचे नाव ",
+        "productId": "उत्पादन ID",
+        "qty": "प्रमाण",
+        "regularPrice": "नियमित किंमत",
+        "salePrice": "विक्री किंमत विक्रेता",
+        "couponDiscount": "कूपन सवलत",
+        "igst": "Igst",
+        "sgst": "Sgst",
+        "cgst": "Cgst",
+        "totalGst": "एकूण GST",
+        "totalAmount": "एकूण रक्कम",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "image": "प्रतिमा",
+        "slug": "स्लग",
+        "minQty": "किमान प्रमाण डीलर",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "कार्ट",
+        "Step1": "कार्ट तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "productId": "उत्पादन ID",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "slug": "स्लग",
+        "image": "प्रतिमा",
+        "regularPrice": "नियमित किंमत",
+        "salePrice": "विक्री किंमत विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "विशलिस्ट",
+        "Step1": "विशलिस्ट तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "वस्तूचे नाव ",
+        "orderId": "ऑर्डर ID",
+        "productId": "उत्पादन ID",
+        "isRefund": "परतावा झाला",
+        "qty": "प्रमाण",
+        "regularPrice": "नियमित किंमत",
+        "salePrice": "विक्री किंमत विक्रेता",
+        "actualSalePrice": "प्रत्यक्ष विक्री किंमत",
+        "wogActualSalePrice": "GST शिवाय प्रत्यक्ष विक्री किंमत",
+        "regularShippingAmount": "शिपिंग रक्कम",
+        "actualShippingAmount": "प्रत्यक्ष शिपिंग रक्कम",
+        "couponDiscount": "कूपन सवलत",
+        "refundedAmount": "परतावा रक्कम",
+        "igst": "Igst",
+        "sgst": "Sgst",
+        "cgst": "Cgst",
+        "totalGst": "एकूण GST",
+        "totalAmount": "एकूण रक्कम",
+        "image": "प्रतिमा",
+        "slug": "स्लग",
+        "minQty": "किमान प्रमाण डीलर",
+        "orderStatus": "ऑर्डरची स्थिती",
+        "orderStatusLabel": "ऑर्डरची स्थिती",
+        "parentSku": "पालक SKU",
+        "igstAmount": "IGST रक्कम",
+        "sgstAmount": "SGST रक्कम",
+        "cgstAmount": "CGST रक्कम",
+        "totalGstPer": "एकूण GST %",
+        "gstType": "GST प्रकार",
+        "gstTypeLabel": "GST प्रकार",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "returnRequestDate": "परतावा विनंती तारीख",
+        "returnRequestDateCalendar": "परतावा विनंती तारीख",
+        "returnReason": "परताव्याचे कारण",
+        "returnComment": "परतावा टिप्पणी",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "ऑर्डर तपशील",
+        "Step1": "ऑर्डर तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "orderId": "ऑर्डर ID",
+        "orderStatus": "ऑर्डरची स्थिती",
+        "orderStatusLabel": "ऑर्डरची स्थिती",
+        "orderSubStatus": "ऑर्डर उप-स्थिती",
+        "orderSubStatusLabel": "ऑर्डर उप-स्थिती",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "billingName": "बिलिंग नाव",
+        "billingLastName": "बिलिंग आडनाव",
+        "billingEmailId": "बिलिंग ईमेल",
+        "billingMobile": "बिलिंग मोबाईल",
+        "billingCountry": "बिलिंग देश",
+        "billingCountryLabel": "बिलिंग देश",
+        "billingAddressLine1": "बिलिंग पत्ता",
+        "billingAddressLine2": "बिलिंग पत्ता ओळ 2",
+        "billingCity": "बिलिंग शहर",
+        "billingState": "बिलिंग राज्य",
+        "billingPinCode": "बिलिंग पिनकोड",
+        "paymentMethod": "पेमेंट पद्धत",
+        "paymentMethodLabel": "पेमेंट पद्धत",
+        "transactionId": "व्यवहार आयडी",
+        "shippingName": "शिपिंग नाव",
+        "shippingMobile": "शिपिंग मोबाईल",
+        "shippingCountry": "शिपिंग देश",
+        "shippingCountryLabel": "शिपिंग देश",
+        "shippingAddressLine1": "शिपिंग पत्ता",
+        "shippingAddressLine2": "शिपिंग पत्ता ओळ 2",
+        "shippingCity": "शिपिंग शहर",
+        "shippingState": "शिपिंग राज्य",
+        "shippingPinCode": "शिपिंग पिनकोड",
+        "customerProvideNote": "ग्राहकाची नोंद",
+        "subTotalAmount": "वस्तूंची उप-बेरीज",
+        "couponAmount": "कूपन रक्कम",
+        "shippingAmount": "शिपिंग रक्कम",
+        "totalGstAmount": "जीएसटी",
+        "orderTotalAmt": "ऑर्डर एकूण रक्कम",
+        "couponId": "कूपन ID",
+        "couponCode": "कूपन कोड",
+        "refundNotes": "परतावा नोंदी",
+        "refundAmount": "परतावा रक्कम",
+        "refundStatus": "परतावा स्थिती",
+        "isShipToDiffAddr": "दुसऱ्या पत्त्यावर पाठवायचे",
+        "adminDiscountAmount": "अॅडमिन सवलत रक्कम",
+        "shippingDiscountAmount": "शिपिंग सवलत रक्कम",
+        "registerUser": "नोंदणीकृत वापरकर्ता",
+        "paymentId": "पेमेंट ID",
+        "paymentSignature": "पेमेंट स्वाक्षरी",
+        "paymentStatus": "पेमेंट स्थिती",
+        "paymentStatusLabel": "पेमेंट स्थिती",
+        "igst": "Igst",
+        "sgst": "Sgst",
+        "cgst": "Sgst",
+        "reamrk": "शेरा",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "खरेदी ऑर्डर",
+        "Step1": "ऑर्डर तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "उत्पादनाचे नाव",
+        "slug": "स्लग",
+        "image": "प्रतिमा",
+        "mainContent": "मुख्य मजकूर",
+        "featureBenifit": "वैशिष्ट्ये आणि फायदे",
+        "specifiaction": "तपशील",
+        "industrieId": "संबंधित उद्योग",
+        "industrieIdName": "संबंधित उद्योग",
+        "importDataId": "डेटा आयडी आयात करा",
+        "productId": "समान उत्पादन",
+        "productIdName": "समान उत्पादन",
+        "isActive": "सक्रिय आहे",
+        "brochure": "माहितीपत्रक",
+        "isParent": "पालक आहे",
+        "variantProductId": "व्हेरिएंट उत्पादन",
+        "variantProductIdName": "व्हेरिएंट उत्पादन",
+        "productFaqId": "ProductFaqIds",
+        "productFaqIdName": "FAQ निवडा",
+        "bannerImage": "बॅनर प्रतिमा",
+        "orderNo": "ऑर्डर क्रमांक",
+        "regularPrice": "नियमित किंमत",
+        "salePrice": "विक्री किंमत विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "तारीख अपडेट करा",
+        "deleteDate": "तारीख हटवा",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "आयडीनुसार अपडेट",
+        "deleteById": "आयडीनुसार हटवा",
+        "isDelete": "हटवले आहे",
+        "sku": "एसकेयू",
+        "videos": "व्हिडिओ",
+        "size": "आकार",
+        "specifications": "विशिष्टता",
+        "shippingAmount": "शिपिंग रक्कम",
+        "sgst": "एसजीएसटी",
+        "igst": "IGST",
+        "cgst": "सीजीएसटी",
+        "popularity": "लोकप्रियता",
+        "rating": "रेटिंग",
+        "categoryId": "श्रेणी आयडी",
+        "productStatus": "उत्पादन स्थिती",
+        "productStatusLabel": "उत्पादन स्थिती",
+        "relatedProduct": "संबंधित उत्पादन",
+        "minQty": "किमान प्रमाण डीलर",
+        "productFaqName": "उत्पादन FAQ",
+        "deliveredData": "डेटा वितरित केला",
+        "totalDeliverProduct": "एकूण वितरण उत्पादन",
+        "variableLabel": "व्हेरिएबल लेबल",
+        "variableValue": "चर मूल्य",
+        "parentSku": "पालक SKU",
+        "comment": "टिप्पणी",
+        "isLimitedSale": "मर्यादित विक्री",
+        "endDate": "समाप्ती तारीख",
+        "endDateCalendar": "समाप्ती तारीख",
+        "brandId": "ब्रॅंड",
+        "isShowHome": "होम पेजवर दाखवा",
+        "categoryName": "श्रेणी आयडी",
+        "brandName": "ब्रॅंड",
+        "collectionId": "संग्रह",
+        "collectionName": "संग्रह",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "delegate_AppUser_Id": "प्रतिनिधी वापरकर्ता",
+        "delegate_AppUser_Name": "प्रतिनिधी वापरकर्ता",
+        "approver_VendorId": "मंजूर करणारा (विक्रेता)",
+        "approver_VendorName": "मंजूर करणारा (विक्रेता)",
+        "approver_SystemId": "मंजूर करणारा (सिस्टम)",
+        "trackStock": "साठा ट्रॅक करा",
+        "stockQty": "साठा प्रमाण",
+        "lowStockThreshold": "कमी साठा मर्यादा"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "आयात टिप्पणी",
+        "modelname": "उत्पादन",
+        "Step1": "उत्पादन तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "जोडले जात आहे...",
+    "outOfStock": "स्टॉक संपले",
+    "addToCart": "कार्टमध्ये टाका",
+    "buyNow": "आता खरेदी करा",
+    "viewProduct": "उत्पादन पाहा",
+    "addedToCart": "कार्टमध्ये टाकले",
+    "addedToCartDetail": "{{name}} तुमच्या कार्टमध्ये टाकले आहे.",
+    "failed": "अपयशी",
+    "failedToAddToCart": "कार्टमध्ये टाकण्यात अपयश.",
+    "failedToProceed": "पुढे जाण्यात अपयश. कृपया पुन्हा प्रयत्न करा.",
+    "stockLimit": "स्टॉक मर्यादा",
+    "stockLimitDetail": "{{name}} चे फक्त {{qty}} स्टॉकमध्ये शिल्लक आहेत.",
+    "stock": {
+      "outOfStock": "स्टॉक संपले",
+      "lowStock": "फक्त {{qty}} शिल्लक",
+      "inStock": "स्टॉकमध्ये उपलब्ध"
+    },
+    "sale": "सेल",
+    "offSuffix": "% सवलत",
+    "filters": "फिल्टर",
+    "clearAll": "सर्व साफ करा",
+    "clearAllCaps": "सर्व साफ करा",
+    "closeFilters": "फिल्टर बंद करा",
+    "category": "श्रेणी",
+    "brand": "ब्रॅंड",
+    "rating": "रेटिंग",
+    "price": "किंमत",
+    "showProduct": "{{count}} उत्पादन दाखवा",
+    "showProducts": "{{count}} उत्पादने दाखवा",
+    "categoryNotFound": "श्रेणी सापडली नाही",
+    "categoryNotFoundText": "ही श्रेणी नाव बदलली गेली असेल किंवा काढून टाकली गेली असेल.",
+    "brandNotFound": "ब्रँड सापडला नाही",
+    "brandNotFoundText": "हा ब्रँड नाव बदलला गेला असेल किंवा काढून टाकला गेला असेल.",
+    "collectionNotFound": "संग्रह सापडला नाही",
+    "collectionNotFoundText": "हा संग्रह नाव बदलला गेला असेल किंवा काढून टाकला गेला असेल.",
+    "viewAllProducts": "सर्व उत्पादने पहा",
+    "clearFilters": "फिल्टर साफ करा",
+    "noProductsFound": "उत्पादने सापडली नाहीत",
+    "noProductsFoundText": "तुमचे फिल्टर किंवा शोध शब्द बदलून पाहा.",
+    "reset": "रीसेट",
+    "showLess": "कमी दाखवा",
+    "moreCount": "+{{count}} अधिक",
+    "selectedFilters": "निवडलेले फिल्टर:",
+    "filtersColon": "फिल्टर:",
+    "activeFilters": "सक्रिय फिल्टर",
+    "removeFilter": "{{label}} फिल्टर काढा",
+    "searchProducts": "उत्पादने शोधा",
+    "sortBy": "यानुसार क्रमवारी लावा",
+    "productsPerRow": "प्रति ओळीतील उत्पादने",
+    "perRow": "{{cols}} प्रति ओळ",
+    "listView": "यादी दृश्य",
+    "openFilters": "फिल्टर उघडा",
+    "toolbarProductSingular": "उत्पादन सापडले",
+    "toolbarProductPlural": "उत्पादने सापडली",
+    "toolbarProductSingularShort": "उत्पादन",
+    "toolbarProductPluralShort": "उत्पादने",
+    "toolbarResultSingular": "निकाल",
+    "toolbarResultPlural": "निकाल",
+    "sortFeatured": "वैशिष्ट्यपूर्ण",
+    "sortPriceLowHigh": "किंमत: कमी ते जास्त",
+    "sortPriceHighLow": "किंमत: जास्त ते कमी",
+    "sortNameAsc": "नाव: A ते Z",
+    "previous": "मागील",
+    "next": "पुढील",
+    "prev": "मागील",
+    "previousPage": "मागील पान",
+    "nextPage": "पुढील पान",
+    "page": "पान {{p}}",
+    "pageOf": "पान {{page}} पैकी {{pageCount}}",
+    "showing": "{{total}} पैकी {{from}}–{{to}} दाखवत आहे",
+    "ratingAndAbove": "{{stars}}★ आणि त्यावर",
+    "productsFallback": "उत्पादने",
+    "seoDescription": "{{brand}} वर {{name}} खरेदी करा. पूर्ण श्रेणी पहा आणि ऑनलाईन ऑर्डर करा.",
+    "view": {
+      "loadingVariant": "लोड होत आहे...",
+      "inStock": "स्टॉकमध्ये उपलब्ध",
+      "limitedTimeOffer": "मर्यादित कालावधीची ऑफर",
+      "inclusiveTaxes": "सर्व कर सहित",
+      "discountOffSuffix": "% सूट",
+      "selectAttr": "{{attr}} निवडा",
+      "enquireProducts": "चौकशी करा",
+      "minQtyFull": "किमान ऑर्डर प्रमाण: ",
+      "shippingPrefix": "शिपिंग: ₹",
+      "shippingShortPrefix": "शिपिंग ₹",
+      "minOrderShort": "किमान ऑर्डर ",
+      "freeShipping": "मोफत शिपिंग",
+      "contactNote": "काही प्रश्न आहेत? कृपया आमच्याशी संपर्क साधा",
+      "skuLabel": "एसकेयू: {{sku}}",
+      "productFallback": "उत्पादन",
+      "imagesAriaLabel": "{{name}} प्रतिमा",
+      "close": "बंद करा",
+      "imageAlt": "{{name}} - प्रतिमा {{index}}",
+      "mediaTypeVideo": "व्हिडिओ",
+      "mediaTypeImage": "प्रतिमा",
+      "showMediaThumb": "{{type}} {{index}} दाखवा",
+      "description": "वर्णन",
+      "videoTab": "व्हिडिओ",
+      "frequentlyBoughtTogether": "एकत्र खरेदी केली जाणारी उत्पादने",
+      "featuresAndBenefits": "वैशिष्ट्ये आणि फायदे",
+      "specification": "वैशिष्ट्ये",
+      "otherProducts": "इतर उत्पादने",
+      "contactUs": "आमच्याशी संपर्क साधा",
+      "whatsapp": "व्हॉट्सअॅप",
+      "callUs": "आम्हाला कॉल करा",
+      "faqs": "वारंवार विचारले जाणारे प्रश्न",
+      "gallery": {
+        "showPicture": "चित्र {{index}} दाखवा",
+        "viewPictureFullScreen": "चित्र {{index}} पूर्ण स्क्रीनमध्ये पहा",
+        "goToImage": "प्रतिमा {{index}} वर जा",
+        "previousImage": "मागील प्रतिमा",
+        "nextImage": "पुढील प्रतिमा",
+        "viewFullScreen": "{{type}} {{index}} पैकी {{total}} पूर्ण स्क्रीनमध्ये पहा"
+      },
+      "reviews": {
+        "title": "रेटिंग आणि अभिप्राय",
+        "ratedOutOf5": "5 पैकी {{rating}} रेटिंग",
+        "basedOn": "आधारित ",
+        "review": "अभिप्राय",
+        "reviewsPlural": "अभिप्राय",
+        "starBreakdown": "{{star}} तारे: {{count}} अभिप्राय",
+        "verifiedPurchase": "खातरीशीर खरेदी",
+        "openMedia": "{{fileName}} उघडा",
+        "showMoreReviews": "अधिक अभिप्राय दाखवा",
+        "loadingReviews": "लोड होत आहे...",
+        "couldNotLoad": "अभिप्राय सध्या लोड होऊ शकले नाहीत.",
+        "loadingReviewsText": "अभिप्राय लोड होत आहेत..."
+      },
+      "share": {
+        "share": "शेअर करा",
+        "copied": "कॉपी केले",
+        "copyLink": "लिंक कॉपी करा",
+        "linkCopied": "लिंक कॉपी केली",
+        "linkCopiedDetail": "हे उत्पादन शेअर करण्यासाठी कुठेही पेस्ट करा.",
+        "couldNotCopy": "कॉपी करता आली नाही"
+      },
+      "videoCard": {
+        "thumbnailAlt": "व्हिडिओ थंबनेल",
+        "playVideo": "व्हिडिओ प्ले करा",
+        "videoPlayer": "व्हिडिओ प्लेयर"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "विशलिस्टमध्ये जोडा",
+      "removeFromWishlist": "विशलिस्टमधून काढा",
+      "added": "विशलिस्टमध्ये जोडले",
+      "removed": "विशलिस्टमधून काढले",
+      "failedToAdd": "विशलिस्टमध्ये जोडण्यात अपयश",
+      "failedToRemove": "विशलिस्टमधून काढण्यात अपयश"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "image": "प्रतिमा",
+        "blogDate": "ब्लॉग दिनांक",
+        "blogDateCalendar": "ब्लॉग दिनांक",
+        "isActive": "सक्रिय आहे",
+        "shortDescription": "संक्षिप्त वर्णन",
+        "longDescription": "सविस्तर वर्णन",
+        "blogCategoryId": "ब्लॉग श्रेणी",
+        "blogCategoryName": "ब्लॉग श्रेणी",
+        "tags": "टॅग",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "ब्लॉग टेस्ट",
+        "Step1": "ब्लॉग तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "designation": "पद",
+        "description": "वर्णन",
+        "uploadPhoto": "फोटो अपलोड करा",
+        "isActive": "सक्रिय आहे",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "नेतृत्व",
+        "Step1": "नेतृत्व"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "icon": "आयकॉन",
+        "importDataId": "डेटा आयात आयडी",
+        "isShowHome": "होम पेजवर दाखवा",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "ब्रॅंड",
+        "Step1": "ब्रँड तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "ब्रँड",
+      "pageTitle": "ब्रँडनुसार खरेदी करा",
+      "subtitle": "शोधण्यासाठी {{count}} ब्रँड",
+      "emptyTitle": "अजून कोणताही ब्रँड नाही",
+      "emptyText": "कृपया लवकरच पुन्हा तपासा - नवीन ब्रँड लवकरच येत आहेत."
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "icon": "आयकॉन",
+        "importDataId": "डेटा आयात आयडी",
+        "isShowHome": "होम पेजवर दाखवा",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "संग्रह",
+        "Step1": "कलेक्शन तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "संग्रह",
+      "pageTitle": "संग्रहानुसार खरेदी करा",
+      "subtitle": "शोधण्यासाठी {{count}} संग्रह",
+      "emptyTitle": "अजून कोणताही संग्रह नाही",
+      "emptyText": "कृपया लवकरच पुन्हा तपासा - नवीन संग्रह लवकरच येत आहेत."
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "productId": "उत्पादन",
+        "appUserId": "ॲप वापरकर्ता ID",
+        "rating": "रेटिंग",
+        "comment": "टिप्पणी",
+        "isApproved": "मंजूर",
+        "isReject": "नाकारले",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "buyOrderId": "खरेदी ऑर्डर ID",
+        "orderSubId": "ऑर्डर उप ID",
+        "image": "जोडणी",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "उत्पादन पुनरावलोकन",
+        "Step1": "पुनरावलोकन तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "विक्रेत्याचे नाव",
+        "vendorCode": "विक्रेता कोड",
+        "businessType": "व्यवसाय प्रकार",
+        "slug": "स्लग",
+        "domain": "डोमेन",
+        "email": "ईमेल",
+        "mobile": "मोबाइल",
+        "addressLine": "पत्ता ओळ",
+        "city": "शहर",
+        "state": "राज्य",
+        "country": "देश",
+        "pincode": "पिनकोड",
+        "gstNumber": "GST क्रमांक",
+        "commissionPercent": "कमिशन टक्के",
+        "subscriptionPlan": "सदस्यता योजना",
+        "subscriptionExpiryDate": "सदस्यता समाप्ती तारीख",
+        "subscriptionExpiryDateCalendar": "सदस्यता समाप्ती तारीख",
+        "isApproved": "मंजूर",
+        "isActive": "सक्रिय आहे",
+        "importDataId": "डेटा आयात आयडी",
+        "password": "पासवर्ड हॅश",
+        "photo": "फोटो",
+        "roleId": "भूमिका",
+        "roleName": "भूमिका",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "विक्रेता",
+        "Step1": "विक्रेता तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "title": "नाव",
+        "description": "वर्णन",
+        "schemaId": "स्कीमा ID",
+        "type": "प्रकार",
+        "imageUrl": "प्रतिमा URL",
+        "url": "लिंक (URL)",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "स्कीमा तपशील",
+        "Step1": "स्कीमा तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "subTitle": "उपशीर्षक",
+        "description": "वर्णन",
+        "image": "प्रतिमा",
+        "foundedYear": "स्थापना वर्ष",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे",
+        "address": "पत्ता",
+        "locationUrl": "लोकेशन लिंक",
+        "mobile": "मोबाइल"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "आमच्याबद्दल",
+        "Step1": "माहिती तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "subTitle": "उपशीर्षक",
+        "description": "वर्णन",
+        "image": "प्रतिमा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "अटी व शर्ती",
+        "Step1": "अटी व शर्ती तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "subTitle": "उपशीर्षक",
+        "description": "वर्णन",
+        "image": "प्रतिमा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "गोपनीयता धोरण",
+        "Step1": "गोपनीयता धोरण तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "slug": "स्लग",
+        "images": "प्रतिमा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "प्रतिमा दस्तऐवज",
+        "Step1": "प्रतिमा दस्तऐवज"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "आता खरेदी करा",
+    "helpCenter": "मदत केंद्र",
+    "trackOrder": "ऑर्डर ट्रॅक करा",
+    "allCategories": "सर्व श्रेणी",
+    "dealHelp": "निवडण्यास मदत हवी आहे? तज्ञांशी बोला",
+    "cart": "कार्ट",
+    "myOrders": "माझ्या ऑर्डर",
+    "wishlist": "विशलिस्ट",
+    "logout": "लॉगआउट",
+    "login": "लॉगिन",
+    "account": "खाते",
+    "searchPlaceholder": "उत्पादने शोधा...",
+    "searchDialogTitle": "तुम्हाला कशाबद्दल जाणून घ्यायचे आहे?",
+    "searchDialogPlaceholder": "येथे अधिक उत्पादने शोधा",
+    "searchDialogButton": "अधिक पहा",
+    "searchDialogMinChars": "शोध मजकूर किमान 2 अक्षरांचा असावा.",
+    "viewAllResults": "सर्व निकाल पहा",
+    "home": "मुख्यपृष्ठ",
+    "products": "उत्पादने",
+    "about": "आमच्याबद्दल",
+    "contact": "संपर्क",
+    "blogs": "ब्लॉग",
+    "faqs": "वारंवार विचारले जाणारे प्रश्न"
+  },
+  "footer": {
+    "description": "{{brand}} हा अन्न व पेय तसेच फार्मास्युटिकल उद्योगांसाठी प्रगत गाळणी (फिल्ट्रेशन) उपाय पुरवणारा एक विशेष ब्रँड आहे, जो गुणवत्ता, सुरक्षितता आणि कामगिरीच्या सर्वोच्च मानकांची पूर्तता करण्यासाठी तयार केला आहे.",
+    "whyUs": "आम्हाला का निवडाल???",
+    "followUs": "आम्हाला फॉलो करा",
+    "shopHeading": "शॉप",
+    "companyHeading": "कंपनी",
+    "quickLinksHeading": "द्रुत दुवे",
+    "supportHeading": "मदत",
+    "home": "मुख्यपृष्ठ",
+    "products": "उत्पादने",
+    "blogs": "ब्लॉग",
+    "aboutUs": "आमच्याबद्दल",
+    "contactUs": "संपर्क करा",
+    "faqs": "वारंवार विचारले जाणारे प्रश्न",
+    "myOrders": "माझ्या ऑर्डर",
+    "wishlist": "विशलिस्ट",
+    "login": "लॉगिन",
+    "privacyPolicy": "गोपनीयता धोरण",
+    "termsConditions": "नियम व अटी",
+    "headOffice": "मुख्य कार्यालय",
+    "headOfficeAddress": "2972 वेस्टहायमर रोड, सांता आना, इलिनॉय 85486",
+    "newsletterTitle": "न्यूजलेटर",
+    "newsletterText": "तुम्ही कधीही प्राधान्ये अपडेट करू शकता आणि सदस्यता घेऊ शकता.",
+    "newsletterPlaceholder": "तुमचा ईमेल आयडी टाका",
+    "subscribe": "सदस्यता घ्या",
+    "tagline": "प्रगत गाळणी उपाय",
+    "copyright": "© {{year}} {{brand}} सर्व हक्क राखीव."
+  },
+  "home": {
+    "shopNow": "आता खरेदी करा",
+    "contactUs": "संपर्क करा",
+    "viewAll": "सर्व पहा",
+    "trust": {
+      "shippingTitle": "मोफत शिपिंग",
+      "shippingText": "₹500 वरील ऑर्डरवर",
+      "paymentsTitle": "सुरक्षित पेमेंट",
+      "paymentsText": "रेझरपे किंवा कॅश ऑन डिलिव्हरी द्वारे ऑनलाईन पेमेंट करा",
+      "ordersTitle": "तुमचे ऑर्डर ट्रॅक करा",
+      "ordersText": "माझे ऑर्डरवरून प्रत्येक ऑर्डरचा मागोवा घ्या",
+      "supportTitle": "ग्राहक सेवा",
+      "supportText": "प्रश्न आहेत? संपर्क पृष्ठवरून आमच्याशी संपर्क साधा"
+    },
+    "gridShowcase": {
+      "title": "वैशिष्ट्यपूर्ण उत्पादने"
+    },
+    "featureSpotlight": {
+      "title": "खास निवडी"
+    },
+    "promo": {
+      "specialOffer": "खास ऑफर",
+      "orderToday": "स्टॉक संपण्यापूर्वी आजेच ऑर्डर करा.",
+      "bestPrice": "उत्तम किंमत",
+      "offSuffix": "{{discount}}% सूट",
+      "orderTodayWithBrand": "{{brand}} कडून. स्टॉक संपण्यापूर्वी आजेच ऑर्डर करा."
+    },
+    "collection": {
+      "title": "श्रेणी"
+    },
+    "brands": {
+      "title": "ब्रँड"
+    },
+    "collections": {
+      "title": "संग्रह"
+    },
+    "newArrivals": {
+      "title": "नवीन आगमन"
+    },
+    "about": {
+      "eyebrow": "आमच्या कंपनीबद्दल",
+      "heading": "अशी गुणवत्ता ज्यावर तुम्ही विश्वास ठेवू शकता, अशी सेवा ज्यावर तुम्ही अवलंबून राहू शकता",
+      "moreAboutUs": "आमच्याबद्दल अधिक जाणून घ्या",
+      "highlight1": "आम्ही गुणवत्तेसाठी मानक प्रस्थापित करतो",
+      "highlight2": "तुमच्या अपेक्षांपेक्षा अधिक देणे हे आमचे ध्येय आहे",
+      "pillShort1": "मानक प्रस्थापित करणे",
+      "pillShort2": "अपेक्षांपेक्षा अधिक",
+      "pillShorter1": "विश्वासार्ह मानक",
+      "pillShorter2": "ग्राहक सर्वप्रथम",
+      "establishedLabel": "स्थापना",
+      "clientSatisfaction": "ग्राहक समाधान",
+      "happyClients": "आनंदी ग्राहक",
+      "aboutUsAlt": "आमच्याबद्दल",
+      "about1Alt": "आमच्याबद्दल 1",
+      "about2Alt": "आमच्याबद्दल 2",
+      "client1Alt": "ग्राहक 1",
+      "client2Alt": "ग्राहक 2",
+      "client3Alt": "ग्राहक 3",
+      "joinClients": "आमच्या 60000+ समाधानी जागतिक ग्राहकांसोबत सामील व्हा",
+      "paragraph1": "आम्ही एक वाढती ऑनलाइन दुकान आहोत, जी तुम्हाला योग्य किमतीत दर्जेदार उत्पादने उपलब्ध करून देण्यासाठी समर्पित आहे, तुमच्या अनुभवाला केंद्रस्थानी ठेवून तयार केलेल्या खरेदी सुविधेसह.",
+      "paragraph2": "काळजीपूर्वक निवडीपासून ते विश्वासार्ह डिलीव्हरीपर्यंत, आम्ही जे काही करतो त्याचा प्रत्येक भाग तुमचा विश्वास जिंकण्यावर केंद्रित आहे."
+    },
+    "strengths": {
+      "eyebrow": "आम्हाला का निवडा",
+      "heading": "आमची ताकद",
+      "paragraph": "पारंपारिक कुशलता, उन्नत आर अंड डी, प्रमाणीकरणे आणि ग्राहक-केंद्रित उपाय आमच्या फिल्ट्रेशन नेतृत्वाला चालना देतात.",
+      "alt": "आमची ताकद",
+      "performanceTitle": "असाधारण फिल्ट्रेशन कामगिरी",
+      "performanceText": "विविध उपयोगांसाठी स्वच्छ, शुद्ध परिणाम",
+      "complianceTitle": "नियामक अनुपालन",
+      "complianceText": "सर्वोच्च उद्योग मानके पूर्ण करणारे उपाय",
+      "customTitle": "सस्टमाइझ्ड सोल्युशन्स",
+      "customText": "तुमच्या विशिष्ट गरजेनुसार तयार केलेले",
+      "reliableTitle": "विश्वासार्ह तंत्रज्ञान",
+      "reliableText": "उत्पादाची अखंडता सुनिश्चित करणे आणि दूषण रोखणे"
+    },
+    "brandFeatures": {
+      "eyebrow": "विश्वास आणि नवकल्पनेवर आधारित",
+      "heading": "ब्रॅंड वैशिष्ट्ये",
+      "paragraph": "आमचे ब्रॅंड पारंपारिक कुशलता, आधुनिक तंत्रज्ञान आणि फिल्ट्रेशनमध्ये उत्कृष्टतेच्या अखंड प्रयत्नासाठी ओळखले जाते.",
+      "yearsTitle": "35+ वर्षे, फिल्ट्रेशनमध्ये अग्रगण्य",
+      "yearsText": "विश्वासार्ह तज्ञता जी ससंगत, सिद्ध फिल्ट्रेशन परिणाम देते.",
+      "rdTitle": "इन-हाउस R&D क्षमता",
+      "rdText": "चांगल्या फिल्ट्रेशन सोल्युशन्स तयार करण्यासाठी सतत नवकल्पना.",
+      "deliveryTitle": "वेळेवर डिलिव्हरी",
+      "deliveryText": "विश्वासार्ह उत्पादन डेलिव्हरी, नेहमी वचनदिल्याप्रमाणे.",
+      "rangeTitle": "व्यापक श्रेणी उपलब्ध",
+      "rangeText": "विविध उपयोग आणि गरजांसाठी फिल्ट्रेशन पर्याय.",
+      "serviceTitle": "विक्रीनंतरची सेवा",
+      "serviceText": "प्रत्येक उत्पादासाठी खरेदीनंतरची समर्पित मदत.",
+      "reachTitle": "जागतिक पोहोच",
+      "reachText": "विश्वासार्ह फिल्ट्रेशन सोल्युशन्ससह जगभरातील ग्राहकांना सेवा."
+    },
+    "blogs": {
+      "eyebrow": "अंतर्दृष्टी आणि नवकल्पना",
+      "heading": "आमच्या ब्लॉगवरील नवीन",
+      "paragraph": "प्रत्येक उद्योगासाठी फिल्ट्रेशनवरील कल, टिप्स आणि तज्ञांचे मत जाणून घ्या."
+    },
+    "newsletter": {
+      "eyebrow": "माहितीपूर्ण राहा",
+      "heading": "आमच्या न्यूज़लेटरमध्ये सामील व्हा",
+      "paragraph": "नवीन उत्पादने, खास ऑफर आणि सवलतीच्या सर्व अपडेट्स दर आठवड्याला तुमच्या इनबॉक्समध्ये घ्या.",
+      "paragraphShort": "नवीन आगमन आणि ऑफर, तुमच्या इनबॉक्समध्ये.",
+      "emailLabel": "ईमेल पत्ता",
+      "placeholder": "तुमचा ईमेल पत्ता टाका",
+      "clearEmail": "ईमेल काढा",
+      "subscribe": "सब्स्क्राइब करा",
+      "privacy": "आम्ही तुमच्या गोपनीयतेचा आदर करतो. केव्हाही सब्स्क्रिप्शन रद्द करा.",
+      "subscribeAlt": "न्यूज़लेटर सब्स्क्राइब",
+      "cardHeading": "आमच्या स्टोअरमध्ये सामील व्हा",
+      "offBadge": "सेल",
+      "visualCaption": "दर आठवड्याला नवीन डील्स",
+      "freeShippingTitle": "मोफत शिपिंग",
+      "freeShippingText": "प्रत्येक ऑर्डरवर मोफत डिलिव्हरी, किमान रकमेची अट नाही.",
+      "secureCheckoutTitle": "सुरक्षित चेकआउट",
+      "secureCheckoutText": "तुमची पेमेंट्स एन्क्रिप्टेड आणि सुरक्षित आहेत.",
+      "easyReturnsTitle": "सोपे रिटर्न्स",
+      "easyReturnsText": "30 दिवसांत त्रासमुक्त रिटर्न्स.",
+      "exclusiveDiscountsTitle": "खास सवलती",
+      "exclusiveDiscountsText": "फक्त सबस्क्रायबर्ससाठी कूपन कोड्स आणि सेलमध्ये लवकर प्रवेश.",
+      "sending": "सबस्क्राइब होत आहे...",
+      "success": "धन्यवाद! तुम्ही आता आमच्या न्यूजलेटरचे सदस्य झाला आहात.",
+      "already": "तुम्ही आधीच आमच्या न्यूजलेटरचे सदस्य आहात.",
+      "invalid": "कृपया वैध ईमेल पत्ता टाका.",
+      "failed": "आत्ता सबस्क्राइब करता आले नाही. कृपया पुन्हा प्रयत्न करा."
+    },
+    "clients": {
+      "eyebrow": "अग्रगण्य ब्रॅंड्सद्वारे विश्वासनीय",
+      "heading": "आमचे ग्राहक",
+      "paragraph": "NIRAN अन्न, औषध आणि पाणी सह विविध क्षेत्रातील आघाडीच्या संस्थांसोबत भागीदारी करते— जी यश आणि दीर्घकालीन संबंध वाढवणारे सिद्ध फिल्ट्रेशन सोल्युशन्स पुरवते.",
+      "logoAlt": "ग्राहक लोगो"
+    },
+    "testimonials": {
+      "eyebrow": "ग्राहक बोलतात",
+      "heading": "आमचे भागीदार काय म्हणतात",
+      "paragraph": "वास्तविक यश, विश्वासार्ह परिणाम—आमच्या ग्राहकांकडून एका.",
+      "viewAll": "सर्व पहा"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "कार्ट",
+      "orderSummary": "ऑर्डर सारांश",
+      "proceedToCheckout": "चेकआउटकडे जा",
+      "emptyTitle": "तुमची कार्ट रिकामी आहे",
+      "viewProducts": "उत्पादने पहा"
+    },
+    "item": {
+      "remove": "काढा",
+      "removing": "काढले जात आहे...",
+      "removeItem": "आयटम काढा"
+    },
+    "voucher": {
+      "placeholderDiscount": "डिस्काउंट व्हाउचर",
+      "placeholderEnter": "व्हाउचर कोड टाका",
+      "placeholderCode": "डिस्काउंट व्हाउचर कोड",
+      "haveVoucher": "व्हाउचर आहे का?",
+      "apply": "लागू करा",
+      "applyVoucher": "व्हाउचर लागू करा",
+      "checking": "तपासत आहे...",
+      "viewAvailableCoupons": "उपलब्ध कूपन पहा",
+      "applied": "कूपन {{code}} लागू केला",
+      "remove": "काढा",
+      "clear": "साफ करा"
+    },
+    "summary": {
+      "subtotal": "सबटोटल",
+      "shipping": "शिपिंग",
+      "free": "मोफत",
+      "tax": "कर",
+      "discount": "सवलत ({{code}})",
+      "total": "एकूण",
+      "note": "शिपिंग आणि कर चेकआउटच्या वेळी मोजले जातात",
+      "pending": "चेकआउटवर गणना केली जाईल"
+    },
+    "delivery": {
+      "checkLabel": "डिलिव्हरी आणि जीएसटी तपासा",
+      "placeholderPincode": "पिनकोड टाका",
+      "placeholderCheckPincode": "डिलिव्हरी पिनकोड तपासा",
+      "deliveryPincodeLabel": "डिलिव्हरी पिनकोड",
+      "checking": "तपासत आहे...",
+      "check": "तपासा",
+      "deliversTo": "{{pinCode}} वर डिलिव्हर होते",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " साधारण {{days}} दिवसांत",
+      "intraNote": "सीजीएसटी + एसजीएसटी लागू होईल (स्टोअर सारखेच राज्य).",
+      "interNote": "आयजीएसटी लागू होईल (दुसरे राज्य).",
+      "exportNote": "जीएसटी नाही (भारताबाहेर डिलिव्हरी).",
+      "defaultNote": "जीएसटी विभागणी (सीजीएसटी + एसजीएसटी किंवा आयजीएसटी) चेकआउटच्या वेळी तुमच्या पत्त्यावरून निश्चित होते.",
+      "invalidPincode": "कृपया वैध 6-अंकी पिनकोड टाका.",
+      "checkFailed": "सध्या डिलिव्हरी तपासता आली नाही. कृपया पुन्हा प्रयत्न करा.",
+      "notDeliverable": "या पिनकोडवर डिलिव्हर केले जात नाही.",
+      "cannotDeliverHere": "येथे डिलिव्हर करता येत नाही",
+      "genericBlocked": "काही आयटम या पत्त्यावर डिलिव्हर करता येत नाहीत."
+    },
+    "address": {
+      "firstName": "पहिले नाव",
+      "lastName": "आडनाव",
+      "streetAddress": "रस्त्याचा पत्ता",
+      "houseStreetPlaceholder": "घर क्रमांक आणि रस्त्याचे नाव",
+      "aptPlaceholder": "अपार्टमेंट, सूट, युनिट इ.",
+      "townCity": "गाव / शहर",
+      "stateCounty": "राज्य",
+      "postcodeZip": "पिनकोड / झिप",
+      "phone": "फोन",
+      "emailAddress": "ईमेल पत्ता",
+      "default": "डीफॉल्ट",
+      "cancel": "रद्द करा",
+      "addNewAddress": "नवीन पत्ता जोडा",
+      "addNewAddressShort": "+ नवीन पत्ता जोडा",
+      "required": "आवश्यक",
+      "edit": "संपादित करा"
+    },
+    "payment": {
+      "cod": "कॅश ऑन डिलिव्हरी",
+      "codSub": "ऑर्डर पोहोचल्यावर पैसे द्या.",
+      "online": "ऑनलाइन पैसे भरा",
+      "onlineSub": "Razorpay द्वारे UPI, कार्ड, नेटबँकिंग आणि वॉलेट."
+    },
+    "couponSheet": {
+      "title": "कूपन लागू करा",
+      "cartTotal": "कार्ट एकूण ",
+      "addMore": "हा कूपन वापरण्यासाठी ₹{{amount}} अधिक जोडा",
+      "youSave": "तुम्ही या ऑर्डरवर ₹{{amount}} वाचवता",
+      "validTill": "{{date}} पर्यंत वैध",
+      "applied": "लागू केले",
+      "apply": "लागू करा",
+      "noCoupons": "सध्या कोणतेही कूपन उपलब्ध नाही.",
+      "close": "बंद करा",
+      "minOrder": "किमान ऑर्डर ₹{{amount}}",
+      "maxDiscount": "कमाल सवलत ₹{{amount}}",
+      "percentOff": "{{value}}% सवलत",
+      "amountOff": "₹{{value}} सवलत"
+    },
+    "checkout": {
+      "title": "चेकआउट",
+      "stepShipping": "शिपिंग",
+      "stepPayment": "पेमेंट",
+      "stepReview": "पुनरावलोकन",
+      "stepComplete": "पूर्ण",
+      "stepOf": "पायरी {{current}} / {{total}} · ",
+      "step1Title": "01. शिपिंग पत्ता",
+      "step2Title": "02. पेमेंट पद्धत",
+      "step3Title": "03. ऑर्डरचे पुनरावलोकन करा",
+      "backToCart": "कार्टवर परत जा",
+      "saving": "जतन करत आहे...",
+      "continue": "पुढे सुरू ठेवा",
+      "back": "मागे",
+      "qty": "प्रमाण: {{qty}}",
+      "processing": "प्रक्रिया सुरू आहे...",
+      "retryPayment": "पेमेंट पुन्हा प्रयत्न करा",
+      "placingOrder": "ऑर्डर दिली जात आहे...",
+      "placeOrder": "ऑर्डर द्या",
+      "orderPlacedSuccess": "ऑर्डर यशस्वीरित्या दिली 🎉",
+      "orderConfirmedText": "तुमची ऑर्डर निश्चित झाली आहे आणि लवकरच डिलिव्हर केली जाईल.",
+      "orderIdLabel": "ऑर्डर आयडी",
+      "totalPaidLabel": "एकूण भरलेले",
+      "estimatedDeliveryLabel": "अंदाजित डिलिव्हरी",
+      "estimatedDeliveryValue": "3 - 5 दिवस",
+      "downloadInvoice": "इनव्हॉइस डाउनलोड करा",
+      "continueShopping": "खरेदी सुरू ठेवा",
+      "addressRequired": "पत्ता आवश्यक आहे",
+      "fillAllAddressFields": "पुढे जाण्यासाठी कृपया सर्व आवश्यक पत्ता फील्ड भरा.",
+      "selectOrAddAddress": "कृपया शिपिंग पत्ता निवडा किंवा जोडा.",
+      "selectAddress": "कृपया शिपिंग पत्ता निवडा."
+    },
+    "errors": {
+      "couldNotUpdateQty": "प्रमाण अपडेट करता आले नाही",
+      "couldNotRemoveItem": "आयटम काढता आला नाही",
+      "tryAgain": "कृपया पुन्हा प्रयत्न करा.",
+      "couldNotSaveAddress": "पत्ता जतन करता आला नाही",
+      "couldNotAddAddress": "पत्ता जोडता आला नाही. कृपया पुन्हा प्रयत्न करा.",
+      "couponRemoved": "कूपन काढले",
+      "couponRemovedMinBill": "कूपन काढले - कार्टची एकूण रक्कम आता त्याच्या किमान बिलापेक्षा कमी आहे.",
+      "orderFailed": "ऑर्डर अयशस्वी",
+      "orderNotPlaced": "ऑर्डर देता आली नाही. कृपया पुन्हा प्रयत्न करा.",
+      "paymentCancelled": "पेमेंट रद्द केले",
+      "paymentCancelledDetail": "तुमची ऑर्डर दिली गेली असून पेमेंटची प्रतीक्षा आहे. तुमच्या ऑर्डर तपशीलाकडे पुनर्निर्देशित करत आहे.",
+      "paymentFailed": "पेमेंट अयशस्वी. कृपया पुन्हा प्रयत्न करा.",
+      "couldNotLoadGateway": "पेमेंट गेटवे लोड करता आले नाही. कृपया तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+      "couldNotStartPayment": "पेमेंट सुरू करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "paymentVerificationFailed": "पेमेंट पडताळणी अयशस्वी. रक्कम वजा झाली असल्यास कृपया सहाय्याशी संपर्क साधा."
+    },
+    "coupon": {
+      "enterCode": "कृपया कूपन कोड टाका.",
+      "notFound": "कूपन कोड सापडला नाही.",
+      "notActiveYet": "हा कूपन अद्याप सक्रिय नाही.",
+      "expired": "या कूपनची मुदत संपली आहे.",
+      "addMoreToUse": "हा कूपन वापरण्यासाठी ₹{{minBill}} किंवा त्याहून अधिक किमतीच्या वस्तू जोडा.",
+      "validateFailed": "कूपन वैध करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "cannotBeUsed": "या ऑर्डरवर हा कूपन वापरता येणार नाही.",
+      "notApplicable": "हा कूपन तुमच्या कार्टमधील वस्तूंना लागू होत नाही."
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "खरेदी ऑर्डर",
+    "status": {
+      "placed": "दिली",
+      "orderPlaced": "ऑर्डर दिली",
+      "processing": "प्रक्रिया सुरू आहे",
+      "shipped": "पाठवले",
+      "outForDelivery": "डिलिव्हरीसाठी निघाले",
+      "delivered": "डिलिव्हर झाले",
+      "cancelled": "रद्द केले",
+      "returnRequested": "परताव्याची विनंती केली",
+      "returnApproved": "परतावा मंजूर",
+      "returnRejected": "परतावा नाकारला",
+      "returned": "परत केले",
+      "refund": "परतावा",
+      "pending": "प्रलंबित",
+      "failed": "अयशस्वी",
+      "completed": "पूर्ण"
+    },
+    "list": {
+      "title": "माझ्या ऑर्डर",
+      "heading": "खरेदी ऑर्डर",
+      "subtitle": "तुम्ही दिलेल्या सर्व ऑर्डरचा मागोवा घ्या आणि पहा.",
+      "pleaseLogin": "तुमच्या ऑर्डर पाहण्यासाठी कृपया लॉगिन करा",
+      "login": "लॉगिन",
+      "orderId": "ऑर्डर आयडी",
+      "orderDate": "ऑर्डर तारीख",
+      "payment": "पेमेंट",
+      "totalAmount": "एकूण रक्कम",
+      "viewDetails": "तपशील पहा",
+      "noOrdersYet": "तुम्ही अद्याप कोणतीही ऑर्डर दिलेली नाही",
+      "startShopping": "खरेदी सुरू करा"
+    },
+    "view": {
+      "orderPrefix": "ऑर्डर {{orderId}}",
+      "orderDetailsTitle": "ऑर्डर तपशील",
+      "placedOn": "{{date}} रोजी दिली",
+      "orderTrackingTitle": "ऑर्डर ट्रॅकिंग",
+      "orderProgress": "ऑर्डरची प्रगती",
+      "itemsOrderedTitle": "ऑर्डर केलेले आयटम",
+      "qty": "प्रमाण: {{qty}}",
+      "returnReasonPrefix": "परताव्याचे कारण: ",
+      "requestedOn": "· {{date}} रोजी विनंती केली",
+      "returnItem": "आयटम परत करा",
+      "leftSuffix": " ({{qty}} शिल्लक)",
+      "rateAndReviewShort": "रेट करा आणि पुनरावलोकन करा",
+      "editReview": "पुनरावलोकन संपादित करा",
+      "youRatedOutOf5": "तुम्ही 5 पैकी {{rating}} रेट केले",
+      "mediaAttached": "{{count}} फोटो किंवा व्हिडिओ जोडलेले",
+      "photosVideosWithReturn": "परताव्यासोबत पाठवलेले फोटो आणि व्हिडिओ",
+      "openFile": "{{fileName}} उघडा",
+      "shippingAddressTitle": "शिपिंग पत्ता",
+      "billingAddressTitle": "बिलिंग पत्ता",
+      "paymentInfoTitle": "पेमेंट माहिती",
+      "paymentMethod": "पेमेंट पद्धत",
+      "paymentStatus": "पेमेंट स्थिती",
+      "notChargedCancelled": "शुल्क आकारले नाही (ऑर्डर रद्द)",
+      "transactionId": "व्यवहार आयडी",
+      "trackingTitle": "शिपमेंट ट्रॅकिंग",
+      "trackingNumber": "ट्रॅकिंग नंबर",
+      "courier": "कुरिअर",
+      "estimatedDelivery": "अंदाजित डिलिव्हरी",
+      "viewLabel": "शिपिंग लेबल पहा",
+      "orderNotesTitle": "ऑर्डर नोट्स",
+      "refundInfoTitle": "परतावा माहिती",
+      "refundStatus": "परतावा स्थिती",
+      "refundAmount": "परतावा रक्कम",
+      "refundForCancelled": "रद्द केलेल्या ऑर्डरसाठी परतावा",
+      "refundForReturned": "परत केलेल्या आयटमसाठी परतावा",
+      "itemsTotal": "आयटम एकूण",
+      "shippingChargeRefunded": "शिपिंग शुल्क परत केले",
+      "amountBeforeDeductions": "वजावटीपूर्वीची रक्कम",
+      "lessPrefix": "वजा: ",
+      "totalDeductions": "एकूण वजावट",
+      "finalRefundableAmount": "अंतिम परतावा योग्य रक्कम",
+      "amountRefunded": "परत केलेली रक्कम",
+      "amountKeptBack": "राखून ठेवलेली रक्कम",
+      "refundReference": "परतावा संदर्भ",
+      "orderTotal": "ऑर्डर एकूण",
+      "totalRefunded": "एकूण परत केलेली रक्कम",
+      "notRefundedFromTotal": "ऑर्डरच्या एकूणमधून परत न केलेली रक्कम",
+      "detailsSuffix": " तपशील",
+      "cancellationLabel": "रद्दीकरण",
+      "noPaymentReceived": "या ऑर्डरसाठी कोणतेही पेमेंट मिळाले नाही, त्यामुळे परत करण्यासाठी काहीही नाही.",
+      "needHelpTitle": "या ऑर्डरसाठी मदत हवी आहे?",
+      "paymentNotCompleted": "या ऑर्डरसाठी पेमेंट पूर्ण झाले नव्हते.",
+      "processing": "प्रक्रिया सुरू आहे...",
+      "retryPayment": "पेमेंट पुन्हा प्रयत्न करा",
+      "canCancelText": "पाठवले जाईपर्यंत तुम्ही ही ऑर्डर रद्द करू शकता.",
+      "cancelOrder": "ऑर्डर रद्द करा",
+      "canReturnText": "तुम्ही या ऑर्डरमधील आयटम {{date}} पर्यंत परत करू शकता.",
+      "returnItems": "आयटम परत करा",
+      "returnWindowClosedText": "या ऑर्डरसाठी परताव्याचा कालावधी {{date}} रोजी संपला.",
+      "returnInReviewText": "तुमच्या परतावा विनंतीचे पुनरावलोकन सुरू आहे. निर्णय झाल्यावर आम्ही हे पान अपडेट करू.",
+      "orderSummaryTitle": "ऑर्डर सारांश",
+      "subtotal": "सबटोटल",
+      "shipping": "शिपिंग",
+      "discount": "सवलत",
+      "taxableValue": "करपात्र मूल्य (सवलतीनंतर)",
+      "gst": "जीएसटी",
+      "total": "एकूण",
+      "preparingInvoice": "इनव्हॉइस तयार करत आहे...",
+      "downloadInvoice": "इनव्हॉइस डाउनलोड करा",
+      "backToMyOrders": "माझ्या ऑर्डरवर परत जा",
+      "pricePart": "किंमत ₹{{price}}",
+      "couponSharePart": " − कूपन ₹{{amount}}",
+      "taxPart": " + कर ₹{{amount}}",
+      "selectReason": "एक कारण निवडा",
+      "dialogs": {
+        "cancelHeader": "ऑर्डर रद्द करा",
+        "willBeCancelled": "ऑर्डर {{orderId}} रद्द केली जाईल. हे पूर्ववत करता येणार नाही.",
+        "whyCancelling": "तुम्ही का रद्द करत आहात?",
+        "anythingElse": "आणखी काही सांगायचे आहे का? (ऐच्छिक)",
+        "paidOnlineRefundPrefix": "तुम्ही ऑनलाइन पैसे भरले आहेत, त्यामुळे ",
+        "paidOnlineRefundSuffix": " चा परतावा या ऑर्डरसाठी सुरू केला जाईल.",
+        "noPaymentNoRefund": "या ऑर्डरसाठी कोणतेही पेमेंट केले गेले नाही, त्यामुळे परताव्याची गरज नाही.",
+        "keepOrder": "ऑर्डर ठेवा",
+        "cancelling": "रद्द करत आहे...",
+        "returnHeader": "आयटम परत करा",
+        "itemToReturn": "परत करायचा आयटम",
+        "availableSuffix": " ({{qty}} उपलब्ध)",
+        "orderLabelSmall": "ऑर्डर {{orderId}}",
+        "ordered": "ऑर्डर केले",
+        "alreadyReturnedInReturn": "आधीच परत केले / परताव्यात",
+        "availableToReturn": "परत करण्यासाठी उपलब्ध",
+        "quantityToReturn": "परत करायचे प्रमाण",
+        "reasonForReturn": "परताव्याचे कारण",
+        "pleaseDescribeProblem": "कृपया समस्येचे वर्णन करा",
+        "commentOptional": "टिप्पणी (ऐच्छिक)",
+        "photosVideosOfItem": "आयटमचे फोटो आणि व्हिडिओ (ऐच्छिक)",
+        "add": "जोडा",
+        "uploading": "अपलोड होत आहे",
+        "showingDamageHelps": "नुकसान किंवा चुकीचा आयटम दाखवल्याने आम्हाला तुमचा परतावा जलद मंजूर करण्यास मदत होते. जास्तीत जास्त {{max}} फाइल्स; फोटो 5 एमबी पर्यंत, व्हिडिओ 25 एमबी पर्यंत.",
+        "estimatedRefund": "अंदाजित परतावा:",
+        "estimatedRefundNote": "(आयटमची किंमत आणि कर, कोणताही कूपन वाटा वजा करून; शिपिंग परत केले जात नाही). परतावा मंजूर झाल्यावर अंतिम रक्कम निश्चित होते.",
+        "close": "बंद करा",
+        "submitting": "सबमिट करत आहे...",
+        "requestReturn": "परताव्याची विनंती करा",
+        "editYourReview": "तुमचे पुनरावलोकन संपादित करा",
+        "rateAndReview": "रेट करा आणि पुनरावलोकन करा",
+        "yourRating": "तुमची रेटिंग",
+        "starSingular": "{{n}} स्टार",
+        "starPlural": "{{n}} स्टार",
+        "titleOptional": "शीर्षक (ऐच्छिक)",
+        "sumItUp": "काही शब्दांत सांगा",
+        "yourReviewOptional": "तुमचे पुनरावलोकन (ऐच्छिक)",
+        "whatDidYouLike": "तुम्हाला काय आवडले किंवा आवडले नाही?",
+        "photosVideosOptional": "फोटो आणि व्हिडिओ (ऐच्छिक)",
+        "upToFilesNote": "जास्तीत जास्त {{max}} फाइल्स. फोटो 5 एमबी पर्यंत, व्हिडिओ 25 एमबी पर्यंत.",
+        "reviewsCheckedNote": "प्रकाशित होण्यापूर्वी पुनरावलोकने तपासली जातात.",
+        "editingSendsApproval": "संपादन केल्यास तुमचे पुनरावलोकन पुन्हा मंजुरीसाठी पाठवले जाते.",
+        "saving": "जतन करत आहे...",
+        "submitReview": "पुनरावलोकन सबमिट करा",
+        "removeFile": "{{fileName}} काढा"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "चुकून ऑर्डर केले",
+      "betterPrice": "इतरत्र चांगली किंमत मिळाली",
+      "tooLong": "डिलिव्हरीला खूप वेळ लागत आहे",
+      "changeAddress": "पत्ता किंवा पेमेंट पद्धत बदलायची आहे",
+      "noLongerNeed": "आता या वस्तूची गरज नाही",
+      "other": "इतर"
+    },
+    "returnReasons": {
+      "damaged": "आयटम खराब किंवा सदोष आहे",
+      "wrongItem": "चुकीचा आयटम मिळाला",
+      "notAsDescribed": "आयटम वर्णनाशी जुळत नाही",
+      "arrivedLate": "आयटम उशिरा पोहोचला",
+      "qualityNotExpected": "गुणवत्ता अपेक्षेप्रमाणे नाही",
+      "other": "इतर"
+    },
+    "reviewState": {
+      "notPublished": "प्रकाशित नाही",
+      "published": "प्रकाशित",
+      "awaitingApproval": "मंजुरीच्या प्रतीक्षेत"
+    },
+    "ratingWords": {
+      "poor": "वाईट",
+      "fair": "ठीक",
+      "good": "चांगले",
+      "veryGood": "खूप चांगले",
+      "excellent": "उत्कृष्ट"
+    },
+    "errors": {
+      "downloadFailed": "डाउनलोड अयशस्वी",
+      "couldNotDownloadInvoice": "इनव्हॉइस डाउनलोड करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "reasonNeeded": "कारण आवश्यक आहे",
+      "selectCancelReason": "कृपया ऑर्डर रद्द करण्याचे कारण निवडा.",
+      "paymentCancelled": "पेमेंट रद्द केले. तुम्ही खाली पुन्हा प्रयत्न करू शकता.",
+      "paymentFailed": "पेमेंट अयशस्वी. कृपया पुन्हा प्रयत्न करा.",
+      "couldNotLoadGateway": "पेमेंट गेटवे लोड करता आले नाही. कृपया तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+      "couldNotStartPayment": "पेमेंट सुरू करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "paymentSuccessful": "पेमेंट यशस्वी",
+      "paymentCompletedDetail": "ऑर्डर {{orderId}} साठी पेमेंट पूर्ण झाले.",
+      "paymentVerificationFailed": "पेमेंट पडताळणी अयशस्वी. रक्कम वजा झाली असल्यास कृपया सहाय्याशी संपर्क साधा.",
+      "orderCancelled": "ऑर्डर रद्द केली",
+      "orderCancelledDetail": "ऑर्डर {{orderId}} रद्द करण्यात आली आहे.",
+      "couldNotCancel": "रद्द करता आले नाही",
+      "couldNotCancelOrder": "ऑर्डर रद्द करता आली नाही. कृपया पुन्हा प्रयत्न करा.",
+      "checkQuantity": "प्रमाण तपासा",
+      "returnQtyRange": "तुम्ही या आयटमपैकी 1 ते {{max}} पर्यंत परत करू शकता.",
+      "selectReturnReason": "कृपया परताव्याचे कारण निवडा.",
+      "commentNeeded": "टिप्पणी आवश्यक आहे",
+      "tellUsMore": "कृपया हा आयटम का परत करत आहात याबद्दल थोडे अधिक सांगा.",
+      "stillUploading": "अजूनही अपलोड होत आहे",
+      "waitForUploads": "कृपया तुमचे फोटो/व्हिडिओ अपलोड पूर्ण होण्याची प्रतीक्षा करा.",
+      "returnRequested": "परताव्याची विनंती केली",
+      "returnRequestedDetail": "{{name}} च्या {{qty}} आयटमसाठी परताव्याची विनंती केली. आम्ही लवकरच याचे पुनरावलोकन करू.",
+      "couldNotRequestReturn": "परताव्याची विनंती करता आली नाही",
+      "couldNotRequestReturnDetail": "परताव्याची विनंती करता आली नाही. कृपया पुन्हा प्रयत्न करा.",
+      "ratingNeeded": "रेटिंग आवश्यक आहे",
+      "chooseStarRating": "कृपया स्टार रेटिंग निवडा.",
+      "reviewUpdated": "पुनरावलोकन अपडेट केले",
+      "thanksForReview": "तुमच्या पुनरावलोकनाबद्दल धन्यवाद",
+      "reviewApprovalNote": "मंजूर झाल्यावर तुमचे पुनरावलोकन उत्पादन पानावर दिसेल.",
+      "couldNotSaveReview": "पुनरावलोकन जतन करता आले नाही",
+      "couldNotSaveReviewDetail": "तुमचे पुनरावलोकन जतन करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+      "tooManyFiles": "खूप जास्त फाइल्स",
+      "maxFilesDetail": "तुम्ही जास्तीत जास्त {{max}} फोटो किंवा व्हिडिओ जोडू शकता.",
+      "fileNotSupported": "फाइल समर्थित नाही",
+      "fileNotSupportedDetail": "{{fileName}}: फक्त फोटो (JPG, PNG, WEBP, GIF) आणि व्हिडिओ (MP4, WEBM, MOV) जोडता येतात.",
+      "fileTooLarge": "फाइल खूप मोठी आहे",
+      "fileTooLargeVideo": "{{fileName}}: व्हिडिओ जास्तीत जास्त 25 एमबीचे असू शकतात.",
+      "fileTooLargeImage": "{{fileName}}: फोटो जास्तीत जास्त 5 एमबीचे असू शकतात.",
+      "uploadFailed": "अपलोड अयशस्वी",
+      "couldNotUploadFile": "{{fileName}} अपलोड करता आले नाही. कृपया पुन्हा प्रयत्न करा."
+    }
+  },
+  "about": {
+    "pageTitle": "आमच्याबद्दल",
+    "breadcrumbLabel": "आमच्याबद्दल",
+    "paragraph1": "{{brand}} हा अन्न व पेय तसेच औषधनिर्माण उद्योगांसाठी प्रगत फिल्ट्रेशन उपाय देणारा एक विशेष ब्रँड आहे, जो गुणवत्ता, सुरक्षितता आणि कामगिरीचे उच्चतम मापदंड पूर्ण करण्यासाठी तयार केला आहे.",
+    "paragraph2": "1987 पासून फिल्ट्रेशनमध्ये अग्रेसर असलेल्या Fleetguard Filters Private Limited (FFPL) च्या भक्कम वारशाच्या पाठबळावर, NIRAN अत्याधुनिक फिल्ट्रेशन तंत्रज्ञान विकसित करण्याच्या तीन दशकांहून अधिक अनुभवाचा वापर करते.",
+    "paragraph3": "पुणे, महाराष्ट्र येथे मुख्यालय असलेल्या FFPL ने Atmus Filtration Technologies (पूर्वीचे Cummins Filtration U.S.A) सोबत भागीदारी केली आहे, जेणेकरून ऑन-हायवे आणि ऑफ-हायवे अशा दोन्ही अनुप्रयोगांमध्ये OEM आणि अंतिम वापरकर्त्यांच्या विविध गरजा पूर्ण करणारे जागतिक दर्जाचे उपाय दिले जाऊ शकतील.",
+    "paragraph4": "आता, NIRAN सोबत, हा सिद्ध अनुभव आणि उत्कृष्टतेची बांधिलकी नवीन उद्योगांपर्यंत विस्तारली जात आहे, ज्यामुळे महत्त्वाच्या अनुप्रयोगांमध्ये विश्वासार्ह फिल्ट्रेशन उपाय सुनिश्चित होत आहेत.",
+    "section": {
+      "eyebrow": "आमच्या कंपनीबद्दल",
+      "heading": "स्मार्ट फिल्ट्रेशन, सिद्ध गुणवत्ता आणि विश्वासार्ह सेवा",
+      "highlight1": "NIRAN फिल्ट्रेशनमध्ये उद्योग मानके प्रस्थापित करते",
+      "highlight2": "तुमच्या प्रगतीचे रक्षण करणे हे आमचे ध्येय आहे",
+      "about1Alt": "आमच्याबद्दल 1",
+      "about2Alt": "आमच्याबद्दल 2",
+      "clientSatisfaction": "ग्राहक समाधान",
+      "ctaMoreAboutUs": "आमच्याबद्दल अधिक",
+      "ctaJoinClients": "आमच्या 60000+ समाधानी जागतिक ग्राहकांमध्ये सामील व्हा",
+      "client1Alt": "ग्राहक 1",
+      "client2Alt": "ग्राहक 2",
+      "client3Alt": "ग्राहक 3"
+    },
+    "mission": {
+      "eyebrow": "आमची मार्गदर्शक तत्त्वे",
+      "heading": "ध्येय, दृष्टी आणि मूल्ये",
+      "intro": "उद्देश आणि तत्त्वांनी मार्गदर्शित होऊन, आम्ही असे फिल्ट्रेशन उपाय तयार करतो जे गुणवत्ता उंचावतात, विश्वास निर्माण करतात आणि सुरक्षित, शाश्वत जगाला पुढे नेतात.",
+      "missionTitle": "आमचे ध्येय",
+      "missionBullets": [
+        "उत्तम निकाल मिळवण्यासाठी कर्मचाऱ्यांच्या कामाला प्राधान्य द्या.",
+        "आमच्याकडे सर्वोत्कृष्ट उत्पादकता असल्याची खात्री करा.",
+        "सर्व बाजारपेठांमध्ये नेहमी उत्पादने उपलब्ध करा.",
+        "मागणीच्या पुढे आणि बाजारास अनुकूल तंत्रज्ञान.",
+        "संस्थेच्या व्यवस्थापनासाठी TOC तत्त्वांचा वापर करा."
+      ],
+      "visionTitle": "आमची दृष्टी",
+      "visionText": "जागतिक दर्जाच्या फिल्ट्रेशन उपायांसह फायदेशीरपणे वाढून भागधारकांसाठी मूल्य निर्माण करणे.",
+      "valuesTitle": "आमची मूल्ये",
+      "valueIntegrityLabel": "सचोटी:",
+      "valueIntegrityText": "जे बोलता ते करा.",
+      "valueEthicalLabel": "नैतिक वर्तन:",
+      "valueEthicalText": "लाच नाही.",
+      "valueRespectLabel": "आदर:",
+      "valueRespectText": "इतरांशी चांगले वागा."
+    },
+    "why": {
+      "eyebrow": "आम्हाला वेगळे काय बनवते",
+      "heading": "NIRAN चा फायदा शोधा",
+      "intro": "विश्वासार्ह फिल्ट्रेशन, वैयक्तिकृत उपाय आणि तज्ज्ञ सहाय्याचा अनुभव घ्या — गुणवत्ता, अनुपालन आणि दीर्घकालीन भागीदारीसाठी उद्योग क्षेत्रातील अग्रेसरांचा विश्वास.",
+      "reasons": [
+        {
+          "title": "सिद्ध तज्ज्ञता",
+          "text": "अत्याधुनिक उत्पादन प्रत्येक उपकरण अचूकतेचा मापदंड असल्याची खात्री करते."
+        },
+        {
+          "title": "सानुकूल उपाय",
+          "text": "तुमच्या नेमक्या गरजा पूर्ण करण्यासाठी तयार केलेल्या सानुकूल प्रणाली."
+        },
+        {
+          "title": "अविचल गुणवत्ता",
+          "text": "शुद्धता, कामगिरी आणि नियामक मानकांसाठी कठोरपणे चाचणी केली जाते."
+        },
+        {
+          "title": "सतत नावीन्य",
+          "text": "तुमच्या गरजांनुसार विकसित होणारे प्रगत फिल्ट्रेशन उपाय देण्यासाठी आम्ही R&D मध्ये गुंतवणूक करतो."
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "दृष्टीमागील मने",
+      "heading": "उद्देश आणि समर्पणाची सिम्फनी",
+      "intro": "उत्कृष्टतेसाठी समर्पित नवोन्मेषकांचे एक सहयोगी कुटुंब, आम्ही निरनची दृष्टी प्रत्यक्षात आणण्यासाठी कौशल्य आणि मन एकत्र आणतो.",
+      "photoAlt": "नेते"
+    },
+    "video": {
+      "kicker": "आमचे उपाय कृतीत पहा",
+      "heading": "आमची फिल्ट्रेशन तज्ज्ञता पहा",
+      "text": "NIRAN उत्पादने प्रत्यक्ष जगातील अनुप्रयोगांमध्ये गुणवत्ता, सुरक्षितता आणि कार्यक्षमता कशी उंचावतात ते जाणून घ्या.",
+      "playVideo": "व्हिडिओ प्ले करा",
+      "close": "बंद करा"
+    },
+    "hero": {
+      "breadcrumbHome": "मुख्यपृष्ठ",
+      "breadcrumbAbout": "आमच्याबद्दल",
+      "title": "{{brand}} बद्दल",
+      "badgeLabel": "विश्वासार्ह",
+      "ratingText": "60,000+ जागतिक ग्राहकांनी रेट केलेले",
+      "sectionTitle": "फिल्ट्रेशन उत्कृष्टतेची अभियांत्रिकी",
+      "establishedLabel": "स्थापना",
+      "viewOnMap": "नकाशावर पहा",
+      "infoTitle": "कंपनी तपशील",
+      "statsYears": "वर्षांचा अनुभव",
+      "statsClients": "समाधानी ग्राहक",
+      "statsQuality": "गुणवत्ता हमी",
+      "statsProducts": "फिल्ट्रेशन उत्पादने"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "होम",
+    "breadcrumbContact": "संपर्क साधा",
+    "breadcrumbAria": "ब्रेडक्रंब",
+    "title": "{{brand}}शी संपर्क साधा",
+    "subtitle": "ऑर्डर किंवा आमच्या फिल्टरबद्दल काही प्रश्न आहे का? संपर्क साधा आणि आमची टीम लवकरच तुमच्याशी संपर्क साधेल.",
+    "formTitle": "आम्हाला संदेश पाठवा",
+    "buttonText": "संदेश पाठवा",
+    "sending": "पाठवत आहे...",
+    "infoTitle": "आम्ही तुमच्या मदतीसाठी येथे आहोत",
+    "addressLabel": "पत्ता",
+    "contactNoLabel": "संपर्क क्रमांक",
+    "whatsappLabel": "व्हॉट्सअ‍ॅप",
+    "emailLabel": "ईमेल",
+    "locationLabel": "स्थान",
+    "viewOnMap": "नकाशावर पहा",
+    "businessHours": "व्यवसायाच्या वेळा",
+    "dayMonFri": "सोम - शुक्र",
+    "daySaturday": "शनिवार",
+    "daySunday": "रविवार",
+    "closed": "बंद",
+    "storeLocation": "स्टोअरचे स्थान",
+    "namePlaceholder": "तुमचे नाव",
+    "emailPlaceholder": "ईमेल पत्ता",
+    "phonePlaceholder": "फोन नंबर",
+    "cityPlaceholder": "शहर",
+    "statePlaceholder": "राज्य",
+    "messagePlaceholder": "संदेश",
+    "nameLabel": "तुमचे नाव",
+    "emailFieldLabel": "ईमेल",
+    "phoneLabel": "फोन नंबर",
+    "cityLabel": "शहर",
+    "stateLabel": "राज्य",
+    "messageLabel": "संदेश",
+    "johnDoePlaceholder": "जॉन डो",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10-अंकी मोबाइल",
+    "howCanWeHelpPlaceholder": "आम्ही तुम्हाला कशी मदत करू शकतो?",
+    "somethingWentWrong": "काहीतरी चूक झाली",
+    "messageSent": "संदेश पाठवला",
+    "thankYouText": "संपर्क साधल्याबद्दल धन्यवाद. आमची टीम लवकरच तुमच्याशी संपर्क साधेल.",
+    "ok": "ठीक आहे",
+    "failedToSend": "संदेश पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा.",
+    "fields": {
+      "name": "नाव",
+      "email": "ईमेल",
+      "mobile": "फोन नंबर",
+      "city": "शहर",
+      "state": "राज्य",
+      "message": "संदेश"
+    },
+    "errors": {
+      "required": "{{label}} आवश्यक आहे.",
+      "invalidEmail": "कृपया वैध ईमेल पत्ता टाका.",
+      "invalidPhone": "कृपया वैध 10-अंकी फोन नंबर टाका.",
+      "minLength": "{{label}} किमान {{length}} अक्षरांचे असावे.",
+      "invalid": "{{label}} अवैध आहे."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "परत स्वागत आहे",
+      "subtitle": "तुमच्या {{brand}} मध्ये सुरू ठेवण्यासाठी आणि सर्वकाही एकाच ठिकाणी व्यवस्थापित करण्यासाठी साइन इन करा.",
+      "emailLabel": "ईमेल पत्ता",
+      "emailPlaceholder": "तुमचा ईमेल किंवा वापरकर्तानाव टाका",
+      "passwordLabel": "पासवर्ड",
+      "passwordPlaceholder": "तुमचा पासवर्ड टाका",
+      "invalidCredentials": "अवैध ईमेल किंवा पासवर्ड. कृपया पुन्हा प्रयत्न करा.",
+      "rememberMe": "मला लक्षात ठेवा",
+      "forgotPassword": "पासवर्ड विसरलात?",
+      "signIn": "साइन इन करा",
+      "orContinueWith": "किंवा यासह सुरू ठेवा",
+      "noAccount": "खाते नाही? ",
+      "signUp": "साइन अप करा"
+    },
+    "register": {
+      "createAccount": "खाते तयार करा",
+      "subtitle": "आजच {{brand}} मध्ये सामील व्हा आणि सर्वकाही एकाच ठिकाणी व्यवस्थापित करा.",
+      "firstNameLabel": "पहिले नाव",
+      "firstNamePlaceholder": "पहिले नाव",
+      "lastNameLabel": "आडनाव",
+      "lastNamePlaceholder": "आडनाव",
+      "emailLabel": "ईमेल पत्ता",
+      "emailPlaceholder": "तुमचा ईमेल पत्ता टाका",
+      "mobileLabel": "मोबाइल नंबर",
+      "mobilePlaceholder": "तुमचा मोबाइल नंबर टाका",
+      "passwordLabel": "पासवर्ड",
+      "passwordPlaceholder": "एक पासवर्ड तयार करा",
+      "confirmPasswordLabel": "पासवर्डची पुष्टी करा",
+      "confirmPasswordPlaceholder": "तुमच्या पासवर्डची पुष्टी करा",
+      "passwordMismatch": "पासवर्ड जुळत नाहीत. कृपया पुन्हा प्रयत्न करा.",
+      "passwordWeak": "पासवर्ड सर्व अटी पूर्ण करत नाही.",
+      "criteriaNumber": "किमान एक अंक",
+      "agreeTermsPrefix": "मी ",
+      "termsOfService": "सेवा अटी",
+      "agreeTermsMiddle": " आणि ",
+      "privacyPolicy": "गोपनीयता धोरण",
+      "createAccountBtn": "खाते तयार करा",
+      "orContinueWith": "किंवा यासह सुरू ठेवा",
+      "signUpWithGoogle": "Google सह साइन अप करा",
+      "alreadyHaveAccount": "आधीच खाते आहे? ",
+      "signIn": "साइन इन करा"
+    },
+    "forgotPass": {
+      "sendCode": "कोड पाठवा",
+      "waitBeforeResend": "नवीन कोड मागण्यापूर्वी कृपया एक मिनिट थांबा.",
+      "sendFailed": "आम्ही ईमेल पाठवू शकलो नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
+      "genericError": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
+      "title": "पासवर्ड विसरलात",
+      "subtitle": "तुमचा ई-मेल पत्ता टाका, पासवर्ड रीसेट करण्यासाठी आम्ही तुम्हाला एक कोड पाठवू",
+      "otpSentSuccess": "आम्ही तुमच्या नोंदणीकृत ईमेल पत्त्यावर यशस्वीरित्या OTP पाठवला आहे.",
+      "cancel": "रद्द करा",
+      "recoverPassword": "माझा पासवर्ड पुनर्प्राप्त करा"
+    },
+    "resetPass": {
+      "codeExpired": "या कोडची मुदत संपली आहे. कृपया नवीन कोड मागा.",
+      "tooManyAttempts": "खूप चुकीचे प्रयत्न. कृपया नवीन कोड मागा.",
+      "resendCode": "कोड पुन्हा पाठवा",
+      "verifyCode": "कोड पडताळा",
+      "savePassword": "पासवर्ड रीसेट करा",
+      "title": "पासवर्ड रीसेट करा",
+      "enterCode": "तुमचा पासवर्ड रीसेट करण्यासाठी {{email}} वर पाठवलेला कोड टाका.",
+      "enterNewPassword": "तुमचा नवीन पासवर्ड टाका.",
+      "otpLabel": "ओटीपी",
+      "otpInvalid": "अवैध OTP. कृपया पुन्हा प्रयत्न करा.",
+      "otpVerified": "OTP यशस्वीरित्या सत्यापित झाला.",
+      "newPasswordLabel": "नवीन पासवर्ड",
+      "newPasswordPlaceholder": "तुमचा नवीन पासवर्ड टाका",
+      "criteriaLowercase": "किमान एक लोअरकेस अक्षर",
+      "criteriaUppercase": "किमान एक अपरकेस अक्षर",
+      "criteriaSpecialChar": "किमान एक विशेष वर्ण",
+      "criteriaLength": "किमान 8 अक्षरे लांब"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. सर्व हक्क राखीव."
+    },
+    "dialogs": {
+      "passwordResetTitle": "पासवर्ड रीसेट झाला",
+      "passwordResetLine1": "तुमचा पासवर्ड बदलला आहे. कृपया नवीन पासवर्डने साइन इन करा.",
+      "registrationSuccessTitle": "नोंदणी यशस्वी!",
+      "registrationSuccessLine1": "तुमचे खाते यशस्वीरित्या तयार झाले आहे.",
+      "registrationSuccessLine2": "आता तुम्ही तुमच्या क्रेडेन्शियल्ससह साइन इन करू शकता.",
+      "goToSignIn": "साइन इनकडे जा",
+      "accountNotFoundTitle": "खाते सापडले नाही",
+      "accountNotFoundLine1": "हा ईमेल अद्याप नोंदणीकृत नाही.",
+      "accountNotFoundLine2": "तुमचे खाते तयार करण्यासाठी आणि सुरुवात करण्यासाठी साइन अप करा.",
+      "createAccount": "खाते तयार करा",
+      "accountExistsTitle": "खाते आधीच अस्तित्वात आहे",
+      "accountExistsLine1": "या ईमेल किंवा मोबाइल नंबरसह आधीच एक खाते अस्तित्वात आहे.",
+      "accountExistsLine2": "कृपया सुरू ठेवण्यासाठी साइन इन करा.",
+      "registrationFailedTitle": "नोंदणी अयशस्वी",
+      "registrationFailedLine1": "नोंदणी दरम्यान काहीतरी चूक झाली.",
+      "registrationFailedLine2": "कृपया पुन्हा प्रयत्न करा.",
+      "tryAgain": "पुन्हा प्रयत्न करा"
+    },
+    "google": {
+      "signInWithGoogle": "Google सह साइन इन करा"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "विशलिस्ट",
+    "sale": "सेल",
+    "offSuffix": "% सवलत",
+    "removing": "काढले जात आहे...",
+    "removeFromWishlist": "विशलिस्टमधून काढा",
+    "remove": "काढा",
+    "removeAriaLabel": "{{name}} विशलिस्टमधून काढा",
+    "removeTitle": "विशलिस्टमधून काढा",
+    "ratedOutOf5": "5 पैकी {{rating}} रेटिंग",
+    "adding": "जोडले जात आहे...",
+    "addToCart": "कार्टमध्ये जोडा",
+    "empty": {
+      "title": "तुमची विशलिस्ट रिकामी आहे",
+      "message": "तुम्ही अद्याप काहीही जतन केलेले नाही.",
+      "continueShopping": "खरेदी सुरू ठेवा"
+    },
+    "addedToCart": "कार्टमध्ये जोडले",
+    "addedToCartDetail": "{{name}} तुमच्या कार्टमध्ये जोडले गेले आहे.",
+    "failed": "अयशस्वी",
+    "failedToAddToCart": "कार्टमध्ये जोडण्यात अयशस्वी.",
+    "success": "यशस्वी",
+    "removedFromWishlist": "विशलिस्टमधून काढले.",
+    "error": "त्रुटी",
+    "failedToRemove": "विशलिस्टमधून आयटम काढण्यात अयशस्वी."
+  },
+  "legal": {
+    "lastUpdated": "शेवटचे अद्यतन: {{date}}",
+    "onThisPage": "या पानावर",
+    "legalLabel": "कायदेशीर",
+    "faqs": {
+      "title": "वारंवार विचारले जाणारे प्रश्न",
+      "sections": [
+        {
+          "heading": "हे प्लॅटफॉर्म काय आहे?",
+          "blocks": {
+            "0": "आमचे प्लॅटफॉर्म एक ई-कॉमर्स सोल्यूशन आहे जे तुम्हाला ऑनलाइन उत्पादने ब्राउझ करण्याची, शोधण्याची आणि खरेदी करण्याची सुविधा देते. आम्ही सुरक्षित पेमेंट आणि विश्वासार्ह डिलिव्हरीसह एक सहज खरेदी अनुभव देण्याचा प्रयत्न करतो."
+          }
+        },
+        {
+          "heading": "मी खाते कसे तयार करू?",
+          "blocks": {
+            "0": "तुम्ही कोणत्याही पानाच्या वरच्या उजव्या बाजूला \"साइन अप\" बटणावर क्लिक करून खाते तयार करू शकता. तुम्हाला तुमचे नाव, ईमेल पत्ता आणि एक सुरक्षित पासवर्ड द्यावा लागेल. नोंदणी झाल्यावर, तुम्ही तुमच्या ऑर्डर, विशलिस्ट आणि प्रोफाइल व्यवस्थापित करण्यासाठी लॉग इन करू शकता."
+          }
+        },
+        {
+          "heading": "मी ऑर्डर कशी देऊ?",
+          "blocks": {
+            "0": "ऑर्डर देण्यासाठी:",
+            "1": {
+              "items": {
+                "0": "तुम्हाला खरेदी करायचे असलेले उत्पादन ब्राउझ करा किंवा शोधा",
+                "1": "\"कार्टमध्ये जोडा\" किंवा \"आता खरेदी करा\" वर क्लिक करा",
+                "2": "तुमच्या कार्टचे पुनरावलोकन करा आणि चेकआउटकडे जा",
+                "3": "तुमचा शिपिंग पत्ता आणि पेमेंट तपशील टाका",
+                "4": "तुमची ऑर्डर निश्चित करा — तुम्हाला एक ईमेल पुष्टी मिळेल"
+              }
+            }
+          }
+        },
+        {
+          "heading": "कोणत्या पेमेंट पद्धती स्वीकारल्या जातात?",
+          "blocks": {
+            "0": "आम्ही खालील पेमेंट पद्धती स्वीकारतो:",
+            "1": {
+              "items": {
+                "0": "क्रेडिट आणि डेबिट कार्ड (Visa, MasterCard, RuPay)",
+                "1": "नेट बँकिंग",
+                "2": "UPI (Google Pay, PhonePe, Paytm) द्वारे",
+                "3": "वॉलेट (Paytm, Amazon Pay)",
+                "4": "कॅश ऑन डिलिव्हरी (निवडक ऑर्डरवर उपलब्ध)"
+              }
+            },
+            "2": "सर्व पेमेंट विश्वासार्ह थर्ड-पार्टी पेमेंट गेटवेद्वारे सुरक्षितपणे प्रक्रिया केली जातात."
+          }
+        },
+        {
+          "heading": "मी माझी ऑर्डर कशी ट्रॅक करू?",
+          "blocks": {
+            "0": "तुमची ऑर्डर पाठवल्यानंतर, तुम्हाला ईमेल आणि SMS द्वारे ट्रॅकिंग नंबर मिळेल. डिलिव्हरीची स्थिती रिअल-टाइममध्ये पाहण्यासाठी तुम्ही आमच्या \"ऑर्डर ट्रॅक करा\" पानावर किंवा कुरिअरच्या वेबसाइटवर हा नंबर वापरू शकता."
+          }
+        },
+        {
+          "heading": "तुमचे परतावा आणि रिफंड धोरण काय आहे?",
+          "blocks": {
+            "0": "आम्ही पात्र वस्तूंसाठी डिलिव्हरीच्या 7 दिवसांच्या आत त्रासमुक्त परतावा धोरण देतो. परतावा सुरू करण्यासाठी:",
+            "1": {
+              "items": {
+                "0": "तुमच्या खात्यात लॉग इन करा आणि \"माझ्या ऑर्डर\" वर जा",
+                "1": "तुम्हाला परत करायचा असलेला आयटम निवडा आणि कारण निवडा",
+                "2": "जवळच्या कुरिअर केंद्रावर पिकअप किंवा ड्रॉप-ऑफ शेड्यूल करा",
+                "3": "आयटम मिळाल्यानंतर आणि तपासल्यानंतर रिफंड 5–7 कामकाजी दिवसांत प्रक्रिया केले जातात"
+              }
+            }
+          }
+        },
+        {
+          "heading": "माझी वैयक्तिक माहिती सुरक्षित आहे का?",
+          "blocks": {
+            "0": "होय. आम्ही डेटा गोपनीयता गांभीर्याने घेतो. तुमची वैयक्तिक माहिती एन्क्रिप्टेड आणि सुरक्षितपणे साठवली जाते. मार्केटिंग हेतूंसाठी आम्ही तुमचा डेटा कोणत्याही तृतीय पक्षाला विकत किंवा शेअर करत नाही. संपूर्ण तपशीलांसाठी कृपया आमचे <a href=\"/privacy-policy\">गोपनीयता धोरण</a> पहा."
+          }
+        },
+        {
+          "heading": "मी ऑर्डर कशी रद्द करू?",
+          "blocks": {
+            "0": "तुम्ही तुमच्या खात्यातील \"माझ्या ऑर्डर\" मध्ये जाऊन ऑर्डर पाठवण्यापूर्वी रद्द करू शकता. जर ऑर्डर आधीच पाठवली असेल, तर तुम्हाला डिलिव्हरीची वाट पाहावी लागेल आणि नंतर परतावा सुरू करावा लागेल. रद्द केलेल्या ऑर्डरसाठी रिफंड 3–5 कामकाजी दिवसांत प्रक्रिया केले जातात."
+          }
+        },
+        {
+          "heading": "मी ग्राहक सहाय्याशी कसा संपर्क साधू?",
+          "blocks": {
+            "0": "आमची सहाय्य टीम सोमवार ते शनिवार, सकाळी 9 ते संध्याकाळी 6 पर्यंत उपलब्ध आहे. तुम्ही आमच्याशी याद्वारे संपर्क साधू शकता:",
+            "1": {
+              "items": {
+                "0": "ईमेल: support@yourstore.com",
+                "1": "फोन: +91-XXXXXXXXXX",
+                "2": "लाइव्ह चॅट: आमच्या वेबसाइटवर उपलब्ध",
+                "3": "संपर्क फॉर्म: <a href=\"/contacts\">आमच्या संपर्क पानाला भेट द्या</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "तुम्ही सवलत किंवा कूपन कोड देता का?",
+          "blocks": {
+            "0": "होय! आम्ही नियमितपणे आमच्या नोंदणीकृत वापरकर्त्यांना हंगामी सवलती, सणासुदीच्या विक्री आणि विशेष कूपन कोड देतो. नवीनतम ऑफरबद्दल अपडेट राहण्यासाठी आमच्या वृत्तपत्राची सदस्यता घ्या किंवा सोशल मीडियावर आम्हाला फॉलो करा."
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "गोपनीयता धोरण",
+      "sections": [
+        {
+          "heading": "प्रस्तावना",
+          "blocks": {
+            "0": "[तुमच्या स्टोअरचे नाव] (\"आम्ही\", \"आम्हाला\", \"आमचे\") मध्ये आपले स्वागत आहे. आम्ही तुमच्या गोपनीयतेचा आदर करतो आणि तुमचा वैयक्तिक डेटा संरक्षित करण्यास वचनबद्ध आहोत. हे गोपनीयता धोरण स्पष्ट करते की जेव्हा तुम्ही आमच्या वेबसाइट [yourstore.com] ला भेट देता, आमच्या सेवा वापरता किंवा खरेदी करता (एकत्रितपणे, \"सेवा\"), तेव्हा आम्ही तुमची माहिती कशी गोळा करतो, वापरतो, उघड करतो आणि सुरक्षित ठेवतो.",
+            "1": "आमच्या सेवा वापरून, तुम्ही या धोरणानुसार माहितीच्या संकलन आणि वापराला सहमती देता. जर तुम्ही सहमत नसाल, तर कृपया आमच्या सेवा वापरू नका."
+          }
+        },
+        {
+          "heading": "आम्ही गोळा करत असलेली माहिती",
+          "blocks": {
+            "0": "आम्ही तुम्हाला आमच्या सेवा प्रदान करण्यासाठी आणि सुधारण्यासाठी विविध हेतूंसाठी अनेक प्रकारची माहिती गोळा करतो.",
+            "1": "वैयक्तिक डेटा",
+            "2": "आमच्या सेवा वापरताना, आम्ही तुम्हाला काही वैयक्तिकरित्या ओळखण्यायोग्य माहिती देण्यास सांगू शकतो जी तुमच्याशी संपर्क साधण्यासाठी किंवा तुमची ओळख पटवण्यासाठी वापरली जाऊ शकते (\"वैयक्तिक डेटा\"). वैयक्तिकरित्या ओळखण्यायोग्य माहितीमध्ये हे समाविष्ट असू शकते, परंतु इतकेच मर्यादित नाही:",
+            "3": {
+              "items": {
+                "0": "ईमेल पत्ता",
+                "1": "पहिले नाव आणि आडनाव",
+                "2": "फोन नंबर",
+                "3": "पत्ता, राज्य, प्रांत, झिप/पोस्टल कोड, शहर",
+                "4": "कुकीज आणि वापर डेटा",
+                "5": "पेमेंट माहिती (तृतीय-पक्ष प्रदात्यांमार्फत सुरक्षितपणे प्रक्रिया केली जाते)"
+              }
+            },
+            "4": "वापर डेटा",
+            "5": "तुम्ही आमच्या वेबसाइटला भेट देता किंवा मोबाइल डिव्हाइसद्वारे सेवेत प्रवेश करता तेव्हा तुमचा ब्राउझर पाठवणारी माहिती देखील आम्ही गोळा करू शकतो (\"वापर डेटा\")."
+          }
+        },
+        {
+          "heading": "आम्ही तुमचा डेटा कसा वापरतो",
+          "blocks": {
+            "0": "आम्ही गोळा केलेला डेटा विविध हेतूंसाठी वापरतो:",
+            "1": {
+              "items": {
+                "0": "आमची सेवा प्रदान करण्यासाठी आणि राखण्यासाठी",
+                "1": "आमच्या सेवेतील बदलांबद्दल तुम्हाला सूचित करण्यासाठी",
+                "2": "तुम्हाला परस्परसंवादी वैशिष्ट्यांमध्ये सहभागी होऊ देण्यासाठी",
+                "3": "ग्राहक सहाय्य प्रदान करण्यासाठी",
+                "4": "विश्लेषण किंवा मौल्यवान माहिती गोळा करण्यासाठी जेणेकरून आम्ही आमची सेवा सुधारू शकू",
+                "5": "आमच्या सेवेच्या वापरावर लक्ष ठेवण्यासाठी",
+                "6": "तांत्रिक समस्या शोधण्यासाठी, रोखण्यासाठी आणि सोडवण्यासाठी",
+                "7": "पेमेंट प्रक्रिया करण्यासाठी आणि ऑर्डर पूर्ण करण्यासाठी"
+              }
+            }
+          }
+        },
+        {
+          "heading": "प्रक्रियेसाठी कायदेशीर आधार (GDPR / DPDP कायदा)",
+          "blocks": {
+            "0": "जर तुम्ही युरोपियन युनियन / भारत / कॅलिफोर्नियाचे असाल, तर या गोपनीयता धोरणात वर्णन केलेली वैयक्तिक माहिती गोळा करण्यासाठी आणि वापरण्यासाठी आमचा कायदेशीर आधार आम्ही गोळा करत असलेल्या वैयक्तिक डेटावर आणि ज्या विशिष्ट संदर्भात आम्ही ते गोळा करतो त्यावर अवलंबून असतो.",
+            "1": "आम्ही तुमचा वैयक्तिक डेटा यामुळे प्रक्रिया करू शकतो:",
+            "2": {
+              "items": {
+                "0": "आम्हाला तुमच्यासोबत करार पूर्ण करणे आवश्यक आहे (उदा. उत्पादने वितरित करण्यासाठी)",
+                "1": "तुम्ही आम्हाला तसे करण्याची परवानगी दिली आहे",
+                "2": "प्रक्रिया आमच्या वैध हितांमध्ये आहे आणि ती तुमच्या अधिकारांद्वारे अधिक्रमित केलेली नाही",
+                "3": "कायद्याचे पालन करण्यासाठी"
+              }
+            }
+          }
+        },
+        {
+          "heading": "तुमचे अधिकार",
+          "blocks": {
+            "0": "तुम्हाला खालील अधिकार आहेत:",
+            "1": {
+              "items": {
+                "0": "आमच्याकडे असलेली तुमची माहिती अ‍ॅक्सेस, अपडेट किंवा हटवण्याचा",
+                "1": "प्रक्रियेला आक्षेप घेण्याचा",
+                "2": "प्रक्रियेच्या निर्बंधाची विनंती करण्याचा",
+                "3": "डेटा पोर्टेबिलिटीची विनंती करण्याचा",
+                "4": "कधीही संमती मागे घेण्याचा"
+              }
+            },
+            "2": "हे अधिकार वापरण्यासाठी, आमच्याशी [privacy@yourstore.com] वर संपर्क साधा."
+          }
+        },
+        {
+          "heading": "डेटा धारणा",
+          "blocks": {
+            "0": "आम्ही तुमचा वैयक्तिक डेटा केवळ या गोपनीयता धोरणात नमूद केलेल्या हेतूंसाठी आवश्यक तितकाच काळ ठेवू. आमच्या कायदेशीर जबाबदाऱ्यांचे पालन करण्यासाठी आवश्यक तितक्या प्रमाणात आम्ही तुमचा वैयक्तिक डेटा ठेवू आणि वापरू."
+          }
+        },
+        {
+          "heading": "मुलांची गोपनीयता",
+          "blocks": {
+            "0": "आमची सेवा 18 वर्षांखालील कोणालाही (\"मुले\") उद्देशून नाही. आम्ही जाणूनबुजून 18 वर्षांखालील कोणाकडूनही वैयक्तिकरित्या ओळखण्यायोग्य माहिती गोळा करत नाही."
+          }
+        },
+        {
+          "heading": "या गोपनीयता धोरणातील बदल",
+          "blocks": {
+            "0": "आम्ही वेळोवेळी आमचे गोपनीयता धोरण अपडेट करू शकतो. आम्ही या पानावर नवीन गोपनीयता धोरण पोस्ट करून आणि \"शेवटचे अपडेट केले\" तारीख अपडेट करून कोणत्याही बदलांबद्दल तुम्हाला सूचित करू."
+          }
+        },
+        {
+          "heading": "आमच्याशी संपर्क साधा",
+          "blocks": {
+            "0": "या गोपनीयता धोरणाबद्दल तुम्हाला काही प्रश्न असल्यास, कृपया आमच्याशी संपर्क साधा:",
+            "1": {
+              "items": {
+                "0": "ईमेलद्वारे: privacy@yourstore.com",
+                "1": "या पानाला भेट देऊन: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "नियम आणि अटी",
+      "sections": [
+        {
+          "heading": "प्रस्तावना",
+          "blocks": {
+            "0": "[तुमच्या स्टोअरचे नाव] (\"आम्ही\", \"आम्हाला\", \"आमचे\") मध्ये आपले स्वागत आहे. आमची वेबसाइट [yourstore.com] आणि कोणत्याही संबंधित सेवा (एकत्रितपणे, \"सेवा\") अ‍ॅक्सेस करून किंवा वापरून, तुम्ही या नियम आणि अटींनी बांधील राहण्यास सहमती देता. कृपया आमचे प्लॅटफॉर्म वापरण्यापूर्वी त्या काळजीपूर्वक वाचा.",
+            "1": "जर तुम्ही या अटींच्या कोणत्याही भागाशी सहमत नसाल, तर तुम्ही आमच्या सेवा वापरू नयेत."
+          }
+        },
+        {
+          "heading": "पात्रता",
+          "blocks": {
+            "0": "आमच्या सेवा वापरण्यासाठी, तुम्ही:",
+            "1": {
+              "items": {
+                "0": "किमान 18 वर्षांचे असणे आवश्यक आहे, किंवा पालक/संरक्षकाची संमती असणे आवश्यक आहे",
+                "1": "अचूक आणि संपूर्ण नोंदणी माहिती प्रदान करणे आवश्यक आहे",
+                "2": "लागू कायद्यांनुसार आमच्या सेवा वापरण्यास प्रतिबंधित नसावे"
+              }
+            },
+            "2": "आमच्या सेवा वापरून, तुम्ही सर्व पात्रता आवश्यकता पूर्ण करता असे दर्शवता आणि हमी देता."
+          }
+        },
+        {
+          "heading": "खाते जबाबदाऱ्या",
+          "blocks": {
+            "0": "जेव्हा तुम्ही आमच्याकडे खाते तयार करता, तेव्हा तुम्ही यासाठी जबाबदार आहात:",
+            "1": {
+              "items": {
+                "0": "तुमच्या खात्याच्या क्रेडेन्शियल्सची गोपनीयता राखणे",
+                "1": "तुमच्या खात्याअंतर्गत होणाऱ्या सर्व क्रियाकलाप",
+                "2": "कोणत्याही अनधिकृत प्रवेश किंवा उल्लंघनाबद्दल आम्हाला त्वरित सूचित करणे",
+                "3": "तुमची खाते माहिती अचूक आणि अद्ययावत असल्याची खात्री करणे"
+              }
+            },
+            "2": "या अटींचे उल्लंघन करणारी खाती निलंबित किंवा बंद करण्याचा अधिकार आम्ही राखून ठेवतो."
+          }
+        },
+        {
+          "heading": "उत्पादने आणि किंमत",
+          "blocks": {
+            "0": "सर्व उत्पादन वर्णन, प्रतिमा आणि किंमती सूचनेशिवाय बदलण्याच्या अधीन आहेत. आम्ही अचूक उत्पादन माहिती दाखवण्याचा सर्वतोपरी प्रयत्न करतो, तथापि:",
+            "1": {
+              "items": {
+                "0": "डिस्प्ले सेटिंग्जमुळे रंग आणि दिसणे वेगळे असू शकते",
+                "1": "किंमती भारतीय रुपयांमध्ये (INR) सूचीबद्ध आहेत आणि अन्यथा नमूद नसल्यास लागू करांसह आहेत",
+                "2": "टायपोग्राफिकल चुकांमुळे चुकीच्या किमतीत दिलेल्या ऑर्डर रद्द करण्याचा अधिकार आम्ही राखून ठेवतो",
+                "3": "उत्पादनाची उपलब्धता हमी दिलेली नाही आणि सूचनेशिवाय बदलू शकते"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ऑर्डर आणि पेमेंट",
+          "blocks": {
+            "0": "ऑर्डर देऊन, तुम्ही सहमती देता की:",
+            "1": {
+              "items": {
+                "0": "तुम्ही आम्हाला एकूण ऑर्डर रकमेसाठी तुमच्या निवडलेल्या पेमेंट पद्धतीवर शुल्क आकारण्याचे अधिकार देता",
+                "1": "दिलेली सर्व पेमेंट माहिती अचूक आहे आणि तुमची आहे",
+                "2": "आम्ही आमच्या विवेकबुद्धीनुसार कोणतीही ऑर्डर रद्द करू किंवा नाकारू शकतो",
+                "3": "ऑर्डर पुष्टीकरण उत्पादनाच्या उपलब्धतेची हमी देत नाही"
+              }
+            },
+            "2": "पेमेंट तृतीय-पक्ष पेमेंट गेटवेद्वारे सुरक्षितपणे प्रक्रिया केले जाते. आम्ही तुमचे कार्ड तपशील आमच्या सर्व्हरवर साठवत नाही."
+          }
+        },
+        {
+          "heading": "शिपिंग आणि डिलिव्हरी",
+          "blocks": {
+            "0": "आम्ही अंदाजित कालमर्यादेत तुमच्या ऑर्डर वितरित करण्याचे ध्येय ठेवतो. तथापि:",
+            "1": {
+              "items": {
+                "0": "डिलिव्हरी वेळापत्रक अंदाजित आहेत आणि हमी दिलेले नाहीत",
+                "1": "अनपेक्षित परिस्थितींमुळे (हवामान, संप इ.) होणारा विलंब आमच्या नियंत्रणाबाहेर आहे",
+                "2": "तोट्याचा धोका आणि मालकी शिपिंग कॅरियरला डिलिव्हरी झाल्यावर तुमच्याकडे हस्तांतरित होते",
+                "3": "अचूक शिपिंग माहिती देण्याची जबाबदारी तुमची आहे"
+              }
+            }
+          }
+        },
+        {
+          "heading": "परतावा आणि रिफंड",
+          "blocks": {
+            "0": "आमचे परतावा आणि रिफंड धोरण निर्दिष्ट परतावा कालावधीत पात्र वस्तूंना लागू होते. संपूर्ण तपशीलांसाठी कृपया आमचे परतावा धोरण पहा. मुख्य मुद्द्यांमध्ये हे समाविष्ट आहे:",
+            "1": {
+              "items": {
+                "0": "वस्तू मूळ स्थितीत टॅगसह अखंड असणे आवश्यक आहे",
+                "1": "काही उत्पादन श्रेणी (उदा., नाशवंत वस्तू, डिजिटल वस्तू) परत करण्यायोग्य नाहीत",
+                "2": "रिफंड मूळ पेमेंट पद्धतीत जमा केले जातात",
+                "3": "रिफंडसाठी प्रक्रिया वेळ 5–7 कामकाजी दिवस आहे"
+              }
+            }
+          }
+        },
+        {
+          "heading": "बौद्धिक संपत्ती",
+          "blocks": {
+            "0": "या वेबसाइटवरील सर्व मजकूर, ग्राफिक्स, लोगो, आयकॉन, प्रतिमा, ऑडिओ क्लिप आणि सॉफ्टवेअरसह परंतु इतकेच मर्यादित नसलेली सर्व सामग्री [तुमच्या स्टोअरचे नाव] किंवा त्याच्या सामग्री पुरवठादारांची मालमत्ता आहे आणि लागू बौद्धिक संपत्ती कायद्यांद्वारे संरक्षित आहे.",
+            "1": "आमच्या स्पष्ट लेखी परवानगीशिवाय तुम्ही आमच्या सामग्रीचे पुनरुत्पादन, वितरण किंवा व्युत्पन्न कार्य तयार करू शकत नाही."
+          }
+        },
+        {
+          "heading": "दायित्वाची मर्यादा",
+          "blocks": {
+            "0": "कायद्याने अनुमत पूर्ण मर्यादेपर्यंत, [तुमच्या स्टोअरचे नाव] यासाठी जबाबदार राहणार नाही:",
+            "1": {
+              "items": {
+                "0": "कोणतेही अप्रत्यक्ष, आकस्मिक किंवा परिणामी नुकसान",
+                "1": "नफा, डेटा किंवा व्यावसायिक संधींचे नुकसान",
+                "2": "तुमच्या डेटामध्ये अनधिकृत प्रवेश किंवा बदलामुळे होणारे नुकसान",
+                "3": "आमच्या प्लॅटफॉर्मवर लिंक केलेली कोणतीही तृतीय-पक्ष सामग्री किंवा सेवा"
+              }
+            }
+          }
+        },
+        {
+          "heading": "नियंत्रक कायदा",
+          "blocks": {
+            "0": "हे नियम आणि अटी भारताच्या कायद्यांनुसार नियंत्रित आणि अर्थ लावल्या जातात. या अटींअंतर्गत उद्भवणारे कोणतेही वाद [तुमचे शहर], भारत येथे असलेल्या न्यायालयांच्या अनन्य अधिकारक्षेत्राच्या अधीन असतील."
+          }
+        },
+        {
+          "heading": "या अटींमधील बदल",
+          "blocks": {
+            "0": "आम्ही कधीही या नियम आणि अटी अपडेट किंवा सुधारित करण्याचा अधिकार राखून ठेवतो. बदल या पानावर पोस्ट होताच लगेच लागू होतील. कोणत्याही बदलानंतर आमच्या सेवांचा तुमचा सतत वापर सुधारित अटींना तुमची स्वीकृती दर्शवतो."
+          }
+        },
+        {
+          "heading": "आमच्याशी संपर्क साधा",
+          "blocks": {
+            "0": "या नियम आणि अटींबद्दल तुम्हाला काही प्रश्न असल्यास, कृपया आमच्याशी संपर्क साधा:",
+            "1": {
+              "items": {
+                "0": "ईमेलद्वारे: legal@yourstore.com",
+                "1": "या पानाला भेट देऊन: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "आमचा ब्लॉग",
+    "allCategories": "सर्व",
+    "breadcrumbHome": "होम",
+    "breadcrumbBlog": "ब्लॉग",
+    "readFullArticle": "संपूर्ण लेख वाचा",
+    "recentPosts": "अलीकडील पोस्ट",
+    "relatedPosts": "संबंधित पोस्ट",
+    "keywords": "कीवर्ड",
+    "nextArticle": "पुढील लेख"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "प्रशंसापत्रे",
+    "eyebrow": "ग्राहक बोलतात",
+    "heading": "आमचे ग्राहक काय म्हणतात",
+    "paragraph": "आमच्याकडून खरेदी करणाऱ्या लोकांच्या खऱ्या कथा.",
+    "emptyTitle": "अद्याप कोणतेही अभिप्राय नाहीत",
+    "emptyText": "लवकरच पुन्हा तपासा - आम्ही नेहमी आमच्या ग्राहकांकडून नवीन कथा गोळा करत असतो."
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "tempDetail": "वर्णन",
+        "logoImage": "लोगो प्रतिमा",
+        "faviconImage": "फेविकॉन प्रतिमा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "status": "स्थिती",
+        "statusLabel": "स्थिती",
+        "sellerState": "विक्रेत्याचे राज्य",
+        "allowCodPayment": "कॅश ऑन डिलिव्हरीची परवानगी",
+        "paymentDetail": "पेमेंट तपशील",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "विक्रेता सेटिंग",
+        "Step1": "वेब टेम्पलेट तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "नाव",
+        "tempDetail": "वर्णन",
+        "logoImage": "लोगो प्रतिमा",
+        "faviconImage": "फेविकॉन प्रतिमा",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "status": "स्थिती",
+        "statusLabel": "स्थिती",
+        "sellerState": "विक्रेत्याचे राज्य",
+        "allowCodPayment": "कॅश ऑन डिलिव्हरीची परवानगी",
+        "paymentDetail": "पेमेंट तपशील",
+        "createDate": "तयार केलेली तारीख",
+        "updateDate": "अद्यतन तारीख",
+        "deleteDate": "हटवण्याची तारीख",
+        "createById": "आयडीद्वारे तयार करा",
+        "updateById": "अद्यतन करणाऱ्याचा आयडी",
+        "deleteById": "हटवणाऱ्याचा आयडी",
+        "isDelete": "हटविले आहे"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "विक्रेता डिझाइन सेटिंग",
+        "Step1": "वेब टेम्पलेट तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "आयडी",
+        "name": "वैशिष्ट्य",
+        "description": "वर्णन",
+        "icon": "आयकॉन",
+        "sortOrder": "क्रम",
+        "isActive": "सक्रिय",
+        "vendorId": "विक्रेता",
+        "vendorName": "विक्रेता",
+        "createDate": "Create Date",
+        "updateDate": "Update Date",
+        "deleteDate": "Delete Date",
+        "createById": "Create By Id",
+        "updateById": "Update By Id",
+        "deleteById": "Delete By Id",
+        "isDelete": "Is Delete"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "आयात कृती",
+        "importRemark": "इम्पोर्ट रिमार्क",
+        "modelname": "ब्रँडची वैशिष्ट्ये",
+        "Step1": "ब्रँड वैशिष्ट्य तपशील"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "डिलिव्हरी खर्च तपासा",
+    "placeholder": "पिनकोड टाका",
+    "checkButton": "तपासा",
+    "checking": "तपासत आहे...",
+    "invalidPinCode": "कृपया वैध 6-अंकी पिनकोड टाका.",
+    "resultAvailable": "अंदाजे डिलिव्हरी खर्च: ₹{{amount}}",
+    "unavailable": "या उत्पादनासाठी सध्या डिलिव्हरी खर्चाचा अंदाज उपलब्ध नाही.",
+    "noSavedAddress": "तुमच्याकडे अद्याप कोणताही जतन केलेला पत्ता नाही.",
+    "addAddressLink": "पत्ता जोडा",
+    "addAddressDialogTitle": "पत्ता जोडा",
+    "nameLabel": "पूर्ण नाव",
+    "mobileLabel": "मोबाइल क्रमांक",
+    "addressLabel": "पत्ता",
+    "cityLabel": "शहर",
+    "stateLabel": "राज्य",
+    "pinCodeLabel": "पिनकोड",
+    "addAddressError": "पत्ता जतन करता आला नाही. कृपया पुन्हा प्रयत्न करा.",
+    "saving": "जतन करत आहे...",
+    "saveAddress": "पत्ता जतन करा",
+    "cancel": "रद्द करा",
+    "checkNowButton": "आता तपासा",
+    "loadingAddresses": "तुमचे पत्ते लोड होत आहेत...",
+    "defaultAddress": "डीफॉल्ट",
+    "addNewAddressOption": "नवीन पत्ता जोडा",
+    "changeAddress": "पत्ता बदला",
+    "orEnterPinCode": "किंवा पिनकोड टाका"
+  },
+  "alerts": {
+    "success": "यशस्वी",
+    "error": "काहीतरी चूक झाली",
+    "warn": "कृपया तपासा",
+    "info": "सूचना"
+  },
+  "notFound": {
+    "eyebrow": "त्रुटी 404",
+    "title": "हे पान कुठेतरी हरवले आहे",
+    "text": "लिंक तुटलेली असू शकते किंवा पान दुसरीकडे हलवले असेल. शोधून पाहा, किंवा यापैकी एका ठिकाणाहून सुरू करा.",
+    "search": "शोधा",
+    "quickLinks": "झटपट लिंक"
+  }
+}

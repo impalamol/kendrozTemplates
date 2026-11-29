@@ -1,0 +1,3567 @@
+{
+  "validators": {
+    "required": "{{field}} ആവശ്യമാണ്!",
+    "email": "ഇ-മെയിൽ സാധുവല്ല!",
+    "minlength": "{{field}} കുറഞ്ഞത് {{length}} അക്ഷരങ്ങൾ ഉണ്ടായിരിക്കണം!",
+    "maxlength": "{{field}} പരമാവധി {{length}} അക്ഷരങ്ങൾ മാത്രമേ പാടുള്ളൂ!",
+    "min": "{{field}} ന്റെ കുറഞ്ഞ മൂല്യം {{value}} ആണ്!",
+    "max": "{{field}} ന്റെ പരമാവധി മൂല്യം {{value}} ആണ്!",
+    "pattern": "{{field}} ന്റെ ഫോർമാറ്റ് തെറ്റാണ്!",
+    "uniqueNameExists": "{{field}} ഇതിനകം നിലവിലുണ്ട്!",
+    "customValidation": "നിങ്ങളുടെ കസ്റ്റം വാലിഡേഷനുള്ള കസ്റ്റം സന്ദേശം ഇവിടെ കാണിക്കും.",
+    "sum100": "ആകെ തുക 100 ആയിരിക്കണം",
+    "compare": "അക്കൗണ്ട് നമ്പർ പൊരുത്തപ്പെടുന്നില്ല"
+  },
+  "globals": {
+    "emptyMessage": "റെക്കോർഡുകളൊന്നും കണ്ടെത്തിയില്ല",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{totalRecords} എൻട്രികളിൽ {first} മുതൽ {last} വരെ കാണിക്കുന്നു",
+    "rowsPerPage": "ഓരോ പേജിലെയും വരികൾ",
+    "headerActions": "പ്രവർത്തനങ്ങൾ",
+    "backto": "തിരികെ",
+    "homes": "ഹോം",
+    "startDate": "ആരംഭ തീയതി",
+    "endDate": "അവസാന തീയതി",
+    "apply": "പ്രയോഗിക്കുക",
+    "clear": "മായ്ക്കുക",
+    "english": "ഇംഗ്ലീഷ്",
+    "hindi": "ഹിന്ദി",
+    "marathi": "മറാത്തി",
+    "next": "അടുത്തത്",
+    "add": "ചേർക്കുക",
+    "download": "ഡൗൺലോഡ്",
+    "import": "ഇംപോർട്ട്",
+    "reload": "റിഫ്രഷ്",
+    "save": "സേവ് ചെയ്യുക",
+    "yes": "അതെ",
+    "no": "ഇല്ല",
+    "edit": "എഡിറ്റ്",
+    "previous": "മുമ്പത്തേത്",
+    "globalSearch": "തിരയുക...",
+    "view": "കാണുക",
+    "allModel": "എല്ലാ {{model}}",
+    "panel": "പാനൽ",
+    "resultsfor": "{{model}} എന്നതിന് {{total}} ഫലങ്ങൾ",
+    "searchfor": "{{model}} തിരയുക",
+    "addItem": "{{model}} ചേർക്കുക",
+    "nofound": "{{model}} ഒന്നും കണ്ടെത്തിയില്ല",
+    "viewAll": "എല്ലാം കാണുക",
+    "total": "ആകെ",
+    "average": "ശരാശരി",
+    "maxNo": "പരമാവധി എണ്ണം",
+    "minNo": "കുറഞ്ഞ എണ്ണം",
+    "createdByMe": "ഞാൻ സൃഷ്ടിച്ചവ",
+    "topUsers": "മികച്ച {{length}} ഉപയോക്താക്കൾ",
+    "addDialogMsg": "{{model}} ചേർത്തു",
+    "updateDialogMsg": "{{model}} അപ്ഡേറ്റ് ചെയ്തു",
+    "successfully": "വിജയകരമായി!",
+    "importDialogMsg": "റെക്കോർഡ് വിജയകരമായി ഇമ്പോർട്ട് ചെയ്തു",
+    "importDialogProcessMsg": "റെക്കോർഡ് ഇമ്പോർട്ട് ചെയ്തുകൊണ്ടിരിക്കുന്നു...",
+    "importFile": " ഫയൽ ഇമ്പോർട്ട് ചെയ്യുക",
+    "preview": "പ്രിവ്യൂ",
+    "downloadTemplates": "ടെംപ്ലേറ്റുകൾ ഡൗൺലോഡ് ചെയ്യുക",
+    "emptyTemplate": "ശൂന്യമായ ടെംപ്ലേറ്റ്",
+    "sampleTemplate": "സാമ്പിൾ ടെംപ്ലേറ്റ്",
+    "syncData": "ഡാറ്റ സിങ്ക് ചെയ്യുക",
+    "browseFileToUpload": "അപ്‌ലോഡ് ചെയ്യാൻ ഫയൽ തിരഞ്ഞെടുക്കുക",
+    "downloadFile": "ഫയൽ ഡൗൺലോഡ് ചെയ്യുക",
+    "confirmDelete": "ഈ റെക്കോർഡ് ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?",
+    "deleteWarning": "ഈ പ്രവർത്തനം പഴയപടിയാക്കാൻ കഴിയില്ല.",
+    "noKeepIt": "വേണ്ട, നിലനിർത്തുക",
+    "yesDelete": "അതെ, ഡിലീറ്റ് ചെയ്യുക",
+    "recordDeleted": "റെക്കോർഡ് വിജയകരമായി ഡിലീറ്റ് ചെയ്തു",
+    "home": "ഹോം",
+    "list": "ലിസ്റ്റ്",
+    "cart": "കാർട്ട്",
+    "profile": "പ്രൊഫൈൽ",
+    "settings": "ക്രമീകരണങ്ങൾ",
+    "theme": "തീം",
+    "language": "ഭാഷ",
+    "deleteAccount": "അക്കൗണ്ട് ഡിലീറ്റ് ചെയ്യുക",
+    "logout": "ലോഗൗട്ട്",
+    "choose": "തിരഞ്ഞെടുക്കുക",
+    "noResults": "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല",
+    "noAttachedFiles": "അറ്റാച്ച് ചെയ്ത ഫയലുകളില്ല"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "പേര്",
+        "password": "പാസ്‌വേഡ്",
+        "baseClient": "ബേസ് ക്ലയന്റ്",
+        "id": "ഐഡി",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് തീയതി",
+        "deleteDate": "ഇല്ലാതാക്കിയ തീയതി",
+        "createById": "സൃഷ്ടിച്ചത്",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തത്",
+        "deleteById": "ഇല്ലാതാക്കിയത്",
+        "isDelete": "ഇല്ലാതാക്കി"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "answer": "ഉത്തരം",
+        "type": "തരം",
+        "subType": "ഉപ തരം",
+        "isActive": "സജീവമാണോ",
+        "orderNo": "ക്രമ നമ്പർ",
+        "info": "വിവരം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് തീയതി",
+        "deleteDate": "ഇല്ലാതാക്കിയ തീയതി",
+        "createById": "സൃഷ്ടിച്ചത്",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തത്",
+        "deleteById": "ഇല്ലാതാക്കിയത്",
+        "isDelete": "ഇല്ലാതാക്കി",
+        "faqType": "FAQ തരം",
+        "faqTypeLabel": "FAQ തരം",
+        "sortOrder": "ക്രമം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "FAQ ചോദ്യം",
+        "Step1": "FAQ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "mobileNo": "മൊബൈൽ നമ്പർ",
+        "emailId": "ഇമെയിൽ ID",
+        "otpNo": "OTP നമ്പർ",
+        "expiryDate": "കാലാവധി തീയതി",
+        "calendarExpiryDate": "കാലാവധി തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "email": "ഇമെയിൽ",
+        "expiryDateCalendar": "കാലാവധി തീയതി",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "OTP",
+        "Step1": "OTP വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "firstName": "പേരിന്റെ ആദ്യഭാഗം",
+        "lastName": "പേരിന്റെ അവസാനഭാഗം",
+        "emailId": "ഇമെയിൽ ID",
+        "emailVerified": "ഇമെയിൽ വെരിഫൈ ചെയ്തു",
+        "mobile": "മൊബൈൽ",
+        "mobileVerified": "മൊബൈൽ വെരിഫൈ ചെയ്തു",
+        "password": "പാസ്‌വേഡ്",
+        "isActive": "സജീവം",
+        "birthDate": "ജനനത്തീയതി",
+        "gender": "ലിംഗഭേദം",
+        "isAdmin": "അഡ്മിൻ ആണോ",
+        "hasImpersonateAccess": "ഇംപേഴ്സണേറ്റ് ആക്സസ് ഉണ്ട്",
+        "photoAttachment": "ഫോട്ടോ",
+        "photo": "ഫോട്ടോ",
+        "role": "റോൾ",
+        "roleLabel": "റോൾ",
+        "publish": "പ്രസിദ്ധീകരിക്കുക",
+        "publishLabel": "പ്രസിദ്ധീകരിക്കുക",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "lastLogin": "അവസാന ലോഗിൻ",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "script": "സ്ക്രിപ്റ്റ്",
+        "scriptType": "സ്ക്രിപ്റ്റ് തരം",
+        "scriptTypeLabel": "സ്ക്രിപ്റ്റ് തരം",
+        "pageType": "പേജ് തരം",
+        "roleType": "റോൾ തരം",
+        "roleTypeLabel": "റോൾ തരം",
+        "isCache": "കാഷ് ആണോ",
+        "isCommonData": "പൊതു ഡാറ്റയാണോ",
+        "tableNames": "ടേബിൾ പേരുകൾ",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "script": "സ്ക്രിപ്റ്റ്",
+        "scriptType": "സ്ക്രിപ്റ്റ് തരം",
+        "scriptTypeLabel": "സ്ക്രിപ്റ്റ് തരം",
+        "pageType": "പേജ് തരം",
+        "roleType": "റോൾ തരം",
+        "roleTypeLabel": "റോൾ തരം",
+        "isCache": "കാഷ് ആണോ",
+        "isCommonData": "പൊതു ഡാറ്റയാണോ",
+        "tableNames": "ടേബിൾ പേരുകൾ",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "value": "മൂല്യം",
+        "value2": "അധിക വിവരങ്ങൾ",
+        "value3": "അധിക വിവരങ്ങൾ 2",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "കോൺഫിഗറേഷൻ",
+        "Step1": "ഹോം വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "roleType": "റോൾ തരം",
+        "roleTypeLabel": "റോൾ തരം",
+        "pageType": "പേജ് തരം",
+        "html_en": "HTML ഇംഗ്ലീഷ്",
+        "html_hi": "HTML ഹിന്ദി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "roleType": "റോൾ തരം",
+        "roleTypeLabel": "റോൾ തരം",
+        "pageType": "പേജ് തരം",
+        "html_en": "HTML ഇംഗ്ലീഷ്",
+        "html_hi": "HTML ഹിന്ദി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "fileName": "ഫയലിന്റെ പേര്",
+        "type": "തരം",
+        "status": "സ്റ്റാറ്റസ്",
+        "userId": "ഉപയോക്തൃ ID",
+        "userName": "ഉപയോക്തൃനാമം",
+        "remark": "കുറിപ്പ്",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "expiryDate": "കാലാവധി തീയതി",
+        "secretCode": "രഹസ്യ കോഡ് ",
+        "emailId": "ഇമെയിൽ ID",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "expiryDateCalendar": "കാലാവധി തീയതി",
+        "secretCode ": "രഹസ്യ കോഡ് ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "പാസ്‌വേഡ് മറന്നു",
+        "Step1": "പാസ്‌വേഡ് മറന്നു"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "home": "ഹോം",
+        "title": "തലക്കെട്ട്",
+        "detail": "വിശദാംശം",
+        "description": "വിവരണം",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "വിഷയം",
+        "token": "ടോക്കൺ",
+        "appUserId": "ഉപയോക്തൃ ID",
+        "lastUsedDate": "അവസാനം ഉപയോഗിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "lastUsedDateCalendar": "അവസാനം ഉപയോഗിച്ച തീയതി",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "പുഷ് അറിയിപ്പ് മാപ്പർ",
+        "Step1": "അറിയിപ്പ്"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "firstName": "പേരിന്റെ ആദ്യഭാഗം",
+        "lastName": "പേരിന്റെ അവസാനഭാഗം",
+        "emailId": "ഇമെയിൽ ID",
+        "mobile": "മൊബൈൽ",
+        "address": "വിലാസം",
+        "addressLine2": "വിലാസം വരി 2",
+        "city": "നഗരം",
+        "state": "സംസ്ഥാനം",
+        "district": "ജില്ല",
+        "pinCode": "പിൻകോഡ്",
+        "isDefaultAddress": "ഡിഫോൾട്ട് വിലാസമാണോ",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബില്ലിംഗ് വിലാസം",
+        "Step1": "ബില്ലിംഗ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര് (ഇംഗ്ലീഷ്)",
+        "question": "ചോദ്യം",
+        "answer": "ഉത്തരം",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഉൽപ്പന്ന FAQ",
+        "Step1": "ഉൽപ്പന്ന FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "body": "ഉള്ളടക്കം",
+        "imageUrl": "ചിത്ര ലിങ്ക്",
+        "jsonData": "JSON ഡാറ്റ",
+        "sentUserIds": "അയച്ച ഉപയോക്താക്കൾ",
+        "failUserIds": "പരാജയപ്പെട്ട ഉപയോക്താക്കൾ",
+        "isRead": "വായിച്ചു",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "പുഷ് അറിയിപ്പ് സന്ദേശം",
+        "Step1": "പുഷ് അറിയിപ്പ്"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "startDate": "ആരംഭ തീയതി",
+        "endDate": "അവസാന തീയതി",
+        "sku": "എസ്‌കെയു",
+        "regularPrice": "സാധാരണ വില",
+        "salePrice": "വിൽപ്പന വില",
+        "salePriceFarmer": "കർഷകനുള്ള വിൽപ്പന വില",
+        "upToDiscount": "പരമാവധി കിഴിവ്",
+        "minQty": "കുറഞ്ഞ അളവ്",
+        "minQtyFarmer": "കർഷകനുള്ള കുറഞ്ഞ അളവ്",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "startDateCalendar": "ആരംഭ തീയതി",
+        "endDateCalendar": "അവസാന തീയതി",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "പരിമിത സമയ വിൽപ്പന",
+        "Step1": "പരിമിത സമയ വിൽപ്പന"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "couponCode": "കൂപ്പൺ കോഡ്",
+        "discountType": "കിഴിവ് തരം",
+        "discountTypeLabel": "കിഴിവ് തരം",
+        "discount": "ഡിസ്കൗണ്ട്",
+        "minBill": "കുറഞ്ഞ ബിൽ",
+        "maxDiscount": "പരമാവധി കിഴിവ് തുക",
+        "validFrom": "സാധുത ആരംഭ തീയതി",
+        "validTill": "സാധുത അവസാന തീയതി",
+        "usageLimit": "ഉപയോഗ പരിധി",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "productLiveId": "ബന്ധപ്പെട്ട ഉൽപ്പന്നം",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "validFromCalendar": "സാധുത ആരംഭ തീയതി",
+        "validTillCalendar": "സാധുത അവസാന തീയതി",
+        "productId": "ബന്ധപ്പെട്ട ഉൽപ്പന്നം",
+        "productName": "ബന്ധപ്പെട്ട ഉൽപ്പന്നം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "കൂപ്പൺ",
+        "Step1": "കൂപ്പൺ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര് (ഇംഗ്ലീഷ്)",
+        "url": "ലിങ്ക് (URL)",
+        "validFrom": "സാധുത ആരംഭ തീയതി",
+        "image": "ചിത്രം",
+        "validTill": "സാധുത അവസാന തീയതി",
+        "shortDescription": "ചെറിയ വിവരണം",
+        "description": "വിവരണം",
+        "isActive": "സജീവം",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "validFromCalendar": "സാധുത ആരംഭ തീയതി",
+        "validTillCalendar": "സാധുത അവസാന തീയതി",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "അറിയിപ്പ്",
+        "Step1": "അറിയിപ്പ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "slug": "സ്ലഗ്",
+        "icon": "ഐക്കൺ",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "isShowHome": "ഹോം പേജിൽ കാണിക്കുക",
+        "categoryId": "പ്രധാന വിഭാഗം",
+        "categoryName": "പ്രധാന വിഭാഗം",
+        "isParent": "പ്രധാന വിഭാഗമാണോ",
+        "isActive": "സജീവമാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "കാറ്റഗറി",
+        "Step1": "വിഭാഗ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "കാറ്റഗറികൾ",
+      "pageTitle": "വിഭാഗം അനുസരിച്ച് വാങ്ങുക",
+      "subtitle": "കാണാൻ {{count}} വിഭാഗങ്ങൾ",
+      "subcategories": "{{count}} ഉപവിഭാഗങ്ങൾ",
+      "viewProducts": "ഉൽപ്പന്നങ്ങൾ കാണുക",
+      "emptyTitle": "ഇതുവരെ വിഭാഗങ്ങളില്ല",
+      "emptyText": "ഉടൻ വീണ്ടും നോക്കുക - പുതിയ വിഭാഗങ്ങൾ വരുന്നു."
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "റോൾ",
+        "Step1": "റോൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "roleId": "റോൾ ID",
+        "action": "പ്രവർത്തനം",
+        "hideColumn": "കോളം മറയ്ക്കുക",
+        "status": "സ്റ്റാറ്റസ്",
+        "dbStatus": "DB നില",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "actionName": "പ്രവർത്തനം",
+        "hideColumnName": "കോളം മറയ്ക്കുക",
+        "statusName": "സ്റ്റാറ്റസ്",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "റോൾ വിശദാംശം",
+        "Step1": "റോൾ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "title": "തലക്കെട്ട്",
+        "description": "വിവരണം",
+        "keyWords": "കീവേഡുകൾ",
+        "imageUrl": "ഇമേജ് URL",
+        "url": "ലിങ്ക് (URL)",
+        "mainUrl": "മെയിൻ URL",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "SEO",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "subTitle": "ഉപശീർഷകം",
+        "shortDescription": "ചെറു വിവരണം",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "image": "ചിത്രം",
+        "description": "വിവരണം",
+        "url": "ലിങ്ക് (URL)",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "buttonText": "ബട്ടൺ ടെക്സ്റ്റ്"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബാനർ",
+        "Step1": "ബാനർ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "slug": "സ്ലഗ്",
+        "image": "ചിത്രം",
+        "blogDate": "ബ്ലോഗ് തീയതി",
+        "blogDateCalendar": "ബ്ലോഗ് തീയതി",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "shortDescription": "ചെറിയ വിവരണം",
+        "longDescription": "വിശദമായ വിവരണം",
+        "blogCategoryId": "ബ്ലോഗ് വിഭാഗം",
+        "blogCategoryIdName": "ബ്ലോഗ് വിഭാഗം",
+        "tags": "ടാഗുകൾ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "blogCategoryName": "ബ്ലോഗ് വിഭാഗം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബ്ലോഗ്",
+        "Step1": "ബ്ലോഗ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "slug": "സ്ലഗ്",
+        "icon": "ഐക്കൺ",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബ്ലോഗ് വിഭാഗം",
+        "Step1": "വിഭാഗ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ക്ലയന്റ് വിഭാഗം",
+        "Step1": "ക്ലയന്റ് വിഭാഗ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "email": "ഇമെയിൽ",
+        "message": "സന്ദേശം",
+        "mobile": "മൊബൈൽ",
+        "state": "സംസ്ഥാനം",
+        "city": "നഗരം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "കോൺടാക്റ്റ്",
+        "Step1": "കോൺടാക്റ്റ് വിശദാംശങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "email": "ഇമെയിൽ",
+        "mobile": "മൊബൈൽ",
+        "location": "ലൊക്കേഷൻ",
+        "company": "കമ്പനിയുടെ പേര്",
+        "role": "റോൾ",
+        "industrieId": "വ്യവസായം തിരഞ്ഞെടുക്കുക",
+        "industrieIdName": "വ്യവസായം തിരഞ്ഞെടുക്കുക",
+        "otherIndusrtri": "മറ്റ് വ്യവസായം",
+        "productId": "ഉൽപ്പന്നം തിരഞ്ഞെടുക്കുക",
+        "productIdName": "ഉൽപ്പന്നം തിരഞ്ഞെടുക്കുക",
+        "description": "വിവരണം",
+        "enquiryType": "അന്വേഷണ തരം",
+        "enquiryTypeLabel": "അന്വേഷണ തരം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "industrieName": "വ്യവസായം തിരഞ്ഞെടുക്കുക",
+        "productName": "ഉൽപ്പന്നം തിരഞ്ഞെടുക്കുക",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "അന്വേഷണം",
+        "Step1": "അന്വേഷണ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "uniqueName": "തനതായ പേര്",
+        "name": "പേര്",
+        "value": "മൂല്യം",
+        "section": "വിഭാഗം",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "orderNo": "ക്രമനമ്പർ",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "Enum വിവരം",
+        "Step1": "വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "photo": "ഫോട്ടോ",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "സവിശേഷതയും നേട്ടവും",
+        "Step1": "സവിശേഷതയും നേട്ടവും"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "photo": "ഫോട്ടോ",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഗാലറി",
+        "Step1": "ഗാലറി"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "model": "മോഡൽ",
+        "i18nType": "ഭാഷാ തരം",
+        "i18nTypeLabel": "ഭാഷാ തരം",
+        "propName": "പ്രോപ്പർട്ടി പേര്",
+        "value": "മൂല്യം",
+        "value_Hi": "ഹിന്ദി മൂല്യം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഭാഷാ വിവർത്തനം"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "image": "ചിത്രം",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "clientCategoryId": "ക്ലയന്റ് വിഭാഗം",
+        "clientCategoryName": "ക്ലയന്റ് വിഭാഗം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഞങ്ങളുടെ ക്ലയന്റ്",
+        "Step1": "ഞങ്ങളുടെ ക്ലയന്റ്"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "videoLink": "വീഡിയോ ലിങ്ക്",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഞങ്ങളുടെ വീഡിയോ",
+        "Step1": "ഞങ്ങളുടെ വീഡിയോ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "email": "ഇമെയിൽ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "സബ്‌സ്‌ക്രൈബർ",
+        "Step1": "സബ്‌സ്‌ക്രൈബർ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "title": "തലക്കെട്ട്",
+        "description": "വിവരണം",
+        "uploadPhoto": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക",
+        "rating": "റേറ്റിംഗ്",
+        "designation": "പദവി",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "അഭിപ്രായം",
+        "Step1": "സാക്ഷ്യപത്ര വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "firstName": "പേരിന്റെ ആദ്യഭാഗം",
+        "lastName": "പേരിന്റെ അവസാനഭാഗം",
+        "mobile": "മൊബൈൽ",
+        "mobileVerified": "മൊബൈൽ വെരിഫൈ ചെയ്തു",
+        "emailId": "ഇമെയിൽ ID",
+        "emailVerified": "ഇമെയിൽ വെരിഫൈ ചെയ്തു",
+        "password": "പാസ്‌വേഡ്",
+        "isActive": "സജീവം",
+        "isAdmin": "അഡ്മിൻ ആണോ",
+        "hasImpersonateAccess": "ഇംപേഴ്സണേറ്റ് ആക്സസ് ഉണ്ട്",
+        "photoAttachment": "ഫോട്ടോ",
+        "role": "റോൾ",
+        "roleLabel": "റോൾ",
+        "publish": "പ്രസിദ്ധീകരിക്കുക",
+        "publishLabel": "പ്രസിദ്ധീകരിക്കുക",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "lastLogin": "അവസാന ലോഗിൻ",
+        "lastLoginCalendar": "അവസാന ലോഗിൻ",
+        "defaultLanguage": "ഡിഫോൾട്ട് ഭാഷ",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "email": "ഇമെയിൽ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "photo": "ഫോട്ടോ",
+        "gender": "ലിംഗഭേദം",
+        "genderLabel": "ലിംഗഭേദം",
+        "birthDate": "ജനനത്തീയതി",
+        "birthDateCalendar": "ജനനത്തീയതി",
+        "roleId": "റോൾ",
+        "roleName": "റോൾ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ആപ്പ് ഉപയോക്താവ്",
+        "Step1": "ആക്സസ് വിവരങ്ങൾ",
+        "Step2": "ഉപഭോക്തൃ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "സാധനത്തിന്റെ പേര് ",
+        "productId": "ഉൽപ്പന്ന ID",
+        "qty": "അളവ്",
+        "regularPrice": "സാധാരണ വില",
+        "salePrice": "വിൽപ്പന വില",
+        "couponDiscount": "കൂപ്പൺ കിഴിവ്",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "ആകെ GST",
+        "totalAmount": "ആകെ തുക",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "image": "ചിത്രം",
+        "slug": "സ്ലഗ്",
+        "minQty": "കുറഞ്ഞ അളവ്",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "കാർട്ട്",
+        "Step1": "കാർട്ട് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "productId": "ഉൽപ്പന്ന ID",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "slug": "സ്ലഗ്",
+        "image": "ചിത്രം",
+        "regularPrice": "സാധാരണ വില",
+        "salePrice": "വിൽപ്പന വില",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "വിഷ്‌ലിസ്റ്റ്",
+        "Step1": "വിഷ്‌ലിസ്റ്റ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "സാധനത്തിന്റെ പേര് ",
+        "orderId": "ഓർഡർ ID",
+        "productId": "ഉൽപ്പന്ന ID",
+        "isRefund": "റീഫണ്ട് ചെയ്തു",
+        "qty": "അളവ്",
+        "regularPrice": "സാധാരണ വില",
+        "salePrice": "വിൽപ്പന വില",
+        "actualSalePrice": "യഥാർത്ഥ വിൽപ്പന വില",
+        "wogActualSalePrice": "GST ഇല്ലാത്ത യഥാർത്ഥ വിൽപ്പന വില",
+        "regularShippingAmount": "ഷിപ്പിംഗ് തുക",
+        "actualShippingAmount": "യഥാർത്ഥ ഷിപ്പിംഗ് തുക",
+        "couponDiscount": "കൂപ്പൺ കിഴിവ്",
+        "refundedAmount": "റീഫണ്ട് തുക",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "ആകെ GST",
+        "totalAmount": "ആകെ തുക",
+        "image": "ചിത്രം",
+        "slug": "സ്ലഗ്",
+        "minQty": "കുറഞ്ഞ അളവ്",
+        "orderStatus": "ഓർഡർ നില",
+        "orderStatusLabel": "ഓർഡർ നില",
+        "parentSku": "പാരന്റ് SKU",
+        "igstAmount": "IGST തുക",
+        "sgstAmount": "SGST തുക",
+        "cgstAmount": "CGST തുക",
+        "totalGstPer": "ആകെ GST %",
+        "gstType": "GST തരം",
+        "gstTypeLabel": "GST തരം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "returnRequestDate": "റിട്ടേൺ അഭ്യർത്ഥന തീയതി",
+        "returnRequestDateCalendar": "റിട്ടേൺ അഭ്യർത്ഥന തീയതി",
+        "returnReason": "റിട്ടേൺ കാരണം",
+        "returnComment": "റിട്ടേൺ കുറിപ്പ്",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഓർഡർ വിശദാംശം",
+        "Step1": "ഓർഡർ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "orderId": "ഓർഡർ ID",
+        "orderStatus": "ഓർഡർ നില",
+        "orderStatusLabel": "ഓർഡർ നില",
+        "orderSubStatus": "ഓർഡർ ഉപ നില",
+        "orderSubStatusLabel": "ഓർഡർ ഉപ നില",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "billingName": "ബില്ലിംഗ് പേര്",
+        "billingLastName": "ബില്ലിംഗ് കുടുംബപ്പേര്",
+        "billingEmailId": "ബില്ലിംഗ് ഇമെയിൽ",
+        "billingMobile": "ബില്ലിംഗ് മൊബൈൽ",
+        "billingCountry": "ബില്ലിംഗ് രാജ്യം",
+        "billingCountryLabel": "ബില്ലിംഗ് രാജ്യം",
+        "billingAddressLine1": "ബില്ലിംഗ് വിലാസം",
+        "billingAddressLine2": "ബില്ലിംഗ് വിലാസം വരി 2",
+        "billingCity": "ബില്ലിംഗ് നഗരം",
+        "billingState": "ബില്ലിംഗ് സംസ്ഥാനം",
+        "billingPinCode": "ബില്ലിംഗ് പിൻകോഡ്",
+        "paymentMethod": "പേയ്‌മെന്റ് രീതി",
+        "paymentMethodLabel": "പേയ്‌മെന്റ് രീതി",
+        "transactionId": "ട്രാൻസാക്ഷൻ ഐഡി",
+        "shippingName": "ഷിപ്പിംഗ് പേര്",
+        "shippingMobile": "ഷിപ്പിംഗ് മൊബൈൽ",
+        "shippingCountry": "ഷിപ്പിംഗ് രാജ്യം",
+        "shippingCountryLabel": "ഷിപ്പിംഗ് രാജ്യം",
+        "shippingAddressLine1": "ഷിപ്പിംഗ് വിലാസം",
+        "shippingAddressLine2": "ഷിപ്പിംഗ് വിലാസം വരി 2",
+        "shippingCity": "ഷിപ്പിംഗ് നഗരം",
+        "shippingState": "ഷിപ്പിംഗ് സംസ്ഥാനം",
+        "shippingPinCode": "ഷിപ്പിംഗ് പിൻകോഡ്",
+        "customerProvideNote": "ഉപഭോക്താവിന്റെ കുറിപ്പ്",
+        "subTotalAmount": "സാധനങ്ങളുടെ ഉപമൊത്തം",
+        "couponAmount": "കൂപ്പൺ തുക",
+        "shippingAmount": "ഷിപ്പിംഗ് തുക",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "ഓർഡർ ആകെ തുക",
+        "couponId": "കൂപ്പൺ ID",
+        "couponCode": "കൂപ്പൺ കോഡ്",
+        "refundNotes": "റീഫണ്ട് കുറിപ്പുകൾ",
+        "refundAmount": "റീഫണ്ട് തുക",
+        "refundStatus": "റീഫണ്ട് സ്റ്റാറ്റസ്",
+        "isShipToDiffAddr": "മറ്റൊരു വിലാസത്തിലേക്ക് അയയ്ക്കണോ",
+        "adminDiscountAmount": "അഡ്മിൻ കിഴിവ് തുക",
+        "shippingDiscountAmount": "ഷിപ്പിംഗ് കിഴിവ് തുക",
+        "registerUser": "രജിസ്റ്റർ ചെയ്ത ഉപയോക്താവ്",
+        "paymentId": "പേയ്‌മെന്റ് ID",
+        "paymentSignature": "പേയ്‌മെന്റ് സിഗ്നേച്ചർ",
+        "paymentStatus": "പേയ്‌മെന്റ് നില",
+        "paymentStatusLabel": "പേയ്‌മെന്റ് നില",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "SGST",
+        "reamrk": "കുറിപ്പ്",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "വാങ്ങൽ ഓർഡർ",
+        "Step1": "ഓർഡർ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "slug": "സ്ലഗ്",
+        "image": "ചിത്രം",
+        "mainContent": "പ്രധാന ഉള്ളടക്കം",
+        "featureBenifit": "സവിശേഷതകളും നേട്ടങ്ങളും",
+        "specifiaction": "സ്പെസിഫിക്കേഷൻ",
+        "industrieId": "ബന്ധപ്പെട്ട വ്യവസായം",
+        "industrieIdName": "ബന്ധപ്പെട്ട വ്യവസായം",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "productId": "സമാന ഉൽപ്പന്നം",
+        "productIdName": "സമാന ഉൽപ്പന്നം",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "brochure": "ബ്രോഷർ",
+        "isParent": "പാരന്റ് പ്രോഡക്റ്റ് ആണോ",
+        "variantProductId": "വേരിയന്റ് ഉൽപ്പന്നം",
+        "variantProductIdName": "വേരിയന്റ് ഉൽപ്പന്നം",
+        "productFaqId": "FAQ തിരഞ്ഞെടുക്കുക",
+        "productFaqIdName": "FAQ തിരഞ്ഞെടുക്കുക",
+        "bannerImage": "ബാനർ ചിത്രം",
+        "orderNo": "ക്രമനമ്പർ",
+        "regularPrice": "സാധാരണ വില",
+        "salePrice": "വിൽപ്പന വില",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "sku": "എസ്‌കെയു",
+        "videos": "വീഡിയോകൾ",
+        "size": "വലുപ്പം",
+        "specifications": "സ്പെസിഫിക്കേഷനുകൾ",
+        "shippingAmount": "ഷിപ്പിംഗ് തുക",
+        "sgst": "SGST",
+        "igst": "IGST",
+        "cgst": "CGST",
+        "popularity": "ജനപ്രീതി",
+        "rating": "റേറ്റിംഗ്",
+        "categoryId": "കാറ്റഗറി ID-കൾ",
+        "productStatus": "പ്രോഡക്റ്റ് സ്റ്റാറ്റസ്",
+        "productStatusLabel": "പ്രോഡക്റ്റ് സ്റ്റാറ്റസ്",
+        "relatedProduct": "ബന്ധപ്പെട്ട പ്രോഡക്റ്റ്",
+        "minQty": "കുറഞ്ഞ അളവ്",
+        "productFaqName": "ഉൽപ്പന്ന FAQ-കൾ",
+        "deliveredData": "ഡെലിവർ ചെയ്ത ഡാറ്റ",
+        "totalDeliverProduct": "ആകെ ഡെലിവർ ചെയ്ത പ്രോഡക്റ്റ്",
+        "variableLabel": "വേരിയബിൾ ലേബൽ",
+        "variableValue": "വേരിയബിൾ മൂല്യം",
+        "parentSku": "പാരന്റ് SKU",
+        "comment": "അഭിപ്രായം",
+        "isLimitedSale": "പരിമിത വിൽപ്പന",
+        "endDate": "അവസാന തീയതി",
+        "endDateCalendar": "അവസാന തീയതി",
+        "brandId": "ബ്രാൻഡ്",
+        "isShowHome": "ഹോം പേജിൽ കാണിക്കുക",
+        "categoryName": "കാറ്റഗറി ID-കൾ",
+        "brandName": "ബ്രാൻഡ്",
+        "collectionId": "കളക്ഷൻ",
+        "collectionName": "കളക്ഷൻ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "delegate_AppUser_Id": "പ്രതിനിധി ഉപയോക്താവ്",
+        "delegate_AppUser_Name": "പ്രതിനിധി ഉപയോക്താവ്",
+        "approver_VendorId": "അംഗീകരിക്കുന്നയാൾ (വെണ്ടർ)",
+        "approver_VendorName": "അംഗീകരിക്കുന്നയാൾ (വെണ്ടർ)",
+        "approver_SystemId": "അംഗീകരിക്കുന്നയാൾ (സിസ്റ്റം)",
+        "trackStock": "സ്റ്റോക്ക് ട്രാക്ക് ചെയ്യുക",
+        "stockQty": "സ്റ്റോക്ക് അളവ്",
+        "lowStockThreshold": "കുറഞ്ഞ സ്റ്റോക്ക് പരിധി"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "പ്രോഡക്റ്റ്",
+        "Step1": "ഉൽപ്പന്ന വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "ചേർക്കുന്നു...",
+    "outOfStock": "സ്റ്റോക്കില്ല",
+    "addToCart": "കാർട്ടിൽ ചേർക്കുക",
+    "buyNow": "ഇപ്പോൾ വാങ്ങുക",
+    "viewProduct": "ഉൽപ്പന്നം കാണുക",
+    "addedToCart": "കാർട്ടിൽ ചേർത്തു",
+    "addedToCartDetail": "{{name}} നിങ്ങളുടെ കാർട്ടിൽ ചേർത്തു.",
+    "failed": "പരാജയപ്പെട്ടു",
+    "failedToAddToCart": "കാർട്ടിൽ ചേർക്കാനായില്ല.",
+    "failedToProceed": "തുടരാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "stockLimit": "സ്റ്റോക്ക് പരിധി",
+    "stockLimitDetail": "{{name}} സ്റ്റോക്കിൽ {{qty}} എണ്ണം മാത്രം ബാക്കി.",
+    "stock": {
+      "outOfStock": "സ്റ്റോക്കില്ല",
+      "lowStock": "{{qty}} എണ്ണം മാത്രം ബാക്കി",
+      "inStock": "സ്റ്റോക്കുണ്ട്"
+    },
+    "sale": "സെയിൽ",
+    "offSuffix": "% കിഴിവ്",
+    "filters": "ഫിൽട്ടറുകൾ",
+    "clearAll": "എല്ലാം മായ്ക്കുക",
+    "clearAllCaps": "എല്ലാം മായ്ക്കുക",
+    "closeFilters": "ഫിൽട്ടറുകൾ അടയ്ക്കുക",
+    "category": "കാറ്റഗറി",
+    "brand": "ബ്രാൻഡ്",
+    "rating": "റേറ്റിംഗ്",
+    "price": "വില",
+    "showProduct": "{{count}} ഉൽപ്പന്നം കാണിക്കുക",
+    "showProducts": "{{count}} ഉൽപ്പന്നങ്ങൾ കാണിക്കുക",
+    "categoryNotFound": "വിഭാഗം കണ്ടെത്തിയില്ല",
+    "categoryNotFoundText": "ഈ വിഭാഗത്തിന്റെ പേര് മാറ്റിയിരിക്കാം അല്ലെങ്കിൽ നീക്കം ചെയ്തിരിക്കാം.",
+    "brandNotFound": "ബ്രാൻഡ് കണ്ടെത്തിയില്ല",
+    "brandNotFoundText": "ഈ ബ്രാൻഡിന്റെ പേര് മാറ്റിയിരിക്കാം അല്ലെങ്കിൽ നീക്കം ചെയ്തിരിക്കാം.",
+    "collectionNotFound": "കളക്ഷൻ കണ്ടെത്തിയില്ല",
+    "collectionNotFoundText": "ഈ കളക്ഷന്റെ പേര് മാറ്റിയിരിക്കാം അല്ലെങ്കിൽ നീക്കം ചെയ്തിരിക്കാം.",
+    "viewAllProducts": "എല്ലാ ഉൽപ്പന്നങ്ങളും കാണുക",
+    "clearFilters": "ഫിൽട്ടറുകൾ മായ്ക്കുക",
+    "noProductsFound": "ഉൽപ്പന്നങ്ങളൊന്നും കണ്ടെത്തിയില്ല",
+    "noProductsFoundText": "ഫിൽട്ടറുകളോ തിരയൽ വാക്കോ മാറ്റി നോക്കുക.",
+    "reset": "റീസെറ്റ്",
+    "showLess": "കുറച്ച് കാണിക്കുക",
+    "moreCount": "+{{count}} കൂടി",
+    "selectedFilters": "തിരഞ്ഞെടുത്ത ഫിൽട്ടറുകൾ:",
+    "filtersColon": "ഫിൽട്ടറുകൾ:",
+    "activeFilters": "സജീവ ഫിൽട്ടറുകൾ",
+    "removeFilter": "{{label}} ഫിൽട്ടർ നീക്കുക",
+    "searchProducts": "ഉൽപ്പന്നങ്ങൾ തിരയുക",
+    "sortBy": "ക്രമീകരിക്കുക",
+    "productsPerRow": "ഓരോ വരിയിലും ഉൽപ്പന്നങ്ങൾ",
+    "perRow": "ഓരോ വരിയിലും {{cols}}",
+    "listView": "ലിസ്റ്റ് കാഴ്ച",
+    "openFilters": "ഫിൽട്ടറുകൾ തുറക്കുക",
+    "toolbarProductSingular": "ഉൽപ്പന്നം കണ്ടെത്തി",
+    "toolbarProductPlural": "ഉൽപ്പന്നങ്ങൾ കണ്ടെത്തി",
+    "toolbarProductSingularShort": "ഉൽപ്പന്നം",
+    "toolbarProductPluralShort": "ഉൽപ്പന്നങ്ങൾ",
+    "toolbarResultSingular": "ഫലം",
+    "toolbarResultPlural": "ഫലങ്ങൾ",
+    "sortFeatured": "പ്രത്യേകം",
+    "sortPriceLowHigh": "വില: കുറഞ്ഞതിൽ നിന്ന് കൂടിയതിലേക്ക്",
+    "sortPriceHighLow": "വില: കൂടിയതിൽ നിന്ന് കുറഞ്ഞതിലേക്ക്",
+    "sortNameAsc": "പേര്: A മുതൽ Z വരെ",
+    "previous": "മുമ്പത്തേത്",
+    "next": "അടുത്തത്",
+    "prev": "മുമ്പത്തെ",
+    "previousPage": "മുമ്പത്തെ പേജ്",
+    "nextPage": "അടുത്ത പേജ്",
+    "page": "പേജ് {{p}}",
+    "pageOf": "പേജ് {{page}} / {{pageCount}}",
+    "showing": "{{total}}-ൽ {{from}}–{{to}} കാണിക്കുന്നു",
+    "ratingAndAbove": "{{stars}}★ ഉം അതിനു മുകളിലും",
+    "productsFallback": "ഉൽപ്പന്നങ്ങൾ",
+    "seoDescription": "{{brand}}-ൽ {{name}} വാങ്ങുക. മുഴുവൻ ശ്രേണിയും കണ്ട് ഓൺലൈനായി ഓർഡർ ചെയ്യുക.",
+    "view": {
+      "loadingVariant": "ലോഡ് ചെയ്യുന്നു...",
+      "inStock": "സ്റ്റോക്കുണ്ട്",
+      "limitedTimeOffer": "പരിമിത സമയ ഓഫർ",
+      "inclusiveTaxes": "എല്ലാ നികുതികളും ഉൾപ്പെടെ",
+      "discountOffSuffix": "% കിഴിവ്",
+      "selectAttr": "{{attr}} തിരഞ്ഞെടുക്കുക",
+      "enquireProducts": "ഉൽപ്പന്നങ്ങളെക്കുറിച്ച് അന്വേഷിക്കുക",
+      "minQtyFull": "കുറഞ്ഞ ഓർഡർ അളവ്: ",
+      "shippingPrefix": "ഷിപ്പിംഗ്: ₹",
+      "shippingShortPrefix": "ഷിപ്പിംഗ് ₹",
+      "minOrderShort": "കുറഞ്ഞ ഓർഡർ ",
+      "freeShipping": "സൗജന്യ ഷിപ്പിംഗ്",
+      "contactNote": "എന്തെങ്കിലും ചോദ്യങ്ങൾ? മടിക്കാതെ ബന്ധപ്പെടുക:",
+      "skuLabel": "എസ്‌കെയു: {{sku}}",
+      "productFallback": "പ്രോഡക്റ്റ്",
+      "imagesAriaLabel": "{{name}} ചിത്രങ്ങൾ",
+      "close": "അടയ്ക്കുക",
+      "imageAlt": "{{name}} - ചിത്രം {{index}}",
+      "mediaTypeVideo": "വീഡിയോ",
+      "mediaTypeImage": "ചിത്രം",
+      "showMediaThumb": "{{type}} {{index}} കാണിക്കുക",
+      "description": "വിവരണം",
+      "videoTab": "വീഡിയോ",
+      "frequentlyBoughtTogether": "പലപ്പോഴും ഒന്നിച്ച് വാങ്ങുന്നവ",
+      "featuresAndBenefits": "സവിശേഷതകളും നേട്ടങ്ങളും",
+      "specification": "സ്പെസിഫിക്കേഷൻ",
+      "otherProducts": "മറ്റ് ഉൽപ്പന്നങ്ങൾ",
+      "contactUs": "ബന്ധപ്പെടുക",
+      "whatsapp": "WhatsApp",
+      "callUs": "ഞങ്ങളെ വിളിക്കുക",
+      "faqs": "പതിവ് ചോദ്യങ്ങൾ",
+      "gallery": {
+        "showPicture": "ചിത്രം {{index}} കാണിക്കുക",
+        "viewPictureFullScreen": "ചിത്രം {{index}} പൂർണ്ണ സ്ക്രീനിൽ കാണുക",
+        "goToImage": "ചിത്രം {{index}}-ലേക്ക് പോകുക",
+        "previousImage": "മുമ്പത്തെ ചിത്രം",
+        "nextImage": "അടുത്ത ചിത്രം",
+        "viewFullScreen": "{{total}}-ൽ {{type}} {{index}} പൂർണ്ണ സ്ക്രീനിൽ കാണുക"
+      },
+      "reviews": {
+        "title": "റേറ്റിംഗുകളും അവലോകനങ്ങളും",
+        "ratedOutOf5": "5-ൽ {{rating}} റേറ്റിംഗ്",
+        "basedOn": "അടിസ്ഥാനമാക്കി ",
+        "review": "അവലോകനം",
+        "reviewsPlural": "അവലോകനങ്ങൾ",
+        "starBreakdown": "{{star}} നക്ഷത്രങ്ങൾ: {{count}} അവലോകനങ്ങൾ",
+        "verifiedPurchase": "പരിശോധിച്ച വാങ്ങൽ",
+        "openMedia": "{{fileName}} തുറക്കുക",
+        "showMoreReviews": "കൂടുതൽ അവലോകനങ്ങൾ കാണിക്കുക",
+        "loadingReviews": "ലോഡ് ചെയ്യുന്നു...",
+        "couldNotLoad": "ഇപ്പോൾ അവലോകനങ്ങൾ ലോഡ് ചെയ്യാനായില്ല.",
+        "loadingReviewsText": "അവലോകനങ്ങൾ ലോഡ് ചെയ്യുന്നു..."
+      },
+      "share": {
+        "share": "പങ്കിടുക",
+        "copied": "പകർത്തി",
+        "copyLink": "ലിങ്ക് പകർത്തുക",
+        "linkCopied": "ലിങ്ക് പകർത്തി",
+        "linkCopiedDetail": "ഈ ഉൽപ്പന്നം പങ്കിടാൻ എവിടെയും പേസ്റ്റ് ചെയ്യുക.",
+        "couldNotCopy": "പകർത്താനായില്ല"
+      },
+      "videoCard": {
+        "thumbnailAlt": "വീഡിയോ തംബ്‌നെയിൽ",
+        "playVideo": "വീഡിയോ പ്ലേ ചെയ്യുക",
+        "videoPlayer": "വീഡിയോ പ്ലെയർ"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "വിഷ്‌ലിസ്റ്റിൽ ചേർക്കുക",
+      "removeFromWishlist": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കുക",
+      "added": "വിഷ്‌ലിസ്റ്റിൽ ചേർത്തു",
+      "removed": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കി",
+      "failedToAdd": "വിഷ്‌ലിസ്റ്റിൽ ചേർക്കാനായില്ല",
+      "failedToRemove": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കാനായില്ല"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "slug": "സ്ലഗ്",
+        "image": "ചിത്രം",
+        "blogDate": "ബ്ലോഗ് തീയതി",
+        "blogDateCalendar": "ബ്ലോഗ് തീയതി",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "shortDescription": "ചെറിയ വിവരണം",
+        "longDescription": "വിശദമായ വിവരണം",
+        "blogCategoryId": "ബ്ലോഗ് വിഭാഗം",
+        "blogCategoryName": "ബ്ലോഗ് വിഭാഗം",
+        "tags": "ടാഗുകൾ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബ്ലോഗ് ടെസ്റ്റ്",
+        "Step1": "ബ്ലോഗ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "designation": "പദവി",
+        "description": "വിവരണം",
+        "uploadPhoto": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "നേതൃത്വം",
+        "Step1": "നേതൃത്വം"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "slug": "സ്ലഗ്",
+        "icon": "ഐക്കൺ",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "isShowHome": "ഹോം പേജിൽ കാണിക്കുക",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബ്രാൻഡ്",
+        "Step1": "ബ്രാൻഡ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "ബ്രാൻഡുകൾ",
+      "pageTitle": "ബ്രാൻഡ് അനുസരിച്ച് ഷോപ്പ് ചെയ്യുക",
+      "subtitle": "കാണാൻ {{count}} ബ്രാൻഡുകൾ",
+      "emptyTitle": "ഇതുവരെ ബ്രാൻഡുകളൊന്നുമില്ല",
+      "emptyText": "ഉടൻ വീണ്ടും നോക്കൂ - പുതിയ ബ്രാൻഡുകൾ വരുന്നുണ്ട്."
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "slug": "സ്ലഗ്",
+        "icon": "ഐക്കൺ",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "isShowHome": "ഹോം പേജിൽ കാണിക്കുക",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "കളക്ഷൻ",
+        "Step1": "കളക്ഷൻ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "കളക്ഷനുകൾ",
+      "pageTitle": "കളക്ഷൻ അനുസരിച്ച് ഷോപ്പ് ചെയ്യുക",
+      "subtitle": "കാണാൻ {{count}} കളക്ഷനുകൾ",
+      "emptyTitle": "ഇതുവരെ കളക്ഷനുകളൊന്നുമില്ല",
+      "emptyText": "ഉടൻ വീണ്ടും നോക്കൂ - പുതിയ കളക്ഷനുകൾ വരുന്നുണ്ട്."
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "productId": "പ്രോഡക്റ്റ്",
+        "appUserId": "ആപ്പ് ഉപയോക്തൃ ID",
+        "rating": "റേറ്റിംഗ്",
+        "comment": "അഭിപ്രായം",
+        "isApproved": "അംഗീകരിച്ചു",
+        "isReject": "നിരസിച്ചു",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "buyOrderId": "വാങ്ങൽ ഓർഡർ ID",
+        "orderSubId": "ഓർഡർ ഉപ ID",
+        "image": "അറ്റാച്ച്മെന്റ്",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഉൽപ്പന്ന അവലോകനം",
+        "Step1": "അവലോകന വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "വെണ്ടറുടെ പേര്",
+        "vendorCode": "വെണ്ടർ കോഡ്",
+        "businessType": "ബിസിനസ് തരം",
+        "slug": "സ്ലഗ്",
+        "domain": "ഡൊമെയ്ൻ",
+        "email": "ഇമെയിൽ",
+        "mobile": "മൊബൈൽ",
+        "addressLine": "വിലാസ വരി",
+        "city": "നഗരം",
+        "state": "സംസ്ഥാനം",
+        "country": "രാജ്യം",
+        "pincode": "പിൻകോഡ്",
+        "gstNumber": "GST നമ്പർ",
+        "commissionPercent": "കമ്മീഷൻ ശതമാനം",
+        "subscriptionPlan": "സബ്‌സ്‌ക്രിപ്ഷൻ പ്ലാൻ",
+        "subscriptionExpiryDate": "സബ്‌സ്‌ക്രിപ്ഷൻ കാലാവധി തീയതി",
+        "subscriptionExpiryDateCalendar": "സബ്‌സ്‌ക്രിപ്ഷൻ കാലാവധി തീയതി",
+        "isApproved": "അംഗീകരിച്ചു",
+        "isActive": "സജീവമാണോ",
+        "importDataId": "ഇംപോർട്ട് ഡാറ്റ ID",
+        "password": "പാസ്‌വേഡ് ഹാഷ്",
+        "photo": "ഫോട്ടോ",
+        "roleId": "റോൾ",
+        "roleName": "റോൾ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "വെണ്ടർ",
+        "Step1": "വെണ്ടർ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "title": "തലക്കെട്ട്",
+        "description": "വിവരണം",
+        "schemaId": "സ്കീമ ID",
+        "type": "തരം",
+        "imageUrl": "ഇമേജ് URL",
+        "url": "ലിങ്ക് (URL)",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "സ്കീമ വിശദാംശം",
+        "Step1": "സ്കീമ വിശദാംശം"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "subTitle": "ഉപശീർഷകം",
+        "description": "വിവരണം",
+        "image": "ചിത്രം",
+        "foundedYear": "സ്ഥാപിത വർഷം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ",
+        "address": "വിലാസം",
+        "locationUrl": "ലൊക്കേഷൻ ലിങ്ക്",
+        "mobile": "മൊബൈൽ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ഞങ്ങളെക്കുറിച്ച്",
+        "Step1": "ഞങ്ങളെക്കുറിച്ചുള്ള വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "subTitle": "ഉപശീർഷകം",
+        "description": "വിവരണം",
+        "image": "ചിത്രം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "നിബന്ധനകൾ",
+        "Step1": "നിബന്ധനകളുടെ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "subTitle": "ഉപശീർഷകം",
+        "description": "വിവരണം",
+        "image": "ചിത്രം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "സ്വകാര്യതാ നയം",
+        "Step1": "സ്വകാര്യതാ നയ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "പേര്",
+        "slug": "സ്ലഗ്",
+        "images": "ചിത്രങ്ങൾ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ചിത്ര രേഖ",
+        "Step1": "ചിത്ര രേഖ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "ഇപ്പോൾ വാങ്ങുക",
+    "helpCenter": "സഹായ കേന്ദ്രം",
+    "trackOrder": "ഓർഡർ ട്രാക്ക് ചെയ്യുക",
+    "allCategories": "എല്ലാ വിഭാഗങ്ങളും",
+    "dealHelp": "തിരഞ്ഞെടുക്കാൻ സഹായം വേണോ? ഒരു വിദഗ്ധനുമായി സംസാരിക്കുക",
+    "cart": "കാർട്ട്",
+    "myOrders": "എന്റെ ഓർഡറുകൾ",
+    "wishlist": "വിഷ്‌ലിസ്റ്റ്",
+    "logout": "ലോഗൗട്ട്",
+    "login": "ലോഗിൻ",
+    "account": "അക്കൗണ്ട്",
+    "searchPlaceholder": "ഉൽപ്പന്നങ്ങൾ തിരയുക...",
+    "searchDialogTitle": "എന്തിനെക്കുറിച്ചാണ് നിങ്ങൾക്ക് അറിയേണ്ടത്?",
+    "searchDialogPlaceholder": "കൂടുതൽ ഉൽപ്പന്നങ്ങൾ ഇവിടെ കാണുക",
+    "searchDialogButton": "കൂടുതൽ കാണുക",
+    "searchDialogMinChars": "തിരയാൻ കുറഞ്ഞത് 2 അക്ഷരങ്ങൾ നൽകുക.",
+    "viewAllResults": "എല്ലാ ഫലങ്ങളും കാണുക",
+    "home": "ഹോം",
+    "products": "ഉൽപ്പന്നങ്ങൾ",
+    "about": "ഞങ്ങളെക്കുറിച്ച്",
+    "contact": "കോൺടാക്റ്റ്",
+    "blogs": "ബ്ലോഗുകൾ",
+    "faqs": "പതിവ് ചോദ്യങ്ങൾ"
+  },
+  "footer": {
+    "description": "{{brand}} ഭക്ഷ്യ-പാനീയ, ഫാർമസ്യൂട്ടിക്കൽ വ്യവസായങ്ങൾക്കായി നൂതന ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ നൽകുന്ന ഒരു പ്രത്യേക ബ്രാൻഡാണ്; ഗുണനിലവാരം, സുരക്ഷ, പ്രകടനം എന്നിവയുടെ ഏറ്റവും ഉയർന്ന മാനദണ്ഡങ്ങൾ പാലിക്കാൻ രൂപകൽപ്പന ചെയ്തത്.",
+    "whyUs": "എന്തുകൊണ്ട് ഞങ്ങൾ?",
+    "followUs": "ഞങ്ങളെ ഫോളോ ചെയ്യുക",
+    "shopHeading": "ഷോപ്പ്",
+    "companyHeading": "കമ്പനി",
+    "quickLinksHeading": "ദ്രുത ലിങ്കുകൾ",
+    "supportHeading": "സപ്പോർട്ട്",
+    "home": "ഹോം",
+    "products": "ഉൽപ്പന്നങ്ങൾ",
+    "blogs": "ബ്ലോഗുകൾ",
+    "aboutUs": "ഞങ്ങളെക്കുറിച്ച്",
+    "contactUs": "ഞങ്ങളെ ബന്ധപ്പെടുക",
+    "faqs": "പതിവ് ചോദ്യങ്ങൾ",
+    "myOrders": "എന്റെ ഓർഡറുകൾ",
+    "wishlist": "വിഷ്‌ലിസ്റ്റ്",
+    "login": "ലോഗിൻ",
+    "privacyPolicy": "സ്വകാര്യതാ നയം",
+    "termsConditions": "നിബന്ധനകളും വ്യവസ്ഥകളും",
+    "headOffice": "ഹെഡ് ഓഫീസ്",
+    "headOfficeAddress": "2972 Westheimer Rd, Santa Ana, Illinois 85486",
+    "newsletterTitle": "ന്യൂസ്‌ലെറ്റർ",
+    "newsletterText": "എപ്പോൾ വേണമെങ്കിലും മുൻഗണനകൾ മാറ്റാനും സബ്‌സ്‌ക്രൈബ് ചെയ്യാനും കഴിയും.",
+    "newsletterPlaceholder": "നിങ്ങളുടെ ഇമെയിൽ നൽകുക",
+    "subscribe": "സബ്‌സ്‌ക്രൈബ് ചെയ്യുക",
+    "tagline": "നൂതന ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ",
+    "copyright": "© {{year}} {{brand}} എല്ലാ അവകാശങ്ങളും സംരക്ഷിതം."
+  },
+  "home": {
+    "shopNow": "ഇപ്പോൾ വാങ്ങുക",
+    "contactUs": "ഞങ്ങളെ ബന്ധപ്പെടുക",
+    "viewAll": "എല്ലാം കാണുക",
+    "trust": {
+      "shippingTitle": "സൗജന്യ ഷിപ്പിംഗ്",
+      "shippingText": "₹500-ന് മുകളിലുള്ള ഓർഡറുകൾക്ക്",
+      "paymentsTitle": "സുരക്ഷിത പേയ്‌മെന്റുകൾ",
+      "paymentsText": "Razorpay വഴി ഓൺലൈനായി പണമടയ്ക്കുക അല്ലെങ്കിൽ ക്യാഷ് ഓൺ ഡെലിവറി",
+      "ordersTitle": "നിങ്ങളുടെ ഓർഡറുകൾ ട്രാക്ക് ചെയ്യുക",
+      "ordersText": "എന്റെ ഓർഡറുകളിൽ നിന്ന് ഓരോ ഓർഡറും പിന്തുടരുക",
+      "supportTitle": "ഉപഭോക്തൃ സഹായം",
+      "supportText": "ചോദ്യങ്ങളുണ്ടോ? കോൺടാക്റ്റ് പേജിൽ നിന്ന് ഞങ്ങളെ ബന്ധപ്പെടുക"
+    },
+    "gridShowcase": {
+      "title": "പ്രത്യേക ഉൽപ്പന്നങ്ങൾ"
+    },
+    "featureSpotlight": {
+      "title": "പ്രത്യേക തിരഞ്ഞെടുപ്പുകൾ"
+    },
+    "promo": {
+      "specialOffer": "പ്രത്യേക ഓഫർ",
+      "orderToday": "സ്റ്റോക്ക് ഉള്ളപ്പോൾ ഇന്നുതന്നെ ഓർഡർ ചെയ്യുക.",
+      "bestPrice": "മികച്ച വില",
+      "offSuffix": "{{discount}}% കിഴിവ്",
+      "orderTodayWithBrand": "{{brand}}-ൽ നിന്ന്. സ്റ്റോക്ക് ഉള്ളപ്പോൾ ഇന്നുതന്നെ ഓർഡർ ചെയ്യുക."
+    },
+    "collection": {
+      "title": "കാറ്റഗറി"
+    },
+    "brands": {
+      "title": "ബ്രാൻഡുകൾ"
+    },
+    "collections": {
+      "title": "കളക്ഷനുകൾ"
+    },
+    "newArrivals": {
+      "title": "പുതിയ വരവുകൾ"
+    },
+    "about": {
+      "eyebrow": "ഞങ്ങളുടെ കമ്പനിയെക്കുറിച്ച്",
+      "heading": "വിശ്വസിക്കാവുന്ന ഗുണനിലവാരം, ആശ്രയിക്കാവുന്ന സേവനം",
+      "moreAboutUs": "ഞങ്ങളെക്കുറിച്ച് കൂടുതൽ",
+      "highlight1": "ഗുണനിലവാരത്തിന്റെ മാനദണ്ഡം ഞങ്ങൾ നിശ്ചയിക്കുന്നു",
+      "highlight2": "നിങ്ങളുടെ പ്രതീക്ഷകളെ മറികടക്കുകയാണ് ഞങ്ങളുടെ ലക്ഷ്യം",
+      "pillShort1": "മാനദണ്ഡം നിശ്ചയിക്കുന്നു",
+      "pillShort2": "പ്രതീക്ഷകൾക്കപ്പുറം",
+      "pillShorter1": "വിശ്വസനീയ മാനദണ്ഡം",
+      "pillShorter2": "ഉപഭോക്താവിന് മുൻഗണന",
+      "establishedLabel": "സ്ഥാപിതം",
+      "clientSatisfaction": "ഉപഭോക്തൃ സംതൃപ്തി",
+      "happyClients": "സന്തുഷ്ട ഉപഭോക്താക്കൾ",
+      "aboutUsAlt": "ഞങ്ങളെക്കുറിച്ച്",
+      "about1Alt": "ഞങ്ങളെക്കുറിച്ച് 1",
+      "about2Alt": "ഞങ്ങളെക്കുറിച്ച് 2",
+      "client1Alt": "ഉപഭോക്താവ് 1",
+      "client2Alt": "ഉപഭോക്താവ് 2",
+      "client3Alt": "ഉപഭോക്താവ് 3",
+      "joinClients": "ലോകമെമ്പാടുമുള്ള ഞങ്ങളുടെ 60000+ സംതൃപ്ത ഉപഭോക്താക്കൾക്കൊപ്പം ചേരുക",
+      "paragraph1": "{{brand}} ഭക്ഷ്യ-പാനീയ, ഫാർമസ്യൂട്ടിക്കൽ വ്യവസായങ്ങൾക്കായി നൂതന ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ നൽകുന്ന ഒരു പ്രത്യേക ബ്രാൻഡാണ്; ഗുണനിലവാരം, സുരക്ഷ, പ്രകടനം എന്നിവയുടെ ഏറ്റവും ഉയർന്ന മാനദണ്ഡങ്ങൾ പാലിക്കാൻ രൂപകൽപ്പന ചെയ്തത്.",
+      "paragraph2": "നവീകരണത്തിലും ശാസ്ത്രാധിഷ്ഠിത എഞ്ചിനീയറിംഗിലും ശക്തമായ ശ്രദ്ധയോടെ സ്ഥാപിതമായ {{brand}}, നിർണായക ഫിൽട്രേഷൻ ആവശ്യങ്ങൾക്കുള്ള വിശ്വസനീയ പങ്കാളിയായി തുടർന്നും വളരുന്നു."
+    },
+    "strengths": {
+      "eyebrow": "എന്തുകൊണ്ട് ഞങ്ങളെ തിരഞ്ഞെടുക്കണം",
+      "heading": "ഞങ്ങളുടെ ശക്തികൾ",
+      "paragraph": "ദീർഘകാല പരിചയം, നൂതന R&D, സർട്ടിഫിക്കേഷനുകൾ, ഉപഭോക്തൃ കേന്ദ്രീകൃത പരിഹാരങ്ങൾ എന്നിവ ഫിൽട്രേഷനിൽ ഞങ്ങളെ മുൻനിരയിൽ നിർത്തുന്നു.",
+      "alt": "ഞങ്ങളുടെ ശക്തികൾ",
+      "performanceTitle": "അസാധാരണ ഫിൽട്രേഷൻ പ്രകടനം",
+      "performanceText": "വിവിധ ഉപയോഗങ്ങൾക്ക് ശുദ്ധവും വൃത്തിയുള്ളതുമായ ഫലങ്ങൾ",
+      "complianceTitle": "ചട്ടങ്ങൾ പാലിക്കൽ",
+      "complianceText": "വ്യവസായത്തിന്റെ ഏറ്റവും ഉയർന്ന മാനദണ്ഡങ്ങൾ പാലിക്കുന്ന പരിഹാരങ്ങൾ",
+      "customTitle": "ഇഷ്ടാനുസൃത പരിഹാരങ്ങൾ",
+      "customText": "നിങ്ങളുടെ പ്രത്യേക ആവശ്യങ്ങൾക്കനുസരിച്ച്",
+      "reliableTitle": "വിശ്വസനീയ സാങ്കേതികവിദ്യ",
+      "reliableText": "ഉൽപ്പന്നത്തിന്റെ ശുദ്ധി ഉറപ്പാക്കുകയും മലിനീകരണം തടയുകയും ചെയ്യുന്നു"
+    },
+    "brandFeatures": {
+      "eyebrow": "വിശ്വാസത്തിലും നവീകരണത്തിലും പടുത്തുയർത്തിയത്",
+      "heading": "ബ്രാൻഡ് ഫീച്ചറുകൾ",
+      "paragraph": "ദീർഘകാല പരിചയം, ആധുനിക സാങ്കേതികവിദ്യ, ഫിൽട്രേഷനിലെ മികവിനായുള്ള നിരന്തര പരിശ്രമം എന്നിവയുടെ പ്രതീകമാണ് ഞങ്ങളുടെ ബ്രാൻഡ്.",
+      "yearsTitle": "35+ വർഷം, ഫിൽട്രേഷനിൽ മുൻനിരക്കാർ",
+      "yearsText": "സ്ഥിരവും തെളിയിക്കപ്പെട്ടതുമായ ഫിൽട്രേഷൻ ഫലങ്ങൾ നൽകുന്ന വിശ്വസനീയ വൈദഗ്ധ്യം.",
+      "rdTitle": "സ്വന്തം R&D ശേഷി",
+      "rdText": "മികച്ച ഫിൽട്രേഷൻ പരിഹാരങ്ങൾക്കായി നിരന്തര നവീകരണം.",
+      "deliveryTitle": "കൃത്യസമയത്ത് ഡെലിവറി",
+      "deliveryText": "വാഗ്ദാനം ചെയ്തതുപോലെ എപ്പോഴും വിശ്വസനീയ ഡെലിവറി.",
+      "rangeTitle": "വിപുലമായ ശ്രേണി",
+      "rangeText": "വിവിധ ഉപയോഗങ്ങൾക്കും ആവശ്യങ്ങൾക്കുമുള്ള ഫിൽട്രേഷൻ ഓപ്ഷനുകൾ.",
+      "serviceTitle": "വിൽപ്പനാനന്തര സേവനം",
+      "serviceText": "വാങ്ങിയ ശേഷം ഓരോ ഉൽപ്പന്നത്തിനും സമർപ്പിത സഹായം.",
+      "reachTitle": "ആഗോള സാന്നിധ്യം",
+      "reachText": "വിശ്വസനീയ ഫിൽട്രേഷൻ പരിഹാരങ്ങളുമായി ലോകമെമ്പാടുമുള്ള ഉപഭോക്താക്കൾക്ക് സേവനം."
+    },
+    "blogs": {
+      "eyebrow": "ഉൾക്കാഴ്ചകളും നവീകരണങ്ങളും",
+      "heading": "ഞങ്ങളുടെ ബ്ലോഗിൽ നിന്ന് ഏറ്റവും പുതിയത്",
+      "paragraph": "ഓരോ വ്യവസായത്തിനുമുള്ള ഫിൽട്രേഷൻ ട്രെൻഡുകൾ, നുറുങ്ങുകൾ, വിദഗ്ധ അഭിപ്രായങ്ങൾ എന്നിവ അറിയുക."
+    },
+    "newsletter": {
+      "eyebrow": "വിവരങ്ങൾ അറിയുക",
+      "heading": "ഞങ്ങളുടെ ന്യൂസ്‌ലെറ്ററിൽ ചേരുക",
+      "paragraph": "പുതിയ ഉൽപ്പന്നങ്ങൾ, പ്രത്യേക ഓഫറുകൾ, കിഴിവുകൾ എന്നിവയുടെ ഏറ്റവും പുതിയ വിവരങ്ങൾ എല്ലാ ആഴ്ചയും നേരിട്ട് നിങ്ങളുടെ ഇൻബോക്സിൽ നേടുക.",
+      "paragraphShort": "പുതിയ വരവുകളും ഓഫറുകളും നേരിട്ട് നിങ്ങളുടെ ഇൻബോക്സിൽ.",
+      "emailLabel": "ഇമെയിൽ വിലാസം",
+      "placeholder": "നിങ്ങളുടെ ഇമെയിൽ വിലാസം നൽകുക",
+      "clearEmail": "ഇമെയിൽ മായ്ക്കുക",
+      "subscribe": "സബ്‌സ്‌ക്രൈബ് ചെയ്യുക",
+      "privacy": "നിങ്ങളുടെ സ്വകാര്യതയെ ഞങ്ങൾ മാനിക്കുന്നു. എപ്പോൾ വേണമെങ്കിലും അൺസബ്‌സ്‌ക്രൈബ് ചെയ്യാം.",
+      "subscribeAlt": "ന്യൂസ്‌ലെറ്റർ സബ്‌സ്‌ക്രൈബ് ചെയ്യുക",
+      "cardHeading": "ഞങ്ങളുടെ സ്റ്റോറിൽ ചേരൂ",
+      "offBadge": "സെയിൽ",
+      "visualCaption": "എല്ലാ ആഴ്ചയും പുതിയ ഓഫറുകൾ",
+      "freeShippingTitle": "സൗജന്യ ഷിപ്പിംഗ്",
+      "freeShippingText": "എല്ലാ ഓർഡറിനും സൗജന്യ ഡെലിവറി, മിനിമം തുകയില്ല.",
+      "secureCheckoutTitle": "സുരക്ഷിത ചെക്ക്ഔട്ട്",
+      "secureCheckoutText": "നിങ്ങളുടെ പേയ്‌മെന്റുകൾ എൻക്രിപ്റ്റ് ചെയ്ത് സംരക്ഷിച്ചിരിക്കുന്നു.",
+      "easyReturnsTitle": "എളുപ്പമുള്ള റിട്ടേണുകൾ",
+      "easyReturnsText": "30 ദിവസത്തിനുള്ളിൽ ബുദ്ധിമുട്ടില്ലാത്ത റിട്ടേണുകൾ.",
+      "exclusiveDiscountsTitle": "എക്സ്ക്ലൂസീവ് ഡിസ്കൗണ്ടുകൾ",
+      "exclusiveDiscountsText": "സബ്‌സ്ക്രൈബർമാർക്ക് മാത്രമുള്ള കൂപ്പൺ കോഡുകളും സെയിലിലേക്ക് നേരത്തെയുള്ള ആക്സസും.",
+      "sending": "സബ്‌സ്‌ക്രൈബ് ചെയ്യുന്നു...",
+      "success": "നന്ദി! നിങ്ങൾ ഇപ്പോൾ ഞങ്ങളുടെ ന്യൂസ്‌ലെറ്റർ സബ്‌സ്‌ക്രൈബ് ചെയ്തു.",
+      "already": "നിങ്ങൾ ഇതിനകം ഞങ്ങളുടെ ന്യൂസ്‌ലെറ്റർ സബ്‌സ്‌ക്രൈബ് ചെയ്തിട്ടുണ്ട്.",
+      "invalid": "ദയവായി സാധുവായ ഇമെയിൽ വിലാസം നൽകുക.",
+      "failed": "ഇപ്പോൾ സബ്‌സ്‌ക്രൈബ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക."
+    },
+    "clients": {
+      "eyebrow": "മുൻനിര ബ്രാൻഡുകളുടെ വിശ്വാസം",
+      "heading": "ഞങ്ങളുടെ ഉപഭോക്താക്കൾ",
+      "paragraph": "ഭക്ഷ്യം, ഫാർമ, ജലം തുടങ്ങിയ മേഖലകളിലെ മുൻനിര സ്ഥാപനങ്ങളുമായി NIRAN പങ്കാളിത്തം പുലർത്തുന്നു— വിജയവും ദീർഘകാല ബന്ധങ്ങളും സൃഷ്ടിക്കുന്ന തെളിയിക്കപ്പെട്ട ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ നൽകുന്നു.",
+      "logoAlt": "ഉപഭോക്തൃ ലോഗോ"
+    },
+    "testimonials": {
+      "eyebrow": "ഉപഭോക്താക്കൾ പറയുന്നു",
+      "heading": "ഞങ്ങളുടെ പങ്കാളികൾ പറയുന്നത്",
+      "paragraph": "യഥാർത്ഥ വിജയം, വിശ്വസനീയ ഫലങ്ങൾ—ഞങ്ങൾ സേവിക്കുന്നവരിൽ നിന്ന് കേൾക്കുക.",
+      "viewAll": "എല്ലാം കാണുക"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "കാർട്ട്",
+      "orderSummary": "ഓർഡർ സംഗ്രഹം",
+      "proceedToCheckout": "ചെക്ക്ഔട്ടിലേക്ക് തുടരുക",
+      "emptyTitle": "നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്",
+      "viewProducts": "ഉൽപ്പന്നങ്ങൾ കാണുക"
+    },
+    "item": {
+      "remove": "നീക്കുക",
+      "removing": "നീക്കുന്നു...",
+      "removeItem": "സാധനം നീക്കുക"
+    },
+    "voucher": {
+      "placeholderDiscount": "കിഴിവ് വൗച്ചർ",
+      "placeholderEnter": "വൗച്ചർ കോഡ് നൽകുക",
+      "placeholderCode": "കിഴിവ് വൗച്ചർ കോഡ്",
+      "haveVoucher": "വൗച്ചർ ഉണ്ടോ?",
+      "apply": "പ്രയോഗിക്കുക",
+      "applyVoucher": "വൗച്ചർ പ്രയോഗിക്കുക",
+      "checking": "പരിശോധിക്കുന്നു...",
+      "viewAvailableCoupons": "ലഭ്യമായ കൂപ്പണുകൾ കാണുക",
+      "applied": "കൂപ്പൺ {{code}} പ്രയോഗിച്ചു",
+      "remove": "നീക്കുക",
+      "clear": "മായ്ക്കുക"
+    },
+    "summary": {
+      "subtotal": "ഉപമൊത്തം",
+      "shipping": "ഷിപ്പിംഗ്",
+      "free": "സൗജന്യം",
+      "tax": "നികുതി",
+      "discount": "കിഴിവ് ({{code}})",
+      "total": "ആകെ",
+      "note": "ഷിപ്പിംഗും നികുതിയും ചെക്ക്ഔട്ടിൽ കണക്കാക്കും",
+      "pending": "ചെക്ഔട്ടിൽ കണക്കാക്കും"
+    },
+    "delivery": {
+      "checkLabel": "ഡെലിവറിയും GST-യും പരിശോധിക്കുക",
+      "placeholderPincode": "പിൻകോഡ് നൽകുക",
+      "placeholderCheckPincode": "ഡെലിവറി പിൻകോഡ് പരിശോധിക്കുക",
+      "deliveryPincodeLabel": "ഡെലിവറി പിൻകോഡ്",
+      "checking": "പരിശോധിക്കുന്നു...",
+      "check": "പരിശോധിക്കുക",
+      "deliversTo": "{{pinCode}}-ലേക്ക് ഡെലിവറി",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " ഏകദേശം {{days}} ദിവസത്തിനുള്ളിൽ",
+      "intraNote": "CGST + SGST ബാധകം (സ്റ്റോറിന്റെ അതേ സംസ്ഥാനം).",
+      "interNote": "IGST ബാധകം (മറ്റൊരു സംസ്ഥാനം).",
+      "exportNote": "GST ഇല്ല (ഇന്ത്യക്ക് പുറത്ത് ഡെലിവറി).",
+      "defaultNote": "GST വിഭജനം (CGST + SGST അല്ലെങ്കിൽ IGST) ചെക്ക്ഔട്ടിൽ നിങ്ങളുടെ വിലാസത്തിൽ നിന്ന് സ്ഥിരീകരിക്കും.",
+      "invalidPincode": "സാധുവായ 6 അക്ക പിൻകോഡ് നൽകുക.",
+      "checkFailed": "ഇപ്പോൾ ഡെലിവറി പരിശോധിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "notDeliverable": "ഈ പിൻകോഡിലേക്ക് ഡെലിവറി ഇല്ല.",
+      "cannotDeliverHere": "ഇവിടെ ഡെലിവറി സാധ്യമല്ല",
+      "genericBlocked": "ചില സാധനങ്ങൾ ഈ വിലാസത്തിലേക്ക് ഡെലിവർ ചെയ്യാനാവില്ല."
+    },
+    "address": {
+      "firstName": "പേരിന്റെ ആദ്യഭാഗം",
+      "lastName": "പേരിന്റെ അവസാനഭാഗം",
+      "streetAddress": "തെരുവ് വിലാസം",
+      "houseStreetPlaceholder": "വീട്ടു നമ്പറും തെരുവിന്റെ പേരും",
+      "aptPlaceholder": "അപ്പാർട്ട്‌മെന്റ്, സ്യൂട്ട്, യൂണിറ്റ് മുതലായവ.",
+      "townCity": "പട്ടണം / നഗരം",
+      "stateCounty": "സംസ്ഥാനം / ജില്ല",
+      "postcodeZip": "പിൻകോഡ് / ZIP",
+      "phone": "ഫോൺ",
+      "emailAddress": "ഇമെയിൽ വിലാസം",
+      "default": "ഡിഫോൾട്ട്",
+      "cancel": "റദ്ദാക്കുക",
+      "addNewAddress": "പുതിയ വിലാസം ചേർക്കുക",
+      "addNewAddressShort": "+ പുതിയ വിലാസം ചേർക്കുക",
+      "required": "ആവശ്യമാണ്",
+      "edit": "എഡിറ്റ് ചെയ്യുക"
+    },
+    "payment": {
+      "cod": "ക്യാഷ് ഓൺ ഡെലിവറി",
+      "codSub": "ഓർഡർ എത്തുമ്പോൾ പണമടയ്ക്കുക.",
+      "online": "ഓൺലൈനായി പണമടയ്ക്കുക",
+      "onlineSub": "Razorpay വഴി UPI, കാർഡുകൾ, നെറ്റ്ബാങ്കിംഗ്, വാലറ്റുകൾ."
+    },
+    "couponSheet": {
+      "title": "കൂപ്പൺ പ്രയോഗിക്കുക",
+      "cartTotal": "കാർട്ട് ആകെ ",
+      "addMore": "ഈ കൂപ്പൺ ഉപയോഗിക്കാൻ ₹{{amount}} കൂടി ചേർക്കുക",
+      "youSave": "ഈ ഓർഡറിൽ നിങ്ങൾ ₹{{amount}} ലാഭിക്കുന്നു",
+      "validTill": "{{date}} വരെ സാധുവാണ്",
+      "applied": "പ്രയോഗിച്ചു",
+      "apply": "പ്രയോഗിക്കുക",
+      "noCoupons": "ഇപ്പോൾ കൂപ്പണുകളൊന്നും ലഭ്യമല്ല.",
+      "close": "അടയ്ക്കുക",
+      "minOrder": "കുറഞ്ഞ ഓർഡർ ₹{{amount}}",
+      "maxDiscount": "പരമാവധി കിഴിവ് ₹{{amount}}",
+      "percentOff": "{{value}}% കിഴിവ്",
+      "amountOff": "₹{{value}} കിഴിവ്"
+    },
+    "checkout": {
+      "title": "ചെക്ക്ഔട്ട്",
+      "stepShipping": "ഷിപ്പിംഗ്",
+      "stepPayment": "പേയ്‌മെന്റ്",
+      "stepReview": "അവലോകനം",
+      "stepComplete": "പൂർത്തിയായി",
+      "stepOf": "ഘട്ടം {{current}} / {{total}} · ",
+      "step1Title": "01. ഷിപ്പിംഗ് വിലാസം",
+      "step2Title": "02. പേയ്‌മെന്റ് രീതി",
+      "step3Title": "03. ഓർഡർ അവലോകനം",
+      "backToCart": "കാർട്ടിലേക്ക് മടങ്ങുക",
+      "saving": "സേവ് ചെയ്യുന്നു...",
+      "continue": "തുടരുക",
+      "back": "പിന്നോട്ട്",
+      "qty": "അളവ്: {{qty}}",
+      "processing": "പ്രോസസ്സ് ചെയ്യുന്നു...",
+      "retryPayment": "വീണ്ടും പണമടയ്ക്കുക",
+      "placingOrder": "ഓർഡർ നൽകുന്നു...",
+      "placeOrder": "ഓർഡർ നൽകുക",
+      "orderPlacedSuccess": "ഓർഡർ വിജയകരമായി നൽകി 🎉",
+      "orderConfirmedText": "നിങ്ങളുടെ ഓർഡർ സ്ഥിരീകരിച്ചു, ഉടൻ ഡെലിവർ ചെയ്യും.",
+      "orderIdLabel": "ഓർഡർ ID",
+      "totalPaidLabel": "ആകെ അടച്ചത്",
+      "estimatedDeliveryLabel": "കണക്കാക്കിയ ഡെലിവറി",
+      "estimatedDeliveryValue": "3 - 5 ദിവസം",
+      "downloadInvoice": "ഇൻവോയ്സ് ഡൗൺലോഡ് ചെയ്യുക",
+      "continueShopping": "ഷോപ്പിംഗ് തുടരുക",
+      "addressRequired": "വിലാസം ആവശ്യമാണ്",
+      "fillAllAddressFields": "തുടരാൻ വിലാസത്തിലെ ആവശ്യമായ എല്ലാ ഫീൽഡുകളും പൂരിപ്പിക്കുക.",
+      "selectOrAddAddress": "ഒരു ഷിപ്പിംഗ് വിലാസം തിരഞ്ഞെടുക്കുകയോ ചേർക്കുകയോ ചെയ്യുക.",
+      "selectAddress": "ഒരു ഷിപ്പിംഗ് വിലാസം തിരഞ്ഞെടുക്കുക."
+    },
+    "errors": {
+      "couldNotUpdateQty": "അളവ് അപ്ഡേറ്റ് ചെയ്യാനായില്ല",
+      "couldNotRemoveItem": "സാധനം നീക്കാനായില്ല",
+      "tryAgain": "വീണ്ടും ശ്രമിക്കുക.",
+      "couldNotSaveAddress": "വിലാസം സേവ് ചെയ്യാനായില്ല",
+      "couldNotAddAddress": "വിലാസം ചേർക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "couponRemoved": "കൂപ്പൺ നീക്കി",
+      "couponRemovedMinBill": "കൂപ്പൺ നീക്കി - കാർട്ട് ആകെ ഇപ്പോൾ കുറഞ്ഞ ബില്ലിൽ താഴെയാണ്.",
+      "orderFailed": "ഓർഡർ പരാജയപ്പെട്ടു",
+      "orderNotPlaced": "ഓർഡർ നൽകാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "paymentCancelled": "പേയ്‌മെന്റ് റദ്ദാക്കി",
+      "paymentCancelledDetail": "നിങ്ങളുടെ ഓർഡർ നൽകി, പേയ്‌മെന്റിനായി കാത്തിരിക്കുന്നു. ഓർഡർ വിശദാംശങ്ങളിലേക്ക് കൊണ്ടുപോകുന്നു.",
+      "paymentFailed": "പേയ്‌മെന്റ് പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.",
+      "couldNotLoadGateway": "പേയ്‌മെന്റ് ഗേറ്റ്‌വേ ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+      "couldNotStartPayment": "പേയ്‌മെന്റ് ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "paymentVerificationFailed": "പേയ്‌മെന്റ് സ്ഥിരീകരണം പരാജയപ്പെട്ടു. തുക കുറച്ചെങ്കിൽ സപ്പോർട്ടിനെ ബന്ധപ്പെടുക."
+    },
+    "coupon": {
+      "enterCode": "കൂപ്പൺ കോഡ് നൽകുക.",
+      "notFound": "കൂപ്പൺ കോഡ് കണ്ടെത്തിയില്ല.",
+      "notActiveYet": "ഈ കൂപ്പൺ ഇതുവരെ സജീവമല്ല.",
+      "expired": "ഈ കൂപ്പണിന്റെ കാലാവധി കഴിഞ്ഞു.",
+      "addMoreToUse": "ഈ കൂപ്പൺ ഉപയോഗിക്കാൻ ₹{{minBill}} അല്ലെങ്കിൽ അതിൽ കൂടുതൽ മൂല്യമുള്ള സാധനങ്ങൾ ചേർക്കുക.",
+      "validateFailed": "കൂപ്പൺ സാധൂകരിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "cannotBeUsed": "ഈ കൂപ്പൺ ഈ ഓർഡറിൽ ഉപയോഗിക്കാനാവില്ല.",
+      "notApplicable": "ഈ കൂപ്പൺ നിങ്ങളുടെ കാർട്ടിലെ ഉൽപ്പന്നങ്ങൾക്ക് ബാധകമല്ല."
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "വാങ്ങൽ ഓർഡറുകൾ",
+    "status": {
+      "placed": "നൽകി",
+      "orderPlaced": "ഓർഡർ നൽകി",
+      "processing": "പ്രോസസ്സ് ചെയ്യുന്നു",
+      "shipped": "അയച്ചു",
+      "outForDelivery": "ഡെലിവറിക്കായി പുറപ്പെട്ടു",
+      "delivered": "ഡെലിവർ ചെയ്തു",
+      "cancelled": "റദ്ദാക്കി",
+      "returnRequested": "റിട്ടേൺ അഭ്യർത്ഥിച്ചു",
+      "returnApproved": "റിട്ടേൺ അംഗീകരിച്ചു",
+      "returnRejected": "റിട്ടേൺ നിരസിച്ചു",
+      "returned": "തിരികെ നൽകി",
+      "refund": "റീഫണ്ട്",
+      "pending": "തീർപ്പാക്കാനുണ്ട്",
+      "failed": "പരാജയപ്പെട്ടു",
+      "completed": "പൂർത്തിയായി"
+    },
+    "list": {
+      "title": "എന്റെ ഓർഡറുകൾ",
+      "heading": "വാങ്ങൽ ഓർഡറുകൾ",
+      "subtitle": "ഞങ്ങളുടെ പക്കൽ നൽകിയ എല്ലാ ഓർഡറുകളും ട്രാക്ക് ചെയ്ത് റിവ്യൂ ചെയ്യുക.",
+      "pleaseLogin": "നിങ്ങളുടെ ഓർഡറുകൾ കാണാൻ ലോഗിൻ ചെയ്യുക",
+      "login": "ലോഗിൻ",
+      "orderId": "ഓർഡർ ID",
+      "orderDate": "ഓർഡർ തീയതി",
+      "payment": "പേയ്‌മെന്റ്",
+      "totalAmount": "ആകെ തുക",
+      "viewDetails": "വിശദാംശങ്ങൾ കാണുക",
+      "noOrdersYet": "നിങ്ങൾ ഇതുവരെ ഓർഡറുകളൊന്നും നൽകിയിട്ടില്ല",
+      "startShopping": "ഷോപ്പിംഗ് തുടങ്ങുക"
+    },
+    "view": {
+      "orderPrefix": "ഓർഡർ {{orderId}}",
+      "orderDetailsTitle": "ഓർഡർ വിവരങ്ങൾ",
+      "placedOn": "{{date}}-ന് ഓർഡർ ചെയ്തു",
+      "orderTrackingTitle": "ഓർഡർ ട്രാക്കിംഗ്",
+      "orderProgress": "ഓർഡർ പുരോഗതി",
+      "itemsOrderedTitle": "ഓർഡർ ചെയ്ത സാധനങ്ങൾ",
+      "qty": "അളവ്: {{qty}}",
+      "returnReasonPrefix": "റിട്ടേൺ കാരണം: ",
+      "requestedOn": "· {{date}}-ന് അഭ്യർത്ഥിച്ചു",
+      "returnItem": "സാധനം തിരികെ നൽകുക",
+      "leftSuffix": " ({{qty}} ബാക്കി)",
+      "rateAndReviewShort": "റേറ്റിംഗും റിവ്യൂവും",
+      "editReview": "റിവ്യൂ എഡിറ്റ് ചെയ്യുക",
+      "youRatedOutOf5": "നിങ്ങൾ 5-ൽ {{rating}} റേറ്റിംഗ് നൽകി",
+      "mediaAttached": "{{count}} ഫോട്ടോകളോ വീഡിയോകളോ ചേർത്തു",
+      "photosVideosWithReturn": "റിട്ടേണിനൊപ്പം അയച്ച ഫോട്ടോകളും വീഡിയോകളും",
+      "openFile": "{{fileName}} തുറക്കുക",
+      "shippingAddressTitle": "ഷിപ്പിംഗ് വിലാസം",
+      "billingAddressTitle": "ബില്ലിംഗ് വിലാസം",
+      "paymentInfoTitle": "പേയ്‌മെന്റ് വിവരങ്ങൾ",
+      "paymentMethod": "പേയ്‌മെന്റ് രീതി",
+      "paymentStatus": "പേയ്‌മെന്റ് നില",
+      "notChargedCancelled": "ചാർജ് ഈടാക്കിയില്ല (ഓർഡർ റദ്ദാക്കി)",
+      "transactionId": "ട്രാൻസാക്ഷൻ ഐഡി",
+      "trackingTitle": "ഷിപ്പ്‌മെന്റ് ട്രാക്കിംഗ്",
+      "trackingNumber": "ട്രാക്കിംഗ് നമ്പർ",
+      "courier": "കൊറിയർ",
+      "estimatedDelivery": "കണക്കാക്കിയ ഡെലിവറി",
+      "viewLabel": "ഷിപ്പിംഗ് ലേബൽ കാണുക",
+      "orderNotesTitle": "ഓർഡർ കുറിപ്പുകൾ",
+      "refundInfoTitle": "റീഫണ്ട് വിവരങ്ങൾ",
+      "refundStatus": "റീഫണ്ട് സ്റ്റാറ്റസ്",
+      "refundAmount": "റീഫണ്ട് തുക",
+      "refundForCancelled": "റദ്ദാക്കിയ ഓർഡറിന്റെ റീഫണ്ട്",
+      "refundForReturned": "തിരികെ നൽകിയ സാധനങ്ങളുടെ റീഫണ്ട്",
+      "itemsTotal": "സാധനങ്ങളുടെ ആകെ",
+      "shippingChargeRefunded": "ഷിപ്പിംഗ് ചാർജ് തിരികെ നൽകി",
+      "amountBeforeDeductions": "കിഴിവുകൾക്ക് മുമ്പുള്ള തുക",
+      "lessPrefix": "കുറവ്: ",
+      "totalDeductions": "ആകെ കിഴിവുകൾ",
+      "finalRefundableAmount": "അന്തിമ റീഫണ്ട് തുക",
+      "amountRefunded": "റീഫണ്ട് ചെയ്ത തുക",
+      "amountKeptBack": "തടഞ്ഞുവെച്ച തുക",
+      "refundReference": "റീഫണ്ട് റഫറൻസ്",
+      "orderTotal": "ഓർഡർ ആകെ",
+      "totalRefunded": "ആകെ തിരികെ നൽകിയത്",
+      "notRefundedFromTotal": "ഓർഡർ ആകെ തുകയിൽ നിന്ന് തിരികെ നൽകിയിട്ടില്ല",
+      "detailsSuffix": " വിശദാംശങ്ങൾ",
+      "cancellationLabel": "റദ്ദാക്കൽ",
+      "noPaymentReceived": "ഈ ഓർഡറിന് പേയ്‌മെന്റ് ലഭിച്ചില്ല, അതിനാൽ തിരികെ നൽകാൻ ഒന്നുമില്ല.",
+      "needHelpTitle": "ഈ ഓർഡറിൽ സഹായം വേണോ?",
+      "paymentNotCompleted": "ഈ ഓർഡറിന്റെ പേയ്‌മെന്റ് പൂർത്തിയായില്ല.",
+      "processing": "പ്രോസസ്സ് ചെയ്യുന്നു...",
+      "retryPayment": "വീണ്ടും പണമടയ്ക്കുക",
+      "canCancelText": "അയയ്ക്കുന്നതുവരെ ഈ ഓർഡർ റദ്ദാക്കാം.",
+      "cancelOrder": "ഓർഡർ റദ്ദാക്കുക",
+      "canReturnText": "{{date}} വരെ ഈ ഓർഡറിലെ സാധനങ്ങൾ തിരികെ നൽകാം.",
+      "returnItems": "സാധനങ്ങൾ തിരികെ നൽകുക",
+      "returnWindowClosedText": "ഈ ഓർഡറിന്റെ റിട്ടേൺ കാലാവധി {{date}}-ന് അവസാനിച്ചു.",
+      "returnInReviewText": "നിങ്ങളുടെ റിട്ടേൺ അഭ്യർത്ഥന പരിശോധിക്കുന്നു. തീരുമാനമായാൽ ഈ പേജ് അപ്ഡേറ്റ് ചെയ്യും.",
+      "orderSummaryTitle": "ഓർഡർ സംഗ്രഹം",
+      "subtotal": "ഉപമൊത്തം",
+      "shipping": "ഷിപ്പിംഗ്",
+      "discount": "ഡിസ്കൗണ്ട്",
+      "taxableValue": "നികുതി ബാധകമായ മൂല്യം (കിഴിവിന് ശേഷം)",
+      "gst": "GST",
+      "total": "ആകെ",
+      "preparingInvoice": "ഇൻവോയ്സ് തയ്യാറാക്കുന്നു...",
+      "downloadInvoice": "ഇൻവോയ്സ് ഡൗൺലോഡ് ചെയ്യുക",
+      "backToMyOrders": "എന്റെ ഓർഡറുകളിലേക്ക് മടങ്ങുക",
+      "pricePart": "വില ₹{{price}}",
+      "couponSharePart": " − കൂപ്പൺ ₹{{amount}}",
+      "taxPart": " + നികുതി ₹{{amount}}",
+      "selectReason": "കാരണം തിരഞ്ഞെടുക്കുക",
+      "dialogs": {
+        "cancelHeader": "ഓർഡർ റദ്ദാക്കുക",
+        "willBeCancelled": "ഓർഡർ {{orderId}} റദ്ദാക്കും. ഇത് പഴയപടിയാക്കാനാവില്ല.",
+        "whyCancelling": "എന്തിനാണ് റദ്ദാക്കുന്നത്?",
+        "anythingElse": "മറ്റെന്തെങ്കിലും അറിയിക്കാനുണ്ടോ? (ഓപ്ഷണൽ)",
+        "paidOnlineRefundPrefix": "നിങ്ങൾ ഓൺലൈനായി പണമടച്ചതിനാൽ ",
+        "paidOnlineRefundSuffix": " റീഫണ്ട് ഈ ഓർഡറിനായി ആരംഭിക്കും.",
+        "noPaymentNoRefund": "ഈ ഓർഡറിന് പേയ്‌മെന്റ് നടത്തിയിട്ടില്ല, അതിനാൽ റീഫണ്ട് ആവശ്യമില്ല.",
+        "keepOrder": "ഓർഡർ നിലനിർത്തുക",
+        "cancelling": "റദ്ദാക്കുന്നു...",
+        "returnHeader": "സാധനം തിരികെ നൽകുക",
+        "itemToReturn": "തിരികെ നൽകേണ്ട സാധനം",
+        "availableSuffix": " ({{qty}} ലഭ്യം)",
+        "orderLabelSmall": "ഓർഡർ {{orderId}}",
+        "ordered": "ഓർഡർ ചെയ്തത്",
+        "alreadyReturnedInReturn": "ഇതിനകം തിരികെ നൽകി / റിട്ടേണിലാണ്",
+        "availableToReturn": "തിരികെ നൽകാൻ ലഭ്യം",
+        "quantityToReturn": "തിരികെ നൽകേണ്ട അളവ്",
+        "reasonForReturn": "തിരികെ നൽകാനുള്ള കാരണം",
+        "pleaseDescribeProblem": "പ്രശ്നം വിവരിക്കുക",
+        "commentOptional": "അഭിപ്രായം (ഓപ്ഷണൽ)",
+        "photosVideosOfItem": "സാധനത്തിന്റെ ഫോട്ടോകളും വീഡിയോകളും (ഓപ്ഷണൽ)",
+        "add": "ചേർക്കുക",
+        "uploading": "അപ്‌ലോഡ് ചെയ്യുന്നു",
+        "showingDamageHelps": "കേടുപാടോ തെറ്റായ സാധനമോ കാണിക്കുന്നത് റിട്ടേൺ വേഗത്തിൽ അംഗീകരിക്കാൻ സഹായിക്കും. പരമാവധി {{max}} ഫയലുകൾ; ഫോട്ടോകൾ 5 MB വരെ, വീഡിയോകൾ 25 MB വരെ.",
+        "estimatedRefund": "കണക്കാക്കിയ റീഫണ്ട്:",
+        "estimatedRefundNote": "(സാധന വിലയും നികുതിയും, കൂപ്പൺ വിഹിതം കുറച്ച്; ഷിപ്പിംഗ് തുക തിരികെ നൽകില്ല). റിട്ടേൺ അംഗീകരിക്കുമ്പോൾ അന്തിമ തുക സ്ഥിരീകരിക്കും.",
+        "close": "അടയ്ക്കുക",
+        "submitting": "സമർപ്പിക്കുന്നു...",
+        "requestReturn": "റിട്ടേൺ അഭ്യർത്ഥിക്കുക",
+        "editYourReview": "നിങ്ങളുടെ റിവ്യൂ എഡിറ്റ് ചെയ്യുക",
+        "rateAndReview": "റേറ്റിംഗും റിവ്യൂവും",
+        "yourRating": "നിങ്ങളുടെ റേറ്റിംഗ്",
+        "starSingular": "{{n}} സ്റ്റാർ",
+        "starPlural": "{{n}} സ്റ്റാറുകൾ",
+        "titleOptional": "തലക്കെട്ട് (ഓപ്ഷണൽ)",
+        "sumItUp": "കുറച്ച് വാക്കുകളിൽ പറയുക",
+        "yourReviewOptional": "നിങ്ങളുടെ റിവ്യൂ (ഓപ്ഷണൽ)",
+        "whatDidYouLike": "നിങ്ങൾക്ക് എന്താണ് ഇഷ്ടപ്പെട്ടത് അല്ലെങ്കിൽ ഇഷ്ടപ്പെടാത്തത്?",
+        "photosVideosOptional": "ഫോട്ടോകളും വീഡിയോകളും (ഓപ്ഷണൽ)",
+        "upToFilesNote": "പരമാവധി {{max}} ഫയലുകൾ. ഫോട്ടോകൾ 5 MB വരെ, വീഡിയോകൾ 25 MB വരെ.",
+        "reviewsCheckedNote": "പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് റിവ്യൂകൾ പരിശോധിക്കും.",
+        "editingSendsApproval": "എഡിറ്റ് ചെയ്താൽ നിങ്ങളുടെ റിവ്യൂ വീണ്ടും അംഗീകാരത്തിനായി പോകും.",
+        "saving": "സേവ് ചെയ്യുന്നു...",
+        "submitReview": "റിവ്യൂ സമർപ്പിക്കുക",
+        "removeFile": "{{fileName}} നീക്കുക"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "അബദ്ധത്തിൽ ഓർഡർ ചെയ്തു",
+      "betterPrice": "മറ്റെവിടെയോ മികച്ച വില കിട്ടി",
+      "tooLong": "ഡെലിവറിക്ക് വളരെയധികം സമയമെടുക്കുന്നു",
+      "changeAddress": "വിലാസമോ പേയ്‌മെന്റ് രീതിയോ മാറ്റണം",
+      "noLongerNeed": "ഇനി ഈ സാധനം ആവശ്യമില്ല",
+      "other": "മറ്റുള്ളവ"
+    },
+    "returnReasons": {
+      "damaged": "സാധനം കേടായതോ തകരാറുള്ളതോ ആണ്",
+      "wrongItem": "തെറ്റായ സാധനം ലഭിച്ചു",
+      "notAsDescribed": "സാധനം വിവരണവുമായി യോജിക്കുന്നില്ല",
+      "arrivedLate": "സാധനം വൈകിയാണ് എത്തിയത്",
+      "qualityNotExpected": "ഗുണനിലവാരം പ്രതീക്ഷിച്ചതുപോലെയല്ല",
+      "other": "മറ്റുള്ളവ"
+    },
+    "reviewState": {
+      "notPublished": "പ്രസിദ്ധീകരിച്ചിട്ടില്ല",
+      "published": "പ്രസിദ്ധീകരിച്ചു",
+      "awaitingApproval": "അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
+    },
+    "ratingWords": {
+      "poor": "മോശം",
+      "fair": "തരക്കേടില്ല",
+      "good": "നല്ലത്",
+      "veryGood": "വളരെ നല്ലത്",
+      "excellent": "മികച്ചത്"
+    },
+    "errors": {
+      "downloadFailed": "ഡൗൺലോഡ് പരാജയപ്പെട്ടു",
+      "couldNotDownloadInvoice": "ഇൻവോയ്സ് ഡൗൺലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "reasonNeeded": "കാരണം ആവശ്യമാണ്",
+      "selectCancelReason": "ഓർഡർ റദ്ദാക്കാനുള്ള കാരണം തിരഞ്ഞെടുക്കുക.",
+      "paymentCancelled": "പേയ്‌മെന്റ് റദ്ദാക്കി. താഴെ വീണ്ടും ശ്രമിക്കാം.",
+      "paymentFailed": "പേയ്‌മെന്റ് പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.",
+      "couldNotLoadGateway": "പേയ്‌മെന്റ് ഗേറ്റ്‌വേ ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+      "couldNotStartPayment": "പേയ്‌മെന്റ് ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "paymentSuccessful": "പേയ്‌മെന്റ് വിജയിച്ചു",
+      "paymentCompletedDetail": "ഓർഡർ {{orderId}}-ന്റെ പേയ്‌മെന്റ് പൂർത്തിയായി.",
+      "paymentVerificationFailed": "പേയ്‌മെന്റ് സ്ഥിരീകരണം പരാജയപ്പെട്ടു. തുക കുറച്ചെങ്കിൽ സപ്പോർട്ടിനെ ബന്ധപ്പെടുക.",
+      "orderCancelled": "ഓർഡർ റദ്ദാക്കി",
+      "orderCancelledDetail": "ഓർഡർ {{orderId}} റദ്ദാക്കി.",
+      "couldNotCancel": "റദ്ദാക്കാനായില്ല",
+      "couldNotCancelOrder": "ഓർഡർ റദ്ദാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "checkQuantity": "അളവ് പരിശോധിക്കുക",
+      "returnQtyRange": "ഈ സാധനത്തിൽ 1 മുതൽ {{max}} വരെ തിരികെ നൽകാം.",
+      "selectReturnReason": "റിട്ടേണിനുള്ള കാരണം തിരഞ്ഞെടുക്കുക.",
+      "commentNeeded": "അഭിപ്രായം ആവശ്യമാണ്",
+      "tellUsMore": "ഈ സാധനം എന്തിനാണ് തിരികെ നൽകുന്നതെന്ന് കുറച്ചുകൂടി പറയുക.",
+      "stillUploading": "ഇപ്പോഴും അപ്‌ലോഡ് ചെയ്യുന്നു",
+      "waitForUploads": "നിങ്ങളുടെ ഫോട്ടോകൾ/വീഡിയോകൾ അപ്‌ലോഡ് ആകുന്നതുവരെ കാത്തിരിക്കുക.",
+      "returnRequested": "റിട്ടേൺ അഭ്യർത്ഥിച്ചു",
+      "returnRequestedDetail": "{{qty}} × {{name}}-ന് റിട്ടേൺ അഭ്യർത്ഥിച്ചു. ഞങ്ങൾ ഉടൻ പരിശോധിക്കും.",
+      "couldNotRequestReturn": "റിട്ടേൺ അഭ്യർത്ഥിക്കാനായില്ല",
+      "couldNotRequestReturnDetail": "റിട്ടേൺ അഭ്യർത്ഥിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "ratingNeeded": "റേറ്റിംഗ് ആവശ്യമാണ്",
+      "chooseStarRating": "ഒരു സ്റ്റാർ റേറ്റിംഗ് തിരഞ്ഞെടുക്കുക.",
+      "reviewUpdated": "റിവ്യൂ അപ്ഡേറ്റ് ചെയ്തു",
+      "thanksForReview": "നിങ്ങളുടെ റിവ്യൂവിന് നന്ദി",
+      "reviewApprovalNote": "അംഗീകരിച്ചുകഴിഞ്ഞാൽ നിങ്ങളുടെ റിവ്യൂ ഉൽപ്പന്ന പേജിൽ കാണാം.",
+      "couldNotSaveReview": "റിവ്യൂ സേവ് ചെയ്യാനായില്ല",
+      "couldNotSaveReviewDetail": "നിങ്ങളുടെ റിവ്യൂ സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "tooManyFiles": "വളരെയധികം ഫയലുകൾ",
+      "maxFilesDetail": "പരമാവധി {{max}} ഫോട്ടോകളോ വീഡിയോകളോ ചേർക്കാം.",
+      "fileNotSupported": "ഫയൽ പിന്തുണയ്ക്കുന്നില്ല",
+      "fileNotSupportedDetail": "{{fileName}}: ഫോട്ടോകളും (JPG, PNG, WEBP, GIF) വീഡിയോകളും (MP4, WEBM, MOV) മാത്രമേ ചേർക്കാനാകൂ.",
+      "fileTooLarge": "ഫയൽ വളരെ വലുതാണ്",
+      "fileTooLargeVideo": "{{fileName}}: വീഡിയോകൾ പരമാവധി 25 MB ആകാം.",
+      "fileTooLargeImage": "{{fileName}}: ഫോട്ടോകൾ പരമാവധി 5 MB ആകാം.",
+      "uploadFailed": "അപ്‌ലോഡ് പരാജയപ്പെട്ടു",
+      "couldNotUploadFile": "{{fileName}} അപ്‌ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
+    }
+  },
+  "about": {
+    "pageTitle": "ഞങ്ങളെക്കുറിച്ച്",
+    "breadcrumbLabel": "ഞങ്ങളെക്കുറിച്ച്",
+    "paragraph1": "{{brand}} ഭക്ഷ്യ-പാനീയ, ഫാർമസ്യൂട്ടിക്കൽ വ്യവസായങ്ങൾക്കായി നൂതന ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ നൽകുന്ന ഒരു പ്രത്യേക ബ്രാൻഡാണ്; ഗുണനിലവാരം, സുരക്ഷ, പ്രകടനം എന്നിവയുടെ ഏറ്റവും ഉയർന്ന മാനദണ്ഡങ്ങൾ പാലിക്കാൻ രൂപകൽപ്പന ചെയ്തത്.",
+    "paragraph2": "1987 മുതൽ ഫിൽട്രേഷനിൽ മുൻനിരയിലുള്ള Fleetguard Filters Private Limited (FFPL)-ന്റെ ശക്തമായ പാരമ്പര്യത്തിന്റെ പിന്തുണയോടെ, നൂതന ഫിൽട്രേഷൻ സാങ്കേതികവിദ്യകൾ വികസിപ്പിക്കുന്നതിൽ മൂന്ന് പതിറ്റാണ്ടിലേറെ നീണ്ട വൈദഗ്ധ്യം NIRAN പ്രയോജനപ്പെടുത്തുന്നു.",
+    "paragraph3": "പൂനെ, മഹാരാഷ്ട്ര ആസ്ഥാനമായ FFPL, Atmus Filtration Technologies (മുമ്പ് Cummins Filtration U.S.A)-മായി ചേർന്ന്, ഓൺ-ഹൈവേ, ഓഫ്-ഹൈവേ ഉപയോഗങ്ങളിൽ OEMs-ന്റെയും ഉപയോക്താക്കളുടെയും വൈവിധ്യമാർന്ന ആവശ്യങ്ങൾക്ക് ലോകോത്തര പരിഹാരങ്ങൾ നൽകുന്നു.",
+    "paragraph4": "ഇപ്പോൾ NIRAN-ലൂടെ, തെളിയിക്കപ്പെട്ട ഈ പരിചയവും മികവിനോടുള്ള പ്രതിബദ്ധതയും പുതിയ വ്യവസായങ്ങളിലേക്ക് വ്യാപിപ്പിക്കുന്നു, നിർണായക ഉപയോഗങ്ങളിൽ വിശ്വസനീയ ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ ഉറപ്പാക്കുന്നു.",
+    "section": {
+      "eyebrow": "ഞങ്ങളുടെ കമ്പനിയെക്കുറിച്ച്",
+      "heading": "സ്മാർട്ട് ഫിൽട്രേഷൻ, തെളിയിക്കപ്പെട്ട ഗുണനിലവാരം, വിശ്വസനീയ സേവനം",
+      "highlight1": "NIRAN ഫിൽട്രേഷനിൽ വ്യവസായ മാനദണ്ഡങ്ങൾ നിശ്ചയിക്കുന്നു",
+      "highlight2": "നിങ്ങളുടെ പുരോഗതി സംരക്ഷിക്കുകയാണ് ഞങ്ങളുടെ ദൗത്യം",
+      "about1Alt": "ഞങ്ങളെക്കുറിച്ച് 1",
+      "about2Alt": "ഞങ്ങളെക്കുറിച്ച് 2",
+      "clientSatisfaction": "ഉപഭോക്തൃ സംതൃപ്തി",
+      "ctaMoreAboutUs": "ഞങ്ങളെക്കുറിച്ച് കൂടുതൽ",
+      "ctaJoinClients": "ലോകമെമ്പാടുമുള്ള ഞങ്ങളുടെ 60000+ സംതൃപ്ത ഉപഭോക്താക്കൾക്കൊപ്പം ചേരുക",
+      "client1Alt": "ഉപഭോക്താവ് 1",
+      "client2Alt": "ഉപഭോക്താവ് 2",
+      "client3Alt": "ഉപഭോക്താവ് 3"
+    },
+    "mission": {
+      "eyebrow": "ഞങ്ങളുടെ മാർഗ്ഗനിർദ്ദേശ തത്വങ്ങൾ",
+      "heading": "ദൗത്യം, കാഴ്ചപ്പാട്, മൂല്യങ്ങൾ",
+      "intro": "ലക്ഷ്യവും തത്വങ്ങളും വഴികാട്ടിയായി, ഗുണനിലവാരം ഉയർത്തുകയും വിശ്വാസം വളർത്തുകയും സുരക്ഷിതവും സുസ്ഥിരവുമായ ലോകത്തിലേക്ക് നയിക്കുകയും ചെയ്യുന്ന ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ ഞങ്ങൾ സൃഷ്ടിക്കുന്നു.",
+      "missionTitle": "ഞങ്ങളുടെ ദൗത്യം",
+      "missionBullets": [
+        "മികച്ച ഫലങ്ങൾക്കായി ജീവനക്കാരുടെ ജോലിക്ക് മുൻഗണന നൽകുക.",
+        "മികച്ച ഉൽപ്പാദനക്ഷമത ഉറപ്പാക്കുക.",
+        "എല്ലാ വിപണികളിലും എപ്പോഴും ഉൽപ്പന്നങ്ങൾ ലഭ്യമാക്കുക.",
+        "ആവശ്യത്തിന് മുന്നേയുള്ളതും വിപണിക്ക് അനുയോജ്യവുമായ സാങ്കേതികവിദ്യ.",
+        "സ്ഥാപന നടത്തിപ്പിന് TOC തത്വങ്ങൾ ഉപയോഗിക്കുക."
+      ],
+      "visionTitle": "ഞങ്ങളുടെ കാഴ്ചപ്പാട്",
+      "visionText": "ലോകോത്തര ഫിൽട്രേഷൻ പരിഹാരങ്ങളുമായി ലാഭകരമായി വളർന്ന് പങ്കാളികൾക്ക് മൂല്യം സൃഷ്ടിക്കുക.",
+      "valuesTitle": "ഞങ്ങളുടെ മൂല്യങ്ങൾ",
+      "valueIntegrityLabel": "സത്യസന്ധത:",
+      "valueIntegrityText": "പറയുന്നത് ചെയ്യുക.",
+      "valueEthicalLabel": "ധാർമ്മിക പെരുമാറ്റം:",
+      "valueEthicalText": "കൈക്കൂലി ഇല്ല.",
+      "valueRespectLabel": "ബഹുമാനം:",
+      "valueRespectText": "മറ്റുള്ളവരോട് നന്നായി പെരുമാറുക."
+    },
+    "why": {
+      "eyebrow": "ഞങ്ങളെ വ്യത്യസ്തരാക്കുന്നത്",
+      "heading": "NIRAN-ന്റെ മേന്മ അറിയുക",
+      "intro": "വിശ്വസനീയ ഫിൽട്രേഷൻ, വ്യക്തിഗത പരിഹാരങ്ങൾ, വിദഗ്ധ സഹായം എന്നിവ അനുഭവിക്കുക — ഗുണനിലവാരം, ചട്ടപാലനം, ദീർഘകാല പങ്കാളിത്തം എന്നിവയ്ക്കായി വ്യവസായ പ്രമുഖർ വിശ്വസിക്കുന്നത്.",
+      "reasons": [
+        {
+          "title": "തെളിയിക്കപ്പെട്ട വൈദഗ്ധ്യം",
+          "text": "അത്യാധുനിക നിർമ്മാണം ഓരോ ഉപകരണത്തെയും കൃത്യതയുടെ മാനദണ്ഡമാക്കുന്നു."
+        },
+        {
+          "title": "ഇഷ്ടാനുസൃത പരിഹാരങ്ങൾ",
+          "text": "നിങ്ങളുടെ കൃത്യമായ ആവശ്യങ്ങൾക്കനുസരിച്ച് രൂപകൽപ്പന ചെയ്ത സംവിധാനങ്ങൾ."
+        },
+        {
+          "title": "വിട്ടുവീഴ്ചയില്ലാത്ത ഗുണനിലവാരം",
+          "text": "ശുദ്ധി, പ്രകടനം, നിയന്ത്രണ മാനദണ്ഡങ്ങൾ എന്നിവയ്ക്കായി കർശനമായി പരിശോധിച്ചത്."
+        },
+        {
+          "title": "നിരന്തര നവീകരണം",
+          "text": "നിങ്ങളുടെ ആവശ്യങ്ങൾക്കൊപ്പം വളരുന്ന നൂതന ഫിൽട്രേഷൻ പരിഹാരങ്ങൾ നൽകാൻ ഞങ്ങൾ R&D-യിൽ നിക്ഷേപിക്കുന്നു."
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "കാഴ്ചപ്പാടിന് പിന്നിലെ ഹൃദയങ്ങൾ",
+      "heading": "ലക്ഷ്യത്തിന്റെയും സമർപ്പണത്തിന്റെയും സംഗമം",
+      "intro": "മികവിനായി സമർപ്പിതരായ നവീകർത്താക്കളുടെ കൂട്ടായ്മയാണ് ഞങ്ങൾ; KENDROZ കാഴ്ചപ്പാട് യാഥാർത്ഥ്യമാക്കാൻ കഴിവും മനസ്സും ഒന്നിപ്പിക്കുന്നു.",
+      "photoAlt": "നേതാക്കൾ"
+    },
+    "video": {
+      "kicker": "ഞങ്ങളുടെ പരിഹാരങ്ങൾ പ്രവർത്തനത്തിൽ കാണുക",
+      "heading": "ഞങ്ങളുടെ ഫിൽട്രേഷൻ വൈദഗ്ധ്യം കാണുക",
+      "text": "യഥാർത്ഥ ഉപയോഗങ്ങളിൽ NIRAN ഉൽപ്പന്നങ്ങൾ ഗുണനിലവാരം, സുരക്ഷ, കാര്യക്ഷമത എന്നിവ എങ്ങനെ ഉയർത്തുന്നുവെന്ന് അറിയുക.",
+      "playVideo": "വീഡിയോ പ്ലേ ചെയ്യുക",
+      "close": "അടയ്ക്കുക"
+    },
+    "hero": {
+      "breadcrumbHome": "ഹോം",
+      "breadcrumbAbout": "ഞങ്ങളെക്കുറിച്ച്",
+      "title": "{{brand}}-നെക്കുറിച്ച്",
+      "badgeLabel": "വിശ്വസനീയം",
+      "ratingText": "ലോകമെമ്പാടുമുള്ള 60,000+ ഉപഭോക്താക്കളുടെ റേറ്റിംഗ്",
+      "sectionTitle": "ഫിൽട്രേഷനിലെ മികവിന്റെ എഞ്ചിനീയറിംഗ്",
+      "establishedLabel": "സ്ഥാപിതം",
+      "viewOnMap": "മാപ്പിൽ കാണുക",
+      "infoTitle": "കമ്പനി വിവരങ്ങൾ",
+      "statsYears": "വർഷത്തെ പരിചയം",
+      "statsClients": "സന്തുഷ്ട ഉപഭോക്താക്കൾ",
+      "statsQuality": "ഗുണനിലവാര ഉറപ്പ്",
+      "statsProducts": "ഫിൽട്രേഷൻ ഉൽപ്പന്നങ്ങൾ"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "ഹോം",
+    "breadcrumbContact": "ഞങ്ങളെ ബന്ധപ്പെടുക",
+    "breadcrumbAria": "ബ്രെഡ്ക്രംബ്",
+    "title": "{{brand}}-നെ ബന്ധപ്പെടുക",
+    "subtitle": "ഓർഡറിനെക്കുറിച്ചോ ഞങ്ങളുടെ ഫിൽട്ടറുകളെക്കുറിച്ചോ ചോദ്യമുണ്ടോ? ബന്ധപ്പെടുക, ഞങ്ങളുടെ ടീം ഉടൻ മറുപടി നൽകും.",
+    "formTitle": "ഞങ്ങൾക്ക് സന്ദേശം അയയ്ക്കുക",
+    "buttonText": "സന്ദേശം അയയ്ക്കുക",
+    "sending": "അയയ്ക്കുന്നു...",
+    "infoTitle": "സഹായിക്കാൻ ഞങ്ങളുണ്ട്",
+    "addressLabel": "വിലാസം",
+    "contactNoLabel": "കോൺടാക്റ്റ് നമ്പർ",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "ഇമെയിൽ",
+    "locationLabel": "ലൊക്കേഷൻ",
+    "viewOnMap": "മാപ്പിൽ കാണുക",
+    "businessHours": "പ്രവൃത്തി സമയം",
+    "dayMonFri": "തിങ്കൾ - വെള്ളി",
+    "daySaturday": "ശനിയാഴ്ച",
+    "daySunday": "ഞായറാഴ്ച",
+    "closed": "അടച്ചിരിക്കുന്നു",
+    "storeLocation": "സ്റ്റോർ ലൊക്കേഷൻ",
+    "namePlaceholder": "നിങ്ങളുടെ പേര്",
+    "emailPlaceholder": "ഇമെയിൽ വിലാസം",
+    "phonePlaceholder": "ഫോൺ നമ്പർ",
+    "cityPlaceholder": "നഗരം",
+    "statePlaceholder": "സംസ്ഥാനം",
+    "messagePlaceholder": "സന്ദേശം",
+    "nameLabel": "നിങ്ങളുടെ പേര്",
+    "emailFieldLabel": "ഇമെയിൽ",
+    "phoneLabel": "ഫോൺ നമ്പർ",
+    "cityLabel": "നഗരം",
+    "stateLabel": "സംസ്ഥാനം",
+    "messageLabel": "സന്ദേശം",
+    "johnDoePlaceholder": "രാജേഷ് കുമാർ",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10 അക്ക മൊബൈൽ",
+    "howCanWeHelpPlaceholder": "ഞങ്ങൾക്ക് എങ്ങനെ സഹായിക്കാം?",
+    "somethingWentWrong": "എന്തോ പിശക് സംഭവിച്ചു",
+    "messageSent": "സന്ദേശം അയച്ചു",
+    "thankYouText": "ബന്ധപ്പെട്ടതിന് നന്ദി. ഞങ്ങളുടെ ടീം ഉടൻ മറുപടി നൽകും.",
+    "ok": "ശരി",
+    "failedToSend": "സന്ദേശം അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "fields": {
+      "name": "പേര്",
+      "email": "ഇമെയിൽ",
+      "mobile": "ഫോൺ നമ്പർ",
+      "city": "നഗരം",
+      "state": "സംസ്ഥാനം",
+      "message": "സന്ദേശം"
+    },
+    "errors": {
+      "required": "{{label}} ആവശ്യമാണ്.",
+      "invalidEmail": "സാധുവായ ഇമെയിൽ വിലാസം നൽകുക.",
+      "invalidPhone": "സാധുവായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക.",
+      "minLength": "{{label}} കുറഞ്ഞത് {{length}} അക്ഷരങ്ങൾ വേണം.",
+      "invalid": "{{label}} അസാധുവാണ്."
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "വീണ്ടും സ്വാഗതം",
+      "subtitle": "നിങ്ങളുടെ {{brand}}-ൽ തുടരാനും എല്ലാം ഒരിടത്ത് നിയന്ത്രിക്കാനും സൈൻ ഇൻ ചെയ്യുക.",
+      "emailLabel": "ഇമെയിൽ വിലാസം",
+      "emailPlaceholder": "നിങ്ങളുടെ ഇമെയിലോ യൂസർനെയിമോ നൽകുക",
+      "passwordLabel": "പാസ്‌വേഡ്",
+      "passwordPlaceholder": "നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക",
+      "invalidCredentials": "ഇമെയിലോ പാസ്‌വേഡോ തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.",
+      "rememberMe": "എന്നെ ഓർമ്മിക്കുക",
+      "forgotPassword": "പാസ്‌വേഡ് മറന്നോ?",
+      "signIn": "സൈൻ ഇൻ",
+      "orContinueWith": "അല്ലെങ്കിൽ ഇതുവഴി തുടരുക",
+      "noAccount": "അക്കൗണ്ട് ഇല്ലേ? ",
+      "signUp": "സൈൻ അപ്പ്"
+    },
+    "register": {
+      "createAccount": "അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+      "subtitle": "ഇന്നുതന്നെ {{brand}}-ൽ ചേരുക, എല്ലാം ഒരിടത്ത് നിയന്ത്രിക്കുക.",
+      "firstNameLabel": "പേരിന്റെ ആദ്യഭാഗം",
+      "firstNamePlaceholder": "പേരിന്റെ ആദ്യഭാഗം",
+      "lastNameLabel": "പേരിന്റെ അവസാനഭാഗം",
+      "lastNamePlaceholder": "കുടുംബപ്പേര്",
+      "emailLabel": "ഇമെയിൽ വിലാസം",
+      "emailPlaceholder": "നിങ്ങളുടെ ഇമെയിൽ വിലാസം നൽകുക",
+      "mobileLabel": "മൊബൈൽ നമ്പർ",
+      "mobilePlaceholder": "നിങ്ങളുടെ മൊബൈൽ നമ്പർ നൽകുക",
+      "passwordLabel": "പാസ്‌വേഡ്",
+      "passwordPlaceholder": "ഒരു പാസ്‌വേഡ് സൃഷ്ടിക്കുക",
+      "confirmPasswordLabel": "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
+      "confirmPasswordPlaceholder": "നിങ്ങളുടെ പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
+      "passwordMismatch": "പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "passwordWeak": "പാസ്‌വേഡ് എല്ലാ നിബന്ധനകളും പാലിക്കുന്നില്ല.",
+      "criteriaNumber": "കുറഞ്ഞത് ഒരു അക്കം",
+      "agreeTermsPrefix": "ഞാൻ അംഗീകരിക്കുന്നു: ",
+      "termsOfService": "സേവന നിബന്ധനകൾ",
+      "agreeTermsMiddle": " ഒപ്പം ",
+      "privacyPolicy": "സ്വകാര്യതാ നയം",
+      "createAccountBtn": "അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+      "orContinueWith": "അല്ലെങ്കിൽ ഇതുവഴി തുടരുക",
+      "signUpWithGoogle": "Google ഉപയോഗിച്ച് സൈൻ അപ്പ് ചെയ്യുക",
+      "alreadyHaveAccount": "ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ? ",
+      "signIn": "സൈൻ ഇൻ"
+    },
+    "forgotPass": {
+      "sendCode": "കോഡ് അയയ്ക്കുക",
+      "waitBeforeResend": "മറ്റൊരു കോഡ് ആവശ്യപ്പെടുന്നതിന് മുമ്പ് ഒരു മിനിറ്റ് കാത്തിരിക്കുക.",
+      "sendFailed": "ഇമെയിൽ അയയ്ക്കാനായില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
+      "genericError": "എന്തോ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.",
+      "title": "പാസ്‌വേഡ് മറന്നു",
+      "subtitle": "നിങ്ങളുടെ ഇമെയിൽ നൽകുക, പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യാൻ ഞങ്ങൾ ഒരു കോഡ് അയയ്ക്കും",
+      "otpSentSuccess": "നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത ഇമെയിലിലേക്ക് OTP വിജയകരമായി അയച്ചു.",
+      "cancel": "റദ്ദാക്കുക",
+      "recoverPassword": "എന്റെ പാസ്‌വേഡ് വീണ്ടെടുക്കുക"
+    },
+    "resetPass": {
+      "codeExpired": "ഈ കോഡിന്റെ കാലാവധി കഴിഞ്ഞു. പുതിയത് ആവശ്യപ്പെടുക.",
+      "tooManyAttempts": "വളരെയധികം തെറ്റായ ശ്രമങ്ങൾ. പുതിയ കോഡ് ആവശ്യപ്പെടുക.",
+      "resendCode": "കോഡ് വീണ്ടും അയയ്ക്കുക",
+      "verifyCode": "കോഡ് പരിശോധിക്കുക",
+      "savePassword": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക",
+      "title": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക",
+      "enterCode": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യാൻ {{email}}-ലേക്ക് അയച്ച കോഡ് നൽകുക.",
+      "enterNewPassword": "നിങ്ങളുടെ പുതിയ പാസ്‌വേഡ് നൽകുക.",
+      "otpLabel": "OTP",
+      "otpInvalid": "OTP തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.",
+      "otpVerified": "OTP വിജയകരമായി പരിശോധിച്ചു.",
+      "newPasswordLabel": "പുതിയ പാസ്‌വേഡ്",
+      "newPasswordPlaceholder": "നിങ്ങളുടെ പുതിയ പാസ്‌വേഡ് നൽകുക",
+      "criteriaLowercase": "കുറഞ്ഞത് ഒരു ചെറിയ അക്ഷരം",
+      "criteriaUppercase": "കുറഞ്ഞത് ഒരു വലിയ അക്ഷരം",
+      "criteriaSpecialChar": "കുറഞ്ഞത് ഒരു പ്രത്യേക അക്ഷരം",
+      "criteriaLength": "കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. എല്ലാ അവകാശങ്ങളും സംരക്ഷിതം."
+    },
+    "dialogs": {
+      "passwordResetTitle": "പാസ്‌വേഡ് റീസെറ്റ്",
+      "passwordResetLine1": "നിങ്ങളുടെ പാസ്‌വേഡ് മാറ്റി. പുതിയ പാസ്‌വേഡ് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.",
+      "registrationSuccessTitle": "രജിസ്ട്രേഷൻ വിജയിച്ചു!",
+      "registrationSuccessLine1": "നിങ്ങളുടെ അക്കൗണ്ട് വിജയകരമായി സൃഷ്ടിച്ചു.",
+      "registrationSuccessLine2": "ഇപ്പോൾ നിങ്ങളുടെ വിവരങ്ങൾ ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യാം.",
+      "goToSignIn": "സൈൻ ഇന്നിലേക്ക് പോകുക",
+      "accountNotFoundTitle": "അക്കൗണ്ട് കണ്ടെത്തിയില്ല",
+      "accountNotFoundLine1": "ഈ ഇമെയിൽ ഇതുവരെ രജിസ്റ്റർ ചെയ്തിട്ടില്ല.",
+      "accountNotFoundLine2": "അക്കൗണ്ട് സൃഷ്ടിച്ച് തുടങ്ങാൻ സൈൻ അപ്പ് ചെയ്യുക.",
+      "createAccount": "അക്കൗണ്ട് സൃഷ്ടിക്കുക",
+      "accountExistsTitle": "അക്കൗണ്ട് ഇതിനകം ഉണ്ട്",
+      "accountExistsLine1": "ഈ ഇമെയിലോ മൊബൈൽ നമ്പറോ ഉള്ള ഒരു അക്കൗണ്ട് ഇതിനകം ഉണ്ട്.",
+      "accountExistsLine2": "തുടരാൻ സൈൻ ഇൻ ചെയ്യുക.",
+      "registrationFailedTitle": "രജിസ്ട്രേഷൻ പരാജയപ്പെട്ടു",
+      "registrationFailedLine1": "രജിസ്ട്രേഷനിടെ എന്തോ പിശക് സംഭവിച്ചു.",
+      "registrationFailedLine2": "വീണ്ടും ശ്രമിക്കുക.",
+      "tryAgain": "വീണ്ടും ശ്രമിക്കുക"
+    },
+    "google": {
+      "signInWithGoogle": "Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "വിഷ്‌ലിസ്റ്റ്",
+    "sale": "സെയിൽ",
+    "offSuffix": "% കിഴിവ്",
+    "removing": "നീക്കുന്നു...",
+    "removeFromWishlist": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കുക",
+    "remove": "നീക്കുക",
+    "removeAriaLabel": "{{name}} വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കുക",
+    "removeTitle": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കുക",
+    "ratedOutOf5": "5-ൽ {{rating}} റേറ്റിംഗ്",
+    "adding": "ചേർക്കുന്നു...",
+    "addToCart": "കാർട്ടിൽ ചേർക്കുക",
+    "empty": {
+      "title": "നിങ്ങളുടെ വിഷ്‌ലിസ്റ്റ് ശൂന്യമാണ്",
+      "message": "നിങ്ങൾ ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല.",
+      "continueShopping": "ഷോപ്പിംഗ് തുടരുക"
+    },
+    "addedToCart": "കാർട്ടിൽ ചേർത്തു",
+    "addedToCartDetail": "{{name}} നിങ്ങളുടെ കാർട്ടിൽ ചേർത്തു.",
+    "failed": "പരാജയപ്പെട്ടു",
+    "failedToAddToCart": "കാർട്ടിൽ ചേർക്കാനായില്ല.",
+    "success": "വിജയം",
+    "removedFromWishlist": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കി.",
+    "error": "പിശക്",
+    "failedToRemove": "വിഷ്‌ലിസ്റ്റിൽ നിന്ന് സാധനം നീക്കാനായില്ല."
+  },
+  "legal": {
+    "lastUpdated": "അവസാനം അപ്ഡേറ്റ് ചെയ്തത്: {{date}}",
+    "onThisPage": "ഈ പേജിൽ",
+    "legalLabel": "നിയമപരം",
+    "faqs": {
+      "title": "പതിവ് ചോദ്യങ്ങൾ",
+      "sections": [
+        {
+          "heading": "ഈ പ്ലാറ്റ്ഫോം എന്താണ്?",
+          "blocks": {
+            "0": "ഓൺലൈനായി ഉൽപ്പന്നങ്ങൾ ബ്രൗസ് ചെയ്യാനും തിരയാനും വാങ്ങാനും സഹായിക്കുന്ന ഒരു ഇ-കൊമേഴ്സ് പരിഹാരമാണ് ഞങ്ങളുടെ പ്ലാറ്റ്ഫോം. സുരക്ഷിതമായ പേയ്‌മെന്റും വിശ്വസനീയമായ ഡെലിവറിയും ഉള്ള സുഗമമായ ഷോപ്പിംഗ് അനുഭവം നൽകാൻ ഞങ്ങൾ ശ്രമിക്കുന്നു."
+          }
+        },
+        {
+          "heading": "ഞാൻ എങ്ങനെ അക്കൗണ്ട് സൃഷ്ടിക്കും?",
+          "blocks": {
+            "0": "ഏത് പേജിന്റെയും മുകളിൽ വലതുവശത്തുള്ള \"Sign Up\" ബട്ടൺ ക്ലിക്ക് ചെയ്ത് അക്കൗണ്ട് സൃഷ്ടിക്കാം. നിങ്ങളുടെ പേര്, ഇമെയിൽ വിലാസം, സുരക്ഷിതമായ പാസ്‌വേഡ് എന്നിവ നൽകണം. രജിസ്റ്റർ ചെയ്ത ശേഷം ലോഗിൻ ചെയ്ത് ഓർഡറുകൾ, വിഷ്‌ലിസ്റ്റ്, പ്രൊഫൈൽ എന്നിവ നിയന്ത്രിക്കാം."
+          }
+        },
+        {
+          "heading": "ഞാൻ എങ്ങനെ ഓർഡർ നൽകും?",
+          "blocks": {
+            "0": "ഓർഡർ നൽകാൻ:",
+            "1": {
+              "items": {
+                "0": "വാങ്ങാൻ ആഗ്രഹിക്കുന്ന ഉൽപ്പന്നം ബ്രൗസ് ചെയ്യുക അല്ലെങ്കിൽ തിരയുക",
+                "1": "\"Add to Cart\" അല്ലെങ്കിൽ \"Buy Now\" ക്ലിക്ക് ചെയ്യുക",
+                "2": "നിങ്ങളുടെ കാർട്ട് പരിശോധിച്ച് ചെക്ക്ഔട്ടിലേക്ക് തുടരുക",
+                "3": "നിങ്ങളുടെ ഷിപ്പിംഗ് വിലാസവും പേയ്‌മെന്റ് വിവരങ്ങളും നൽകുക",
+                "4": "നിങ്ങളുടെ ഓർഡർ സ്ഥിരീകരിക്കുക — ഇമെയിൽ സ്ഥിരീകരണം ലഭിക്കും"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ഏതെല്ലാം പേയ്‌മെന്റ് രീതികൾ സ്വീകരിക്കും?",
+          "blocks": {
+            "0": "ഞങ്ങൾ താഴെ പറയുന്ന പേയ്‌മെന്റ് രീതികൾ സ്വീകരിക്കുന്നു:",
+            "1": {
+              "items": {
+                "0": "ക്രെഡിറ്റ്, ഡെബിറ്റ് കാർഡുകൾ (Visa, MasterCard, RuPay)",
+                "1": "നെറ്റ് ബാങ്കിംഗ്",
+                "2": "UPI (Google Pay, PhonePe, Paytm) വഴി",
+                "3": "വാലറ്റുകൾ (Paytm, Amazon Pay)",
+                "4": "ക്യാഷ് ഓൺ ഡെലിവറി (തിരഞ്ഞെടുത്ത ഓർഡറുകൾക്ക്)"
+              }
+            },
+            "2": "എല്ലാ പേയ്‌മെന്റുകളും വിശ്വസനീയമായ മൂന്നാം കക്ഷി പേയ്‌മെന്റ് ഗേറ്റ്‌വേകൾ വഴി സുരക്ഷിതമായി പ്രോസസ്സ് ചെയ്യുന്നു."
+          }
+        },
+        {
+          "heading": "എന്റെ ഓർഡർ എങ്ങനെ ട്രാക്ക് ചെയ്യാം?",
+          "blocks": {
+            "0": "ഓർഡർ അയച്ചുകഴിഞ്ഞാൽ ഇമെയിലിലൂടെയും SMS-ലൂടെയും ട്രാക്കിംഗ് നമ്പർ ലഭിക്കും. ഡെലിവറി നില തത്സമയം അറിയാൻ ഈ നമ്പർ ഞങ്ങളുടെ \"Track Order\" പേജിലോ കൊറിയറിന്റെ വെബ്സൈറ്റിലോ ഉപയോഗിക്കാം."
+          }
+        },
+        {
+          "heading": "നിങ്ങളുടെ റിട്ടേൺ, റീഫണ്ട് നയം എന്താണ്?",
+          "blocks": {
+            "0": "യോഗ്യമായ സാധനങ്ങൾക്ക് ഡെലിവറിയിൽ നിന്ന് 7 ദിവസത്തിനുള്ളിൽ എളുപ്പമുള്ള റിട്ടേൺ നയം ഉണ്ട്. റിട്ടേൺ ആരംഭിക്കാൻ:",
+            "1": {
+              "items": {
+                "0": "നിങ്ങളുടെ അക്കൗണ്ടിൽ ലോഗിൻ ചെയ്ത് \"My Orders\"-ലേക്ക് പോകുക",
+                "1": "തിരികെ നൽകേണ്ട സാധനം തിരഞ്ഞെടുത്ത് കാരണം തിരഞ്ഞെടുക്കുക",
+                "2": "പിക്കപ്പ് ഷെഡ്യൂൾ ചെയ്യുക അല്ലെങ്കിൽ അടുത്തുള്ള കൊറിയർ സെന്ററിൽ ഏൽപ്പിക്കുക",
+                "3": "സാധനം ലഭിച്ച് പരിശോധിച്ച ശേഷം 5–7 പ്രവൃത്തി ദിവസങ്ങൾക്കുള്ളിൽ റീഫണ്ട് നൽകും"
+              }
+            }
+          }
+        },
+        {
+          "heading": "എന്റെ വ്യക്തിഗത വിവരങ്ങൾ സുരക്ഷിതമാണോ?",
+          "blocks": {
+            "0": "അതെ. ഡാറ്റ സ്വകാര്യത ഞങ്ങൾ ഗൗരവമായി കാണുന്നു. നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു. മാർക്കറ്റിംഗിനായി നിങ്ങളുടെ ഡാറ്റ മൂന്നാം കക്ഷികൾക്ക് വിൽക്കുകയോ പങ്കിടുകയോ ചെയ്യുന്നില്ല. പൂർണ്ണ വിവരങ്ങൾക്ക് ഞങ്ങളുടെ <a href=\"/privacy-policy\">സ്വകാര്യതാ നയം</a> കാണുക."
+          }
+        },
+        {
+          "heading": "ഞാൻ എങ്ങനെ ഓർഡർ റദ്ദാക്കും?",
+          "blocks": {
+            "0": "ഓർഡർ അയയ്ക്കുന്നതിന് മുമ്പ് അക്കൗണ്ടിലെ \"My Orders\"-ൽ പോയി റദ്ദാക്കാം. ഇതിനകം അയച്ചെങ്കിൽ, ഡെലിവറിക്കായി കാത്തിരുന്ന് പിന്നീട് റിട്ടേൺ ആരംഭിക്കേണ്ടി വന്നേക്കാം. റദ്ദാക്കിയ ഓർഡറുകളുടെ റീഫണ്ട് 3–5 പ്രവൃത്തി ദിവസങ്ങൾക്കുള്ളിൽ നൽകും."
+          }
+        },
+        {
+          "heading": "ഉപഭോക്തൃ സഹായത്തെ എങ്ങനെ ബന്ധപ്പെടാം?",
+          "blocks": {
+            "0": "ഞങ്ങളുടെ സപ്പോർട്ട് ടീം തിങ്കൾ മുതൽ ശനി വരെ, രാവിലെ 9 – വൈകിട്ട് 6 വരെ ലഭ്യമാണ്. ഇങ്ങനെ ബന്ധപ്പെടാം:",
+            "1": {
+              "items": {
+                "0": "ഇമെയിൽ: support@yourstore.com",
+                "1": "ഫോൺ: +91-XXXXXXXXXX",
+                "2": "ലൈവ് ചാറ്റ്: ഞങ്ങളുടെ വെബ്സൈറ്റിൽ ലഭ്യം",
+                "3": "കോൺടാക്റ്റ് ഫോം: <a href=\"/contacts\">ഞങ്ങളുടെ കോൺടാക്റ്റ് പേജ് സന്ദർശിക്കുക</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "നിങ്ങൾ കിഴിവുകളോ കൂപ്പൺ കോഡുകളോ നൽകുന്നുണ്ടോ?",
+          "blocks": {
+            "0": "അതെ! രജിസ്റ്റർ ചെയ്ത ഉപയോക്താക്കൾക്ക് സീസണൽ കിഴിവുകൾ, ഉത്സവ സെയിലുകൾ, പ്രത്യേക കൂപ്പൺ കോഡുകൾ എന്നിവ ഞങ്ങൾ പതിവായി നൽകുന്നു. പുതിയ ഓഫറുകൾ അറിയാൻ ന്യൂസ്‌ലെറ്റർ സബ്‌സ്‌ക്രൈബ് ചെയ്യുക അല്ലെങ്കിൽ സോഷ്യൽ മീഡിയയിൽ ഫോളോ ചെയ്യുക."
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "സ്വകാര്യതാ നയം",
+      "sections": [
+        {
+          "heading": "ആമുഖം",
+          "blocks": {
+            "0": "[Your Store Name]-ലേക്ക് (\"ഞങ്ങൾ\", \"ഞങ്ങളുടെ\") സ്വാഗതം. നിങ്ങളുടെ സ്വകാര്യതയെ ഞങ്ങൾ മാനിക്കുകയും വ്യക്തിഗത ഡാറ്റ സംരക്ഷിക്കാൻ പ്രതിജ്ഞാബദ്ധരാകുകയും ചെയ്യുന്നു. നിങ്ങൾ ഞങ്ങളുടെ വെബ്സൈറ്റ് [yourstore.com] സന്ദർശിക്കുമ്പോഴോ സേവനങ്ങൾ ഉപയോഗിക്കുമ്പോഴോ വാങ്ങുമ്പോഴോ (ഒന്നിച്ച്, \"സേവനങ്ങൾ\") നിങ്ങളുടെ വിവരങ്ങൾ എങ്ങനെ ശേഖരിക്കുന്നു, ഉപയോഗിക്കുന്നു, വെളിപ്പെടുത്തുന്നു, സംരക്ഷിക്കുന്നു എന്ന് ഈ സ്വകാര്യതാ നയം വിശദീകരിക്കുന്നു.",
+            "1": "ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കുന്നതിലൂടെ, ഈ നയപ്രകാരം വിവരങ്ങൾ ശേഖരിക്കുന്നതിനും ഉപയോഗിക്കുന്നതിനും നിങ്ങൾ സമ്മതിക്കുന്നു. സമ്മതമല്ലെങ്കിൽ, ദയവായി ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കരുത്."
+          }
+        },
+        {
+          "heading": "ഞങ്ങൾ ശേഖരിക്കുന്ന വിവരങ്ങൾ",
+          "blocks": {
+            "0": "നിങ്ങൾക്ക് സേവനങ്ങൾ നൽകാനും മെച്ചപ്പെടുത്താനും വിവിധ ആവശ്യങ്ങൾക്കായി പല തരത്തിലുള്ള വിവരങ്ങൾ ഞങ്ങൾ ശേഖരിക്കുന്നു.",
+            "1": "വ്യക്തിഗത ഡാറ്റ",
+            "2": "ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കുമ്പോൾ, നിങ്ങളെ ബന്ധപ്പെടാനോ തിരിച്ചറിയാനോ ഉപയോഗിക്കാവുന്ന ചില വ്യക്തിഗത തിരിച്ചറിയൽ വിവരങ്ങൾ (\"വ്യക്തിഗത ഡാറ്റ\") നൽകാൻ ആവശ്യപ്പെട്ടേക്കാം. ഇതിൽ ഉൾപ്പെടാം, എന്നാൽ ഇവയിൽ മാത്രം ഒതുങ്ങുന്നില്ല:",
+            "3": {
+              "items": {
+                "0": "ഇമെയിൽ വിലാസം",
+                "1": "പേരും കുടുംബപ്പേരും",
+                "2": "ഫോൺ നമ്പർ",
+                "3": "വിലാസം, സംസ്ഥാനം, പ്രവിശ്യ, ZIP/പിൻ കോഡ്, നഗരം",
+                "4": "കുക്കികളും ഉപയോഗ ഡാറ്റയും",
+                "5": "പേയ്‌മെന്റ് വിവരങ്ങൾ (മൂന്നാം കക്ഷി ദാതാക്കൾ വഴി സുരക്ഷിതമായി പ്രോസസ്സ് ചെയ്യുന്നു)"
+              }
+            },
+            "4": "ഉപയോഗ ഡാറ്റ",
+            "5": "നിങ്ങൾ ഞങ്ങളുടെ വെബ്സൈറ്റ് സന്ദർശിക്കുമ്പോഴോ മൊബൈൽ ഉപകരണം വഴി സേവനം ഉപയോഗിക്കുമ്പോഴോ നിങ്ങളുടെ ബ്രൗസർ അയയ്ക്കുന്ന വിവരങ്ങളും ഞങ്ങൾ ശേഖരിച്ചേക്കാം (\"ഉപയോഗ ഡാറ്റ\")."
+          }
+        },
+        {
+          "heading": "നിങ്ങളുടെ ഡാറ്റ ഞങ്ങൾ എങ്ങനെ ഉപയോഗിക്കുന്നു",
+          "blocks": {
+            "0": "ശേഖരിച്ച ഡാറ്റ ഞങ്ങൾ വിവിധ ആവശ്യങ്ങൾക്ക് ഉപയോഗിക്കുന്നു:",
+            "1": {
+              "items": {
+                "0": "ഞങ്ങളുടെ സേവനം നൽകാനും നിലനിർത്താനും",
+                "1": "ഞങ്ങളുടെ സേവനത്തിലെ മാറ്റങ്ങളെക്കുറിച്ച് അറിയിക്കാൻ",
+                "2": "ഇന്ററാക്ടീവ് സവിശേഷതകളിൽ പങ്കെടുക്കാൻ അനുവദിക്കാൻ",
+                "3": "ഉപഭോക്തൃ സഹായം നൽകാൻ",
+                "4": "ഞങ്ങളുടെ സേവനം മെച്ചപ്പെടുത്താൻ വിശകലനമോ വിലപ്പെട്ട വിവരങ്ങളോ ശേഖരിക്കാൻ",
+                "5": "ഞങ്ങളുടെ സേവനത്തിന്റെ ഉപയോഗം നിരീക്ഷിക്കാൻ",
+                "6": "സാങ്കേതിക പ്രശ്നങ്ങൾ കണ്ടെത്താനും തടയാനും പരിഹരിക്കാനും",
+                "7": "പേയ്‌മെന്റുകൾ പ്രോസസ്സ് ചെയ്യാനും ഓർഡറുകൾ പൂർത്തിയാക്കാനും"
+              }
+            }
+          }
+        },
+        {
+          "heading": "പ്രോസസ്സിംഗിനുള്ള നിയമപരമായ അടിസ്ഥാനം (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "നിങ്ങൾ യൂറോപ്യൻ യൂണിയൻ / ഇന്ത്യ / കാലിഫോർണിയയിൽ നിന്നാണെങ്കിൽ, ഈ സ്വകാര്യതാ നയത്തിൽ വിവരിച്ച വ്യക്തിഗത വിവരങ്ങൾ ശേഖരിക്കാനും ഉപയോഗിക്കാനുമുള്ള ഞങ്ങളുടെ നിയമപരമായ അടിസ്ഥാനം ഞങ്ങൾ ശേഖരിക്കുന്ന ഡാറ്റയെയും അത് ശേഖരിക്കുന്ന സാഹചര്യത്തെയും ആശ്രയിച്ചിരിക്കുന്നു.",
+            "1": "ഞങ്ങൾ നിങ്ങളുടെ വ്യക്തിഗത ഡാറ്റ പ്രോസസ്സ് ചെയ്തേക്കാം, കാരണം:",
+            "2": {
+              "items": {
+                "0": "നിങ്ങളുമായുള്ള കരാർ നിറവേറ്റേണ്ടതുണ്ട് (ഉദാ. ഉൽപ്പന്നങ്ങൾ എത്തിക്കാൻ)",
+                "1": "നിങ്ങൾ ഞങ്ങൾക്ക് അനുമതി നൽകിയിട്ടുണ്ട്",
+                "2": "ഈ പ്രോസസ്സിംഗ് ഞങ്ങളുടെ നിയമാനുസൃത താൽപ്പര്യത്തിലാണ്, നിങ്ങളുടെ അവകാശങ്ങൾ അതിനെ മറികടക്കുന്നില്ല",
+                "3": "നിയമം പാലിക്കാൻ"
+              }
+            }
+          }
+        },
+        {
+          "heading": "നിങ്ങളുടെ അവകാശങ്ങൾ",
+          "blocks": {
+            "0": "നിങ്ങൾക്ക് അവകാശമുണ്ട്:",
+            "1": {
+              "items": {
+                "0": "നിങ്ങളെക്കുറിച്ച് ഞങ്ങളുടെ പക്കലുള്ള വിവരങ്ങൾ കാണാനും പുതുക്കാനും ഇല്ലാതാക്കാനും",
+                "1": "പ്രോസസ്സിംഗിനെ എതിർക്കാൻ",
+                "2": "പ്രോസസ്സിംഗ് പരിമിതപ്പെടുത്താൻ അഭ്യർത്ഥിക്കാൻ",
+                "3": "ഡാറ്റ പോർട്ടബിലിറ്റി അഭ്യർത്ഥിക്കാൻ",
+                "4": "ഏത് സമയത്തും സമ്മതം പിൻവലിക്കാൻ"
+              }
+            },
+            "2": "ഈ അവകാശങ്ങൾ വിനിയോഗിക്കാൻ [privacy@yourstore.com]-ൽ ബന്ധപ്പെടുക."
+          }
+        },
+        {
+          "heading": "ഡാറ്റ സൂക്ഷിക്കൽ",
+          "blocks": {
+            "0": "ഈ സ്വകാര്യതാ നയത്തിൽ പറഞ്ഞ ആവശ്യങ്ങൾക്ക് ആവശ്യമുള്ളിടത്തോളം കാലം മാത്രമേ നിങ്ങളുടെ വ്യക്തിഗത ഡാറ്റ സൂക്ഷിക്കൂ. ഞങ്ങളുടെ നിയമപരമായ ബാധ്യതകൾ പാലിക്കാൻ ആവശ്യമായ അളവിൽ അത് സൂക്ഷിക്കുകയും ഉപയോഗിക്കുകയും ചെയ്യും."
+          }
+        },
+        {
+          "heading": "കുട്ടികളുടെ സ്വകാര്യത",
+          "blocks": {
+            "0": "ഞങ്ങളുടെ സേവനം 18 വയസ്സിന് താഴെയുള്ളവർക്കുള്ളതല്ല (\"കുട്ടികൾ\"). 18 വയസ്സിന് താഴെയുള്ള ആരിൽ നിന്നും വ്യക്തിഗത തിരിച്ചറിയൽ വിവരങ്ങൾ ഞങ്ങൾ അറിഞ്ഞുകൊണ്ട് ശേഖരിക്കുന്നില്ല."
+          }
+        },
+        {
+          "heading": "ഈ സ്വകാര്യതാ നയത്തിലെ മാറ്റങ്ങൾ",
+          "blocks": {
+            "0": "ഞങ്ങൾ ഇടയ്ക്കിടെ സ്വകാര്യതാ നയം അപ്ഡേറ്റ് ചെയ്തേക്കാം. പുതിയ നയം ഈ പേജിൽ പ്രസിദ്ധീകരിച്ച് \"അവസാനം അപ്ഡേറ്റ് ചെയ്തത്\" തീയതി മാറ്റി മാറ്റങ്ങൾ അറിയിക്കും."
+          }
+        },
+        {
+          "heading": "ഞങ്ങളെ ബന്ധപ്പെടുക",
+          "blocks": {
+            "0": "ഈ സ്വകാര്യതാ നയത്തെക്കുറിച്ച് ചോദ്യങ്ങളുണ്ടെങ്കിൽ, ദയവായി ബന്ധപ്പെടുക:",
+            "1": {
+              "items": {
+                "0": "ഇമെയിൽ വഴി: privacy@yourstore.com",
+                "1": "ഈ പേജ് സന്ദർശിച്ച്: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "നിബന്ധനകളും വ്യവസ്ഥകളും",
+      "sections": [
+        {
+          "heading": "ആമുഖം",
+          "blocks": {
+            "0": "[Your Store Name]-ലേക്ക് (\"ഞങ്ങൾ\", \"ഞങ്ങളുടെ\") സ്വാഗതം. ഞങ്ങളുടെ വെബ്സൈറ്റ് [yourstore.com], അനുബന്ധ സേവനങ്ങൾ (ഒന്നിച്ച്, \"സേവനങ്ങൾ\") എന്നിവ ഉപയോഗിക്കുന്നതിലൂടെ ഈ നിബന്ധനകളും വ്യവസ്ഥകളും പാലിക്കാൻ നിങ്ങൾ സമ്മതിക്കുന്നു. പ്ലാറ്റ്ഫോം ഉപയോഗിക്കുന്നതിന് മുമ്പ് ശ്രദ്ധാപൂർവ്വം വായിക്കുക.",
+            "1": "ഈ നിബന്ധനകളുടെ ഏതെങ്കിലും ഭാഗത്തോട് യോജിക്കുന്നില്ലെങ്കിൽ, ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കരുത്."
+          }
+        },
+        {
+          "heading": "യോഗ്യത",
+          "blocks": {
+            "0": "ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കാൻ നിങ്ങൾ:",
+            "1": {
+              "items": {
+                "0": "കുറഞ്ഞത് 18 വയസ്സ് ഉണ്ടായിരിക്കണം, അല്ലെങ്കിൽ മാതാപിതാക്കളുടെ/രക്ഷിതാവിന്റെ സമ്മതം വേണം",
+                "1": "കൃത്യവും പൂർണ്ണവുമായ രജിസ്ട്രേഷൻ വിവരങ്ങൾ നൽകണം",
+                "2": "ബാധകമായ നിയമങ്ങൾ പ്രകാരം ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കുന്നതിൽ നിന്ന് വിലക്കപ്പെട്ടിരിക്കരുത്"
+              }
+            },
+            "2": "ഞങ്ങളുടെ സേവനങ്ങൾ ഉപയോഗിക്കുന്നതിലൂടെ, എല്ലാ യോഗ്യതാ മാനദണ്ഡങ്ങളും പാലിക്കുന്നുവെന്ന് നിങ്ങൾ ഉറപ്പ് നൽകുന്നു."
+          }
+        },
+        {
+          "heading": "അക്കൗണ്ട് ഉത്തരവാദിത്തങ്ങൾ",
+          "blocks": {
+            "0": "ഞങ്ങളോടൊപ്പം അക്കൗണ്ട് സൃഷ്ടിക്കുമ്പോൾ, നിങ്ങൾ ഉത്തരവാദിയാണ്:",
+            "1": {
+              "items": {
+                "0": "നിങ്ങളുടെ അക്കൗണ്ട് ലോഗിൻ വിവരങ്ങൾ രഹസ്യമായി സൂക്ഷിക്കൽ",
+                "1": "നിങ്ങളുടെ അക്കൗണ്ടിൽ നടക്കുന്ന എല്ലാ പ്രവർത്തനങ്ങളും",
+                "2": "അനധികൃത പ്രവേശനമോ ലംഘനമോ ഉണ്ടായാൽ ഉടൻ ഞങ്ങളെ അറിയിക്കൽ",
+                "3": "നിങ്ങളുടെ അക്കൗണ്ട് വിവരങ്ങൾ കൃത്യവും പുതുക്കിയതുമാണെന്ന് ഉറപ്പാക്കൽ"
+              }
+            },
+            "2": "ഈ നിബന്ധനകൾ ലംഘിക്കുന്ന അക്കൗണ്ടുകൾ താൽക്കാലികമായി നിർത്താനോ അവസാനിപ്പിക്കാനോ ഞങ്ങൾക്ക് അവകാശമുണ്ട്."
+          }
+        },
+        {
+          "heading": "ഉൽപ്പന്നങ്ങളും വിലയും",
+          "blocks": {
+            "0": "എല്ലാ ഉൽപ്പന്ന വിവരണങ്ങളും ചിത്രങ്ങളും വിലകളും മുന്നറിയിപ്പില്ലാതെ മാറാം. കൃത്യമായ വിവരങ്ങൾ കാണിക്കാൻ എല്ലാ ശ്രമവും നടത്തുന്നു, എന്നിരുന്നാലും:",
+            "1": {
+              "items": {
+                "0": "ഡിസ്‌പ്ലേ ക്രമീകരണങ്ങൾ കാരണം നിറങ്ങളും രൂപവും വ്യത്യാസപ്പെടാം",
+                "1": "വിലകൾ ഇന്ത്യൻ രൂപയിലാണ് (INR); മറ്റൊന്ന് പറയാത്ത പക്ഷം ബാധകമായ നികുതികൾ ഉൾപ്പെടുന്നു",
+                "2": "ടൈപ്പിംഗ് പിശക് മൂലം തെറ്റായ വിലയിൽ നൽകിയ ഓർഡറുകൾ റദ്ദാക്കാൻ ഞങ്ങൾക്ക് അവകാശമുണ്ട്",
+                "3": "ഉൽപ്പന്ന ലഭ്യത ഉറപ്പില്ല, മുന്നറിയിപ്പില്ലാതെ മാറാം"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ഓർഡറുകളും പേയ്‌മെന്റുകളും",
+          "blocks": {
+            "0": "ഓർഡർ നൽകുന്നതിലൂടെ നിങ്ങൾ സമ്മതിക്കുന്നു:",
+            "1": {
+              "items": {
+                "0": "തിരഞ്ഞെടുത്ത പേയ്‌മെന്റ് രീതിയിൽ നിന്ന് മൊത്തം ഓർഡർ തുക ഈടാക്കാൻ ഞങ്ങൾക്ക് അനുമതി നൽകുന്നു",
+                "1": "നൽകിയ എല്ലാ പേയ്‌മെന്റ് വിവരങ്ങളും കൃത്യവും നിങ്ങളുടേതുമാണ്",
+                "2": "ഞങ്ങളുടെ വിവേചനാധികാരത്തിൽ ഏത് ഓർഡറും റദ്ദാക്കുകയോ നിരസിക്കുകയോ ചെയ്യാം",
+                "3": "ഓർഡർ സ്ഥിരീകരണം ഉൽപ്പന്ന ലഭ്യത ഉറപ്പ് നൽകുന്നില്ല"
+              }
+            },
+            "2": "പേയ്‌മെന്റ് മൂന്നാം കക്ഷി പേയ്‌മെന്റ് ഗേറ്റ്‌വേകൾ വഴി സുരക്ഷിതമായി പ്രോസസ്സ് ചെയ്യുന്നു. നിങ്ങളുടെ കാർഡ് വിവരങ്ങൾ ഞങ്ങളുടെ സെർവറുകളിൽ സൂക്ഷിക്കുന്നില്ല."
+          }
+        },
+        {
+          "heading": "ഷിപ്പിംഗും ഡെലിവറിയും",
+          "blocks": {
+            "0": "കണക്കാക്കിയ സമയത്തിനുള്ളിൽ ഓർഡറുകൾ എത്തിക്കാൻ ഞങ്ങൾ ശ്രമിക്കുന്നു. എന്നിരുന്നാലും:",
+            "1": {
+              "items": {
+                "0": "ഡെലിവറി സമയം കണക്കുകൾ മാത്രമാണ്, ഉറപ്പല്ല",
+                "1": "അപ്രതീക്ഷിത സാഹചര്യങ്ങൾ (കാലാവസ്ഥ, സമരം മുതലായവ) മൂലമുള്ള കാലതാമസം ഞങ്ങളുടെ നിയന്ത്രണത്തിലല്ല",
+                "2": "ഷിപ്പിംഗ് കാരിയറിന് കൈമാറുന്നതോടെ നഷ്ട സാധ്യതയും ഉടമസ്ഥതയും നിങ്ങൾക്ക് കൈമാറും",
+                "3": "കൃത്യമായ ഷിപ്പിംഗ് വിവരങ്ങൾ നൽകേണ്ടത് നിങ്ങളുടെ ഉത്തരവാദിത്തമാണ്"
+              }
+            }
+          }
+        },
+        {
+          "heading": "റിട്ടേണും റീഫണ്ടും",
+          "blocks": {
+            "0": "ഞങ്ങളുടെ റിട്ടേൺ, റീഫണ്ട് നയം നിശ്ചിത റിട്ടേൺ കാലയളവിനുള്ളിലെ യോഗ്യമായ സാധനങ്ങൾക്ക് ബാധകമാണ്. പൂർണ്ണ വിവരങ്ങൾക്ക് റിട്ടേൺ നയം കാണുക. പ്രധാന കാര്യങ്ങൾ:",
+            "1": {
+              "items": {
+                "0": "സാധനങ്ങൾ ടാഗുകളോടെ യഥാർത്ഥ അവസ്ഥയിലായിരിക്കണം",
+                "1": "ചില ഉൽപ്പന്ന വിഭാഗങ്ങൾ (ഉദാ. നശിക്കുന്നവ, ഡിജിറ്റൽ സാധനങ്ങൾ) തിരികെ നൽകാനാവില്ല",
+                "2": "റീഫണ്ട് യഥാർത്ഥ പേയ്‌മെന്റ് രീതിയിലേക്ക് ക്രെഡിറ്റ് ചെയ്യും",
+                "3": "റീഫണ്ട് പ്രോസസ്സിംഗ് സമയം 5–7 പ്രവൃത്തി ദിവസങ്ങൾ"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ബൗദ്ധിക സ്വത്ത്",
+          "blocks": {
+            "0": "ഈ വെബ്സൈറ്റിലെ ടെക്സ്റ്റ്, ഗ്രാഫിക്സ്, ലോഗോകൾ, ഐക്കണുകൾ, ചിത്രങ്ങൾ, ഓഡിയോ ക്ലിപ്പുകൾ, സോഫ്റ്റ്‌വെയർ എന്നിവ ഉൾപ്പെടെ (ഇവയിൽ മാത്രം ഒതുങ്ങാതെ) എല്ലാ ഉള്ളടക്കവും [Your Store Name]-ന്റെയോ അതിന്റെ ഉള്ളടക്ക ദാതാക്കളുടെയോ സ്വത്താണ്, ബാധകമായ ബൗദ്ധിക സ്വത്ത് നിയമങ്ങളാൽ സംരക്ഷിതമാണ്.",
+            "1": "ഞങ്ങളുടെ വ്യക്തമായ രേഖാമൂലമുള്ള അനുമതിയില്ലാതെ ഉള്ളടക്കം പുനർനിർമ്മിക്കാനോ വിതരണം ചെയ്യാനോ അതിൽ നിന്ന് വ്യുൽപ്പന്ന സൃഷ്ടികൾ ഉണ്ടാക്കാനോ പാടില്ല."
+          }
+        },
+        {
+          "heading": "ബാധ്യതയുടെ പരിധി",
+          "blocks": {
+            "0": "നിയമം അനുവദിക്കുന്ന പരമാവധി പരിധി വരെ, [Your Store Name] താഴെ പറയുന്നവയ്ക്ക് ബാധ്യസ്ഥരായിരിക്കില്ല:",
+            "1": {
+              "items": {
+                "0": "ഏതെങ്കിലും പരോക്ഷമോ ആകസ്മികമോ അനന്തരഫലമോ ആയ നഷ്ടങ്ങൾ",
+                "1": "ലാഭം, ഡാറ്റ, ബിസിനസ് അവസരങ്ങൾ എന്നിവയുടെ നഷ്ടം",
+                "2": "നിങ്ങളുടെ ഡാറ്റയിലേക്കുള്ള അനധികൃത പ്രവേശനമോ മാറ്റമോ മൂലമുള്ള നഷ്ടങ്ങൾ",
+                "3": "ഞങ്ങളുടെ പ്ലാറ്റ്ഫോമിൽ ലിങ്ക് ചെയ്ത ഏതെങ്കിലും മൂന്നാം കക്ഷി ഉള്ളടക്കമോ സേവനങ്ങളോ"
+              }
+            }
+          }
+        },
+        {
+          "heading": "ബാധകമായ നിയമം",
+          "blocks": {
+            "0": "ഈ നിബന്ധനകളും വ്യവസ്ഥകളും ഇന്ത്യയിലെ നിയമങ്ങൾക്കനുസൃതമായി നിയന്ത്രിക്കപ്പെടുകയും വ്യാഖ്യാനിക്കപ്പെടുകയും ചെയ്യുന്നു. ഇവയുടെ കീഴിൽ ഉണ്ടാകുന്ന ഏത് തർക്കവും [Your City], ഇന്ത്യയിലെ കോടതികളുടെ പ്രത്യേക അധികാരപരിധിക്ക് വിധേയമായിരിക്കും."
+          }
+        },
+        {
+          "heading": "ഈ നിബന്ധനകളിലെ മാറ്റങ്ങൾ",
+          "blocks": {
+            "0": "ഈ നിബന്ധനകളും വ്യവസ്ഥകളും എപ്പോൾ വേണമെങ്കിലും അപ്ഡേറ്റ് ചെയ്യാനോ മാറ്റാനോ ഞങ്ങൾക്ക് അവകാശമുണ്ട്. ഈ പേജിൽ പ്രസിദ്ധീകരിക്കുന്ന ഉടൻ മാറ്റങ്ങൾ പ്രാബല്യത്തിൽ വരും. മാറ്റങ്ങൾക്ക് ശേഷവും സേവനങ്ങൾ ഉപയോഗിക്കുന്നത് പുതുക്കിയ നിബന്ധനകൾ അംഗീകരിച്ചതായി കണക്കാക്കും."
+          }
+        },
+        {
+          "heading": "ഞങ്ങളെ ബന്ധപ്പെടുക",
+          "blocks": {
+            "0": "ഈ നിബന്ധനകളെയും വ്യവസ്ഥകളെയും കുറിച്ച് ചോദ്യങ്ങളുണ്ടെങ്കിൽ, ദയവായി ബന്ധപ്പെടുക:",
+            "1": {
+              "items": {
+                "0": "ഇമെയിൽ വഴി: legal@yourstore.com",
+                "1": "ഈ പേജ് സന്ദർശിച്ച്: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "ഞങ്ങളുടെ ബ്ലോഗ്",
+    "allCategories": "എല്ലാം",
+    "breadcrumbHome": "ഹോം",
+    "breadcrumbBlog": "ബ്ലോഗ്",
+    "readFullArticle": "മുഴുവൻ ലേഖനം വായിക്കുക",
+    "recentPosts": "സമീപകാല പോസ്റ്റുകൾ",
+    "relatedPosts": "ബന്ധപ്പെട്ട പോസ്റ്റുകൾ",
+    "keywords": "കീവേഡുകൾ",
+    "nextArticle": "അടുത്ത ലേഖനം"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "അഭിപ്രായങ്ങൾ",
+    "eyebrow": "ഉപഭോക്താക്കൾ പറയുന്നു",
+    "heading": "ഞങ്ങളുടെ ഉപഭോക്താക്കൾ എന്ത് പറയുന്നു",
+    "paragraph": "ഞങ്ങളോടൊപ്പം ഷോപ്പിംഗ് ചെയ്യുന്നവരുടെ യഥാർത്ഥ അനുഭവങ്ങൾ.",
+    "emptyTitle": "ഇതുവരെ സാക്ഷ്യപത്രങ്ങളൊന്നുമില്ല",
+    "emptyText": "ഉടൻ വീണ്ടും പരിശോധിക്കുക - ഞങ്ങളുടെ ഉപഭോക്താക്കളിൽ നിന്ന് ഞങ്ങൾ എപ്പോഴും പുതിയ അനുഭവങ്ങൾ ശേഖരിച്ചുകൊണ്ടിരിക്കുന്നു."
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "tempDetail": "വിവരണം",
+        "logoImage": "ലോഗോ ചിത്രം",
+        "faviconImage": "ഫാവിക്കോൺ ചിത്രം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "status": "സ്റ്റാറ്റസ്",
+        "statusLabel": "സ്റ്റാറ്റസ്",
+        "sellerState": "വിൽപ്പനക്കാരന്റെ സംസ്ഥാനം",
+        "allowCodPayment": "ക്യാഷ് ഓൺ ഡെലിവറി അനുമതി",
+        "paymentDetail": "പേയ്‌മെന്റ് വിശദാംശം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "വെണ്ടർ ക്രമീകരണം",
+        "Step1": "വെബ് ടെംപ്ലേറ്റ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "തലക്കെട്ട്",
+        "tempDetail": "വിവരണം",
+        "logoImage": "ലോഗോ ചിത്രം",
+        "faviconImage": "ഫാവിക്കോൺ ചിത്രം",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "status": "സ്റ്റാറ്റസ്",
+        "statusLabel": "സ്റ്റാറ്റസ്",
+        "sellerState": "വിൽപ്പനക്കാരന്റെ സംസ്ഥാനം",
+        "allowCodPayment": "ക്യാഷ് ഓൺ ഡെലിവറി അനുമതി",
+        "paymentDetail": "പേയ്‌മെന്റ് വിശദാംശം",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് ചെയ്ത തീയതി",
+        "deleteDate": "ഡിലീറ്റ് ചെയ്ത തീയതി",
+        "createById": "സൃഷ്ടിച്ചയാളുടെ ID",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തയാളുടെ ID",
+        "deleteById": "ഡിലീറ്റ് ചെയ്തയാളുടെ ID",
+        "isDelete": "ഡിലീറ്റ് ചെയ്തതാണോ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "വെണ്ടർ ഡിസൈൻ ക്രമീകരണം",
+        "Step1": "വെബ് ടെംപ്ലേറ്റ് വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "ഐഡി",
+        "name": "ഫീച്ചർ",
+        "description": "വിവരണം",
+        "icon": "ഐക്കൺ",
+        "sortOrder": "ക്രമം",
+        "isActive": "ആക്ടീവ് ആണോ",
+        "vendorId": "വെണ്ടർ",
+        "vendorName": "വെണ്ടർ",
+        "createDate": "സൃഷ്ടിച്ച തീയതി",
+        "updateDate": "അപ്ഡേറ്റ് തീയതി",
+        "deleteDate": "ഇല്ലാതാക്കിയ തീയതി",
+        "createById": "സൃഷ്ടിച്ചത്",
+        "updateById": "അപ്ഡേറ്റ് ചെയ്തത്",
+        "deleteById": "ഇല്ലാതാക്കിയത്",
+        "isDelete": "ഇല്ലാതാക്കി"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "ഇംപോർട്ട് ആക്ഷൻ",
+        "importRemark": "ഇംപോർട്ട് റിമാർക്ക്",
+        "modelname": "ബ്രാൻഡ് ഫീച്ചറുകൾ",
+        "Step1": "ബ്രാൻഡ് ഫീച്ചർ വിവരങ്ങൾ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "ഡെലിവറി ചെലവ് പരിശോധിക്കുക",
+    "placeholder": "പിൻകോഡ് നൽകുക",
+    "checkButton": "പരിശോധിക്കുക",
+    "checking": "പരിശോധിക്കുന്നു...",
+    "invalidPinCode": "ദയവായി സാധുവായ 6 അക്ക പിൻകോഡ് നൽകുക.",
+    "resultAvailable": "ഏകദേശ ഡെലിവറി ചെലവ്: ₹{{amount}}",
+    "unavailable": "ഈ ഉൽപ്പന്നത്തിന് ഇപ്പോൾ ഡെലിവറി ചെലവ് കണക്ക് ലഭ്യമല്ല.",
+    "noSavedAddress": "നിങ്ങൾക്ക് ഇതുവരെ സേവ് ചെയ്ത വിലാസമില്ല.",
+    "addAddressLink": "ഒരു വിലാസം ചേർക്കുക",
+    "addAddressDialogTitle": "വിലാസം ചേർക്കുക",
+    "nameLabel": "മുഴുവൻ പേര്",
+    "mobileLabel": "മൊബൈൽ നമ്പർ",
+    "addressLabel": "വിലാസം",
+    "cityLabel": "നഗരം",
+    "stateLabel": "സംസ്ഥാനം",
+    "pinCodeLabel": "പിൻകോഡ്",
+    "addAddressError": "വിലാസം സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "saving": "സേവ് ചെയ്യുന്നു...",
+    "saveAddress": "വിലാസം സേവ് ചെയ്യുക",
+    "cancel": "റദ്ദാക്കുക",
+    "checkNowButton": "ഇപ്പോൾ പരിശോധിക്കുക",
+    "loadingAddresses": "നിങ്ങളുടെ വിലാസങ്ങൾ ലോഡ് ചെയ്യുന്നു...",
+    "defaultAddress": "സ്ഥിരം",
+    "addNewAddressOption": "പുതിയ വിലാസം ചേർക്കുക",
+    "changeAddress": "വിലാസം മാറ്റുക",
+    "orEnterPinCode": "അല്ലെങ്കിൽ ഒരു പിൻകോഡ് നൽകുക"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  }
+}

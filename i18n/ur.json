@@ -1,0 +1,3567 @@
+{
+  "validators": {
+    "required": "{{field}} ضروری ہے!",
+    "email": "ای میل درست نہیں ہے!",
+    "minlength": "{{field}} میں کم از کم {{length}} حروف ہونے چاہئیں!",
+    "maxlength": "{{field}} میں زیادہ سے زیادہ {{length}} حروف ہونے چاہئیں!",
+    "min": "{{field}} کی کم از کم قدر {{value}} ہے!",
+    "max": "{{field}} کی زیادہ سے زیادہ قدر {{value}} ہے!",
+    "pattern": "{{field}} کا فارمیٹ غلط ہے!",
+    "uniqueNameExists": "{{field}} پہلے سے موجود ہے!",
+    "customValidation": "یہاں آپ کی کسٹم ویلیڈیشن کے لیے کسٹم پیغام ہوگا۔",
+    "sum100": "مجموعہ کی قدر 100 ہونی چاہیے",
+    "compare": "اکاؤنٹ نمبر میل نہیں کھاتا"
+  },
+  "globals": {
+    "emptyMessage": "کوئی ریکارڈ نہیں ملا",
+    "layout": "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown",
+    "report": "{totalRecords} میں سے {first} تا {last} اندراجات دکھائے جا رہے ہیں",
+    "rowsPerPage": "فی صفحہ قطاریں",
+    "headerActions": "کارروائیاں",
+    "backto": "واپس جائیں",
+    "homes": "ہوم",
+    "startDate": "شروع کی تاریخ",
+    "endDate": "آخری تاریخ",
+    "apply": "لاگو کریں",
+    "clear": "صاف کریں",
+    "english": "انگریزی",
+    "hindi": "ہندی",
+    "marathi": "مراٹھی",
+    "next": "اگلا",
+    "add": "شامل کریں",
+    "download": "ڈاؤن لوڈ",
+    "import": "امپورٹ",
+    "reload": "ریفریش",
+    "save": "محفوظ کریں",
+    "yes": "ہاں",
+    "no": "نہیں",
+    "edit": "ترمیم کریں",
+    "previous": "پچھلا",
+    "globalSearch": "تلاش کریں...",
+    "view": "دیکھیں",
+    "allModel": "تمام {{model}}",
+    "panel": "پینل",
+    "resultsfor": "{{model}} کے لیے {{total}} نتائج",
+    "searchfor": "{{model}} تلاش کریں",
+    "addItem": "{{model}} شامل کریں",
+    "nofound": "کوئی {{model}} نہیں ملا",
+    "viewAll": "سب دیکھیں",
+    "total": "کل",
+    "average": "اوسط",
+    "maxNo": "زیادہ سے زیادہ تعداد",
+    "minNo": "کم از کم تعداد",
+    "createdByMe": "میرے ذریعے بنائے گئے",
+    "topUsers": "ٹاپ {{length}} صارفین",
+    "addDialogMsg": "{{model}} شامل ہو گیا",
+    "updateDialogMsg": "{{model}} اپ ڈیٹ ہو گیا",
+    "successfully": "کامیابی سے!",
+    "importDialogMsg": "ریکارڈ کامیابی سے امپورٹ ہو گیا",
+    "importDialogProcessMsg": "ریکارڈ امپورٹ ہو رہا ہے...",
+    "importFile": " فائل امپورٹ کریں",
+    "preview": "پیش نظارہ",
+    "downloadTemplates": "ٹیمپلیٹس ڈاؤن لوڈ کریں",
+    "emptyTemplate": "خالی ٹیمپلیٹ",
+    "sampleTemplate": "نمونہ ٹیمپلیٹ",
+    "syncData": "ڈیٹا سنک کریں",
+    "browseFileToUpload": "اپلوڈ کرنے کے لیے فائل منتخب کریں",
+    "downloadFile": "فائل ڈاؤن لوڈ کریں",
+    "confirmDelete": "کیا آپ واقعی یہ ریکارڈ ڈیلیٹ کرنا چاہتے ہیں؟",
+    "deleteWarning": "یہ عمل واپس نہیں لیا جا سکتا۔",
+    "noKeepIt": "نہیں، رہنے دیں",
+    "yesDelete": "ہاں، ڈیلیٹ کریں",
+    "recordDeleted": "ریکارڈ کامیابی سے ڈیلیٹ ہو گیا",
+    "home": "ہوم",
+    "list": "فہرست",
+    "cart": "کارٹ",
+    "profile": "پروفائل",
+    "settings": "سیٹنگز",
+    "theme": "تھیم",
+    "language": "زبان",
+    "deleteAccount": "اکاؤنٹ ڈیلیٹ کریں",
+    "logout": "لاگ آؤٹ",
+    "choose": "منتخب کریں",
+    "noResults": "کوئی نتیجہ نہیں ملا",
+    "noAttachedFiles": "کوئی منسلک فائل نہیں"
+  },
+  "logins": {
+    "columns": {
+      "fields": {
+        "name": "نام",
+        "password": "پاس ورڈ",
+        "baseClient": "بیس کلائنٹ",
+        "id": "آئی ڈی",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپ ڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والا",
+        "updateById": "اپ ڈیٹ کرنے والا",
+        "deleteById": "حذف کرنے والا",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "faqs": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "answer": "جواب",
+        "type": "قسم",
+        "subType": "ذیلی قسم",
+        "isActive": "کیا فعال",
+        "orderNo": "ترتیب نمبر",
+        "info": "معلومات",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپ ڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والا",
+        "updateById": "اپ ڈیٹ کرنے والا",
+        "deleteById": "حذف کرنے والا",
+        "isDelete": "حذف شدہ",
+        "faqType": "FAQ کی قسم",
+        "faqTypeLabel": "FAQ کی قسم",
+        "sortOrder": "ترتیب",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "FAQ سوال",
+        "Step1": "FAQ تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "otps": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "mobileNo": "موبائل نمبر",
+        "emailId": "ای میل ID",
+        "otpNo": "OTP نمبر",
+        "expiryDate": "میعاد ختم ہونے کی تاریخ",
+        "calendarExpiryDate": "میعاد ختم ہونے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "email": "ای میل",
+        "expiryDateCalendar": "میعاد ختم ہونے کی تاریخ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "OTP",
+        "Step1": "OTP تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "webUsers": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "firstName": "پہلا نام",
+        "lastName": "آخری نام",
+        "emailId": "ای میل ID",
+        "emailVerified": "ای میل تصدیق شدہ",
+        "mobile": "موبائل",
+        "mobileVerified": "موبائل تصدیق شدہ",
+        "password": "پاس ورڈ",
+        "isActive": "فعال",
+        "birthDate": "تاریخ پیدائش",
+        "gender": "جنس",
+        "isAdmin": "ایڈمن ہے",
+        "hasImpersonateAccess": "امپرسونیٹ رسائی ہے",
+        "photoAttachment": "تصویر",
+        "photo": "تصویر",
+        "role": "رول",
+        "roleLabel": "رول",
+        "publish": "شائع کریں",
+        "publishLabel": "شائع کریں",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "lastLogin": "آخری لاگ ان",
+        "appUserId": "ایپ صارف ID",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDatas": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "script": "اسکرپٹ",
+        "scriptType": "اسکرپٹ کی قسم",
+        "scriptTypeLabel": "اسکرپٹ کی قسم",
+        "pageType": "صفحے کی قسم",
+        "roleType": "کردار کی قسم",
+        "roleTypeLabel": "کردار کی قسم",
+        "isCache": "کیا کیش",
+        "isCommonData": "کیا عام ڈیٹا",
+        "tableNames": "ٹیبل کے نام",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "commonDataDefaults": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "script": "اسکرپٹ",
+        "scriptType": "اسکرپٹ کی قسم",
+        "scriptTypeLabel": "اسکرپٹ کی قسم",
+        "pageType": "صفحے کی قسم",
+        "roleType": "کردار کی قسم",
+        "roleTypeLabel": "کردار کی قسم",
+        "isCache": "کیا کیش",
+        "isCommonData": "کیا عام ڈیٹا",
+        "tableNames": "ٹیبل کے نام",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "configurations": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "value": "قدر",
+        "value2": "اضافی معلومات",
+        "value3": "اضافی معلومات 2",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کنفیگریشن",
+        "Step1": "ہوم کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmls": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "roleType": "کردار کی قسم",
+        "roleTypeLabel": "کردار کی قسم",
+        "pageType": "صفحے کی قسم",
+        "html_en": "HTML انگریزی",
+        "html_hi": "HTML ہندی",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contentHtmlDefaults": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "roleType": "کردار کی قسم",
+        "roleTypeLabel": "کردار کی قسم",
+        "pageType": "صفحے کی قسم",
+        "html_en": "HTML انگریزی",
+        "html_hi": "HTML ہندی",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "importDatas": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "fileName": "فائل کا نام",
+        "type": "قسم",
+        "status": "اسٹیٹس",
+        "userId": "صارف ID",
+        "userName": "صارف کا نام",
+        "remark": "تبصرہ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "forgetPasswords": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "expiryDate": "میعاد ختم ہونے کی تاریخ",
+        "secretCode": "خفیہ کوڈ ",
+        "emailId": "ای میل ID",
+        "isActive": "فعال",
+        "appUserId": "ایپ صارف ID",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "expiryDateCalendar": "میعاد ختم ہونے کی تاریخ",
+        "secretCode ": "خفیہ کوڈ ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "پاس ورڈ بھول گئے",
+        "Step1": "پاس ورڈ بھول گئے"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "homes": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "home": "ہوم",
+        "title": "عنوان",
+        "detail": "تفصیل",
+        "description": "تفصیل",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {}
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMappers": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "موضوع",
+        "token": "ٹوکن",
+        "appUserId": "صارف ID",
+        "lastUsedDate": "آخری استعمال کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "lastUsedDateCalendar": "آخری استعمال کی تاریخ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "پش اطلاع میپر",
+        "Step1": "اطلاع"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "billingAddresses": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "firstName": "پہلا نام",
+        "lastName": "آخری نام",
+        "emailId": "ای میل ID",
+        "mobile": "موبائل",
+        "address": "پتہ",
+        "addressLine2": "پتہ لائن 2",
+        "city": "شہر",
+        "state": "ریاست",
+        "district": "ضلع",
+        "pinCode": "پن کوڈ",
+        "isDefaultAddress": "کیا ڈیفالٹ پتہ",
+        "appUserId": "ایپ صارف ID",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "بلنگ پتہ",
+        "Step1": "بلنگ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "productFaqs": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام (انگریزی)",
+        "question": "سوال",
+        "answer": "جواب",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "پروڈکٹ FAQ",
+        "Step1": "پروڈکٹ FAQ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "pushNotificationMessages": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "body": "متن",
+        "imageUrl": "تصویر کا لنک",
+        "jsonData": "JSON ڈیٹا",
+        "sentUserIds": "بھیجے گئے صارفین",
+        "failUserIds": "ناکام صارفین",
+        "isRead": "پڑھا گیا",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "پش اطلاع پیغام",
+        "Step1": "پش اطلاع"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "limitedTimeSales": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "startDate": "آغاز کی تاریخ",
+        "endDate": "اختتامی تاریخ",
+        "sku": "ایس کے یو",
+        "regularPrice": "اصل قیمت",
+        "salePrice": "سیل قیمت",
+        "salePriceFarmer": "کسان کے لیے فروخت قیمت",
+        "upToDiscount": "زیادہ سے زیادہ رعایت",
+        "minQty": "کم از کم مقدار",
+        "minQtyFarmer": "کسان کے لیے کم از کم مقدار",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "startDateCalendar": "آغاز کی تاریخ",
+        "endDateCalendar": "اختتامی تاریخ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "محدود وقت کی سیل",
+        "Step1": "محدود وقت کی سیل"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "coupons": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "couponCode": "کوپن کوڈ",
+        "discountType": "رعایت کی قسم",
+        "discountTypeLabel": "رعایت کی قسم",
+        "discount": "ڈسکاؤنٹ",
+        "minBill": "کم از کم بل",
+        "maxDiscount": "زیادہ سے زیادہ رعایت کی رقم",
+        "validFrom": "کارآمد ہونے کی تاریخ",
+        "validTill": "کارآمد رہنے کی آخری تاریخ",
+        "usageLimit": "استعمال کی حد",
+        "isActive": "فعال",
+        "productLiveId": "متعلقہ پروڈکٹ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "validFromCalendar": "کارآمد ہونے کی تاریخ",
+        "validTillCalendar": "کارآمد رہنے کی آخری تاریخ",
+        "productId": "متعلقہ پروڈکٹ",
+        "productName": "متعلقہ پروڈکٹ",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کوپن",
+        "Step1": "کوپن کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "notifications": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام (انگریزی)",
+        "url": "لنک (URL)",
+        "validFrom": "کارآمد ہونے کی تاریخ",
+        "image": "تصویر",
+        "validTill": "کارآمد رہنے کی آخری تاریخ",
+        "shortDescription": "مختصر تفصیل",
+        "description": "تفصیل",
+        "isActive": "فعال",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "validFromCalendar": "کارآمد ہونے کی تاریخ",
+        "validTillCalendar": "کارآمد رہنے کی آخری تاریخ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "اطلاع",
+        "Step1": "اطلاع کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "categories": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "slug": "سلگ",
+        "icon": "آئیکن",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "isShowHome": "ہوم پیج پر دکھائیں",
+        "categoryId": "مرکزی زمرہ",
+        "categoryName": "مرکزی زمرہ",
+        "isParent": "کیا مرکزی زمرہ",
+        "isActive": "کیا فعال",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کیٹیگری",
+        "Step1": "زمرے کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCategories": "کیٹیگریز",
+      "pageTitle": "زمرے کے مطابق خریدیں",
+      "subtitle": "دیکھنے کے لیے {{count}} زمرے",
+      "subcategories": "{{count}} ذیلی زمرے",
+      "viewProducts": "پروڈکٹس دیکھیں",
+      "emptyTitle": "ابھی کوئی زمرہ نہیں",
+      "emptyText": "جلد دوبارہ دیکھیں - نئے زمرے آ رہے ہیں۔"
+    }
+  },
+  "roles": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "رول",
+        "Step1": "رول"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "roleDetails": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "roleId": "کردار ID",
+        "action": "ایکشن",
+        "hideColumn": "کالم چھپائیں",
+        "status": "اسٹیٹس",
+        "dbStatus": "DB حیثیت",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "actionName": "ایکشن",
+        "hideColumnName": "کالم چھپائیں",
+        "statusName": "اسٹیٹس",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "createById": "بنانے والے کی Id"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کردار کی تفصیل",
+        "Step1": "کردار کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "seos": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "title": "عنوان",
+        "description": "تفصیل",
+        "keyWords": "کلیدی الفاظ",
+        "imageUrl": "تصویر کا URL",
+        "url": "لنک (URL)",
+        "mainUrl": "مین URL",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "SEO",
+        "Step1": "SEO"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "banners": {
+    "columns": {
+      "fields": {
+        "createDate": "بنانے کی تاریخ",
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "subTitle": "ذیلی عنوان",
+        "shortDescription": "مختصر تفصیل",
+        "isActive": "فعال",
+        "image": "تصویر",
+        "description": "تفصیل",
+        "url": "لنک (URL)",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "buttonText": "بٹن کا متن"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "بینر",
+        "Step1": "بینر کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogs": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "slug": "سلگ",
+        "image": "تصویر",
+        "blogDate": "بلاگ کی تاریخ",
+        "blogDateCalendar": "بلاگ کی تاریخ",
+        "isActive": "فعال",
+        "shortDescription": "مختصر تفصیل",
+        "longDescription": "تفصیلی وضاحت",
+        "blogCategoryId": "بلاگ کیٹیگری",
+        "blogCategoryIdName": "بلاگ کیٹیگری",
+        "tags": "ٹیگز",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "blogCategoryName": "بلاگ کیٹیگری",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "بلاگ",
+        "Step1": "بلاگ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "blogCategories": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "slug": "سلگ",
+        "icon": "آئیکن",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "بلاگ زمرہ",
+        "Step1": "زمرے کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "clientCategories": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "isActive": "فعال",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کلائنٹ زمرہ",
+        "Step1": "کلائنٹ زمرے کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "contacts": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "email": "ای میل",
+        "message": "پیغام",
+        "mobile": "موبائل",
+        "state": "ریاست",
+        "city": "شہر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "رابطہ",
+        "Step1": "رابطے کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enquiries": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "email": "ای میل",
+        "mobile": "موبائل",
+        "location": "مقام",
+        "company": "کمپنی کا نام",
+        "role": "رول",
+        "industrieId": "صنعت منتخب کریں",
+        "industrieIdName": "صنعت منتخب کریں",
+        "otherIndusrtri": "دیگر صنعت",
+        "productId": "پروڈکٹ منتخب کریں",
+        "productIdName": "پروڈکٹ منتخب کریں",
+        "description": "تفصیل",
+        "enquiryType": "انکوائری کی قسم",
+        "enquiryTypeLabel": "انکوائری کی قسم",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "industrieName": "صنعت منتخب کریں",
+        "productName": "پروڈکٹ منتخب کریں",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "انکوائری",
+        "Step1": "انکوائری کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "enumDetails": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "uniqueName": "منفرد نام",
+        "name": "نام",
+        "value": "قدر",
+        "section": "سیکشن",
+        "isActive": "فعال",
+        "orderNo": "ترتیب نمبر",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "Enum تفصیل",
+        "Step1": "تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "featureBenefits": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "photo": "تصویر",
+        "isActive": "فعال",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "خصوصیت اور فائدہ",
+        "Step1": "خصوصیت اور فائدہ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "galleries": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "photo": "تصویر",
+        "isActive": "فعال",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "گیلری",
+        "Step1": "گیلری"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "i18n": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "model": "ماڈل",
+        "i18nType": "زبان کی قسم",
+        "i18nTypeLabel": "زبان کی قسم",
+        "propName": "پراپرٹی کا نام",
+        "value": "قدر",
+        "value_Hi": "ہندی قدر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "زبان کا ترجمہ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourClients": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "image": "تصویر",
+        "isActive": "فعال",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "clientCategoryId": "کلائنٹ زمرہ",
+        "clientCategoryName": "کلائنٹ زمرہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "ہمارے کلائنٹ",
+        "Step1": "ہمارے کلائنٹ"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "ourVideos": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "videoLink": "ویڈیو لنک",
+        "isActive": "فعال",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "ہماری ویڈیو",
+        "Step1": "ہماری ویڈیو"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "subscribers": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "email": "ای میل",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "سبسکرائبر",
+        "Step1": "سبسکرائبر"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "testimonials": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "title": "عنوان",
+        "description": "تفصیل",
+        "uploadPhoto": "تصویر اپ لوڈ کریں",
+        "rating": "ریٹنگ",
+        "designation": "عہدہ",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "تاثرات",
+        "Step1": "تعریفی تحریر کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "appUsers": {
+    "columns": {
+      "fields": {
+        "createDate": "بنانے کی تاریخ",
+        "id": "آئی ڈی",
+        "name": "نام",
+        "firstName": "پہلا نام",
+        "lastName": "آخری نام",
+        "mobile": "موبائل",
+        "mobileVerified": "موبائل تصدیق شدہ",
+        "emailId": "ای میل ID",
+        "emailVerified": "ای میل تصدیق شدہ",
+        "password": "پاس ورڈ",
+        "isActive": "فعال",
+        "isAdmin": "ایڈمن ہے",
+        "hasImpersonateAccess": "امپرسونیٹ رسائی ہے",
+        "photoAttachment": "تصویر",
+        "role": "رول",
+        "roleLabel": "رول",
+        "publish": "شائع کریں",
+        "publishLabel": "شائع کریں",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "lastLogin": "آخری لاگ ان",
+        "lastLoginCalendar": "آخری لاگ ان",
+        "defaultLanguage": "ڈیفالٹ زبان",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "email": "ای میل",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "photo": "تصویر",
+        "gender": "جنس",
+        "genderLabel": "جنس",
+        "birthDate": "تاریخ پیدائش",
+        "birthDateCalendar": "تاریخ پیدائش",
+        "roleId": "رول",
+        "roleName": "رول"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "ایپ یوزر",
+        "Step1": "رسائی کی تفصیلات",
+        "Step2": "گاہک کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "carts": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "چیز کا نام ",
+        "productId": "پروڈکٹ ID",
+        "qty": "مقدار",
+        "regularPrice": "اصل قیمت",
+        "salePrice": "سیل قیمت",
+        "couponDiscount": "کوپن رعایت",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "کل GST",
+        "totalAmount": "کل رقم",
+        "appUserId": "ایپ صارف ID",
+        "image": "تصویر",
+        "slug": "سلگ",
+        "minQty": "کم از کم مقدار",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کارٹ",
+        "Step1": "کارٹ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "wishLists": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "productId": "پروڈکٹ ID",
+        "appUserId": "ایپ صارف ID",
+        "slug": "سلگ",
+        "image": "تصویر",
+        "regularPrice": "اصل قیمت",
+        "salePrice": "سیل قیمت",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "وش لسٹ",
+        "Step1": "وش لسٹ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "orderDetails": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "چیز کا نام ",
+        "orderId": "آرڈر ID",
+        "productId": "پروڈکٹ ID",
+        "isRefund": "رقم واپس ہوئی",
+        "qty": "مقدار",
+        "regularPrice": "اصل قیمت",
+        "salePrice": "سیل قیمت",
+        "actualSalePrice": "اصل فروخت قیمت",
+        "wogActualSalePrice": "GST کے بغیر اصل فروخت قیمت",
+        "regularShippingAmount": "شپنگ رقم",
+        "actualShippingAmount": "اصل شپنگ رقم",
+        "couponDiscount": "کوپن رعایت",
+        "refundedAmount": "واپس کی گئی رقم",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "CGST",
+        "totalGst": "کل GST",
+        "totalAmount": "کل رقم",
+        "image": "تصویر",
+        "slug": "سلگ",
+        "minQty": "کم از کم مقدار",
+        "orderStatus": "آرڈر کی حیثیت",
+        "orderStatusLabel": "آرڈر کی حیثیت",
+        "parentSku": "پیرنٹ SKU",
+        "igstAmount": "IGST رقم",
+        "sgstAmount": "SGST رقم",
+        "cgstAmount": "CGST رقم",
+        "totalGstPer": "کل GST %",
+        "gstType": "GST قسم",
+        "gstTypeLabel": "GST قسم",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "returnRequestDate": "واپسی کی درخواست کی تاریخ",
+        "returnRequestDateCalendar": "واپسی کی درخواست کی تاریخ",
+        "returnReason": "واپسی کی وجہ",
+        "returnComment": "واپسی تبصرہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "آرڈر کی تفصیل",
+        "Step1": "آرڈر کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "buyOrders": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "orderId": "آرڈر ID",
+        "orderStatus": "آرڈر کی حیثیت",
+        "orderStatusLabel": "آرڈر کی حیثیت",
+        "orderSubStatus": "آرڈر کی ذیلی حیثیت",
+        "orderSubStatusLabel": "آرڈر کی ذیلی حیثیت",
+        "appUserId": "ایپ صارف ID",
+        "billingName": "بلنگ نام",
+        "billingLastName": "بلنگ آخری نام",
+        "billingEmailId": "بلنگ ای میل",
+        "billingMobile": "بلنگ موبائل",
+        "billingCountry": "بلنگ ملک",
+        "billingCountryLabel": "بلنگ ملک",
+        "billingAddressLine1": "بلنگ پتہ",
+        "billingAddressLine2": "بلنگ پتہ لائن 2",
+        "billingCity": "بلنگ شہر",
+        "billingState": "بلنگ ریاست",
+        "billingPinCode": "بلنگ پن کوڈ",
+        "paymentMethod": "ادائیگی کا طریقہ",
+        "paymentMethodLabel": "ادائیگی کا طریقہ",
+        "transactionId": "ٹرانزیکشن ID",
+        "shippingName": "شپنگ نام",
+        "shippingMobile": "شپنگ موبائل",
+        "shippingCountry": "شپنگ ملک",
+        "shippingCountryLabel": "شپنگ ملک",
+        "shippingAddressLine1": "شپنگ پتہ",
+        "shippingAddressLine2": "شپنگ پتہ لائن 2",
+        "shippingCity": "شپنگ شہر",
+        "shippingState": "شپنگ ریاست",
+        "shippingPinCode": "شپنگ پن کوڈ",
+        "customerProvideNote": "گاہک کا نوٹ",
+        "subTotalAmount": "اشیاء کا ذیلی کل",
+        "couponAmount": "کوپن کی رقم",
+        "shippingAmount": "شپنگ رقم",
+        "totalGstAmount": "GST",
+        "orderTotalAmt": "آرڈر کی کل رقم",
+        "couponId": "کوپن ID",
+        "couponCode": "کوپن کوڈ",
+        "refundNotes": "رقم کی واپسی کے نوٹس",
+        "refundAmount": "ریفنڈ رقم",
+        "refundStatus": "ریفنڈ اسٹیٹس",
+        "isShipToDiffAddr": "کیا دوسرے پتے پر بھیجنا ہے",
+        "adminDiscountAmount": "ایڈمن رعایت کی رقم",
+        "shippingDiscountAmount": "شپنگ رعایت کی رقم",
+        "registerUser": "رجسٹرڈ صارف",
+        "paymentId": "ادائیگی ID",
+        "paymentSignature": "ادائیگی کے دستخط",
+        "paymentStatus": "ادائیگی کی حیثیت",
+        "paymentStatusLabel": "ادائیگی کی حیثیت",
+        "igst": "IGST",
+        "sgst": "SGST",
+        "cgst": "SGST",
+        "reamrk": "تبصرہ",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "خریداری آرڈر",
+        "Step1": "آرڈر کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "products": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "slug": "سلگ",
+        "image": "تصویر",
+        "mainContent": "مرکزی مواد",
+        "featureBenifit": "خصوصیات اور فوائد",
+        "specifiaction": "تفصیلات",
+        "industrieId": "متعلقہ صنعت",
+        "industrieIdName": "متعلقہ صنعت",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "productId": "ملتی جلتی پروڈکٹ",
+        "productIdName": "ملتی جلتی پروڈکٹ",
+        "isActive": "فعال",
+        "brochure": "بروشر",
+        "isParent": "پیرنٹ پروڈکٹ",
+        "variantProductId": "ویرینٹ پروڈکٹ",
+        "variantProductIdName": "ویرینٹ پروڈکٹ",
+        "productFaqId": "FAQ منتخب کریں",
+        "productFaqIdName": "FAQ منتخب کریں",
+        "bannerImage": "بینر تصویر",
+        "orderNo": "ترتیب نمبر",
+        "regularPrice": "اصل قیمت",
+        "salePrice": "سیل قیمت",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "sku": "ایس کے یو",
+        "videos": "ویڈیوز",
+        "size": "سائز",
+        "specifications": "خصوصیات",
+        "shippingAmount": "شپنگ رقم",
+        "sgst": "SGST",
+        "igst": "IGST",
+        "cgst": "CGST",
+        "popularity": "مقبولیت",
+        "rating": "ریٹنگ",
+        "categoryId": "کیٹیگری IDs",
+        "productStatus": "پروڈکٹ اسٹیٹس",
+        "productStatusLabel": "پروڈکٹ اسٹیٹس",
+        "relatedProduct": "متعلقہ پروڈکٹ",
+        "minQty": "کم از کم مقدار",
+        "productFaqName": "پروڈکٹ FAQs",
+        "deliveredData": "ڈیلیورڈ ڈیٹا",
+        "totalDeliverProduct": "کل ڈیلیور شدہ پروڈکٹ",
+        "variableLabel": "ویری ایبل لیبل",
+        "variableValue": "ویری ایبل ویلیو",
+        "parentSku": "پیرنٹ SKU",
+        "comment": "تبصرہ",
+        "isLimitedSale": "محدود فروخت",
+        "endDate": "اختتامی تاریخ",
+        "endDateCalendar": "اختتامی تاریخ",
+        "brandId": "برانڈ",
+        "isShowHome": "ہوم پیج پر دکھائیں",
+        "categoryName": "کیٹیگری IDs",
+        "brandName": "برانڈ",
+        "collectionId": "کلیکشن",
+        "collectionName": "کلیکشن",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "delegate_AppUser_Id": "نمائندہ صارف",
+        "delegate_AppUser_Name": "نمائندہ صارف",
+        "approver_VendorId": "منظور کنندہ (فروش)",
+        "approver_VendorName": "منظور کنندہ (فروش)",
+        "approver_SystemId": "منظور کنندہ (سسٹم)",
+        "trackStock": "اسٹاک ٹریک کریں",
+        "stockQty": "اسٹاک مقدار",
+        "lowStockThreshold": "کم اسٹاک کی حد"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "پروڈکٹ",
+        "Step1": "پروڈکٹ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "adding": "شامل کیا جا رہا ہے...",
+    "outOfStock": "اسٹاک میں نہیں",
+    "addToCart": "کارٹ میں شامل کریں",
+    "buyNow": "ابھی خریدیں",
+    "viewProduct": "پروڈکٹ دیکھیں",
+    "addedToCart": "کارٹ میں شامل ہو گیا",
+    "addedToCartDetail": "{{name}} آپ کے کارٹ میں شامل کر دیا گیا۔",
+    "failed": "ناکام",
+    "failedToAddToCart": "کارٹ میں شامل نہیں ہو سکا۔",
+    "failedToProceed": "آگے نہیں بڑھ سکے۔ دوبارہ کوشش کریں۔",
+    "stockLimit": "اسٹاک کی حد",
+    "stockLimitDetail": "{{name}} کے صرف {{qty}} اسٹاک میں باقی ہیں۔",
+    "stock": {
+      "outOfStock": "اسٹاک میں نہیں",
+      "lowStock": "صرف {{qty}} باقی",
+      "inStock": "اسٹاک میں ہے"
+    },
+    "sale": "سیل",
+    "offSuffix": "% چھوٹ",
+    "filters": "فلٹرز",
+    "clearAll": "سب صاف کریں",
+    "clearAllCaps": "سب صاف کریں",
+    "closeFilters": "فلٹرز بند کریں",
+    "category": "کیٹیگری",
+    "brand": "برانڈ",
+    "rating": "ریٹنگ",
+    "price": "قیمت",
+    "showProduct": "{{count}} پروڈکٹ دکھائیں",
+    "showProducts": "{{count}} پروڈکٹس دکھائیں",
+    "categoryNotFound": "زمرہ نہیں ملا",
+    "categoryNotFoundText": "اس زمرے کا نام بدلا گیا ہو گا یا اسے ہٹا دیا گیا ہو گا۔",
+    "brandNotFound": "برانڈ نہیں ملا",
+    "brandNotFoundText": "ہو سکتا ہے اس برانڈ کا نام بدل دیا گیا ہو یا اسے ہٹا دیا گیا ہو۔",
+    "collectionNotFound": "کلیکشن نہیں ملا",
+    "collectionNotFoundText": "ہو سکتا ہے اس کلیکشن کا نام بدل دیا گیا ہو یا اسے ہٹا دیا گیا ہو۔",
+    "viewAllProducts": "تمام پروڈکٹس دیکھیں",
+    "clearFilters": "فلٹرز صاف کریں",
+    "noProductsFound": "کوئی پروڈکٹ نہیں ملی",
+    "noProductsFoundText": "فلٹرز یا تلاش کا لفظ بدل کر دیکھیں۔",
+    "reset": "ری سیٹ",
+    "showLess": "کم دکھائیں",
+    "moreCount": "+{{count}} مزید",
+    "selectedFilters": "منتخب فلٹرز:",
+    "filtersColon": "فلٹرز:",
+    "activeFilters": "فعال فلٹرز",
+    "removeFilter": "{{label}} فلٹر ہٹائیں",
+    "searchProducts": "پروڈکٹس تلاش کریں",
+    "sortBy": "ترتیب دیں",
+    "productsPerRow": "فی قطار پروڈکٹس",
+    "perRow": "فی قطار {{cols}}",
+    "listView": "فہرست منظر",
+    "openFilters": "فلٹرز کھولیں",
+    "toolbarProductSingular": "پروڈکٹ ملی",
+    "toolbarProductPlural": "پروڈکٹس ملیں",
+    "toolbarProductSingularShort": "پروڈکٹ",
+    "toolbarProductPluralShort": "پروڈکٹس",
+    "toolbarResultSingular": "نتیجہ",
+    "toolbarResultPlural": "نتائج",
+    "sortFeatured": "نمایاں",
+    "sortPriceLowHigh": "قیمت: کم سے زیادہ",
+    "sortPriceHighLow": "قیمت: زیادہ سے کم",
+    "sortNameAsc": "نام: A سے Z",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "prev": "پچھلا",
+    "previousPage": "پچھلا صفحہ",
+    "nextPage": "اگلا صفحہ",
+    "page": "صفحہ {{p}}",
+    "pageOf": "صفحہ {{page}} / {{pageCount}}",
+    "showing": "{{total}} میں سے {{from}}–{{to}} دکھائے جا رہے ہیں",
+    "ratingAndAbove": "{{stars}}★ اور اس سے زیادہ",
+    "productsFallback": "پروڈکٹس",
+    "seoDescription": "{{brand}} پر {{name}} خریدیں۔ پوری رینج دیکھیں اور آن لائن آرڈر کریں۔",
+    "view": {
+      "loadingVariant": "لوڈ ہو رہا ہے...",
+      "inStock": "اسٹاک میں",
+      "limitedTimeOffer": "محدود وقت کی پیشکش",
+      "inclusiveTaxes": "تمام ٹیکس سمیت",
+      "discountOffSuffix": "% چھوٹ",
+      "selectAttr": "{{attr}} منتخب کریں",
+      "enquireProducts": "پروڈکٹس کے بارے میں پوچھیں",
+      "minQtyFull": "کم از کم آرڈر مقدار: ",
+      "shippingPrefix": "شپنگ: ₹",
+      "shippingShortPrefix": "شپنگ ₹",
+      "minOrderShort": "کم از کم آرڈر ",
+      "freeShipping": "مفت شپنگ",
+      "contactNote": "کوئی سوال؟ بلا جھجک ہم سے رابطہ کریں:",
+      "skuLabel": "ایس کے یو: {{sku}}",
+      "productFallback": "پروڈکٹ",
+      "imagesAriaLabel": "{{name}} کی تصاویر",
+      "close": "بند کریں",
+      "imageAlt": "{{name}} - تصویر {{index}}",
+      "mediaTypeVideo": "ویڈیو",
+      "mediaTypeImage": "تصویر",
+      "showMediaThumb": "{{type}} {{index}} دکھائیں",
+      "description": "تفصیل",
+      "videoTab": "ویڈیو",
+      "frequentlyBoughtTogether": "اکثر ساتھ خریدی جانے والی",
+      "featuresAndBenefits": "خصوصیات اور فوائد",
+      "specification": "تفصیلات",
+      "otherProducts": "دیگر پروڈکٹس",
+      "contactUs": "ہم سے رابطہ کریں",
+      "whatsapp": "واٹس ایپ",
+      "callUs": "ہمیں کال کریں",
+      "faqs": "عام سوالات",
+      "gallery": {
+        "showPicture": "تصویر {{index}} دکھائیں",
+        "viewPictureFullScreen": "تصویر {{index}} پوری اسکرین پر دیکھیں",
+        "goToImage": "تصویر {{index}} پر جائیں",
+        "previousImage": "پچھلی تصویر",
+        "nextImage": "اگلی تصویر",
+        "viewFullScreen": "{{total}} میں سے {{type}} {{index}} پوری اسکرین پر دیکھیں"
+      },
+      "reviews": {
+        "title": "ریٹنگز اور ریویوز",
+        "ratedOutOf5": "5 میں سے {{rating}} ریٹنگ",
+        "basedOn": "کی بنیاد پر ",
+        "review": "ریویو",
+        "reviewsPlural": "ریویوز",
+        "starBreakdown": "{{star}} ستارے: {{count}} ریویوز",
+        "verifiedPurchase": "تصدیق شدہ خریداری",
+        "openMedia": "{{fileName}} کھولیں",
+        "showMoreReviews": "مزید ریویوز دکھائیں",
+        "loadingReviews": "لوڈ ہو رہا ہے...",
+        "couldNotLoad": "ابھی ریویوز لوڈ نہیں ہو سکے۔",
+        "loadingReviewsText": "ریویوز لوڈ ہو رہے ہیں..."
+      },
+      "share": {
+        "share": "شیئر کریں",
+        "copied": "کاپی ہو گیا",
+        "copyLink": "لنک کاپی کریں",
+        "linkCopied": "لنک کاپی ہو گیا",
+        "linkCopiedDetail": "یہ پروڈکٹ شیئر کرنے کے لیے کہیں بھی پیسٹ کریں۔",
+        "couldNotCopy": "کاپی نہیں ہو سکا"
+      },
+      "videoCard": {
+        "thumbnailAlt": "ویڈیو تھمب نیل",
+        "playVideo": "ویڈیو چلائیں",
+        "videoPlayer": "ویڈیو پلیئر"
+      }
+    },
+    "wishlist": {
+      "addToWishlist": "وش لسٹ میں شامل کریں",
+      "removeFromWishlist": "وش لسٹ سے ہٹائیں",
+      "added": "وش لسٹ میں شامل ہو گیا",
+      "removed": "وش لسٹ سے ہٹا دیا گیا",
+      "failedToAdd": "وش لسٹ میں شامل نہیں ہو سکا",
+      "failedToRemove": "وش لسٹ سے ہٹایا نہیں جا سکا"
+    }
+  },
+  "blogTests": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "slug": "سلگ",
+        "image": "تصویر",
+        "blogDate": "بلاگ کی تاریخ",
+        "blogDateCalendar": "بلاگ کی تاریخ",
+        "isActive": "فعال",
+        "shortDescription": "مختصر تفصیل",
+        "longDescription": "تفصیلی وضاحت",
+        "blogCategoryId": "بلاگ کیٹیگری",
+        "blogCategoryName": "بلاگ کیٹیگری",
+        "tags": "ٹیگز",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "بلاگ ٹیسٹ",
+        "Step1": "بلاگ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "leaderships": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "designation": "عہدہ",
+        "description": "تفصیل",
+        "uploadPhoto": "تصویر اپ لوڈ کریں",
+        "isActive": "فعال",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "قیادت",
+        "Step1": "قیادت"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brands": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "slug": "سلگ",
+        "icon": "آئیکن",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "isShowHome": "ہوم پیج پر دکھائیں",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "برانڈ",
+        "Step1": "برانڈ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbBrands": "برانڈز",
+      "pageTitle": "برانڈ کے مطابق خریداری کریں",
+      "subtitle": "دیکھنے کے لیے {{count}} برانڈز",
+      "emptyTitle": "ابھی کوئی برانڈ نہیں",
+      "emptyText": "جلد دوبارہ دیکھیں - نئے برانڈز آنے والے ہیں۔"
+    }
+  },
+  "collections": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "slug": "سلگ",
+        "icon": "آئیکن",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "isShowHome": "ہوم پیج پر دکھائیں",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "کلیکشن",
+        "Step1": "کلیکشن کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    },
+    "list": {
+      "breadcrumbCollections": "کلیکشنز",
+      "pageTitle": "کلیکشن کے مطابق خریداری کریں",
+      "subtitle": "دیکھنے کے لیے {{count}} کلیکشنز",
+      "emptyTitle": "ابھی کوئی کلیکشن نہیں",
+      "emptyText": "جلد دوبارہ دیکھیں - نئے کلیکشنز آنے والے ہیں۔"
+    }
+  },
+  "productReviews": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "productId": "پروڈکٹ",
+        "appUserId": "ایپ صارف ID",
+        "rating": "ریٹنگ",
+        "comment": "تبصرہ",
+        "isApproved": "منظور شدہ",
+        "isReject": "مسترد",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "buyOrderId": "خریداری آرڈر ID",
+        "orderSubId": "آرڈر ذیلی ID",
+        "image": "منسلکہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "پروڈکٹ ریویو",
+        "Step1": "ریویو کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendors": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "فروش کا نام",
+        "vendorCode": "فروش کوڈ",
+        "businessType": "کاروبار کی قسم",
+        "slug": "سلگ",
+        "domain": "ڈومین",
+        "email": "ای میل",
+        "mobile": "موبائل",
+        "addressLine": "پتے کی سطر",
+        "city": "شہر",
+        "state": "ریاست",
+        "country": "ملک",
+        "pincode": "پن کوڈ",
+        "gstNumber": "GST نمبر",
+        "commissionPercent": "کمیشن فیصد",
+        "subscriptionPlan": "سبسکرپشن پلان",
+        "subscriptionExpiryDate": "سبسکرپشن کی میعاد کی تاریخ",
+        "subscriptionExpiryDateCalendar": "سبسکرپشن کی میعاد کی تاریخ",
+        "isApproved": "منظور شدہ",
+        "isActive": "کیا فعال",
+        "importDataId": "امپورٹ ڈیٹا Id",
+        "password": "پاس ورڈ ہیش",
+        "photo": "تصویر",
+        "roleId": "رول",
+        "roleName": "رول",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "وینڈر",
+        "Step1": "فروش کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "schemaDetails": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "title": "عنوان",
+        "description": "تفصیل",
+        "schemaId": "اسکیما ID",
+        "type": "قسم",
+        "imageUrl": "تصویر کا URL",
+        "url": "لنک (URL)",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "اسکیما کی تفصیل",
+        "Step1": "اسکیما کی تفصیل"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "abouts": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "subTitle": "ذیلی عنوان",
+        "description": "تفصیل",
+        "image": "تصویر",
+        "foundedYear": "سالِ قیام",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ",
+        "address": "پتہ",
+        "locationUrl": "لوکیشن لنک",
+        "mobile": "موبائل"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "ہمارے بارے میں",
+        "Step1": "تعارف کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "termConditions": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "subTitle": "ذیلی عنوان",
+        "description": "تفصیل",
+        "image": "تصویر",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "شرائط و ضوابط",
+        "Step1": "شرائط و ضوابط کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "privacyPolicies": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "subTitle": "ذیلی عنوان",
+        "description": "تفصیل",
+        "image": "تصویر",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "رازداری کی پالیسی",
+        "Step1": "رازداری کی پالیسی کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "imageDocuments": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "نام",
+        "slug": "سلگ",
+        "images": "تصاویر",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "تصویری دستاویز",
+        "Step1": "تصویری دستاویز"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "navbar": {
+    "shopNow": "ابھی خریدیں",
+    "helpCenter": "مدد مرکز",
+    "trackOrder": "آرڈر ٹریک کریں",
+    "allCategories": "تمام زمرے",
+    "dealHelp": "انتخاب میں مدد چاہیے؟ کسی ماہر سے بات کریں",
+    "cart": "کارٹ",
+    "myOrders": "میرے آرڈر",
+    "wishlist": "وِش لسٹ",
+    "logout": "لاگ آؤٹ",
+    "login": "لاگ ان",
+    "account": "اکاؤنٹ",
+    "searchPlaceholder": "پروڈکٹس تلاش کریں...",
+    "searchDialogTitle": "آپ کس بارے میں جاننا چاہتے ہیں؟",
+    "searchDialogPlaceholder": "مزید پروڈکٹس یہاں دیکھیں",
+    "searchDialogButton": "مزید دیکھیں",
+    "searchDialogMinChars": "تلاش کے لیے کم از کم 2 حروف لکھیں۔",
+    "viewAllResults": "تمام نتائج دیکھیں",
+    "home": "ہوم",
+    "products": "پروڈکٹس",
+    "about": "ہمارے بارے میں",
+    "contact": "رابطہ",
+    "blogs": "بلاگز",
+    "faqs": "اکثر پوچھے جانے والے سوالات"
+  },
+  "footer": {
+    "description": "{{brand}} فوڈ اینڈ بیوریج اور فارماسیوٹیکل صنعتوں کے لیے جدید فلٹریشن حل پیش کرنے والا ایک خصوصی برانڈ ہے، جو معیار، حفاظت اور کارکردگی کے اعلیٰ ترین معیارات پر پورا اترنے کے لیے تیار کیا گیا ہے۔",
+    "whyUs": "ہم ہی کیوں؟",
+    "followUs": "ہمیں فالو کریں",
+    "shopHeading": "دکان",
+    "companyHeading": "کمپنی",
+    "quickLinksHeading": "فوری لنکس",
+    "supportHeading": "سپورٹ",
+    "home": "ہوم",
+    "products": "پروڈکٹس",
+    "blogs": "بلاگز",
+    "aboutUs": "ہمارے بارے میں",
+    "contactUs": "ہم سے رابطہ کریں",
+    "faqs": "اکثر پوچھے جانے والے سوالات",
+    "myOrders": "میرے آرڈر",
+    "wishlist": "وِش لسٹ",
+    "login": "لاگ ان",
+    "privacyPolicy": "پرائیویسی پالیسی",
+    "termsConditions": "شرائط و ضوابط",
+    "headOffice": "ہیڈ آفس",
+    "headOfficeAddress": "2972 ویسٹ ہیمر روڈ، سانتا انا، الینوائے 85486",
+    "newsletterTitle": "نیوز لیٹر",
+    "newsletterText": "آپ کسی بھی وقت ترجیحات بدل سکتے ہیں اور سبسکرائب کر سکتے ہیں۔",
+    "newsletterPlaceholder": "اپنا ای میل درج کریں",
+    "subscribe": "سبسکرائب کریں",
+    "tagline": "جدید فلٹریشن حل",
+    "copyright": "© {{year}} {{brand}} جملہ حقوق محفوظ ہیں۔"
+  },
+  "home": {
+    "shopNow": "ابھی خریدیں",
+    "contactUs": "ہم سے رابطہ کریں",
+    "viewAll": "سب دیکھیں",
+    "trust": {
+      "shippingTitle": "مفت شپنگ",
+      "shippingText": "₹500 سے زیادہ کے آرڈر پر",
+      "paymentsTitle": "محفوظ ادائیگی",
+      "paymentsText": "Razorpay سے آن لائن ادائیگی کریں یا کیش آن ڈیلیوری",
+      "ordersTitle": "اپنے آرڈر ٹریک کریں",
+      "ordersText": "میرے آرڈر سے ہر آرڈر پر نظر رکھیں",
+      "supportTitle": "کسٹمر سپورٹ",
+      "supportText": "سوالات ہیں؟ رابطہ صفحے سے ہم تک پہنچیں"
+    },
+    "gridShowcase": {
+      "title": "نمایاں پروڈکٹس"
+    },
+    "featureSpotlight": {
+      "title": "خاص انتخاب"
+    },
+    "promo": {
+      "specialOffer": "خصوصی پیشکش",
+      "orderToday": "اسٹاک ختم ہونے سے پہلے آج ہی آرڈر کریں۔",
+      "bestPrice": "بہترین قیمت",
+      "offSuffix": "{{discount}}% چھوٹ",
+      "orderTodayWithBrand": "{{brand}} کی طرف سے۔ اسٹاک ختم ہونے سے پہلے آج ہی آرڈر کریں۔"
+    },
+    "collection": {
+      "title": "کیٹیگری"
+    },
+    "brands": {
+      "title": "برانڈز"
+    },
+    "collections": {
+      "title": "کلیکشنز"
+    },
+    "newArrivals": {
+      "title": "نئی آمد"
+    },
+    "about": {
+      "eyebrow": "ہماری کمپنی کے بارے میں",
+      "heading": "قابلِ اعتماد معیار، بھروسے مند سروس",
+      "moreAboutUs": "ہمارے بارے میں مزید",
+      "highlight1": "ہم معیار کا پیمانہ طے کرتے ہیں",
+      "highlight2": "آپ کی توقعات سے بڑھ کر دینا ہمارا مشن ہے",
+      "pillShort1": "معیار طے کرتے ہوئے",
+      "pillShort2": "توقعات سے بڑھ کر",
+      "pillShorter1": "قابلِ اعتماد معیار",
+      "pillShorter2": "گاہک سب سے پہلے",
+      "establishedLabel": "قیام",
+      "clientSatisfaction": "گاہک کا اطمینان",
+      "happyClients": "مطمئن گاہک",
+      "aboutUsAlt": "ہمارے بارے میں",
+      "about1Alt": "ہمارے بارے میں 1",
+      "about2Alt": "ہمارے بارے میں 2",
+      "client1Alt": "گاہک 1",
+      "client2Alt": "گاہک 2",
+      "client3Alt": "گاہک 3",
+      "joinClients": "دنیا بھر میں ہمارے 60000+ مطمئن گاہکوں میں شامل ہوں",
+      "paragraph1": "{{brand}} فوڈ اینڈ بیوریج اور فارماسیوٹیکل صنعتوں کے لیے جدید فلٹریشن حل پیش کرنے والا ایک خصوصی برانڈ ہے، جو معیار، حفاظت اور کارکردگی کے اعلیٰ ترین معیارات پر پورا اترنے کے لیے تیار کیا گیا ہے۔",
+      "paragraph2": "جدت اور سائنس پر مبنی انجینئرنگ پر خاص توجہ کے ساتھ قائم {{brand}}، اہم فلٹریشن ضروریات کے لیے ایک قابلِ اعتماد شراکت دار کے طور پر مسلسل ترقی کر رہا ہے۔"
+    },
+    "strengths": {
+      "eyebrow": "ہمیں کیوں منتخب کریں",
+      "heading": "ہماری خوبیاں",
+      "paragraph": "طویل تجربہ، جدید R&D، سرٹیفیکیشنز اور گاہک پر مرکوز حل ہمیں فلٹریشن میں سب سے آگے رکھتے ہیں۔",
+      "alt": "ہماری خوبیاں",
+      "performanceTitle": "شاندار فلٹریشن کارکردگی",
+      "performanceText": "مختلف استعمال کے لیے صاف، خالص نتائج",
+      "complianceTitle": "ضوابط کی پابندی",
+      "complianceText": "صنعت کے اعلیٰ ترین معیارات پر پورا اترنے والے حل",
+      "customTitle": "حسبِ ضرورت حل",
+      "customText": "آپ کی مخصوص ضروریات کے مطابق",
+      "reliableTitle": "قابلِ اعتماد ٹیکنالوجی",
+      "reliableText": "پروڈکٹ کی خالصیت برقرار رکھتی ہے اور آلودگی روکتی ہے"
+    },
+    "brandFeatures": {
+      "eyebrow": "اعتماد اور جدت پر قائم",
+      "heading": "برانڈ فیچرز",
+      "paragraph": "ہمارا برانڈ طویل تجربے، جدید ٹیکنالوجی اور فلٹریشن میں بہترین کارکردگی کی مسلسل جستجو کی علامت ہے۔",
+      "yearsTitle": "35+ سال، فلٹریشن میں سب سے آگے",
+      "yearsText": "مستقل اور ثابت شدہ فلٹریشن نتائج دینے والی قابلِ اعتماد مہارت۔",
+      "rdTitle": "اپنی R&D صلاحیت",
+      "rdText": "بہتر فلٹریشن حل کے لیے مسلسل جدت۔",
+      "deliveryTitle": "بروقت ڈیلیوری",
+      "deliveryText": "وعدے کے مطابق ہمیشہ قابلِ اعتماد ڈیلیوری۔",
+      "rangeTitle": "وسیع رینج",
+      "rangeText": "مختلف استعمال اور ضروریات کے لیے فلٹریشن کے اختیارات۔",
+      "serviceTitle": "فروخت کے بعد سروس",
+      "serviceText": "خریداری کے بعد ہر پروڈکٹ کے لیے مخصوص مدد۔",
+      "reachTitle": "عالمی رسائی",
+      "reachText": "قابلِ اعتماد فلٹریشن حل کے ساتھ دنیا بھر کے گاہکوں کی خدمت۔"
+    },
+    "blogs": {
+      "eyebrow": "معلومات اور جدتیں",
+      "heading": "ہمارے بلاگ سے تازہ ترین",
+      "paragraph": "ہر صنعت کے لیے فلٹریشن کے رجحانات، مشورے اور ماہرین کی آراء جانیں۔"
+    },
+    "newsletter": {
+      "eyebrow": "باخبر رہیں",
+      "heading": "ہمارے نیوز لیٹر میں شامل ہوں",
+      "paragraph": "نئی پروڈکٹس، خصوصی پیشکشوں اور رعایتوں کی تازہ ترین خبریں ہر ہفتے براہِ راست اپنے ان باکس میں پائیں۔",
+      "paragraphShort": "نئی آمد اور پیشکشیں، براہِ راست آپ کے ان باکس میں۔",
+      "emailLabel": "ای میل ایڈریس",
+      "placeholder": "اپنا ای میل ایڈریس درج کریں",
+      "clearEmail": "ای میل صاف کریں",
+      "subscribe": "سبسکرائب کریں",
+      "privacy": "ہم آپ کی پرائیویسی کا احترام کرتے ہیں۔ کسی بھی وقت ان سبسکرائب کریں۔",
+      "subscribeAlt": "نیوز لیٹر سبسکرائب کریں",
+      "cardHeading": "ہمارے اسٹور سے جڑیں",
+      "offBadge": "سیل",
+      "visualCaption": "ہر ہفتے نئی ڈیلز",
+      "freeShippingTitle": "مفت شپنگ",
+      "freeShippingText": "ہر آرڈر پر مفت ڈیلیوری، کوئی کم از کم حد نہیں۔",
+      "secureCheckoutTitle": "محفوظ چیک آؤٹ",
+      "secureCheckoutText": "آپ کی ادائیگیاں انکرپٹڈ اور محفوظ ہیں۔",
+      "easyReturnsTitle": "آسان واپسی",
+      "easyReturnsText": "30 دن کے اندر بلا جھنجھٹ واپسی۔",
+      "exclusiveDiscountsTitle": "خصوصی ڈسکاؤنٹ",
+      "exclusiveDiscountsText": "صرف سبسکرائبرز کے لیے کوپن کوڈز اور سیل تک پہلے رسائی۔",
+      "sending": "سبسکرائب ہو رہا ہے...",
+      "success": "شکریہ! آپ نے اب ہمارا نیوز لیٹر سبسکرائب کر لیا ہے۔",
+      "already": "آپ پہلے ہی ہمارا نیوز لیٹر سبسکرائب کر چکے ہیں۔",
+      "invalid": "براہِ کرم درست ای میل ایڈریس درج کریں۔",
+      "failed": "ابھی سبسکرائب نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔"
+    },
+    "clients": {
+      "eyebrow": "معروف برانڈز کا اعتماد",
+      "heading": "ہمارے گاہک",
+      "paragraph": "NIRAN خوراک، فارما، پانی اور دیگر شعبوں کی سرکردہ تنظیموں کے ساتھ شراکت کرتا ہے— کامیابی اور دیرپا تعلقات بنانے والے ثابت شدہ فلٹریشن حل فراہم کرتا ہے۔",
+      "logoAlt": "گاہک کا لوگو"
+    },
+    "testimonials": {
+      "eyebrow": "گاہک کہتے ہیں",
+      "heading": "ہمارے شراکت دار کیا کہتے ہیں",
+      "paragraph": "حقیقی کامیابی، قابلِ اعتماد نتائج—جن کی ہم خدمت کرتے ہیں ان سے سنیں۔",
+      "viewAll": "سب دیکھیں"
+    }
+  },
+  "cart": {
+    "page": {
+      "title": "کارٹ",
+      "orderSummary": "آرڈر کا خلاصہ",
+      "proceedToCheckout": "چیک آؤٹ پر آگے بڑھیں",
+      "emptyTitle": "آپ کا کارٹ خالی ہے",
+      "viewProducts": "پروڈکٹس دیکھیں"
+    },
+    "item": {
+      "remove": "ہٹائیں",
+      "removing": "ہٹایا جا رہا ہے...",
+      "removeItem": "چیز ہٹائیں"
+    },
+    "voucher": {
+      "placeholderDiscount": "رعایتی واؤچر",
+      "placeholderEnter": "واؤچر کوڈ درج کریں",
+      "placeholderCode": "رعایتی واؤچر کوڈ",
+      "haveVoucher": "واؤچر ہے؟",
+      "apply": "لاگو کریں",
+      "applyVoucher": "واؤچر لاگو کریں",
+      "checking": "چیک ہو رہا ہے...",
+      "viewAvailableCoupons": "دستیاب کوپن دیکھیں",
+      "applied": "کوپن {{code}} لاگو ہو گیا",
+      "remove": "ہٹائیں",
+      "clear": "صاف کریں"
+    },
+    "summary": {
+      "subtotal": "ذیلی کل",
+      "shipping": "شپنگ",
+      "free": "مفت",
+      "tax": "ٹیکس",
+      "discount": "رعایت ({{code}})",
+      "total": "کل",
+      "note": "شپنگ اور ٹیکس چیک آؤٹ پر شمار ہوں گے",
+      "pending": "چیک آؤٹ پر حساب لگایا جائے گا"
+    },
+    "delivery": {
+      "checkLabel": "ڈیلیوری اور GST چیک کریں",
+      "placeholderPincode": "پن کوڈ درج کریں",
+      "placeholderCheckPincode": "ڈیلیوری پن کوڈ چیک کریں",
+      "deliveryPincodeLabel": "ڈیلیوری پن کوڈ",
+      "checking": "چیک ہو رہا ہے...",
+      "check": "چیک کریں",
+      "deliversTo": "{{pinCode}} پر ڈیلیوری",
+      "commaPart": ", {{value}}",
+      "inAboutDays": " تقریباً {{days}} دن میں",
+      "intraNote": "CGST + SGST لاگو (اسٹور والی ریاست)۔",
+      "interNote": "IGST لاگو (دوسری ریاست)۔",
+      "exportNote": "GST نہیں (بھارت سے باہر ڈیلیوری)۔",
+      "defaultNote": "GST کی تقسیم (CGST + SGST یا IGST) چیک آؤٹ پر آپ کے پتے سے طے ہوتی ہے۔",
+      "invalidPincode": "درست 6 ہندسوں کا پن کوڈ درج کریں۔",
+      "checkFailed": "ابھی ڈیلیوری چیک نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "notDeliverable": "اس پن کوڈ پر ڈیلیوری نہیں۔",
+      "cannotDeliverHere": "یہاں ڈیلیوری ممکن نہیں",
+      "genericBlocked": "کچھ چیزیں اس پتے پر ڈیلیور نہیں ہو سکتیں۔"
+    },
+    "address": {
+      "firstName": "پہلا نام",
+      "lastName": "آخری نام",
+      "streetAddress": "گلی کا پتہ",
+      "houseStreetPlaceholder": "مکان نمبر اور گلی کا نام",
+      "aptPlaceholder": "اپارٹمنٹ، سویٹ، یونٹ وغیرہ۔",
+      "townCity": "قصبہ / شہر",
+      "stateCounty": "ریاست / ضلع",
+      "postcodeZip": "پن کوڈ / ZIP",
+      "phone": "فون",
+      "emailAddress": "ای میل ایڈریس",
+      "default": "ڈیفالٹ",
+      "cancel": "منسوخ کریں",
+      "addNewAddress": "نیا پتہ شامل کریں",
+      "addNewAddressShort": "+ نیا پتہ شامل کریں",
+      "required": "لازمی",
+      "edit": "ترمیم کریں"
+    },
+    "payment": {
+      "cod": "کیش آن ڈیلیوری",
+      "codSub": "آرڈر پہنچنے پر ادائیگی کریں۔",
+      "online": "آن لائن ادائیگی",
+      "onlineSub": "Razorpay کے ذریعے UPI، کارڈز، نیٹ بینکنگ اور والیٹس۔"
+    },
+    "couponSheet": {
+      "title": "کوپن لاگو کریں",
+      "cartTotal": "کارٹ کا کل ",
+      "addMore": "یہ کوپن استعمال کرنے کے لیے ₹{{amount}} مزید شامل کریں",
+      "youSave": "اس آرڈر پر آپ ₹{{amount}} بچاتے ہیں",
+      "validTill": "{{date}} تک کارآمد",
+      "applied": "لاگو",
+      "apply": "لاگو کریں",
+      "noCoupons": "اس وقت کوئی کوپن دستیاب نہیں۔",
+      "close": "بند کریں",
+      "minOrder": "کم از کم آرڈر ₹{{amount}}",
+      "maxDiscount": "زیادہ سے زیادہ رعایت ₹{{amount}}",
+      "percentOff": "{{value}}% چھوٹ",
+      "amountOff": "₹{{value}} چھوٹ"
+    },
+    "checkout": {
+      "title": "چیک آؤٹ",
+      "stepShipping": "شپنگ",
+      "stepPayment": "ادائیگی",
+      "stepReview": "جائزہ",
+      "stepComplete": "مکمل",
+      "stepOf": "مرحلہ {{current}} / {{total}} · ",
+      "step1Title": "01. شپنگ پتہ",
+      "step2Title": "02. ادائیگی کا طریقہ",
+      "step3Title": "03. آرڈر کا جائزہ",
+      "backToCart": "کارٹ پر واپس جائیں",
+      "saving": "محفوظ ہو رہا ہے...",
+      "continue": "جاری رکھیں",
+      "back": "واپس",
+      "qty": "مقدار: {{qty}}",
+      "processing": "کارروائی جاری ہے...",
+      "retryPayment": "دوبارہ ادائیگی کریں",
+      "placingOrder": "آرڈر دیا جا رہا ہے...",
+      "placeOrder": "آرڈر دیں",
+      "orderPlacedSuccess": "آرڈر کامیابی سے دے دیا گیا 🎉",
+      "orderConfirmedText": "آپ کا آرڈر کنفرم ہو گیا ہے اور جلد ڈیلیور ہو گا۔",
+      "orderIdLabel": "آرڈر ID",
+      "totalPaidLabel": "کل ادا شدہ",
+      "estimatedDeliveryLabel": "متوقع ڈیلیوری",
+      "estimatedDeliveryValue": "3 - 5 دن",
+      "downloadInvoice": "انوائس ڈاؤن لوڈ کریں",
+      "continueShopping": "خریداری جاری رکھیں",
+      "addressRequired": "پتہ لازمی",
+      "fillAllAddressFields": "جاری رکھنے کے لیے پتے کے تمام لازمی خانے پُر کریں۔",
+      "selectOrAddAddress": "شپنگ پتہ منتخب کریں یا شامل کریں۔",
+      "selectAddress": "شپنگ پتہ منتخب کریں۔"
+    },
+    "errors": {
+      "couldNotUpdateQty": "مقدار اپ ڈیٹ نہیں ہو سکی",
+      "couldNotRemoveItem": "چیز ہٹائی نہیں جا سکی",
+      "tryAgain": "دوبارہ کوشش کریں۔",
+      "couldNotSaveAddress": "پتہ محفوظ نہیں ہو سکا",
+      "couldNotAddAddress": "پتہ شامل نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+      "couponRemoved": "کوپن ہٹا دیا گیا",
+      "couponRemovedMinBill": "کوپن ہٹا دیا گیا - کارٹ کا کل اب کم از کم بل سے نیچے ہے۔",
+      "orderFailed": "آرڈر ناکام",
+      "orderNotPlaced": "آرڈر نہیں ہوا۔ دوبارہ کوشش کریں۔",
+      "paymentCancelled": "ادائیگی منسوخ",
+      "paymentCancelledDetail": "آپ کا آرڈر دے دیا گیا ہے اور ادائیگی کا انتظار ہے۔ آرڈر کی تفصیلات پر لے جایا جا رہا ہے۔",
+      "paymentFailed": "ادائیگی ناکام۔ دوبارہ کوشش کریں۔",
+      "couldNotLoadGateway": "پیمنٹ گیٹ وے لوڈ نہیں ہو سکا۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
+      "couldNotStartPayment": "ادائیگی شروع نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "paymentVerificationFailed": "ادائیگی کی تصدیق ناکام۔ رقم کٹ گئی ہو تو سپورٹ سے رابطہ کریں۔"
+    },
+    "coupon": {
+      "enterCode": "کوپن کوڈ درج کریں۔",
+      "notFound": "کوپن کوڈ نہیں ملا۔",
+      "notActiveYet": "یہ کوپن ابھی فعال نہیں ہے۔",
+      "expired": "اس کوپن کی میعاد ختم ہو گئی ہے۔",
+      "addMoreToUse": "یہ کوپن استعمال کرنے کے لیے ₹{{minBill}} یا اس سے زیادہ کی چیزیں شامل کریں۔",
+      "validateFailed": "کوپن کی تصدیق نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "cannotBeUsed": "یہ کوپن اس آرڈر پر استعمال نہیں ہو سکتا۔",
+      "notApplicable": "یہ کوپن آپ کی کارٹ کی اشیاء پر لاگو نہیں ہوتا۔"
+    }
+  },
+  "buyOrder": {
+    "breadcrumbLabel": "خریداری آرڈرز",
+    "status": {
+      "placed": "دیا گیا",
+      "orderPlaced": "آرڈر دے دیا گیا",
+      "processing": "زیرِ کارروائی",
+      "shipped": "بھیج دیا گیا",
+      "outForDelivery": "ڈیلیوری کے لیے روانہ",
+      "delivered": "ڈیلیور ہو گیا",
+      "cancelled": "منسوخ",
+      "returnRequested": "واپسی کی درخواست",
+      "returnApproved": "واپسی منظور",
+      "returnRejected": "واپسی مسترد",
+      "returned": "واپس کر دیا گیا",
+      "refund": "رقم کی واپسی",
+      "pending": "زیرِ التوا",
+      "failed": "ناکام",
+      "completed": "مکمل"
+    },
+    "list": {
+      "title": "میرے آرڈر",
+      "heading": "خریداری آرڈرز",
+      "subtitle": "ہمارے پاس دیے گئے تمام آرڈر ٹریک کریں اور ریویو دیں۔",
+      "pleaseLogin": "اپنے آرڈر دیکھنے کے لیے لاگ ان کریں",
+      "login": "لاگ ان",
+      "orderId": "آرڈر ID",
+      "orderDate": "آرڈر کی تاریخ",
+      "payment": "ادائیگی",
+      "totalAmount": "کل رقم",
+      "viewDetails": "تفصیلات دیکھیں",
+      "noOrdersYet": "آپ نے ابھی تک کوئی آرڈر نہیں دیا",
+      "startShopping": "خریداری شروع کریں"
+    },
+    "view": {
+      "orderPrefix": "آرڈر {{orderId}}",
+      "orderDetailsTitle": "آرڈر کی تفصیلات",
+      "placedOn": "{{date}} کو آرڈر کیا",
+      "orderTrackingTitle": "آرڈر ٹریکنگ",
+      "orderProgress": "آرڈر کی پیش رفت",
+      "itemsOrderedTitle": "آرڈر کی گئی چیزیں",
+      "qty": "مقدار: {{qty}}",
+      "returnReasonPrefix": "واپسی کی وجہ: ",
+      "requestedOn": "· {{date}} کو درخواست کی",
+      "returnItem": "چیز واپس کریں",
+      "leftSuffix": " ({{qty}} باقی)",
+      "rateAndReviewShort": "ریٹنگ اور ریویو",
+      "editReview": "ریویو میں ترمیم",
+      "youRatedOutOf5": "آپ نے 5 میں سے {{rating}} ریٹنگ دی",
+      "mediaAttached": "{{count}} تصاویر یا ویڈیوز منسلک",
+      "photosVideosWithReturn": "واپسی کے ساتھ بھیجی گئی تصاویر اور ویڈیوز",
+      "openFile": "{{fileName}} کھولیں",
+      "shippingAddressTitle": "شپنگ پتہ",
+      "billingAddressTitle": "بلنگ پتہ",
+      "paymentInfoTitle": "ادائیگی کی معلومات",
+      "paymentMethod": "ادائیگی کا طریقہ",
+      "paymentStatus": "پیمنٹ اسٹیٹس",
+      "notChargedCancelled": "چارج نہیں ہوا (آرڈر منسوخ)",
+      "transactionId": "ٹرانزیکشن ID",
+      "trackingTitle": "شپمنٹ ٹریکنگ",
+      "trackingNumber": "ٹریکنگ نمبر",
+      "courier": "کورئیر",
+      "estimatedDelivery": "متوقع ڈیلیوری",
+      "viewLabel": "شپنگ لیبل دیکھیں",
+      "orderNotesTitle": "آرڈر نوٹس",
+      "refundInfoTitle": "رقم کی واپسی کی معلومات",
+      "refundStatus": "ریفنڈ اسٹیٹس",
+      "refundAmount": "ریفنڈ رقم",
+      "refundForCancelled": "منسوخ شدہ آرڈر کی رقم کی واپسی",
+      "refundForReturned": "واپس کی گئی چیزوں کی رقم کی واپسی",
+      "itemsTotal": "اشیاء کا کل",
+      "shippingChargeRefunded": "شپنگ چارج واپس کر دیا گیا",
+      "amountBeforeDeductions": "کٹوتیوں سے پہلے کی رقم",
+      "lessPrefix": "منہا: ",
+      "totalDeductions": "کل کٹوتیاں",
+      "finalRefundableAmount": "حتمی قابلِ واپسی رقم",
+      "amountRefunded": "واپس کی گئی رقم",
+      "amountKeptBack": "روکی گئی رقم",
+      "refundReference": "رقم کی واپسی کا حوالہ",
+      "orderTotal": "آرڈر کا کل",
+      "totalRefunded": "کل واپسی",
+      "notRefundedFromTotal": "آرڈر کی کل رقم سے واپس نہیں ہوا",
+      "detailsSuffix": " تفصیلات",
+      "cancellationLabel": "منسوخی",
+      "noPaymentReceived": "اس آرڈر کی کوئی ادائیگی موصول نہیں ہوئی، اس لیے واپس کرنے کو کچھ نہیں۔",
+      "needHelpTitle": "اس آرڈر میں مدد چاہیے؟",
+      "paymentNotCompleted": "اس آرڈر کی ادائیگی مکمل نہیں ہوئی۔",
+      "processing": "کارروائی جاری ہے...",
+      "retryPayment": "دوبارہ ادائیگی کریں",
+      "canCancelText": "بھیجے جانے تک آپ یہ آرڈر منسوخ کر سکتے ہیں۔",
+      "cancelOrder": "آرڈر منسوخ کریں",
+      "canReturnText": "آپ {{date}} تک اس آرڈر کی چیزیں واپس کر سکتے ہیں۔",
+      "returnItems": "چیزیں واپس کریں",
+      "returnWindowClosedText": "اس آرڈر کی واپسی کی مدت {{date}} کو ختم ہو گئی۔",
+      "returnInReviewText": "آپ کی واپسی کی درخواست کا جائزہ لیا جا رہا ہے۔ فیصلہ ہوتے ہی یہ صفحہ اپ ڈیٹ ہو جائے گا۔",
+      "orderSummaryTitle": "آرڈر کا خلاصہ",
+      "subtotal": "ذیلی کل",
+      "shipping": "شپنگ",
+      "discount": "ڈسکاؤنٹ",
+      "taxableValue": "قابلِ ٹیکس قیمت (رعایت کے بعد)",
+      "gst": "GST",
+      "total": "کل",
+      "preparingInvoice": "انوائس تیار ہو رہی ہے...",
+      "downloadInvoice": "انوائس ڈاؤن لوڈ کریں",
+      "backToMyOrders": "میرے آرڈرز پر واپس جائیں",
+      "pricePart": "قیمت ₹{{price}}",
+      "couponSharePart": " − کوپن ₹{{amount}}",
+      "taxPart": " + ٹیکس ₹{{amount}}",
+      "selectReason": "وجہ منتخب کریں",
+      "dialogs": {
+        "cancelHeader": "آرڈر منسوخ کریں",
+        "willBeCancelled": "آرڈر {{orderId}} منسوخ ہو جائے گا۔ اسے واپس نہیں کیا جا سکتا۔",
+        "whyCancelling": "آپ کیوں منسوخ کر رہے ہیں؟",
+        "anythingElse": "کچھ اور بتانا ہے؟ (اختیاری)",
+        "paidOnlineRefundPrefix": "آپ نے آن لائن ادائیگی کی ہے، اس لیے ",
+        "paidOnlineRefundSuffix": " کی واپسی اس آرڈر کے لیے شروع کی جائے گی۔",
+        "noPaymentNoRefund": "اس آرڈر کی کوئی ادائیگی نہیں ہوئی، اس لیے رقم کی واپسی کی ضرورت نہیں۔",
+        "keepOrder": "آرڈر برقرار رکھیں",
+        "cancelling": "منسوخ کیا جا رہا ہے...",
+        "returnHeader": "چیز واپس کریں",
+        "itemToReturn": "واپس کرنے والی چیز",
+        "availableSuffix": " ({{qty}} دستیاب)",
+        "orderLabelSmall": "آرڈر {{orderId}}",
+        "ordered": "آرڈر کیا گیا",
+        "alreadyReturnedInReturn": "پہلے ہی واپس / واپسی میں",
+        "availableToReturn": "واپسی کے لیے دستیاب",
+        "quantityToReturn": "واپسی کی مقدار",
+        "reasonForReturn": "واپسی کی وجہ",
+        "pleaseDescribeProblem": "مسئلہ بیان کریں",
+        "commentOptional": "تبصرہ (اختیاری)",
+        "photosVideosOfItem": "چیز کی تصاویر اور ویڈیوز (اختیاری)",
+        "add": "شامل کریں",
+        "uploading": "اپ لوڈ ہو رہا ہے",
+        "showingDamageHelps": "نقصان یا غلط چیز دکھانے سے ہم واپسی جلد منظور کر سکتے ہیں۔ زیادہ سے زیادہ {{max}} فائلیں؛ تصاویر 5 MB تک، ویڈیوز 25 MB تک۔",
+        "estimatedRefund": "متوقع واپسی:",
+        "estimatedRefundNote": "(چیز کی قیمت اور ٹیکس، کوپن کا حصہ منہا کر کے؛ شپنگ واپس نہیں ہوتی)۔ واپسی منظور ہونے پر حتمی رقم طے ہوتی ہے۔",
+        "close": "بند کریں",
+        "submitting": "جمع کیا جا رہا ہے...",
+        "requestReturn": "واپسی کی درخواست کریں",
+        "editYourReview": "اپنے ریویو میں ترمیم کریں",
+        "rateAndReview": "ریٹنگ اور ریویو",
+        "yourRating": "آپ کی ریٹنگ",
+        "starSingular": "{{n}} اسٹار",
+        "starPlural": "{{n}} اسٹار",
+        "titleOptional": "عنوان (اختیاری)",
+        "sumItUp": "چند الفاظ میں بیان کریں",
+        "yourReviewOptional": "آپ کا ریویو (اختیاری)",
+        "whatDidYouLike": "آپ کو کیا پسند یا ناپسند آیا؟",
+        "photosVideosOptional": "تصاویر اور ویڈیوز (اختیاری)",
+        "upToFilesNote": "زیادہ سے زیادہ {{max}} فائلیں۔ تصاویر 5 MB تک، ویڈیوز 25 MB تک۔",
+        "reviewsCheckedNote": "ریویوز شائع ہونے سے پہلے جانچے جاتے ہیں۔",
+        "editingSendsApproval": "ترمیم کرنے سے آپ کا ریویو دوبارہ منظوری کے لیے جائے گا۔",
+        "saving": "محفوظ ہو رہا ہے...",
+        "submitReview": "ریویو جمع کریں",
+        "removeFile": "{{fileName}} ہٹائیں"
+      }
+    },
+    "cancelReasons": {
+      "mistake": "غلطی سے آرڈر ہو گیا",
+      "betterPrice": "کہیں اور بہتر قیمت ملی",
+      "tooLong": "ڈیلیوری میں بہت وقت لگ رہا ہے",
+      "changeAddress": "پتہ یا ادائیگی کا طریقہ بدلنا ہے",
+      "noLongerNeed": "اب اس چیز کی ضرورت نہیں",
+      "other": "دیگر"
+    },
+    "returnReasons": {
+      "damaged": "چیز خراب یا ناقص ہے",
+      "wrongItem": "غلط چیز ملی",
+      "notAsDescribed": "چیز تفصیل کے مطابق نہیں",
+      "arrivedLate": "چیز دیر سے پہنچی",
+      "qualityNotExpected": "معیار توقع کے مطابق نہیں",
+      "other": "دیگر"
+    },
+    "reviewState": {
+      "notPublished": "شائع نہیں ہوا",
+      "published": "شائع شدہ",
+      "awaitingApproval": "منظوری کا انتظار"
+    },
+    "ratingWords": {
+      "poor": "خراب",
+      "fair": "ٹھیک",
+      "good": "اچھا",
+      "veryGood": "بہت اچھا",
+      "excellent": "بہترین"
+    },
+    "errors": {
+      "downloadFailed": "ڈاؤن لوڈ ناکام",
+      "couldNotDownloadInvoice": "انوائس ڈاؤن لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "reasonNeeded": "وجہ درکار",
+      "selectCancelReason": "آرڈر منسوخ کرنے کی وجہ منتخب کریں۔",
+      "paymentCancelled": "ادائیگی منسوخ ہو گئی۔ آپ نیچے دوبارہ کوشش کر سکتے ہیں۔",
+      "paymentFailed": "ادائیگی ناکام۔ دوبارہ کوشش کریں۔",
+      "couldNotLoadGateway": "پیمنٹ گیٹ وے لوڈ نہیں ہو سکا۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
+      "couldNotStartPayment": "ادائیگی شروع نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "paymentSuccessful": "ادائیگی کامیاب",
+      "paymentCompletedDetail": "آرڈر {{orderId}} کی ادائیگی مکمل ہو گئی۔",
+      "paymentVerificationFailed": "ادائیگی کی تصدیق ناکام۔ رقم کٹ گئی ہو تو سپورٹ سے رابطہ کریں۔",
+      "orderCancelled": "آرڈر منسوخ ہو گیا",
+      "orderCancelledDetail": "آرڈر {{orderId}} منسوخ کر دیا گیا ہے۔",
+      "couldNotCancel": "منسوخ نہیں ہو سکا",
+      "couldNotCancelOrder": "آرڈر منسوخ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+      "checkQuantity": "مقدار چیک کریں",
+      "returnQtyRange": "آپ اس چیز میں سے 1 سے {{max}} تک واپس کر سکتے ہیں۔",
+      "selectReturnReason": "واپسی کی وجہ منتخب کریں۔",
+      "commentNeeded": "تبصرہ درکار",
+      "tellUsMore": "براہِ کرم بتائیں کہ آپ یہ چیز کیوں واپس کر رہے ہیں۔",
+      "stillUploading": "ابھی اپ لوڈ ہو رہا ہے",
+      "waitForUploads": "اپنی تصاویر/ویڈیوز اپ لوڈ ہونے تک انتظار کریں۔",
+      "returnRequested": "واپسی کی درخواست کر دی گئی",
+      "returnRequestedDetail": "{{qty}} × {{name}} کی واپسی کی درخواست کر دی گئی۔ ہم جلد اس کا جائزہ لیں گے۔",
+      "couldNotRequestReturn": "واپسی کی درخواست نہیں ہو سکی",
+      "couldNotRequestReturnDetail": "واپسی کی درخواست نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "ratingNeeded": "ریٹنگ درکار",
+      "chooseStarRating": "اسٹار ریٹنگ منتخب کریں۔",
+      "reviewUpdated": "ریویو اپ ڈیٹ ہو گیا",
+      "thanksForReview": "آپ کے ریویو کا شکریہ",
+      "reviewApprovalNote": "منظوری کے بعد آپ کا ریویو پروڈکٹ صفحے پر نظر آئے گا۔",
+      "couldNotSaveReview": "ریویو محفوظ نہیں ہو سکا",
+      "couldNotSaveReviewDetail": "آپ کا ریویو محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+      "tooManyFiles": "بہت زیادہ فائلیں",
+      "maxFilesDetail": "آپ زیادہ سے زیادہ {{max}} تصاویر یا ویڈیوز شامل کر سکتے ہیں۔",
+      "fileNotSupported": "فائل معاون نہیں",
+      "fileNotSupportedDetail": "{{fileName}}: صرف تصاویر (JPG, PNG, WEBP, GIF) اور ویڈیوز (MP4, WEBM, MOV) شامل کی جا سکتی ہیں۔",
+      "fileTooLarge": "فائل بہت بڑی ہے",
+      "fileTooLargeVideo": "{{fileName}}: ویڈیوز زیادہ سے زیادہ 25 MB ہو سکتی ہیں۔",
+      "fileTooLargeImage": "{{fileName}}: تصاویر زیادہ سے زیادہ 5 MB ہو سکتی ہیں۔",
+      "uploadFailed": "اپ لوڈ ناکام",
+      "couldNotUploadFile": "{{fileName}} اپ لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+    }
+  },
+  "about": {
+    "pageTitle": "ہمارے بارے میں",
+    "breadcrumbLabel": "ہمارے بارے میں",
+    "paragraph1": "{{brand}} فوڈ اینڈ بیوریج اور فارماسیوٹیکل صنعتوں کے لیے جدید فلٹریشن حل پیش کرنے والا ایک خصوصی برانڈ ہے، جو معیار، حفاظت اور کارکردگی کے اعلیٰ ترین معیارات پر پورا اترنے کے لیے تیار کیا گیا ہے۔",
+    "paragraph2": "1987 سے فلٹریشن میں پیش پیش Fleetguard Filters Private Limited (FFPL) کی مضبوط وراثت کے سہارے، NIRAN جدید ترین فلٹریشن ٹیکنالوجیز کی تیاری میں تین دہائیوں سے زیادہ کی مہارت سے فائدہ اٹھاتا ہے۔",
+    "paragraph3": "پونے، مہاراشٹر میں صدر دفتر رکھنے والی FFPL نے Atmus Filtration Technologies (سابقہ Cummins Filtration U.S.A) کے ساتھ شراکت کی ہے تاکہ آن ہائی وے اور آف ہائی وے دونوں استعمالات میں OEMs اور صارفین کی متنوع ضروریات کے لیے عالمی معیار کے حل فراہم کیے جا سکیں۔",
+    "paragraph4": "اب NIRAN کے ساتھ یہ ثابت شدہ تجربہ اور بہترین کارکردگی کا عزم نئی صنعتوں تک پھیلایا جا رہا ہے، جو اہم استعمالات میں قابلِ اعتماد فلٹریشن حل یقینی بناتا ہے۔",
+    "section": {
+      "eyebrow": "ہماری کمپنی کے بارے میں",
+      "heading": "اسمارٹ فلٹریشن، ثابت شدہ معیار اور قابلِ اعتماد سروس",
+      "highlight1": "NIRAN فلٹریشن میں صنعتی معیار طے کرتا ہے",
+      "highlight2": "آپ کی ترقی کا تحفظ ہمارا مشن ہے",
+      "about1Alt": "ہمارے بارے میں 1",
+      "about2Alt": "ہمارے بارے میں 2",
+      "clientSatisfaction": "گاہک کا اطمینان",
+      "ctaMoreAboutUs": "ہمارے بارے میں مزید",
+      "ctaJoinClients": "دنیا بھر میں ہمارے 60000+ مطمئن گاہکوں میں شامل ہوں",
+      "client1Alt": "گاہک 1",
+      "client2Alt": "گاہک 2",
+      "client3Alt": "گاہک 3"
+    },
+    "mission": {
+      "eyebrow": "ہمارے رہنما اصول",
+      "heading": "مشن، وژن اور اقدار",
+      "intro": "مقصد اور اصولوں کی رہنمائی میں ہم ایسے فلٹریشن حل بناتے ہیں جو معیار بلند کریں، اعتماد پیدا کریں اور ایک محفوظ، پائیدار دنیا کی طرف لے جائیں۔",
+      "missionTitle": "ہمارا مشن",
+      "missionBullets": [
+        "بہترین نتائج کے لیے ملازمین کے کام کو ترجیح دینا۔",
+        "بہترین پیداواری صلاحیت یقینی بنانا۔",
+        "تمام بازاروں میں ہر وقت پروڈکٹس دستیاب رکھنا۔",
+        "طلب سے آگے اور مارکیٹ کے مطابق ٹیکنالوجی۔",
+        "ادارے کے انتظام کے لیے TOC اصولوں کا استعمال۔"
+      ],
+      "visionTitle": "ہمارا وژن",
+      "visionText": "عالمی معیار کے فلٹریشن حل کے ساتھ منافع بخش ترقی کر کے شراکت داروں کے لیے قدر پیدا کرنا۔",
+      "valuesTitle": "ہماری اقدار",
+      "valueIntegrityLabel": "دیانت داری:",
+      "valueIntegrityText": "جو کہیں وہ کریں۔",
+      "valueEthicalLabel": "اخلاقی رویہ:",
+      "valueEthicalText": "کوئی رشوت نہیں۔",
+      "valueRespectLabel": "احترام:",
+      "valueRespectText": "دوسروں سے اچھا سلوک کریں۔"
+    },
+    "why": {
+      "eyebrow": "ہمیں منفرد کیا بناتا ہے",
+      "heading": "NIRAN کا فائدہ جانیں",
+      "intro": "قابلِ اعتماد فلٹریشن، ذاتی نوعیت کے حل اور ماہرانہ مدد کا تجربہ کریں — معیار، ضوابط کی پابندی اور طویل مدتی شراکت کے لیے صنعت کے رہنماؤں کا اعتماد۔",
+      "reasons": [
+        {
+          "title": "ثابت شدہ مہارت",
+          "text": "جدید ترین تیاری ہر آلے کو درستگی کا معیار بناتی ہے۔"
+        },
+        {
+          "title": "حسبِ ضرورت حل",
+          "text": "آپ کی درست ضروریات کے مطابق تیار کردہ نظام۔"
+        },
+        {
+          "title": "بے مثال معیار",
+          "text": "خالصیت، کارکردگی اور ضابطہ جاتی معیارات کے لیے سختی سے جانچا گیا۔"
+        },
+        {
+          "title": "مسلسل جدت",
+          "text": "ہم آپ کی ضروریات کے ساتھ بدلتے جدید فلٹریشن حل فراہم کرنے کے لیے R&D میں سرمایہ کاری کرتے ہیں۔"
+        }
+      ]
+    },
+    "leaders": {
+      "eyebrow": "وژن کے پیچھے دل",
+      "heading": "مقصد اور لگن کا سنگم",
+      "intro": "بہترین کارکردگی کے لیے وقف جدت پسندوں کا ایک مشترکہ خاندان، ہم KENDROZ کے وژن کو حقیقت بنانے کے لیے مہارت اور دل کو یکجا کرتے ہیں۔",
+      "photoAlt": "رہنما"
+    },
+    "video": {
+      "kicker": "ہمارے حل کو کام کرتے دیکھیں",
+      "heading": "ہماری فلٹریشن مہارت دیکھیں",
+      "text": "جانیں کہ NIRAN پروڈکٹس حقیقی استعمال میں معیار، حفاظت اور کارکردگی کیسے بڑھاتی ہیں۔",
+      "playVideo": "ویڈیو چلائیں",
+      "close": "بند کریں"
+    },
+    "hero": {
+      "breadcrumbHome": "ہوم",
+      "breadcrumbAbout": "ہمارے بارے میں",
+      "title": "{{brand}} کے بارے میں",
+      "badgeLabel": "قابلِ اعتماد",
+      "ratingText": "دنیا بھر کے 60,000+ گاہکوں کی ریٹنگ",
+      "sectionTitle": "فلٹریشن میں بہترین انجینئرنگ",
+      "establishedLabel": "قیام",
+      "viewOnMap": "نقشے پر دیکھیں",
+      "infoTitle": "کمپنی کی تفصیلات",
+      "statsYears": "سالوں کا تجربہ",
+      "statsClients": "مطمئن گاہک",
+      "statsQuality": "معیار کی ضمانت",
+      "statsProducts": "فلٹریشن پروڈکٹس"
+    }
+  },
+  "contact": {
+    "breadcrumbHome": "ہوم",
+    "breadcrumbContact": "ہم سے رابطہ کریں",
+    "breadcrumbAria": "بریڈ کرمب",
+    "title": "{{brand}} سے رابطہ کریں",
+    "subtitle": "آرڈر یا ہمارے فلٹرز کے بارے میں سوال ہے؟ رابطہ کریں، ہماری ٹیم جلد جواب دے گی۔",
+    "formTitle": "ہمیں پیغام بھیجیں",
+    "buttonText": "پیغام بھیجیں",
+    "sending": "بھیجا جا رہا ہے...",
+    "infoTitle": "ہم مدد کے لیے حاضر ہیں",
+    "addressLabel": "پتہ",
+    "contactNoLabel": "رابطہ نمبر",
+    "whatsappLabel": "واٹس ایپ",
+    "emailLabel": "ای میل",
+    "locationLabel": "مقام",
+    "viewOnMap": "نقشے پر دیکھیں",
+    "businessHours": "کاروباری اوقات",
+    "dayMonFri": "پیر - جمعہ",
+    "daySaturday": "ہفتہ",
+    "daySunday": "اتوار",
+    "closed": "بند",
+    "storeLocation": "اسٹور کا مقام",
+    "namePlaceholder": "آپ کا نام",
+    "emailPlaceholder": "ای میل ایڈریس",
+    "phonePlaceholder": "فون نمبر",
+    "cityPlaceholder": "شہر",
+    "statePlaceholder": "ریاست",
+    "messagePlaceholder": "پیغام",
+    "nameLabel": "آپ کا نام",
+    "emailFieldLabel": "ای میل",
+    "phoneLabel": "فون نمبر",
+    "cityLabel": "شہر",
+    "stateLabel": "ریاست",
+    "messageLabel": "پیغام",
+    "johnDoePlaceholder": "راجیش کمار",
+    "emailExamplePlaceholder": "email@example.com",
+    "phone10DigitPlaceholder": "10 ہندسوں کا موبائل",
+    "howCanWeHelpPlaceholder": "ہم آپ کی کیسے مدد کر سکتے ہیں؟",
+    "somethingWentWrong": "کچھ غلط ہو گیا",
+    "messageSent": "پیغام بھیج دیا گیا",
+    "thankYouText": "رابطہ کرنے کا شکریہ۔ ہماری ٹیم جلد جواب دے گی۔",
+    "ok": "ٹھیک ہے",
+    "failedToSend": "پیغام نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں۔",
+    "fields": {
+      "name": "نام",
+      "email": "ای میل",
+      "mobile": "فون نمبر",
+      "city": "شہر",
+      "state": "ریاست",
+      "message": "پیغام"
+    },
+    "errors": {
+      "required": "{{label}} لازمی ہے۔",
+      "invalidEmail": "درست ای میل ایڈریس درج کریں۔",
+      "invalidPhone": "درست 10 ہندسوں کا فون نمبر درج کریں۔",
+      "minLength": "{{label}} کم از کم {{length}} حروف کا ہونا چاہیے۔",
+      "invalid": "{{label}} غلط ہے۔"
+    }
+  },
+  "auth": {
+    "login": {
+      "welcomeBack": "خوش آمدید",
+      "subtitle": "اپنے {{brand}} میں جاری رکھنے اور سب کچھ ایک جگہ سنبھالنے کے لیے سائن ان کریں۔",
+      "emailLabel": "ای میل ایڈریس",
+      "emailPlaceholder": "اپنا ای میل یا یوزر نیم درج کریں",
+      "passwordLabel": "پاس ورڈ",
+      "passwordPlaceholder": "اپنا پاس ورڈ درج کریں",
+      "invalidCredentials": "غلط ای میل یا پاس ورڈ۔ دوبارہ کوشش کریں۔",
+      "rememberMe": "مجھے یاد رکھیں",
+      "forgotPassword": "پاس ورڈ بھول گئے؟",
+      "signIn": "سائن ان",
+      "orContinueWith": "یا اس کے ساتھ جاری رکھیں",
+      "noAccount": "اکاؤنٹ نہیں ہے؟ ",
+      "signUp": "سائن اپ"
+    },
+    "register": {
+      "createAccount": "اکاؤنٹ بنائیں",
+      "subtitle": "آج ہی {{brand}} سے جڑیں اور سب کچھ ایک جگہ سنبھالیں۔",
+      "firstNameLabel": "پہلا نام",
+      "firstNamePlaceholder": "پہلا نام",
+      "lastNameLabel": "آخری نام",
+      "lastNamePlaceholder": "آخری نام",
+      "emailLabel": "ای میل ایڈریس",
+      "emailPlaceholder": "اپنا ای میل ایڈریس درج کریں",
+      "mobileLabel": "موبائل نمبر",
+      "mobilePlaceholder": "اپنا موبائل نمبر درج کریں",
+      "passwordLabel": "پاس ورڈ",
+      "passwordPlaceholder": "پاس ورڈ بنائیں",
+      "confirmPasswordLabel": "پاس ورڈ کی تصدیق کریں",
+      "confirmPasswordPlaceholder": "اپنے پاس ورڈ کی تصدیق کریں",
+      "passwordMismatch": "پاس ورڈ میل نہیں کھاتے۔ دوبارہ کوشش کریں۔",
+      "passwordWeak": "پاس ورڈ تمام شرائط پوری نہیں کرتا۔",
+      "criteriaNumber": "کم از کم ایک ہندسہ",
+      "agreeTermsPrefix": "میں متفق ہوں: ",
+      "termsOfService": "سروس کی شرائط",
+      "agreeTermsMiddle": " اور ",
+      "privacyPolicy": "پرائیویسی پالیسی",
+      "createAccountBtn": "اکاؤنٹ بنائیں",
+      "orContinueWith": "یا اس کے ساتھ جاری رکھیں",
+      "signUpWithGoogle": "Google کے ساتھ سائن اپ کریں",
+      "alreadyHaveAccount": "پہلے سے اکاؤنٹ ہے؟ ",
+      "signIn": "سائن ان"
+    },
+    "forgotPass": {
+      "sendCode": "کوڈ بھیجیں",
+      "waitBeforeResend": "دوسرا کوڈ مانگنے سے پہلے ایک منٹ انتظار کریں۔",
+      "sendFailed": "ای میل نہیں بھیجی جا سکی۔ بعد میں دوبارہ کوشش کریں۔",
+      "genericError": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
+      "title": "پاس ورڈ بھول گئے",
+      "subtitle": "اپنا ای میل درج کریں، پاس ورڈ ری سیٹ کرنے کے لیے ہم کوڈ بھیجیں گے",
+      "otpSentSuccess": "آپ کے رجسٹرڈ ای میل پر OTP کامیابی سے بھیج دیا گیا ہے۔",
+      "cancel": "منسوخ کریں",
+      "recoverPassword": "میرا پاس ورڈ بحال کریں"
+    },
+    "resetPass": {
+      "codeExpired": "اس کوڈ کی میعاد ختم ہو گئی ہے۔ نیا کوڈ طلب کریں۔",
+      "tooManyAttempts": "بہت زیادہ غلط کوششیں۔ نیا کوڈ طلب کریں۔",
+      "resendCode": "کوڈ دوبارہ بھیجیں",
+      "verifyCode": "کوڈ کی تصدیق کریں",
+      "savePassword": "پاس ورڈ ری سیٹ کریں",
+      "title": "پاس ورڈ ری سیٹ کریں",
+      "enterCode": "پاس ورڈ ری سیٹ کرنے کے لیے {{email}} پر بھیجا گیا کوڈ درج کریں۔",
+      "enterNewPassword": "اپنا نیا پاس ورڈ درج کریں۔",
+      "otpLabel": "OTP",
+      "otpInvalid": "غلط OTP۔ دوبارہ کوشش کریں۔",
+      "otpVerified": "OTP کامیابی سے تصدیق ہو گیا۔",
+      "newPasswordLabel": "نیا پاس ورڈ",
+      "newPasswordPlaceholder": "اپنا نیا پاس ورڈ درج کریں",
+      "criteriaLowercase": "کم از کم ایک چھوٹا حرف",
+      "criteriaUppercase": "کم از کم ایک بڑا حرف",
+      "criteriaSpecialChar": "کم از کم ایک خاص علامت",
+      "criteriaLength": "کم از کم 8 حروف"
+    },
+    "footer": {
+      "copyright": "© {{year}} WebAppZap. جملہ حقوق محفوظ ہیں۔"
+    },
+    "dialogs": {
+      "passwordResetTitle": "پاس ورڈ ری سیٹ",
+      "passwordResetLine1": "آپ کا پاس ورڈ تبدیل ہو گیا ہے۔ نئے پاس ورڈ سے سائن ان کریں۔",
+      "registrationSuccessTitle": "رجسٹریشن کامیاب!",
+      "registrationSuccessLine1": "آپ کا اکاؤنٹ کامیابی سے بن گیا ہے۔",
+      "registrationSuccessLine2": "اب آپ اپنی تفصیلات سے سائن ان کر سکتے ہیں۔",
+      "goToSignIn": "سائن ان پر جائیں",
+      "accountNotFoundTitle": "اکاؤنٹ نہیں ملا",
+      "accountNotFoundLine1": "یہ ای میل ابھی رجسٹرڈ نہیں ہے۔",
+      "accountNotFoundLine2": "اکاؤنٹ بنا کر شروع کرنے کے لیے سائن اپ کریں۔",
+      "createAccount": "اکاؤنٹ بنائیں",
+      "accountExistsTitle": "اکاؤنٹ پہلے سے موجود ہے",
+      "accountExistsLine1": "اس ای میل یا موبائل نمبر سے پہلے ہی ایک اکاؤنٹ موجود ہے۔",
+      "accountExistsLine2": "جاری رکھنے کے لیے سائن ان کریں۔",
+      "registrationFailedTitle": "رجسٹریشن ناکام",
+      "registrationFailedLine1": "رجسٹریشن کے دوران کچھ غلط ہو گیا۔",
+      "registrationFailedLine2": "دوبارہ کوشش کریں۔",
+      "tryAgain": "دوبارہ کوشش کریں"
+    },
+    "google": {
+      "signInWithGoogle": "Google کے ساتھ سائن ان کریں"
+    }
+  },
+  "wishlist": {
+    "pageTitle": "وِش لسٹ",
+    "sale": "سیل",
+    "offSuffix": "% چھوٹ",
+    "removing": "ہٹایا جا رہا ہے...",
+    "removeFromWishlist": "وش لسٹ سے ہٹائیں",
+    "remove": "ہٹائیں",
+    "removeAriaLabel": "{{name}} کو وش لسٹ سے ہٹائیں",
+    "removeTitle": "وش لسٹ سے ہٹائیں",
+    "ratedOutOf5": "5 میں سے {{rating}} ریٹنگ",
+    "adding": "شامل کیا جا رہا ہے...",
+    "addToCart": "کارٹ میں شامل کریں",
+    "empty": {
+      "title": "آپ کی وش لسٹ خالی ہے",
+      "message": "آپ نے ابھی کچھ محفوظ نہیں کیا۔",
+      "continueShopping": "خریداری جاری رکھیں"
+    },
+    "addedToCart": "کارٹ میں شامل ہو گیا",
+    "addedToCartDetail": "{{name}} آپ کے کارٹ میں شامل کر دیا گیا۔",
+    "failed": "ناکام",
+    "failedToAddToCart": "کارٹ میں شامل نہیں ہو سکا۔",
+    "success": "کامیاب",
+    "removedFromWishlist": "وش لسٹ سے ہٹا دیا گیا۔",
+    "error": "خرابی",
+    "failedToRemove": "وش لسٹ سے چیز نہیں ہٹائی جا سکی۔"
+  },
+  "legal": {
+    "lastUpdated": "آخری اپ ڈیٹ: {{date}}",
+    "onThisPage": "اس صفحے پر",
+    "legalLabel": "قانونی",
+    "faqs": {
+      "title": "اکثر پوچھے جانے والے سوالات",
+      "sections": [
+        {
+          "heading": "یہ پلیٹ فارم کیا ہے؟",
+          "blocks": {
+            "0": "ہمارا پلیٹ فارم ایک ای کامرس حل ہے جس سے آپ آن لائن پروڈکٹس دیکھ، تلاش اور خرید سکتے ہیں۔ ہم محفوظ ادائیگی اور قابلِ اعتماد ڈیلیوری کے ساتھ آسان خریداری کا تجربہ دینے کی کوشش کرتے ہیں۔"
+          }
+        },
+        {
+          "heading": "میں اکاؤنٹ کیسے بناؤں؟",
+          "blocks": {
+            "0": "آپ کسی بھی صفحے کے اوپر دائیں جانب \"Sign Up\" بٹن پر کلک کر کے اکاؤنٹ بنا سکتے ہیں۔ آپ کو اپنا نام، ای میل ایڈریس اور ایک محفوظ پاس ورڈ دینا ہو گا۔ رجسٹریشن کے بعد لاگ ان کر کے اپنے آرڈرز، وش لسٹ اور پروفائل سنبھال سکتے ہیں۔"
+          }
+        },
+        {
+          "heading": "میں آرڈر کیسے دوں؟",
+          "blocks": {
+            "0": "آرڈر دینے کے لیے:",
+            "1": {
+              "items": {
+                "0": "جو پروڈکٹ خریدنی ہے اسے دیکھیں یا تلاش کریں",
+                "1": "\"Add to Cart\" یا \"Buy Now\" پر کلک کریں",
+                "2": "اپنا کارٹ دیکھیں اور چیک آؤٹ پر آگے بڑھیں",
+                "3": "اپنا شپنگ پتہ اور ادائیگی کی تفصیلات درج کریں",
+                "4": "اپنا آرڈر کنفرم کریں — آپ کو ای میل پر تصدیق ملے گی"
+              }
+            }
+          }
+        },
+        {
+          "heading": "کون سے ادائیگی کے طریقے قبول ہیں؟",
+          "blocks": {
+            "0": "ہم درج ذیل ادائیگی کے طریقے قبول کرتے ہیں:",
+            "1": {
+              "items": {
+                "0": "کریڈٹ اور ڈیبٹ کارڈز (Visa, MasterCard, RuPay)",
+                "1": "نیٹ بینکنگ",
+                "2": "UPI (Google Pay, PhonePe, Paytm) کے ذریعے",
+                "3": "والیٹس (Paytm, Amazon Pay)",
+                "4": "کیش آن ڈیلیوری (منتخب آرڈرز پر دستیاب)"
+              }
+            },
+            "2": "تمام ادائیگیاں قابلِ اعتماد تھرڈ پارٹی پیمنٹ گیٹ ویز کے ذریعے محفوظ طریقے سے کی جاتی ہیں۔"
+          }
+        },
+        {
+          "heading": "میں اپنا آرڈر کیسے ٹریک کروں؟",
+          "blocks": {
+            "0": "آرڈر بھیجے جانے کے بعد آپ کو ای میل اور SMS کے ذریعے ٹریکنگ نمبر ملے گا۔ ڈیلیوری کی حیثیت براہِ راست دیکھنے کے لیے یہ نمبر ہمارے \"Track Order\" صفحے یا کورئیر کی ویب سائٹ پر استعمال کریں۔"
+          }
+        },
+        {
+          "heading": "آپ کی واپسی اور رقم کی واپسی کی پالیسی کیا ہے؟",
+          "blocks": {
+            "0": "اہل اشیاء کے لیے ڈیلیوری کے 7 دن کے اندر آسان واپسی کی پالیسی ہے۔ واپسی شروع کرنے کے لیے:",
+            "1": {
+              "items": {
+                "0": "اپنے اکاؤنٹ میں لاگ ان کریں اور \"My Orders\" پر جائیں",
+                "1": "جو چیز واپس کرنی ہے اسے منتخب کریں اور وجہ چنیں",
+                "2": "پک اپ شیڈول کریں یا قریبی کورئیر سینٹر پر جمع کرائیں",
+                "3": "چیز ملنے اور جانچ کے بعد 5–7 کاروباری دنوں میں رقم واپس کی جاتی ہے"
+              }
+            }
+          }
+        },
+        {
+          "heading": "کیا میری ذاتی معلومات محفوظ ہیں؟",
+          "blocks": {
+            "0": "جی ہاں۔ ہم ڈیٹا کی رازداری کو سنجیدگی سے لیتے ہیں۔ آپ کی ذاتی معلومات انکرپٹ کر کے محفوظ طریقے سے رکھی جاتی ہیں۔ ہم مارکیٹنگ کے لیے آپ کا ڈیٹا کسی تیسرے فریق کو نہ بیچتے ہیں نہ شیئر کرتے ہیں۔ مکمل تفصیلات کے لیے ہماری <a href=\"/privacy-policy\">رازداری کی پالیسی</a> دیکھیں۔"
+          }
+        },
+        {
+          "heading": "میں آرڈر کیسے منسوخ کروں؟",
+          "blocks": {
+            "0": "آرڈر بھیجے جانے سے پہلے اپنے اکاؤنٹ میں \"My Orders\" پر جا کر منسوخ کر سکتے ہیں۔ اگر آرڈر بھیجا جا چکا ہو تو ڈیلیوری کا انتظار کر کے پھر واپسی شروع کرنی پڑ سکتی ہے۔ منسوخ آرڈرز کی رقم 3–5 کاروباری دنوں میں واپس ہوتی ہے۔"
+          }
+        },
+        {
+          "heading": "میں کسٹمر سپورٹ سے کیسے رابطہ کروں؟",
+          "blocks": {
+            "0": "ہماری سپورٹ ٹیم پیر سے ہفتہ، صبح 9 – شام 6 بجے تک دستیاب ہے۔ آپ ہم سے یوں رابطہ کر سکتے ہیں:",
+            "1": {
+              "items": {
+                "0": "ای میل: support@yourstore.com",
+                "1": "فون: +91-XXXXXXXXXX",
+                "2": "لائیو چیٹ: ہماری ویب سائٹ پر دستیاب",
+                "3": "رابطہ فارم: <a href=\"/contacts\">ہمارا رابطہ صفحہ دیکھیں</a>"
+              }
+            }
+          }
+        },
+        {
+          "heading": "کیا آپ رعایت یا کوپن کوڈ دیتے ہیں؟",
+          "blocks": {
+            "0": "جی ہاں! ہم رجسٹرڈ صارفین کو باقاعدگی سے موسمی رعایتیں، تہواری سیل اور خصوصی کوپن کوڈ دیتے ہیں۔ تازہ ترین پیشکشوں کے لیے ہمارا نیوز لیٹر سبسکرائب کریں یا سوشل میڈیا پر فالو کریں۔"
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "title": "پرائیویسی پالیسی",
+      "sections": [
+        {
+          "heading": "تعارف",
+          "blocks": {
+            "0": "[Your Store Name] (\"ہم\"، \"ہمارا\") میں خوش آمدید۔ ہم آپ کی رازداری کا احترام کرتے ہیں اور آپ کے ذاتی ڈیٹا کے تحفظ کے پابند ہیں۔ یہ رازداری کی پالیسی بتاتی ہے کہ جب آپ ہماری ویب سائٹ [yourstore.com] دیکھتے ہیں، ہماری خدمات استعمال کرتے ہیں یا خریداری کرتے ہیں (مجموعی طور پر \"خدمات\")، تو ہم آپ کی معلومات کیسے جمع، استعمال، ظاہر اور محفوظ کرتے ہیں۔",
+            "1": "ہماری خدمات استعمال کر کے آپ اس پالیسی کے مطابق معلومات کے جمع کرنے اور استعمال پر رضامند ہوتے ہیں۔ اگر آپ متفق نہیں ہیں تو براہِ کرم ہماری خدمات استعمال نہ کریں۔"
+          }
+        },
+        {
+          "heading": "ہم جو معلومات جمع کرتے ہیں",
+          "blocks": {
+            "0": "آپ کو خدمات فراہم کرنے اور بہتر بنانے کے لیے ہم مختلف مقاصد کے لیے کئی قسم کی معلومات جمع کرتے ہیں۔",
+            "1": "ذاتی ڈیٹا",
+            "2": "ہماری خدمات استعمال کرتے ہوئے ہم آپ سے کچھ ذاتی شناختی معلومات (\"ذاتی ڈیٹا\") مانگ سکتے ہیں جن سے آپ سے رابطہ یا آپ کی شناخت کی جا سکے۔ ان میں یہ شامل ہو سکتی ہیں، لیکن انہی تک محدود نہیں:",
+            "3": {
+              "items": {
+                "0": "ای میل ایڈریس",
+                "1": "پہلا اور آخری نام",
+                "2": "فون نمبر",
+                "3": "پتہ، ریاست، صوبہ، ZIP/پن کوڈ، شہر",
+                "4": "کوکیز اور استعمال کا ڈیٹا",
+                "5": "ادائیگی کی معلومات (تھرڈ پارٹی فراہم کنندگان کے ذریعے محفوظ طریقے سے)"
+              }
+            },
+            "4": "استعمال کا ڈیٹا",
+            "5": "جب بھی آپ ہماری ویب سائٹ پر آتے ہیں یا موبائل ڈیوائس کے ذریعے سروس استعمال کرتے ہیں تو آپ کا براؤزر جو معلومات بھیجتا ہے وہ بھی ہم جمع کر سکتے ہیں (\"استعمال کا ڈیٹا\")۔"
+          }
+        },
+        {
+          "heading": "ہم آپ کا ڈیٹا کیسے استعمال کرتے ہیں",
+          "blocks": {
+            "0": "ہم جمع شدہ ڈیٹا مختلف مقاصد کے لیے استعمال کرتے ہیں:",
+            "1": {
+              "items": {
+                "0": "اپنی سروس فراہم کرنے اور برقرار رکھنے کے لیے",
+                "1": "اپنی سروس میں تبدیلیوں کے بارے میں آپ کو مطلع کرنے کے لیے",
+                "2": "انٹرایکٹو فیچرز میں حصہ لینے کی اجازت دینے کے لیے",
+                "3": "کسٹمر سپورٹ فراہم کرنے کے لیے",
+                "4": "اپنی سروس بہتر بنانے کے لیے تجزیہ یا قیمتی معلومات جمع کرنے کے لیے",
+                "5": "اپنی سروس کے استعمال کی نگرانی کے لیے",
+                "6": "تکنیکی مسائل کا پتہ لگانے، روکنے اور حل کرنے کے لیے",
+                "7": "ادائیگیاں پروسیس کرنے اور آرڈر پورے کرنے کے لیے"
+              }
+            }
+          }
+        },
+        {
+          "heading": "پروسیسنگ کی قانونی بنیاد (GDPR / DPDP Act)",
+          "blocks": {
+            "0": "اگر آپ یورپی یونین / بھارت / کیلیفورنیا سے ہیں تو اس رازداری کی پالیسی میں بیان کردہ ذاتی معلومات جمع کرنے اور استعمال کرنے کی ہماری قانونی بنیاد اس ڈیٹا پر اور اس مخصوص سیاق پر منحصر ہے جس میں ہم اسے جمع کرتے ہیں۔",
+            "1": "ہم آپ کا ذاتی ڈیٹا اس لیے پروسیس کر سکتے ہیں کیونکہ:",
+            "2": {
+              "items": {
+                "0": "ہمیں آپ کے ساتھ معاہدہ پورا کرنا ہوتا ہے (مثلاً پروڈکٹس پہنچانا)",
+                "1": "آپ نے ہمیں اس کی اجازت دی ہے",
+                "2": "یہ پروسیسنگ ہمارے جائز مفاد میں ہے اور آپ کے حقوق اس پر مقدم نہیں",
+                "3": "قانون کی تعمیل کے لیے"
+              }
+            }
+          }
+        },
+        {
+          "heading": "آپ کے حقوق",
+          "blocks": {
+            "0": "آپ کو حق حاصل ہے:",
+            "1": {
+              "items": {
+                "0": "ہمارے پاس موجود اپنی معلومات دیکھنے، اپ ڈیٹ کرنے یا حذف کرنے کا",
+                "1": "پروسیسنگ پر اعتراض کرنے کا",
+                "2": "پروسیسنگ محدود کرنے کی درخواست کا",
+                "3": "ڈیٹا پورٹیبلٹی کی درخواست کا",
+                "4": "کسی بھی وقت رضامندی واپس لینے کا"
+              }
+            },
+            "2": "ان حقوق کے استعمال کے لیے [privacy@yourstore.com] پر رابطہ کریں۔"
+          }
+        },
+        {
+          "heading": "ڈیٹا کی برقراری",
+          "blocks": {
+            "0": "ہم آپ کا ذاتی ڈیٹا صرف اتنی دیر رکھیں گے جتنی اس رازداری کی پالیسی میں بیان کردہ مقاصد کے لیے ضروری ہو۔ اپنی قانونی ذمہ داریاں پوری کرنے کے لیے جتنا ضروری ہو، اتنا رکھیں گے اور استعمال کریں گے۔"
+          }
+        },
+        {
+          "heading": "بچوں کی رازداری",
+          "blocks": {
+            "0": "ہماری سروس 18 سال سے کم عمر کسی کے لیے نہیں ہے (\"بچے\")۔ ہم جان بوجھ کر 18 سال سے کم عمر کسی سے ذاتی شناختی معلومات جمع نہیں کرتے۔"
+          }
+        },
+        {
+          "heading": "اس رازداری کی پالیسی میں تبدیلیاں",
+          "blocks": {
+            "0": "ہم وقتاً فوقتاً اپنی رازداری کی پالیسی اپ ڈیٹ کر سکتے ہیں۔ نئی پالیسی اس صفحے پر شائع کر کے اور \"آخری اپ ڈیٹ\" کی تاریخ بدل کر ہم تبدیلیوں سے آگاہ کریں گے۔"
+          }
+        },
+        {
+          "heading": "ہم سے رابطہ کریں",
+          "blocks": {
+            "0": "اس رازداری کی پالیسی کے بارے میں کوئی سوال ہو تو براہِ کرم ہم سے رابطہ کریں:",
+            "1": {
+              "items": {
+                "0": "ای میل کے ذریعے: privacy@yourstore.com",
+                "1": "اس صفحے پر جا کر: [yourstore.com/contact]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "title": "شرائط و ضوابط",
+      "sections": [
+        {
+          "heading": "تعارف",
+          "blocks": {
+            "0": "[Your Store Name] (\"ہم\"، \"ہمارا\") میں خوش آمدید۔ ہماری ویب سائٹ [yourstore.com] اور متعلقہ خدمات (مجموعی طور پر \"خدمات\") استعمال کر کے آپ ان شرائط و ضوابط کا پابند ہونے پر رضامند ہوتے ہیں۔ پلیٹ فارم استعمال کرنے سے پہلے انہیں غور سے پڑھیں۔",
+            "1": "اگر آپ ان شرائط کے کسی بھی حصے سے متفق نہیں ہیں تو ہماری خدمات استعمال نہ کریں۔"
+          }
+        },
+        {
+          "heading": "اہلیت",
+          "blocks": {
+            "0": "ہماری خدمات استعمال کرنے کے لیے آپ کو:",
+            "1": {
+              "items": {
+                "0": "کم از کم 18 سال کی عمر ہو، یا والدین/سرپرست کی رضامندی ہو",
+                "1": "درست اور مکمل رجسٹریشن معلومات فراہم کریں",
+                "2": "قابلِ اطلاق قوانین کے تحت ہماری خدمات کے استعمال پر پابندی نہ ہو"
+              }
+            },
+            "2": "ہماری خدمات استعمال کر کے آپ یقین دلاتے ہیں کہ آپ اہلیت کی تمام شرائط پوری کرتے ہیں۔"
+          }
+        },
+        {
+          "heading": "اکاؤنٹ کی ذمہ داریاں",
+          "blocks": {
+            "0": "ہمارے ساتھ اکاؤنٹ بنانے پر آپ ذمہ دار ہیں:",
+            "1": {
+              "items": {
+                "0": "اپنے اکاؤنٹ کی لاگ ان تفصیلات کو خفیہ رکھنا",
+                "1": "آپ کے اکاؤنٹ میں ہونے والی تمام سرگرمیاں",
+                "2": "کسی بھی غیر مجاز رسائی یا خلاف ورزی کی فوراً ہمیں اطلاع دینا",
+                "3": "اپنے اکاؤنٹ کی معلومات درست اور تازہ رکھنا"
+              }
+            },
+            "2": "ان شرائط کی خلاف ورزی کرنے والے اکاؤنٹس کو معطل یا ختم کرنے کا حق ہم محفوظ رکھتے ہیں۔"
+          }
+        },
+        {
+          "heading": "پروڈکٹس اور قیمتیں",
+          "blocks": {
+            "0": "تمام پروڈکٹ کی تفصیلات، تصاویر اور قیمتیں بغیر اطلاع کے بدل سکتی ہیں۔ ہم درست معلومات دکھانے کی پوری کوشش کرتے ہیں، تاہم:",
+            "1": {
+              "items": {
+                "0": "ڈسپلے سیٹنگز کی وجہ سے رنگ اور شکل مختلف ہو سکتی ہے",
+                "1": "قیمتیں بھارتی روپے (INR) میں ہیں اور جب تک کچھ اور نہ کہا جائے، قابلِ اطلاق ٹیکس شامل ہیں",
+                "2": "ٹائپنگ کی غلطی کے باعث غلط قیمت پر دیے گئے آرڈر منسوخ کرنے کا حق ہم رکھتے ہیں",
+                "3": "پروڈکٹ کی دستیابی کی ضمانت نہیں اور بغیر اطلاع کے بدل سکتی ہے"
+              }
+            }
+          }
+        },
+        {
+          "heading": "آرڈرز اور ادائیگیاں",
+          "blocks": {
+            "0": "آرڈر دے کر آپ متفق ہوتے ہیں کہ:",
+            "1": {
+              "items": {
+                "0": "آپ ہمیں منتخب ادائیگی کے طریقے سے آرڈر کی کل رقم وصول کرنے کی اجازت دیتے ہیں",
+                "1": "فراہم کردہ تمام ادائیگی کی معلومات درست اور آپ کی اپنی ہیں",
+                "2": "ہم اپنی صوابدید پر کوئی بھی آرڈر منسوخ یا مسترد کر سکتے ہیں",
+                "3": "آرڈر کی تصدیق پروڈکٹ کی دستیابی کی ضمانت نہیں ہے"
+              }
+            },
+            "2": "ادائیگی تھرڈ پارٹی پیمنٹ گیٹ ویز کے ذریعے محفوظ طریقے سے ہوتی ہے۔ ہم آپ کے کارڈ کی تفصیلات اپنے سرورز پر محفوظ نہیں کرتے۔"
+          }
+        },
+        {
+          "heading": "شپنگ اور ڈیلیوری",
+          "blocks": {
+            "0": "ہم اندازاً وقت کے اندر آپ کے آرڈر پہنچانے کی کوشش کرتے ہیں۔ تاہم:",
+            "1": {
+              "items": {
+                "0": "ڈیلیوری کے اوقات اندازے ہیں، ضمانت نہیں",
+                "1": "غیر متوقع حالات (موسم، ہڑتال وغیرہ) کی وجہ سے تاخیر ہمارے اختیار سے باہر ہے",
+                "2": "شپنگ کیریئر کے حوالے کرتے ہی نقصان کا خطرہ اور ملکیت آپ کو منتقل ہو جاتی ہے",
+                "3": "درست شپنگ معلومات فراہم کرنا آپ کی ذمہ داری ہے"
+              }
+            }
+          }
+        },
+        {
+          "heading": "واپسی اور رقم کی واپسی",
+          "blocks": {
+            "0": "ہماری واپسی اور رقم کی واپسی کی پالیسی مقررہ مدت کے اندر اہل اشیاء پر لاگو ہوتی ہے۔ مکمل تفصیلات کے لیے ہماری واپسی کی پالیسی دیکھیں۔ اہم نکات:",
+            "1": {
+              "items": {
+                "0": "اشیاء ٹیگز سمیت اصل حالت میں ہونی چاہئیں",
+                "1": "کچھ پروڈکٹ زمرے (مثلاً جلد خراب ہونے والی، ڈیجیٹل اشیاء) واپس نہیں ہوتے",
+                "2": "رقم اصل ادائیگی کے طریقے میں واپس جمع ہوتی ہے",
+                "3": "رقم کی واپسی کا وقت 5–7 کاروباری دن ہے"
+              }
+            }
+          }
+        },
+        {
+          "heading": "دانشورانہ املاک",
+          "blocks": {
+            "0": "اس ویب سائٹ کا تمام مواد، بشمول متن، گرافکس، لوگوز، آئیکنز، تصاویر، آڈیو کلپس اور سافٹ ویئر (لیکن انہی تک محدود نہیں)، [Your Store Name] یا اس کے مواد فراہم کنندگان کی ملکیت ہے اور قابلِ اطلاق دانشورانہ املاک کے قوانین سے محفوظ ہے۔",
+            "1": "ہماری واضح تحریری اجازت کے بغیر آپ ہمارے مواد کی نقل، تقسیم یا اس سے ماخوذ کام نہیں بنا سکتے۔"
+          }
+        },
+        {
+          "heading": "ذمہ داری کی حد",
+          "blocks": {
+            "0": "قانون کی اجازت کی مکمل حد تک، [Your Store Name] ان کے لیے ذمہ دار نہیں ہو گا:",
+            "1": {
+              "items": {
+                "0": "کوئی بھی بالواسطہ، ضمنی یا نتیجہ خیز نقصان",
+                "1": "منافع، ڈیٹا یا کاروباری مواقع کا نقصان",
+                "2": "آپ کے ڈیٹا تک غیر مجاز رسائی یا تبدیلی سے ہونے والا نقصان",
+                "3": "ہمارے پلیٹ فارم پر لنک کیا گیا کوئی بھی تھرڈ پارٹی مواد یا خدمات"
+              }
+            }
+          }
+        },
+        {
+          "heading": "نافذ قانون",
+          "blocks": {
+            "0": "یہ شرائط و ضوابط بھارت کے قوانین کے مطابق نافذ اور تعبیر کیے جاتے ہیں۔ ان شرائط کے تحت پیدا ہونے والا کوئی بھی تنازع [Your City]، بھارت کی عدالتوں کے خصوصی دائرۂ اختیار میں ہو گا۔"
+          }
+        },
+        {
+          "heading": "ان شرائط میں تبدیلیاں",
+          "blocks": {
+            "0": "ہم کسی بھی وقت ان شرائط و ضوابط کو اپ ڈیٹ یا تبدیل کرنے کا حق رکھتے ہیں۔ اس صفحے پر شائع ہوتے ہی تبدیلیاں نافذ ہو جائیں گی۔ تبدیلیوں کے بعد بھی خدمات کا استعمال جاری رکھنا ترمیم شدہ شرائط کی قبولیت سمجھا جائے گا۔"
+          }
+        },
+        {
+          "heading": "ہم سے رابطہ کریں",
+          "blocks": {
+            "0": "ان شرائط و ضوابط کے بارے میں کوئی سوال ہو تو براہِ کرم ہم سے رابطہ کریں:",
+            "1": {
+              "items": {
+                "0": "ای میل کے ذریعے: legal@yourstore.com",
+                "1": "اس صفحے پر جا کر: <a href=\"/contacts\">[yourstore.com/contact]</a>"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "blog": {
+    "pageTitle": "ہمارا بلاگ",
+    "allCategories": "سب",
+    "breadcrumbHome": "ہوم",
+    "breadcrumbBlog": "بلاگ",
+    "readFullArticle": "پورا مضمون پڑھیں",
+    "recentPosts": "حالیہ پوسٹس",
+    "relatedPosts": "متعلقہ پوسٹس",
+    "keywords": "کلیدی الفاظ",
+    "nextArticle": "اگلا مضمون"
+  },
+  "testimonialsPage": {
+    "breadcrumb": "تاثرات",
+    "eyebrow": "گاہک کہتے ہیں",
+    "heading": "ہمارے گاہک کیا کہتے ہیں",
+    "paragraph": "ہم سے خریداری کرنے والے لوگوں کی سچی کہانیاں۔",
+    "emptyTitle": "ابھی تک کوئی تاثرات نہیں",
+    "emptyText": "جلد دوبارہ دیکھیں - ہم ہمیشہ اپنے گاہکوں سے نئی کہانیاں جمع کرتے رہتے ہیں۔"
+  },
+  "vendorConfigurations": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "tempDetail": "تفصیل",
+        "logoImage": "لوگو تصویر",
+        "faviconImage": "فیوی کون تصویر",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "status": "اسٹیٹس",
+        "statusLabel": "اسٹیٹس",
+        "sellerState": "فروش کی ریاست",
+        "allowCodPayment": "کیش آن ڈیلیوری کی اجازت",
+        "paymentDetail": "ادائیگی کی تفصیل",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "فروش سیٹنگ",
+        "Step1": "ویب ٹیمپلیٹ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "vendorConfigurationDesigns": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "عنوان",
+        "tempDetail": "تفصیل",
+        "logoImage": "لوگو تصویر",
+        "faviconImage": "فیوی کون تصویر",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "status": "اسٹیٹس",
+        "statusLabel": "اسٹیٹس",
+        "sellerState": "فروش کی ریاست",
+        "allowCodPayment": "کیش آن ڈیلیوری کی اجازت",
+        "paymentDetail": "ادائیگی کی تفصیل",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والے کی Id",
+        "updateById": "اپڈیٹ کرنے والے کی Id",
+        "deleteById": "حذف کرنے والے کی Id",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "فروش ڈیزائن سیٹنگ",
+        "Step1": "ویب ٹیمپلیٹ کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "brandFeatures": {
+    "columns": {
+      "fields": {
+        "id": "آئی ڈی",
+        "name": "فیچر",
+        "description": "تفصیل",
+        "icon": "آئیکن",
+        "sortOrder": "ترتیب",
+        "isActive": "فعال",
+        "vendorId": "وینڈر",
+        "vendorName": "وینڈر",
+        "createDate": "بنانے کی تاریخ",
+        "updateDate": "اپ ڈیٹ کی تاریخ",
+        "deleteDate": "حذف کی تاریخ",
+        "createById": "بنانے والا",
+        "updateById": "اپ ڈیٹ کرنے والا",
+        "deleteById": "حذف کرنے والا",
+        "isDelete": "حذف شدہ"
+      }
+    },
+    "form_detail": {
+      "fields": {
+        "importAction": "امپورٹ ایکشن",
+        "importRemark": "امپورٹ ریمارک",
+        "modelname": "برانڈ فیچرز",
+        "Step1": "برانڈ فیچر کی تفصیلات"
+      }
+    },
+    "form_list": {
+      "fields": {}
+    }
+  },
+  "deliveryCostCheck": {
+    "title": "ڈیلیوری لاگت چیک کریں",
+    "placeholder": "پن کوڈ درج کریں",
+    "checkButton": "چیک کریں",
+    "checking": "چیک ہو رہا ہے...",
+    "invalidPinCode": "براہ کرم ایک درست 6 ہندسوں کا پن کوڈ درج کریں۔",
+    "resultAvailable": "تخمینی ڈیلیوری لاگت: ₹{{amount}}",
+    "unavailable": "اس پروڈکٹ کے لیے فی الحال ڈیلیوری لاگت کا تخمینہ دستیاب نہیں ہے۔",
+    "noSavedAddress": "آپ کے پاس ابھی تک کوئی محفوظ شدہ پتہ نہیں ہے۔",
+    "addAddressLink": "پتہ شامل کریں",
+    "addAddressDialogTitle": "پتہ شامل کریں",
+    "nameLabel": "پورا نام",
+    "mobileLabel": "موبائل نمبر",
+    "addressLabel": "پتہ",
+    "cityLabel": "شہر",
+    "stateLabel": "ریاست",
+    "pinCodeLabel": "پن کوڈ",
+    "addAddressError": "پتہ محفوظ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "saving": "محفوظ ہو رہا ہے...",
+    "saveAddress": "پتہ محفوظ کریں",
+    "cancel": "منسوخ کریں",
+    "checkNowButton": "ابھی چیک کریں",
+    "loadingAddresses": "آپ کے پتے لوڈ ہو رہے ہیں...",
+    "defaultAddress": "ڈیفالٹ",
+    "addNewAddressOption": "نیا پتہ شامل کریں",
+    "changeAddress": "پتہ تبدیل کریں",
+    "orEnterPinCode": "یا ایک پن کوڈ درج کریں"
+  },
+  "alerts": {
+    "success": "Success",
+    "error": "Something went wrong",
+    "warn": "Please check",
+    "info": "Heads up"
+  }
+}
